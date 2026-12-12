@@ -56,7 +56,7 @@
     if (document.getElementById(STYLE_ID)) return;
     var s = document.createElement('style'); s.id = STYLE_ID;
     s.textContent =
-      '.tp{position:relative;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
+      '.tp{position:relative;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
       '.tp-under{position:absolute;inset:0;background-size:cover;background-position:center}' +
       '.tp-reveal{position:absolute;pointer-events:none;will-change:opacity,filter,transform}' +
       '.tp-reveal .l1{font-weight:800;line-height:1.35;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone}' +
@@ -92,7 +92,7 @@
       if (l2 && r.color2) l2.style.color = r.color2;
       if (l2 && lines[0] === 'l2') { l2.style.marginTop = '0'; l2.style.opacity = '1'; }
       if (r.rotate) e.style.rotate = r.rotate + 'deg';
-      if (r.font) e.style.fontFamily = r.font;
+      if (typeof r.font === 'string') e.style.fontFamily = r.font;
       if (r.weight && l1) l1.style.fontWeight = r.weight;
       if (r.tracking) e.style.letterSpacing = r.tracking + 'em';
       if (r.vertical) { e.style.writingMode = 'vertical-rl'; e.style.height = 'auto'; }
@@ -124,15 +124,45 @@
     el.addEventListener('pointermove', this._onMove);
     el.addEventListener('pointerup', this._onUp);
     el.addEventListener('pointercancel', this._onUp);
+    // 手指按在纸角附近才拦截滚动；按在海报其他位置，页面照常上下滚动
+    this._onTouch = function (e) {
+      if (self._drag) { e.preventDefault(); return; }
+      if (e.type === 'touchstart' && e.touches.length === 1 && self._hit(self._local(e.touches[0]))) e.preventDefault();
+    };
+    el.addEventListener('touchstart', this._onTouch, { passive: false });
+    el.addEventListener('touchmove', this._onTouch, { passive: false });
+    this._reduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this._ro = new ResizeObserver(function () { self._layout(); });
     this._ro.observe(el);
     this._layout();
   }
 
-  TearPoster.prototype.setText = function (l1, l2) {
+  TearPoster.prototype.setText = function (l1, l2, lang) {
+    this.lang = lang || this.lang || 'zh';
+    var self = this;
     this.reveals.forEach(function (R) {
-      var a = R.el.querySelector('.l1'), b = R.el.querySelector('.l2');
+      var a = R.el.querySelector('.l1'), b = R.el.querySelector('.l2'), r = R.r;
       if (a) a.textContent = l1 || ''; if (b) b.textContent = l2 || '';
+      R.el.lang = self.lang;
+      // 按语言选字体、行高（泰语有上下标，行高至少 1.5）
+      if (r.font && typeof r.font === 'object') R.el.style.fontFamily = r.font[self.lang] || r.font.zh || '';
+      var lh = r.lineHeight && typeof r.lineHeight === 'object' ? r.lineHeight[self.lang] : r.lineHeight;
+      if (self.lang === 'th') lh = Math.max(lh || 1.55, 1.5);
+      if (a) a.style.lineHeight = lh || '';
+    });
+    this._fit();
+  };
+  // 字号自适应：超出文字区高度就逐步缩小，最小到 minSize
+  TearPoster.prototype._fit = function () {
+    if (!this.W) return;
+    var W = this.W, H = this.H;
+    this.reveals.forEach(function (R) {
+      var r = R.r, size = (r.size || 0.064) * W, min = (r.minSize || r.size || 0.064) * W;
+      R.el.style.fontSize = size + 'px';
+      if (!r.h) return;
+      var maxH = r.h * H, guard = 0;
+      while (R.el.scrollHeight > maxH && size > min && guard++ < 30) { size = Math.max(min, size * 0.94); R.el.style.fontSize = size + 'px'; }
+      R.fitted = size / W;
     });
   };
 
@@ -149,9 +179,10 @@
     this.reveals.forEach(function (R) {
       var r = R.r, rs = R.el.style;
       rs.left = (r.x == null ? 0.1 : r.x) * W + 'px'; rs.top = (r.y == null ? 0.4 : r.y) * H + 'px'; rs.width = (r.w || 0.8) * W + 'px';
-      rs.fontSize = (r.size || 0.064) * W + 'px';
+      if (r.h) rs.maxHeight = 'none';
       var l2 = R.el.querySelector('.l2'); if (l2) l2.style.fontSize = r.lines && r.lines[0] === 'l2' ? '1em' : '0.55em';
     });
+    this._fit();
     this._buildGeometry();
     this._buildBack();
     if (this.img.complete && this.img.naturalWidth) this._buildPoster();
@@ -206,7 +237,9 @@
       var left = [], right = [], fibL = [], fibR = [];
       for (var i = 0; i <= N; i++) {
         var t = t0 + (L - t0) * i / N, u = clamp(t / L, 0, 1);
-        var base = lerp(w0, w1, u), off = drift(u) * base * 0.35 * (c.wander == null ? 1 : c.wander);
+        var base = lerp(w0, w1, u), rr = c.endRound || 0;
+        if (rr > 0 && u > 1 - rr) { var q = (u - (1 - rr)) / rr; base *= Math.sqrt(Math.max(0, 1 - q * q)) * 0.92 + 0.08; } // 撕口末端收圆
+        var off = drift(u) * base * 0.35 * (c.wander == null ? 1 : c.wander);
         var j1 = (rand() - 0.5) * 2.4, j2 = (rand() - 0.5) * 2.4; // 细碎毛边
         var sl = off + base * (1 + jag * nl(u)) + j1, sr = off - base * (1 + jag * nr(u)) + j2;
         left.push({ t: t, p: [O[0] + d[0] * t + n[0] * sl, O[1] + d[1] * t + n[1] * sl] });
@@ -244,7 +277,7 @@
   TearPoster.prototype._hintH = function (T) {
     if (T.touched || T.done || T.D > 0 || this.completed || this.cfg.hint === false) return 0;
     var base = Math.min(this.W, this.H) * 0.045, t = (performance.now() - this._hintT0) / 1000;
-    var wig = 0.5 + 0.5 * Math.sin(t * 2.6);
+    var wig = this._reduced ? 0.6 : 0.5 + 0.5 * Math.sin(t * 2.6);
     return base * (0.75 + 0.5 * wig * wig);
   };
 
@@ -253,15 +286,20 @@
     var r = this.el.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top];
   };
-  TearPoster.prototype._down = function (e) {
-    if (this.completed || this._drag) return;
-    var P = this._local(e), best = null, bd = 1e9, R = Math.max(56, this.W * 0.14);
+  TearPoster.prototype._hit = function (P) {
+    if (this.completed || !this.W) return null;
+    var best = null, bd = 1e9, R = Math.max(56, this.W * 0.14);
     for (var i = 0; i < this.tears.length; i++) {
       var T = this.tears[i]; if (T.done) continue;
       var tip = this._tip(T), tx = clamp(tip[0], 8, this.W - 8), ty = clamp(tip[1], 8, this.H - 8);
       var dd = Math.min(Math.hypot(P[0] - tip[0], P[1] - tip[1]), Math.hypot(P[0] - tx, P[1] - ty));
       if (dd < R && dd < bd) { bd = dd; best = T; }
     }
+    return best;
+  };
+  TearPoster.prototype._down = function (e) {
+    if (this.completed || this._drag) return;
+    var P = this._local(e), best = this._hit(P);
     if (!best) return;
     e.preventDefault();
     this._touched = true; best.touched = true;
@@ -302,10 +340,20 @@
 
   TearPoster.prototype._finishTear = function (T, ms) {
     var c = T.c, f = c.final == null ? 0.9 : c.final;
-    var ang = c.finalBend != null ? (c.angle + c.finalBend) * RAD : T.ang;
-    T.done = true;
-    T.D = Math.max(T.D, f * T.L);
-    this._animate(T, Math.max(T.h, f * T.L), ang, ms, c.finalLift == null ? 0.95 : c.finalLift);
+    var ang = c.finalBend != null ? (c.angle + c.finalBend) * RAD : T.ang, hTo = Math.max(T.h, f * T.L);
+    if (c.finalFold) {
+      // 美术直接给最终折线的两个端点：由此算出折线方向和位置
+      var A = [c.finalFold[0][0] * this.W, c.finalFold[0][1] * this.H], B = [c.finalFold[1][0] * this.W, c.finalFold[1][1] * this.H];
+      var lx = B[0] - A[0], ly = B[1] - A[1], ln = Math.hypot(lx, ly) || 1, nx = ly / ln, ny = -lx / ln;
+      if (nx * (A[0] - T.O[0]) + ny * (A[1] - T.O[1]) < 0) { nx = -nx; ny = -ny; }
+      ang = Math.atan2(ny, nx);
+      var a0 = c.angle * RAD; ang = a0 + Math.atan2(Math.sin(ang - a0), Math.cos(ang - a0));
+      hTo = nx * (A[0] - T.O[0]) + ny * (A[1] - T.O[1]);
+    }
+    T.done = true; T.tipT = 0; T.tipT0 = performance.now(); T.tipMs = ms;
+    T.D = Math.max(T.D, Math.min(T.L, hTo / Math.max(0.5, Math.cos(ang - c.angle * RAD))));
+    if (this._reduced) ms = 0;
+    this._animate(T, hTo, ang, ms, c.finalLift == null ? 0.95 : c.finalLift);
     this._update();
   };
 
@@ -336,8 +384,10 @@
         }
         var k = smooth(0.12, 0.95, q), rs = R.el.style;
         rs.opacity = k.toFixed(3);
-        rs.filter = 'blur(' + ((1 - k) * 7).toFixed(2) + 'px)';
-        rs.transform = 'translateY(' + ((1 - k) * 14).toFixed(1) + 'px)';
+        if (!self._reduced) {
+          rs.filter = 'blur(' + ((1 - k) * 7).toFixed(2) + 'px)';
+          rs.transform = 'translateY(' + ((1 - k) * 14).toFixed(1) + 'px)';
+        }
       });
     }
     if (this.opts.onProgress) this.opts.onProgress(p);
@@ -358,7 +408,7 @@
   };
 
   TearPoster.prototype.reset = function () {
-    this.tears.forEach(function (T) { T.D = 0; T.h = 0; T.ang = T.c.angle * RAD; T.done = false; T.touched = false; T.k = T.c.lift == null ? 0.6 : T.c.lift; });
+    this.tears.forEach(function (T) { T.D = 0; T.h = 0; T.ang = T.c.angle * RAD; T.done = false; T.touched = false; T.tipT = null; T.k = T.c.lift == null ? 0.6 : T.c.lift; });
     this.completed = false; this._touched = false; this._anims = []; this._drag = null;
     this._hintT0 = performance.now();
     this.reveals.forEach(function (R) { R.el.classList.remove('done'); });
@@ -372,6 +422,8 @@
     this.el.removeEventListener('pointermove', this._onMove);
     this.el.removeEventListener('pointerup', this._onUp);
     this.el.removeEventListener('pointercancel', this._onUp);
+    this.el.removeEventListener('touchstart', this._onTouch);
+    this.el.removeEventListener('touchmove', this._onTouch);
     this.el.innerHTML = ''; this.el.classList.remove('tp');
   };
 
@@ -389,7 +441,7 @@
     this._lastNow = now;
     var self = this, busy = false;
     this._anims = this._anims.filter(function (a) {
-      var t = clamp((now - a.t0) / a.ms, 0, 1), e = easeOut(t);
+      var t = a.ms > 0 ? clamp((now - a.t0) / a.ms, 0, 1) : 1, e = easeOut(t);
       a.T.h = lerp(a.h0, a.h1, e);
       a.T.ang = lerp(a.a0, a.a1, e);
       a.T.k = lerp(a.k0, a.k1, e);
@@ -442,8 +494,9 @@
         if (open.length > 1) {
           ctx.beginPath(); ctx.moveTo(open[0][0], open[0][1]);
           for (var a = 1; a < open.length; a++) ctx.lineTo(open[a][0], open[a][1]);
-          ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 5.5; ctx.stroke();
-          ctx.strokeStyle = core; ctx.lineWidth = 4; ctx.stroke();
+          var ew = (paper.edge || 0.012) * W * 2; // 纸芯白边宽度（挖洞后剩一半）
+          ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = ew + 1.5; ctx.stroke();
+          ctx.strokeStyle = core; ctx.lineWidth = ew; ctx.stroke();
         }
         if (flat.length > 1) {
           ctx.beginPath(); ctx.moveTo(flat[0][0], flat[0][1]);
@@ -509,13 +562,25 @@
       var curl = (s.T.c.curl || 0) * (s.T.done ? 1 : clamp(s.T.D / s.T.L, 0, 1));
       if (curl > 0) {
         var vx = -uy, vy = ux, smax = 1e-6, wmin = 1e9, wmax = -1e9;
-        flap.forEach(function (q) { var sd = ux * q[0] + uy * q[1] - c, w = vx * q[0] + vy * q[1]; if (sd > smax) smax = sd; if (w < wmin) wmin = w; if (w > wmax) wmax = w; });
+        flap.forEach(function (q) { var sd = ux * q[0] + uy * q[1] - c, w = vx * q[0] + vy * q[1]; if (sd > smax) smax = sd; if (sd < 2) { if (w < wmin) wmin = w; if (w > wmax) wmax = w; } });
+        if (wmin > wmax) { wmin = wmax = 0; flap.forEach(function (q) { var w = vx * q[0] + vy * q[1]; wmin = Math.min(wmin, w); wmax = Math.max(wmax, w); }); }
         var w0 = lerp(wmin, wmax, ((s.T.c.curlPivot || 0) + 1) / 2);
         flap = flap.map(function (q) {
           var sd = ux * q[0] + uy * q[1] - c, w = vx * q[0] + vy * q[1];
-          var k2 = 1 - curl * Math.pow(clamp(sd / smax, 0, 1), 0.8), nw = w0 + (w - w0) * k2;
+          var k2 = 1 - curl * clamp(sd / smax, 0, 1), nw = w0 + (w - w0) * k2;
           return [q[0] + (nw - w) * vx, q[1] + (nw - w) * vy];
         });
+      }
+      // 美术指定翘片尖端位置：完成后把最远的点对齐到 flapTip（按离折线距离线性过渡）
+      var ft = s.T.c.flapTip;
+      if (ft && s.T.done && s.T.tipT < 1) s.T.tipT = s.T.tipMs > 0 ? easeOut(clamp((performance.now() - s.T.tipT0) / s.T.tipMs, 0, 1)) : 1;
+      if (ft && s.T.done) {
+        var far = null, smx = 0;
+        flap.forEach(function (q) { var sd = ux * q[0] + uy * q[1] - c; if (sd > smx) { smx = sd; far = q; } });
+        if (far && smx > 1) {
+          var dx = ft[0] * W - far[0], dy = ft[1] * H - far[1], amt = s.T.tipT == null ? 1 : s.T.tipT;
+          flap = flap.map(function (q) { var f = clamp((ux * q[0] + uy * q[1] - c) / smx, 0, 1) * amt; return [q[0] + dx * f, q[1] + dy * f]; });
+        }
       }
       var h = s.h;
       ctx.save();
@@ -558,6 +623,10 @@
         ctx.setLineDash([]); ctx.strokeStyle = '#ff2d6f';
         ctx.beginPath(); ctx.arc(tip[0], tip[1], Math.max(56, W * 0.14), 0, 7); ctx.stroke();
         ctx.fillStyle = '#ff2d6f'; ctx.beginPath(); ctx.arc(s.T.O[0], s.T.O[1], 4, 0, 7); ctx.fill();
+        var cf = s.T.c;
+        if (cf.finalFold) { ctx.setLineDash([]); ctx.strokeStyle = '#ffe14d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cf.finalFold[0][0] * W, cf.finalFold[0][1] * H); ctx.lineTo(cf.finalFold[1][0] * W, cf.finalFold[1][1] * H); ctx.stroke(); ctx.lineWidth = 1; }
+        if (cf.flapTip) { ctx.fillStyle = '#ffe14d'; ctx.beginPath(); ctx.arc(cf.flapTip[0] * W, cf.flapTip[1] * H, 4, 0, 7); ctx.fill(); }
+        if (self.cfg.refPolygon) { ctx.setLineDash([2, 3]); ctx.strokeStyle = '#7CFF6B'; ctx.beginPath(); pathPoly(ctx, self.cfg.refPolygon.map(function (q) { return [q[0] * W, q[1] * H]; })); ctx.stroke(); }
         ctx.setLineDash([4, 4]);
       });
       ctx.restore();

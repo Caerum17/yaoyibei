@@ -1,0 +1,119 @@
+{
+  "id": "negroni",
+  "version": "art-v1",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "assets": {
+    "front": "front.webp",
+    "under": "under.webp",
+    "final_reference": "final_reference.webp"
+  },
+  "tear": {
+    "origin": {
+      "x": 1.0,
+      "y": 0.49
+    },
+    "angle": 180,
+    "length": 0.55,
+    "width": {
+      "start": 0.38,
+      "end": 0.15
+    },
+    "jag": 0.24,
+    "final": [
+      {
+        "x": 0.46,
+        "y": 0.56
+      },
+      {
+        "x": 0.61,
+        "y": 0.74
+      }
+    ],
+    "finalBend": -28,
+    "finalLift": 0.7,
+    "paper": {
+      "back": "#D9CBB6"
+    }
+  },
+  "textArea": {
+    "x": 0.56,
+    "y": 0.465,
+    "w": 0.4,
+    "h": 0.185,
+    "align": "left",
+    "fontFamilies": {
+      "zh": "Noto Serif SC, Songti SC, serif",
+      "th": "Noto Serif Thai, Thonburi, serif",
+      "en": "Georgia, serif"
+    },
+    "weight": 500,
+    "fontSizeRelativeToWidth": 0.054,
+    "minFontSizeRelativeToWidth": 0.034,
+    "lineHeight": {
+      "zh": 1.35,
+      "th": 1.55,
+      "en": 1.35
+    },
+    "letterSpacing": 0,
+    "gradient": [
+      "#2B211D",
+      "#793C2C"
+    ]
+  },
+  "referenceGeometry": {
+    "revealPolygon": [
+      [
+        1,
+        0.3
+      ],
+      [
+        0.91,
+        0.35
+      ],
+      [
+        0.76,
+        0.39
+      ],
+      [
+        0.63,
+        0.39
+      ],
+      [
+        0.53,
+        0.43
+      ],
+      [
+        0.47,
+        0.5
+      ],
+      [
+        0.44,
+        0.57
+      ],
+      [
+        0.6,
+        0.75
+      ],
+      [
+        0.73,
+        0.7
+      ],
+      [
+        0.87,
+        0.7
+      ],
+      [
+        1,
+        0.68
+      ]
+    ],
+    "flapTip": [
+      0.34,
+      0.9
+    ]
+  },
+  "status": "art-direction approved; engine geometry provisional, requires lab calibration"
+}
