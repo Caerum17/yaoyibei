@@ -15,6 +15,7 @@
  *    maxBend    手指可以偏离方向多少度
  *    complete   撕到多少比例算完成（0~1）
  *    final      完成后纸片停在哪个位置（0~1）；finalBend 完成时纸片的偏转角
+ *    curl       纸片卷成锥形的程度 0~1；curlPivot 卷向折线哪一端（-1~1）
  *    lift       拖动时纸片翘起程度（0.4 很翘 ~ 1 贴平，默认 0.6）；finalLift 完成后（默认 0.95）
  *  need         'all' 所有撕口都撕开才算完成，'any' 任意一个即可
  *  reveal       隐藏文字 {x, y, w, size(字号占宽比例), align, gradient[], gradientAngle, color2, rotate,
@@ -22,6 +23,15 @@
  *               也可以是数组：每块用 tear 绑定某个撕口，lines 选 ['l1'] 主句 / ['l2'] 副句
  */
 window.COMPOSITIONS = {
+  // 按 Yip 提供的尼格罗尼效果图反推。正面图里被撕开的那块是算法补的（会有点糊），正式版需要 GPT 出完整正面图。
+  'negroni': {
+    label: '尼格罗尼（参考图）',
+    image: 'assets/negroni-front.webp',
+    under: { color: '#e1cfc0', image: 'assets/negroni-under.webp' },
+    paper: { back: '#d3ccc2', core: '#f4efe6', shadow: 'rgba(40,10,0,.55)' },
+    tears: [{ origin: [1, 0.485], angle: 170.5, length: 0.37, width: [0.58, 0.4], jag: 0.1, wander: 0.5, seed: 8, maxBend: 30, complete: 0.5, final: 0.92, finalBend: -23, lift: 0.6, finalLift: 0.55, curl: 0.75, curlPivot: -0.7 }],
+    reveal: []   // 文案已经排进底层图里（也可以改成程序排版的随机文案）
+  },
   'test-diagonal': {
     label: 'A 对角',
     image: 'assets/test-a.svg',

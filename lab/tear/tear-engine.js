@@ -79,7 +79,7 @@
     el.appendChild(this.underEl);
 
     // 隐藏文字：可以一块，也可以多块（每块绑定某个撕口、显示 l1 / l2）
-    var rv = config.reveal || {};
+    var rv = config.reveal == null ? {} : config.reveal;
     this.reveals = (Array.isArray(rv) ? rv : [rv]).map(function (r) {
       var e = document.createElement('div'); e.className = 'tp-reveal';
       var lines = r.lines || ['l1', 'l2'];
@@ -100,7 +100,7 @@
       el.appendChild(e);
       return { r: r, el: e };
     });
-    this.revealEl = this.reveals[0].el;
+    this.revealEl = this.reveals.length ? this.reveals[0].el : null;
 
     this.canvas = document.createElement('canvas');
     el.appendChild(this.canvas);
@@ -505,6 +505,18 @@
       // 沿折线翻折；lift<1 表示纸片还翘在空中（透视缩短），=1 表示完全压平
       var kf = 1 + s.T.k;
       var flap = poly.map(function (p) { var k = kf * (ux * p[0] + uy * p[1] - c); return [p[0] - k * ux, p[1] - k * uy]; });
+      // 锥形卷曲：离折线越远，纸片越往一个支点收拢（像纸角卷起来）
+      var curl = (s.T.c.curl || 0) * (s.T.done ? 1 : clamp(s.T.D / s.T.L, 0, 1));
+      if (curl > 0) {
+        var vx = -uy, vy = ux, smax = 1e-6, wmin = 1e9, wmax = -1e9;
+        flap.forEach(function (q) { var sd = ux * q[0] + uy * q[1] - c, w = vx * q[0] + vy * q[1]; if (sd > smax) smax = sd; if (w < wmin) wmin = w; if (w > wmax) wmax = w; });
+        var w0 = lerp(wmin, wmax, ((s.T.c.curlPivot || 0) + 1) / 2);
+        flap = flap.map(function (q) {
+          var sd = ux * q[0] + uy * q[1] - c, w = vx * q[0] + vy * q[1];
+          var k2 = 1 - curl * Math.pow(clamp(sd / smax, 0, 1), 0.8), nw = w0 + (w - w0) * k2;
+          return [q[0] + (nw - w) * vx, q[1] + (nw - w) * vy];
+        });
+      }
       var h = s.h;
       ctx.save();
       ctx.shadowColor = 'rgba(20,10,0,' + (0.28 + Math.min(0.17, h / 900)) + ')';

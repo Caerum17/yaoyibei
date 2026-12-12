@@ -46,6 +46,7 @@
   <div class="stage">
     <div class="idle" id="idle">点「摇一杯」或摇动手机</div>
     <div id="poster"></div>
+    <img id="refImg" src="assets/negroni-ref.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:4;pointer-events:none">
     <div class="fallback" id="fallback"><div class="m1"></div><div class="m2"></div></div>
   </div>
   <div class="bar">
@@ -55,6 +56,7 @@
   </div>
   <div class="prog"><i id="pbar"></i></div>
   <div class="meta" id="meta"></div>
+  <label class="dbg"><input type="checkbox" id="ref"> 对照参考效果图（仅尼格罗尼）</label>
   <label class="dbg"><input type="checkbox" id="dbg"> 显示撕裂通道 / 可抓取范围 / 帧耗时</label>
 </div>
 <button class="recipeBtn" id="recipe">查看酒谱</button>
@@ -69,6 +71,7 @@
 <script>
 // 示例数据：接入正式站时，这里换成 doShake() 选出的酒谱和 moodLine(r)
 var DRINKS = [
+  { id:'negroni', name:'尼格罗尼', sub:'金酒 30ml · 金巴利 30ml · 甜味美思 30ml · 橙皮', steps:['杯中放一大块冰','三种酒等量倒入，搅拌 20 秒','挤橙皮油，橙皮放进杯里'], mood:['',''] },
   { id:'test-diagonal', name:'金汤力（测试）', sub:'金酒 45ml · 汤力水 120ml · 青柠', steps:['杯中加满冰','倒入金酒','补满汤力水，挤一角青柠'], mood:['今天的你，已经够努力了。','这一杯，敬下班后的自己。'] },
   { id:'test-strip', name:'威士忌可乐（测试）', sub:'威士忌 45ml · 可乐 120ml', steps:['杯中加冰','倒入威士忌','补满可乐，轻搅一下'], mood:['把手机放下，慢慢喝。','城市在窗外，你在这里。'] },
   { id:'test-double', name:'莫吉托（测试）', sub:'朗姆 45ml · 青柠 · 薄荷 · 苏打水', steps:['薄荷青柠加糖轻捣','加冰和朗姆酒','补满苏打水'], mood:['慢一点也没关系','今晚不用赶时间，冰块会等你。'] },
@@ -119,6 +122,7 @@ function shake(){
 $('shake').onclick = shake;
 $('reset').onclick = function(){ if (tp) tp.reset(); else if (cur) show(cur); $('meta').textContent = ''; };
 $('skip').onclick = function(){ if (tp) tp.finish(); };
+$('ref').onchange = function(){ $('refImg').style.display = this.checked ? 'block' : 'none'; };
 $('dbg').onchange = function(){ debug = this.checked; if (tp) tp.setDebug(debug); };
 setInterval(function(){
   if (!debug || !tp) return;
