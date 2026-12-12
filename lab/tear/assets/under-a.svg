@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<rect width="800" height="1000" fill="#efe7d8"/>
+<g stroke="#cfc3ad" stroke-width="1.5"><line x1="0" y1="200" x2="800" y2="200"/><line x1="0" y1="400" x2="800" y2="400"/><line x1="0" y1="600" x2="800" y2="600"/><line x1="0" y1="800" x2="800" y2="800"/></g>
+<text x="760" y="980" font-family="sans-serif" font-size="20" fill="#b9ab92" text-anchor="end">UNDER LAYER · TEST</text>
+</svg>

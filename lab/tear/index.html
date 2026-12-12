@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>撕纸实验室 · 摇一杯 TEST</title>
+<style>
+  /* 测试页外壳：故意保持中性，不代表正式美术风格 */
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#1d1b19;color:#eee8dd;font-family:-apple-system,"PingFang SC","Noto Sans Thai",system-ui,sans-serif;overflow-x:hidden}
+  .wrap{max-width:460px;margin:0 auto;padding:14px 16px 120px}
+  h1{font-size:15px;font-weight:600;letter-spacing:.08em;margin:4px 0 2px}
+  .note{font-size:12px;color:#9d968a;margin:0 0 12px;line-height:1.5}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{border:1px solid #4a453e;background:none;color:#d9d2c6;padding:6px 10px;font-size:13px;border-radius:2px}
+  .chip.on{background:#eee8dd;color:#1d1b19;border-color:#eee8dd}
+  .stage{position:relative;width:100%;aspect-ratio:4/5;margin:6px 0 14px}
+  #poster{position:absolute;inset:0;opacity:0}
+  #poster.show{animation:develop .9s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes develop{0%{opacity:0;transform:translateY(18px) scale(.97);filter:blur(6px) brightness(1.6)}100%{opacity:1;transform:none;filter:none}}
+  .idle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:1px dashed #4a453e;color:#8b8478;font-size:14px}
+  .fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #3a362f;padding:24px}
+  .fallback .m1{font-size:24px;font-weight:800;background:linear-gradient(90deg,#f2b84b,#ff7a8a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.2s ease forwards;opacity:0}
+  .fallback .m2{margin-top:10px;font-size:14px;color:#a99fb8;animation:rise 1.2s .25s ease forwards;opacity:0}
+  @keyframes rise{from{opacity:0;filter:blur(8px);transform:translateY(14px)}to{opacity:1;filter:none;transform:none}}
+  .bar{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{flex:1;min-width:0;padding:12px 10px;border:1px solid #eee8dd;background:#eee8dd;color:#1d1b19;font-size:15px;font-weight:600;border-radius:2px}
+  .btn.ghost{background:none;color:#eee8dd;border-color:#4a453e;font-weight:500}
+  .meta{font-size:12px;color:#8b8478;margin-top:10px;min-height:1.4em;font-variant-numeric:tabular-nums}
+  .prog{height:2px;background:#3a362f;margin-top:8px}.prog i{display:block;height:100%;width:0;background:#eee8dd;transition:width .1s}
+  .recipeBtn{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;padding:12px 22px;background:#eee8dd;color:#1d1b19;border:0;font-size:15px;font-weight:600;border-radius:2px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:9}
+  .sheet.on{display:flex}
+  .sheet>div{background:#f3eee5;color:#1d1b19;width:100%;max-width:460px;margin:0 auto;padding:20px 20px calc(24px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
+  .sheet h2{margin:0 0 4px;font-size:20px}.sheet .sub{color:#6b645a;font-size:13px;margin-bottom:12px}
+  .sheet li{margin:4px 0}
+  label.dbg{font-size:12px;color:#9d968a;display:flex;gap:6px;align-items:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>撕纸实验室 · TEST</h1>
+  <p class="note">独立测试页，不影响正式网站。图片全部是临时测试图，只用来验证撕纸手感和构图能力。<br>摇一杯后，从海报上翘起的纸角开始，用手指拖动撕开。</p>
+  <div class="chips" id="chips"></div>
+  <div class="stage">
+    <div class="idle" id="idle">点「摇一杯」或摇动手机</div>
+    <div id="poster"></div>
+    <div class="fallback" id="fallback"><div class="m1"></div><div class="m2"></div></div>
+  </div>
+  <div class="bar">
+    <button class="btn" id="shake">摇一杯</button>
+    <button class="btn ghost" id="reset">重置</button>
+    <button class="btn ghost" id="skip">直接撕开</button>
+  </div>
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="meta" id="meta"></div>
+  <label class="dbg"><input type="checkbox" id="dbg"> 显示撕裂通道 / 可抓取范围 / 帧耗时</label>
+</div>
+<button class="recipeBtn" id="recipe">查看酒谱</button>
+<div class="sheet" id="sheet"><div>
+  <h2 id="rName">示例酒谱</h2><div class="sub" id="rSub"></div>
+  <ol id="rSteps"></ol>
+  <button class="btn" id="rClose" style="width:100%;margin-top:12px">关闭</button>
+</div></div>
+
+<script src="tear-engine.js"></script>
+<script src="compositions.js"></script>
+<script>
+// 示例数据：接入正式站时，这里换成 doShake() 选出的酒谱和 moodLine(r)
+var DRINKS = [
+  { id:'test-diagonal', name:'金汤力（测试）', sub:'金酒 45ml · 汤力水 120ml · 青柠', steps:['杯中加满冰','倒入金酒','补满汤力水，挤一角青柠'], mood:['今天的你，已经够努力了。','这一杯，敬下班后的自己。'] },
+  { id:'test-strip', name:'威士忌可乐（测试）', sub:'威士忌 45ml · 可乐 120ml', steps:['杯中加冰','倒入威士忌','补满可乐，轻搅一下'], mood:['把手机放下，慢慢喝。','城市在窗外，你在这里。'] },
+  { id:'test-double', name:'莫吉托（测试）', sub:'朗姆 45ml · 青柠 · 薄荷 · 苏打水', steps:['薄荷青柠加糖轻捣','加冰和朗姆酒','补满苏打水'], mood:['慢一点也没关系','今晚不用赶时间，冰块会等你。'] },
+  { id:'no-art', name:'螺丝起子（无美术）', sub:'伏特加 45ml · 橙汁 120ml', steps:['杯中加冰','倒入伏特加','补满橙汁'], mood:['还没有海报的酒，继续用原来的展示方式。','这就是降级效果。'] }
+];
+var cur = null, tp = null, debug = false, statTimer = 0;
+var $ = function(id){ return document.getElementById(id); };
+
+function chips(){
+  $('chips').innerHTML = DRINKS.map(function(d){
+    var c = window.COMPOSITIONS[d.id];
+    return '<button class="chip'+(cur===d?' on':'')+'" data-id="'+d.id+'">'+(c?c.label:'D 无美术')+'</button>';
+  }).join('');
+}
+$('chips').onclick = function(e){ var b=e.target.closest('.chip'); if(b) show(DRINKS.find(function(d){return d.id===b.dataset.id;})); };
+
+function show(d){
+  cur = d; chips();
+  if (tp){ tp.destroy(); tp = null; }
+  $('idle').style.display = 'none';
+  var comp = window.COMPOSITIONS[d.id];
+  var poster = $('poster'), fb = $('fallback');
+  poster.classList.remove('show'); fb.style.display = 'none';
+  $('pbar').style.width = '0';
+  if (!comp){
+    // 没有艺术资产：沿用原来的结果展示（渐变文字取代酒杯）
+    fb.querySelector('.m1').textContent = d.mood[0];
+    fb.querySelector('.m2').textContent = d.mood[1];
+    fb.style.display = 'none'; void fb.offsetWidth; fb.style.display = 'flex';
+    $('meta').textContent = '这款酒没有海报 → 使用原有结果展示';
+    return;
+  }
+  tp = new TearPoster(poster, comp, {
+    debug: debug,
+    onProgress: function(p){ $('pbar').style.width = (p*100).toFixed(0)+'%'; },
+    onComplete: function(){ $('meta').textContent = '撕开完成 ✓ 最终构图保留'; }
+  });
+  tp.setText(d.mood[0], d.mood[1]);
+  void poster.offsetWidth; poster.classList.add('show');
+  $('meta').textContent = '从翘起的纸角开始拖动';
+}
+
+function shake(){
+  var pool = DRINKS.filter(function(d){ return d !== cur; });
+  show(pool[Math.floor(Math.random()*pool.length)]);
+  if (navigator.vibrate) navigator.vibrate(30);
+}
+$('shake').onclick = shake;
+$('reset').onclick = function(){ if (tp) tp.reset(); else if (cur) show(cur); $('meta').textContent = ''; };
+$('skip').onclick = function(){ if (tp) tp.finish(); };
+$('dbg').onchange = function(){ debug = this.checked; if (tp) tp.setDebug(debug); };
+setInterval(function(){
+  if (!debug || !tp) return;
+  var s = tp.frameStats(); if (!s) return;
+  $('meta').textContent = '帧耗时 中位 '+s.median.toFixed(1)+'ms · P95 '+s.p95.toFixed(1)+'ms · 进度 '+(tp.progress*100).toFixed(0)+'%';
+}, 500);
+
+// 酒谱随时可看
+$('recipe').onclick = function(){
+  var d = cur || DRINKS[0];
+  $('rName').textContent = d.name; $('rSub').textContent = d.sub;
+  $('rSteps').innerHTML = d.steps.map(function(s){ return '<li>'+s+'</li>'; }).join('');
+  $('sheet').classList.add('on');
+};
+$('rClose').onclick = function(){ $('sheet').classList.remove('on'); };
+
+// 摇动手机（iOS 需要先点一次授权）
+var lastShake = 0, motionOn = false;
+function onMotion(e){
+  var a = e.accelerationIncludingGravity; if (!a) return;
+  var m = Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0);
+  if (m > 32 && Date.now()-lastShake > 1500){ lastShake = Date.now(); shake(); }
+}
+document.addEventListener('click', function(){
+  if (motionOn) return; motionOn = true;
+  if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission){
+    DeviceMotionEvent.requestPermission().then(function(r){ if(r==='granted') addEventListener('devicemotion', onMotion); }).catch(function(){});
+  } else addEventListener('devicemotion', onMotion);
+}, { once:false });
+chips();
+</script>
+</body>
+</html>

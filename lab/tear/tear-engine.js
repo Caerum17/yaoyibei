@@ -1,0 +1,558 @@
+/* 摇一杯 · 撕纸引擎 TearPoster v0.1
+ * 与美术资产分离：引擎只认 config（见 compositions.js），不含任何正式美术。
+ * 坐标：config 里一律用海报的相对坐标（0~1），角度用屏幕坐标（0°=向右，90°=向下）。
+ * 用法：
+ *   const tp = new TearPoster(el, config, {onProgress(p){}, onComplete(){}, debug:false});
+ *   tp.reset(); tp.finish(); tp.destroy(); tp.progress
+ */
+(function (global) {
+  'use strict';
+
+  // ---------- 小工具 ----------
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function noise1D(rand, n) { // 平滑值噪声，返回 f(u) u∈[0,1] → [-1,1]
+    var k = []; for (var i = 0; i <= n; i++) k.push(rand() * 2 - 1);
+    return function (u) {
+      var x = Math.max(0, Math.min(0.9999, u)) * n, i = Math.floor(x), f = x - i;
+      f = f * f * (3 - 2 * f);
+      return k[i] * (1 - f) + k[i + 1] * f;
+    };
+  }
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var smooth = function (a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var RAD = Math.PI / 180;
+
+  // 用半平面 nx*x+ny*y <= c 裁剪多边形（Sutherland–Hodgman，单边）
+  function clipHalf(poly, nx, ny, c) {
+    var out = [], n = poly.length; if (!n) return out;
+    for (var i = 0; i < n; i++) {
+      var a = poly[i], b = poly[(i + 1) % n];
+      var da = nx * a[0] + ny * a[1] - c, db = nx * b[0] + ny * b[1] - c;
+      if (da <= 0) out.push(a);
+      if ((da <= 0) !== (db <= 0)) {
+        var t = da / (da - db);
+        out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      }
+    }
+    return out;
+  }
+  function pathPoly(ctx, poly) {
+    ctx.moveTo(poly[0][0], poly[0][1]);
+    for (var i = 1; i < poly.length; i++) ctx.lineTo(poly[i][0], poly[i][1]);
+    ctx.closePath();
+  }
+
+  var STYLE_ID = 'tear-engine-style';
+  function injectStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    var s = document.createElement('style'); s.id = STYLE_ID;
+    s.textContent =
+      '.tp{position:relative;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
+      '.tp-under{position:absolute;inset:0;background-size:cover;background-position:center}' +
+      '.tp-reveal{position:absolute;pointer-events:none;will-change:opacity,filter,transform}' +
+      '.tp-reveal .l1{font-weight:800;line-height:1.35;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone}' +
+      '.tp-reveal .l2{margin-top:.5em;line-height:1.5;opacity:.8}' +
+      '.tp-reveal.done{transition:opacity .9s,filter .9s,transform .9s;opacity:1!important;filter:none!important;transform:none!important}' +
+      '.tp canvas{position:absolute;pointer-events:none}';
+    document.head.appendChild(s);
+  }
+
+  function TearPoster(el, config, opts) {
+    injectStyle();
+    this.el = el; this.cfg = config; this.opts = opts || {};
+    this.debug = !!this.opts.debug;
+    el.classList.add('tp');
+    el.innerHTML = '';
+    var u = config.under || {};
+    this.underEl = document.createElement('div'); this.underEl.className = 'tp-under';
+    this.underEl.style.backgroundColor = u.color || '#e9e1d2';
+    if (u.image) this.underEl.style.backgroundImage = 'url("' + u.image + '")';
+    el.appendChild(this.underEl);
+
+    // 隐藏文字：可以一块，也可以多块（每块绑定某个撕口、显示 l1 / l2）
+    var rv = config.reveal || {};
+    this.reveals = (Array.isArray(rv) ? rv : [rv]).map(function (r) {
+      var e = document.createElement('div'); e.className = 'tp-reveal';
+      var lines = r.lines || ['l1', 'l2'];
+      e.innerHTML = lines.map(function (l) { return '<div class="' + l + '"></div>'; }).join('');
+      e.style.textAlign = r.align || 'left';
+      var g = r.gradient || ['#f2b84b', '#ff7a8a'];
+      var l1 = e.querySelector('.l1');
+      if (l1) l1.style.backgroundImage = 'linear-gradient(' + (r.gradientAngle || 90) + 'deg,' + g.join(',') + ')';
+      var l2 = e.querySelector('.l2');
+      if (l2 && r.color2) l2.style.color = r.color2;
+      if (l2 && lines[0] === 'l2') { l2.style.marginTop = '0'; l2.style.opacity = '1'; }
+      if (r.rotate) e.style.rotate = r.rotate + 'deg';
+      el.appendChild(e);
+      return { r: r, el: e };
+    });
+    this.revealEl = this.reveals[0].el;
+
+    this.canvas = document.createElement('canvas');
+    el.appendChild(this.canvas);
+    this.ctx = this.canvas.getContext('2d');
+
+    this.tears = (config.tears || []).map(function (t) {
+      return { c: t, D: 0, h: 0, ang: t.angle * RAD, done: false, k: t.lift == null ? 0.6 : t.lift };
+    });
+    this.progress = 0; this.completed = false;
+    this._raf = 0; this._anims = []; this._hintT0 = performance.now(); this._touched = false;
+    this._frames = []; // 帧时间（调试）
+
+    var self = this;
+    this.img = new Image();
+    this.img.decoding = 'async';
+    this.img.onload = function () { self._buildPoster(); self._kick(); };
+    this.img.src = config.image;
+
+    this._onDown = this._down.bind(this); this._onMove = this._move.bind(this); this._onUp = this._up.bind(this);
+    el.addEventListener('pointerdown', this._onDown);
+    el.addEventListener('pointermove', this._onMove);
+    el.addEventListener('pointerup', this._onUp);
+    el.addEventListener('pointercancel', this._onUp);
+    this._ro = new ResizeObserver(function () { self._layout(); });
+    this._ro.observe(el);
+    this._layout();
+  }
+
+  TearPoster.prototype.setText = function (l1, l2) {
+    this.reveals.forEach(function (R) {
+      var a = R.el.querySelector('.l1'), b = R.el.querySelector('.l2');
+      if (a) a.textContent = l1 || ''; if (b) b.textContent = l2 || '';
+    });
+  };
+
+  TearPoster.prototype._layout = function () {
+    var W = this.el.clientWidth, H = this.el.clientHeight;
+    if (!W || !H) return;
+    this.W = W; this.H = H;
+    this.M = Math.round(Math.max(W, H) * 0.35);
+    this.dpr = Math.min(2, global.devicePixelRatio || 1);
+    var cw = W + 2 * this.M, ch = H + 2 * this.M;
+    this.canvas.width = Math.round(cw * this.dpr); this.canvas.height = Math.round(ch * this.dpr);
+    this.canvas.style.width = cw + 'px'; this.canvas.style.height = ch + 'px';
+    this.canvas.style.left = -this.M + 'px'; this.canvas.style.top = -this.M + 'px';
+    this.reveals.forEach(function (R) {
+      var r = R.r, rs = R.el.style;
+      rs.left = (r.x == null ? 0.1 : r.x) * W + 'px'; rs.top = (r.y == null ? 0.4 : r.y) * H + 'px'; rs.width = (r.w || 0.8) * W + 'px';
+      rs.fontSize = (r.size || 0.064) * W + 'px';
+      var l2 = R.el.querySelector('.l2'); if (l2) l2.style.fontSize = r.lines && r.lines[0] === 'l2' ? '1em' : '0.55em';
+    });
+    this._buildGeometry();
+    this._buildBack();
+    if (this.img.complete && this.img.naturalWidth) this._buildPoster();
+    this._kick();
+  };
+
+  // 海报本体：只画一次到离屏画布
+  TearPoster.prototype._buildPoster = function () {
+    if (!this.W) return;
+    var c = this._poster || (this._poster = document.createElement('canvas'));
+    c.width = Math.round(this.W * this.dpr); c.height = Math.round(this.H * this.dpr);
+    var x = c.getContext('2d'), iw = this.img.naturalWidth || 800, ih = this.img.naturalHeight || 1000;
+    var s = Math.max(c.width / iw, c.height / ih); // cover
+    x.drawImage(this.img, (c.width - iw * s) / 2, (c.height - ih * s) / 2, iw * s, ih * s);
+    this._posterReady = true;
+  };
+
+  // 纸背纹理（纤维 + 颗粒），做成 pattern
+  TearPoster.prototype._buildBack = function () {
+    var p = this.cfg.paper || {};
+    var S = 180, c = document.createElement('canvas'); c.width = c.height = S;
+    var x = c.getContext('2d'), rand = mulberry32(99);
+    x.fillStyle = p.back || '#ece4d4'; x.fillRect(0, 0, S, S);
+    for (var i = 0; i < 1400; i++) {
+      x.fillStyle = 'rgba(0,0,0,' + (rand() * 0.05) + ')';
+      x.fillRect(rand() * S, rand() * S, 1, 1);
+      x.fillStyle = 'rgba(255,255,255,' + (rand() * 0.08) + ')';
+      x.fillRect(rand() * S, rand() * S, 1, 1);
+    }
+    x.strokeStyle = p.fiber || 'rgba(120,100,70,.18)'; x.lineWidth = 0.6;
+    for (var j = 0; j < 70; j++) {
+      var a = rand() * Math.PI, l = 4 + rand() * 14, px = rand() * S, py = rand() * S;
+      x.beginPath(); x.moveTo(px, py);
+      x.quadraticCurveTo(px + Math.cos(a) * l * 0.5 + rand() * 3, py + Math.sin(a) * l * 0.5 + rand() * 3, px + Math.cos(a) * l, py + Math.sin(a) * l);
+      x.stroke();
+    }
+    this._backPat = this.ctx.createPattern(c, 'repeat');
+  };
+
+  // 撕裂通道：沿方向 d 的一条带锯齿边缘的带子
+  TearPoster.prototype._buildGeometry = function () {
+    var W = this.W, H = this.H, diag = Math.hypot(W, H);
+    this.tears.forEach(function (T) {
+      var c = T.c, rand = mulberry32(c.seed || 1);
+      var O = [c.origin[0] * W, c.origin[1] * H];
+      var a = c.angle * RAD, d = [Math.cos(a), Math.sin(a)], n = [-d[1], d[0]];
+      var L = (c.length || 0.6) * diag;
+      var w0 = (c.width ? c.width[0] : 0.3) * W / 2, w1 = (c.width ? c.width[1] : 0.25) * W / 2;
+      var jag = c.jag == null ? 0.18 : c.jag;
+      var nl = noise1D(rand, 7), nr = noise1D(rand, 7), drift = noise1D(rand, 3);
+      var t0 = -0.25 * L, step = 3.5, N = Math.ceil((L - t0) / step);
+      var left = [], right = [], fibL = [], fibR = [];
+      for (var i = 0; i <= N; i++) {
+        var t = t0 + (L - t0) * i / N, u = clamp(t / L, 0, 1);
+        var base = lerp(w0, w1, u), off = drift(u) * base * 0.35 * (c.wander == null ? 1 : c.wander);
+        var j1 = (rand() - 0.5) * 2.4, j2 = (rand() - 0.5) * 2.4; // 细碎毛边
+        var sl = off + base * (1 + jag * nl(u)) + j1, sr = off - base * (1 + jag * nr(u)) + j2;
+        left.push({ t: t, p: [O[0] + d[0] * t + n[0] * sl, O[1] + d[1] * t + n[1] * sl] });
+        right.push({ t: t, p: [O[0] + d[0] * t + n[0] * sr, O[1] + d[1] * t + n[1] * sr] });
+        fibL.push([rand(), rand(), rand()]); fibR.push([rand(), rand(), rand()]);
+      }
+      // 末端锯齿收口
+      var capL = left[left.length - 1].p, capR = right[right.length - 1].p, cap = [];
+      for (var k = 1; k < 8; k++) {
+        var f = k / 8, wob = (rand() - 0.5) * 8 + Math.sin(f * Math.PI) * 6;
+        cap.push([lerp(capL[0], capR[0], f) + d[0] * wob, lerp(capL[1], capR[1], f) + d[1] * wob]);
+      }
+      var poly = left.map(function (q) { return q.p; }).concat(cap, right.slice().reverse().map(function (q) { return q.p; }));
+      T.O = O; T.d = d; T.L = L; T.left = left; T.right = right; T.fibL = fibL; T.fibR = fibR; T.poly = poly;
+      if (!T.D && !T.h) T.h = 0;
+    });
+  };
+
+  // 当前撕开区域（露出底层的洞）
+  TearPoster.prototype._hole = function (T) {
+    var W = this.W, H = this.H, ux = Math.cos(T.ang), uy = Math.sin(T.ang);
+    var p = T.poly;
+    p = clipHalf(p, -1, 0, 0); p = clipHalf(p, 1, 0, W); p = clipHalf(p, 0, -1, 0); p = clipHalf(p, 0, 1, H);
+    var c = ux * T.O[0] + uy * T.O[1] + T.h;
+    p = clipHalf(p, ux, uy, c);
+    // 已经撕开但平躺的部分不算洞：洞只到折线
+    return { poly: p, u: [ux, uy], c: c };
+  };
+
+  TearPoster.prototype._tip = function (T) {
+    var h = Math.max(T.h, this._hintH(T));
+    var f = 1 + T.k;
+    return [T.O[0] + f * h * Math.cos(T.ang), T.O[1] + f * h * Math.sin(T.ang)];
+  };
+  TearPoster.prototype._hintH = function (T) {
+    if (T.touched || T.done || T.D > 0 || this.completed || this.cfg.hint === false) return 0;
+    var base = Math.min(this.W, this.H) * 0.045, t = (performance.now() - this._hintT0) / 1000;
+    var wig = 0.5 + 0.5 * Math.sin(t * 2.6);
+    return base * (0.75 + 0.5 * wig * wig);
+  };
+
+  // ---------- 交互 ----------
+  TearPoster.prototype._local = function (e) {
+    var r = this.el.getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top];
+  };
+  TearPoster.prototype._down = function (e) {
+    if (this.completed || this._drag) return;
+    var P = this._local(e), best = null, bd = 1e9, R = Math.max(56, this.W * 0.14);
+    for (var i = 0; i < this.tears.length; i++) {
+      var T = this.tears[i]; if (T.done) continue;
+      var tip = this._tip(T), tx = clamp(tip[0], 8, this.W - 8), ty = clamp(tip[1], 8, this.H - 8);
+      var dd = Math.min(Math.hypot(P[0] - tip[0], P[1] - tip[1]), Math.hypot(P[0] - tx, P[1] - ty));
+      if (dd < R && dd < bd) { bd = dd; best = T; }
+    }
+    if (!best) return;
+    e.preventDefault();
+    this._touched = true; best.touched = true;
+    this._anims = this._anims.filter(function (a) { return a.T !== best; });
+    var tip = this._tip(best);
+    this._drag = { T: best, id: e.pointerId, off: [tip[0] - P[0], tip[1] - P[1]] };
+    try { this.el.setPointerCapture(e.pointerId); } catch (_) {}
+    this._move(e);
+  };
+  TearPoster.prototype._move = function (e) {
+    var g = this._drag; if (!g || e.pointerId !== g.id) return;
+    var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
+    var ev = evs && evs.length ? evs[evs.length - 1] : e;
+    var P = this._local(ev), T = g.T, c = T.c;
+    var vx = P[0] + g.off[0] - T.O[0], vy = P[1] + g.off[1] - T.O[1];
+    var a0 = c.angle * RAD, va = Math.atan2(vy, vx), da = Math.atan2(Math.sin(va - a0), Math.cos(va - a0));
+    var mb = (c.maxBend == null ? 22 : c.maxBend) * RAD, dc = clamp(da, -mb, mb);
+    var len = Math.hypot(vx, vy), proj = len * Math.cos(da - dc);
+    T.ang = a0 + dc;
+    T.k = c.lift == null ? 0.6 : c.lift; // 拉起时纸片离开桌面，有透视缩短
+    T.h = clamp(proj / (1 + T.k), 0, T.L);
+    // 撕裂深度只增不减（纸撕开了就合不回去）；倾斜时按通道方向折算
+    T.D = Math.max(T.D, Math.min(T.L, T.h / Math.max(0.6, Math.cos(dc))));
+    this._update();
+    this._kick();
+  };
+  TearPoster.prototype._up = function (e) {
+    var g = this._drag; if (!g || e.pointerId !== g.id) return;
+    this._drag = null;
+    var T = g.T, c = T.c, need = c.complete == null ? 0.7 : c.complete;
+    if (T.D / T.L >= need) {
+      this._finishTear(T, 520);
+    } else {
+      // 没撕够：纸片稍微回弹落下，但已撕开的裂口保留
+      this._animate(T, T.h * 0.72, T.ang, 420, 0.85);
+    }
+  };
+
+  TearPoster.prototype._finishTear = function (T, ms) {
+    var c = T.c, f = c.final == null ? 0.9 : c.final;
+    var ang = c.finalBend != null ? (c.angle + c.finalBend) * RAD : T.ang;
+    T.done = true;
+    T.D = Math.max(T.D, f * T.L);
+    this._animate(T, Math.max(T.h, f * T.L), ang, ms, c.finalLift == null ? 0.95 : c.finalLift);
+    this._update();
+  };
+
+  TearPoster.prototype._animate = function (T, hTo, angTo, ms, kTo) {
+    this._anims = this._anims.filter(function (a) { return a.T !== T; });
+    this._anims.push({ T: T, h0: T.h, h1: hTo, a0: T.ang, a1: angTo, k0: T.k, k1: kTo == null ? T.k : kTo, t0: performance.now(), ms: ms });
+    this._kick();
+  };
+
+  TearPoster.prototype._update = function () {
+    var self = this, sum = 0;
+    this.tears.forEach(function (T) {
+      var need = T.c.complete == null ? 0.7 : T.c.complete;
+      sum += T.done ? 1 : clamp(T.D / T.L / need, 0, 1);
+    });
+    var p = this.tears.length ? sum / this.tears.length : 0;
+    var mode = this.cfg.need || 'all';
+    var done = mode === 'any' ? this.tears.some(function (T) { return T.done; }) : this.tears.every(function (T) { return T.done; });
+    if (mode === 'any' && done) p = 1;
+    this.progress = p;
+    // 隐藏文字：随撕裂逐渐浮现（渐变 + 模糊上浮 + 淡入）
+    if (!this.completed) {
+      this.reveals.forEach(function (R) {
+        var q = p;
+        if (R.r.tear != null && self.tears[R.r.tear]) {
+          var T = self.tears[R.r.tear], nd = T.c.complete == null ? 0.7 : T.c.complete;
+          q = T.done ? 1 : clamp(T.D / T.L / nd, 0, 1);
+        }
+        var k = smooth(0.12, 0.95, q), rs = R.el.style;
+        rs.opacity = k.toFixed(3);
+        rs.filter = 'blur(' + ((1 - k) * 7).toFixed(2) + 'px)';
+        rs.transform = 'translateY(' + ((1 - k) * 14).toFixed(1) + 'px)';
+      });
+    }
+    if (this.opts.onProgress) this.opts.onProgress(p);
+    if (done && !this.completed) {
+      this.completed = true;
+      this.reveals.forEach(function (R) { R.el.classList.add('done'); });
+      // 其余撕口也一起落到最终构图
+      this.tears.forEach(function (T) { if (!T.done && T.c.autoFinish !== false && mode === 'all') self._finishTear(T, 600); });
+      if (this.opts.onComplete) setTimeout(function () { self.opts.onComplete(); }, 450);
+    }
+  };
+
+  // 直接显示最终构图（例如用户点“跳过”或减少动态效果）
+  TearPoster.prototype.finish = function () {
+    var self = this;
+    this._touched = true;
+    this.tears.forEach(function (T) { if (!T.done) self._finishTear(T, 500); });
+  };
+
+  TearPoster.prototype.reset = function () {
+    this.tears.forEach(function (T) { T.D = 0; T.h = 0; T.ang = T.c.angle * RAD; T.done = false; T.touched = false; T.k = T.c.lift == null ? 0.6 : T.c.lift; });
+    this.completed = false; this._touched = false; this._anims = []; this._drag = null;
+    this._hintT0 = performance.now();
+    this.reveals.forEach(function (R) { R.el.classList.remove('done'); });
+    this._update();
+    this._kick();
+  };
+
+  TearPoster.prototype.destroy = function () {
+    cancelAnimationFrame(this._raf); this._ro.disconnect();
+    this.el.removeEventListener('pointerdown', this._onDown);
+    this.el.removeEventListener('pointermove', this._onMove);
+    this.el.removeEventListener('pointerup', this._onUp);
+    this.el.removeEventListener('pointercancel', this._onUp);
+    this.el.innerHTML = ''; this.el.classList.remove('tp');
+  };
+
+  TearPoster.prototype.setDebug = function (v) { this.debug = !!v; this._kick(); };
+
+  // ---------- 渲染 ----------
+  TearPoster.prototype._kick = function () {
+    if (this._raf) return;
+    var self = this;
+    this._raf = requestAnimationFrame(function (now) { self._raf = 0; self._frame(now); });
+  };
+
+  TearPoster.prototype._frame = function (now) {
+    if (this._lastNow) { this._frames.push(now - this._lastNow); if (this._frames.length > 120) this._frames.shift(); }
+    this._lastNow = now;
+    var self = this, busy = false;
+    this._anims = this._anims.filter(function (a) {
+      var t = clamp((now - a.t0) / a.ms, 0, 1), e = easeOut(t);
+      a.T.h = lerp(a.h0, a.h1, e);
+      a.T.ang = lerp(a.a0, a.a1, e);
+      a.T.k = lerp(a.k0, a.k1, e);
+      a.T.D = Math.max(a.T.D, Math.min(a.T.L, a.T.h));
+      busy = true;
+      return t < 1;
+    });
+    if (busy) this._update();
+    this._draw();
+    var self2 = this, hinting = !this.completed && this.cfg.hint !== false && this.tears.some(function (T) { return self2._hintH(T) > 0; });
+    if (busy || hinting || this._drag) this._kick(); else this._lastNow = 0;
+  };
+
+  TearPoster.prototype._draw = function () {
+    var ctx = this.ctx, W = this.W, H = this.H, dpr = this.dpr, M = this.M;
+    if (!W) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    ctx.setTransform(dpr, 0, 0, dpr, M * dpr, M * dpr);
+    if (!this._posterReady) return;
+    var paper = this.cfg.paper || {}, core = paper.core || '#fbf8f1';
+    var self = this;
+    // 有效折线：没被摸过时用“翘角提示”
+    var states = this.tears.map(function (T) {
+      var hh = Math.max(T.h, self._hintH(T));
+      var saveH = T.h; T.h = hh;
+      var hole = self._hole(T);
+      T.h = saveH;
+      return { T: T, h: hh, hole: hole, D: Math.max(T.D, hh) };
+    });
+
+    // 1) 海报
+    ctx.drawImage(this._poster, 0, 0, W, H);
+
+    // 2) 撕口的纸芯白边：洞边缘画粗线（挖洞后只剩海报一侧的一半）；
+    //    已撕开但平躺的部分只是一条细缝
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    states.forEach(function (s) {
+      if (s.D <= 0) return;
+      var ux = s.hole.u[0], uy = s.hole.u[1], c = s.hole.c;
+      [s.T.left, s.T.right].forEach(function (side) {
+        var open = [], flat = [];
+        for (var i = 0; i < side.length; i++) {
+          if (side[i].t > s.D) break;
+          var p = side[i].p;
+          if (ux * p[0] + uy * p[1] <= c) open.push(p); else { if (!flat.length && open.length) flat.push(open[open.length - 1]); flat.push(p); }
+        }
+        if (open.length > 1) {
+          ctx.beginPath(); ctx.moveTo(open[0][0], open[0][1]);
+          for (var a = 1; a < open.length; a++) ctx.lineTo(open[a][0], open[a][1]);
+          ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 5.5; ctx.stroke();
+          ctx.strokeStyle = core; ctx.lineWidth = 4; ctx.stroke();
+        }
+        if (flat.length > 1) {
+          ctx.beginPath(); ctx.moveTo(flat[0][0], flat[0][1]);
+          for (var b = 1; b < flat.length; b++) ctx.lineTo(flat[b][0], flat[b][1]);
+          ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.strokeStyle = core; ctx.globalAlpha = 0.8; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+        }
+      });
+    });
+    ctx.restore();
+
+    // 3) 挖洞，露出底层
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    states.forEach(function (s) {
+      if (s.hole.poly.length < 3) return;
+      ctx.beginPath(); pathPoly(ctx, s.hole.poly); ctx.fill();
+    });
+    ctx.restore();
+
+    // 4) 洞里的内阴影（海报纸有厚度）
+    states.forEach(function (s) {
+      if (s.hole.poly.length < 3) return;
+      ctx.save();
+      ctx.beginPath(); pathPoly(ctx, s.hole.poly); ctx.clip();
+      ctx.beginPath(); ctx.rect(-M, -M, W + 2 * M, H + 2 * M); pathPoly(ctx, s.hole.poly);
+      ctx.shadowColor = paper.shadow || 'rgba(30,18,6,.55)'; ctx.shadowBlur = 9;
+      ctx.fillStyle = '#000'; ctx.fill('evenodd');
+      ctx.restore();
+    });
+
+    // 5) 纤维毛边：从撕口伸出的细纤维
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    ctx.strokeStyle = core; ctx.lineWidth = 0.7; ctx.globalAlpha = 0.85;
+    ctx.beginPath();
+    states.forEach(function (s) {
+      if (s.D <= 0) return;
+      var T = s.T, n = [-T.d[1], T.d[0]];
+      [[T.left, T.fibL, -1], [T.right, T.fibR, 1]].forEach(function (pack) {
+        var side = pack[0], fib = pack[1], sg = pack[2];
+        for (var i = 0; i < side.length; i += 2) {
+          if (side[i].t > s.D) break;
+          var f = fib[i]; if (f[0] < 0.45) continue;
+          var p = side[i].p; if (s.hole.u[0] * p[0] + s.hole.u[1] * p[1] > s.hole.c) continue;
+          p = side[i].p; var l = 1.5 + f[1] * 4.5, a = (f[2] - 0.5) * 1.2;
+          var dx = n[0] * sg * Math.cos(a) - n[1] * sg * Math.sin(a), dy = n[1] * sg * Math.cos(a) + n[0] * sg * Math.sin(a);
+          ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + dx * l, p[1] + dy * l);
+        }
+      });
+    });
+    ctx.stroke();
+    ctx.restore();
+
+    // 6) 翻起的纸片（洞的形状沿折线镜像）：投影 → 纸背 → 卷曲高光 → 边
+    states.forEach(function (s) {
+      var poly = s.hole.poly; if (poly.length < 3 || s.h < 0.5) return;
+      var ux = s.hole.u[0], uy = s.hole.u[1], c = s.hole.c;
+      // 沿折线翻折；lift<1 表示纸片还翘在空中（透视缩短），=1 表示完全压平
+      var kf = 1 + s.T.k;
+      var flap = poly.map(function (p) { var k = kf * (ux * p[0] + uy * p[1] - c); return [p[0] - k * ux, p[1] - k * uy]; });
+      var h = s.h;
+      ctx.save();
+      ctx.shadowColor = 'rgba(20,10,0,' + (0.28 + Math.min(0.17, h / 900)) + ')';
+      ctx.shadowBlur = 6 + Math.min(18, h * 0.08);
+      var lift = 1.6 - s.T.k; ctx.shadowOffsetX = (1 + Math.min(6, h * 0.025)) * lift; ctx.shadowOffsetY = (2 + Math.min(10, h * 0.04)) * lift;
+      ctx.beginPath(); pathPoly(ctx, flap); ctx.fillStyle = paper.back || '#ece4d4'; ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath(); pathPoly(ctx, flap); ctx.clip();
+      ctx.fillStyle = self._backPat; ctx.fill();
+      // 纸片沿折线的卷曲：暗→高光→平，越远越亮一点
+      var fx0 = s.T.O[0] + ux * h, fy0 = s.T.O[1] + uy * h; // 折线上一点
+      var roll = Math.min(46, 10 + h * 0.22) * (0.6 + 0.4 * s.T.k);
+      var g = ctx.createLinearGradient(fx0, fy0, fx0 + ux * roll, fy0 + uy * roll);
+      g.addColorStop(0, 'rgba(60,40,20,.38)');
+      g.addColorStop(0.18, 'rgba(60,40,20,.10)');
+      g.addColorStop(0.42, 'rgba(255,255,255,.45)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(-M, -M, W + 2 * M, H + 2 * M);
+      var g2 = ctx.createLinearGradient(fx0, fy0, fx0 + ux * s.T.k * h, fy0 + uy * s.T.k * h);
+      g2.addColorStop(0.35, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(70,50,25,.12)');
+      ctx.fillStyle = g2; ctx.fillRect(-M, -M, W + 2 * M, H + 2 * M);
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath(); pathPoly(ctx, flap);
+      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.2; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.restore();
+    });
+
+    // 调试：通道、起点、可抓取点
+    if (this.debug) {
+      ctx.save();
+      ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      states.forEach(function (s) {
+        ctx.strokeStyle = '#00e0ff'; ctx.beginPath(); pathPoly(ctx, s.T.poly); ctx.stroke();
+        var tip = self._tip(s.T);
+        ctx.setLineDash([]); ctx.strokeStyle = '#ff2d6f';
+        ctx.beginPath(); ctx.arc(tip[0], tip[1], Math.max(56, W * 0.14), 0, 7); ctx.stroke();
+        ctx.fillStyle = '#ff2d6f'; ctx.beginPath(); ctx.arc(s.T.O[0], s.T.O[1], 4, 0, 7); ctx.fill();
+        ctx.setLineDash([4, 4]);
+      });
+      ctx.restore();
+    }
+  };
+
+  // 调试用：最近帧耗时统计
+  TearPoster.prototype.frameStats = function () {
+    var f = this._frames.slice().sort(function (a, b) { return a - b; });
+    if (!f.length) return null;
+    return { n: f.length, median: f[Math.floor(f.length / 2)], p95: f[Math.floor(f.length * 0.95)] };
+  };
+
+  global.TearPoster = TearPoster;
+})(window);
