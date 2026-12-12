@@ -78,6 +78,9 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 #scan .bar2{padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--card)}
 .scanMsg{font-size:13px;color:var(--mute);margin:6px 0 0;min-height:18px}
 .scanMsg.ok{color:var(--green)}.scanMsg.err{color:var(--pink)}
+.sugg{background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-top:4px;overflow:hidden}
+.sugg div{padding:9px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.sugg div:last-child{border:0}.sugg small{color:var(--mute);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -118,6 +121,7 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 <div class="toast" id="toast"></div>
 <script>
 const DATA = __DATA__;
+const BRANDS = __BRANDS__;
 const I = DATA.ingredients, R = DATA.recipes;
 const ALWAYS = ["ice","hot_water","salt","sugar"];
 const COLORS = {gin:"#cfe8f2",vodka:"#e8eef5",white_rum:"#f3efe1",dark_rum:"#7a3b14",tequila:"#f1dc9a",bourbon:"#c9741f",scotch:"#d89a3a",brandy:"#9c4a1a",triple_sec:"#f6b54a",sweet_vermouth:"#7b1e2b",dry_vermouth:"#e9e4c7",campari:"#d8202f",aperol:"#ff6a1a",coffee_liqueur:"#3a1d0f",amaretto:"#b8661f",irish_cream:"#d9bf98",sparkling_wine:"#f4e7a6"};
@@ -224,7 +228,7 @@ window.editBottle=function(i){
   openSheet(`<h3 style="margin:0">${i>=0?"编辑":"添加"}一瓶酒</h3>
   ${i<0?`<button class="btn ghost" onclick="startScan()">📷 扫条形码自动填写</button><p class="scanMsg" id="scanMsg"></p>`:""}
   <label>种类</label><select id="fType">${types.map(k=>`<option value="${k}" ${k===b.type?"selected":""}>${I[k].name}</option>`).join("")}</select>
-  <label>品牌 / 名字（可不填）</label><input id="fBrand" value="${(b.brand||"").replace(/"/g,"&quot;")}" placeholder="比如：孟买蓝宝石">
+  <label>品牌 / 名字（输入可搜索）</label><input id="fBrand" value="${(b.brand||"").replace(/"/g,"&quot;")}" placeholder="输入品牌搜索，比如：孟买、sangsom、芝华士" autocomplete="off" oninput="brandSearch(this.value)"><div class="sugg" id="sugg" style="display:none"></div>
   <label>瓶子容量</label><div class="chips">${SIZES.map(s=>`<button class="chip ${s==b.size?"on":""}" onclick="setSize(${s})">${s}ml</button>`).join("")}</div>
   <input id="fSize" type="number" value="${b.size}" style="margin-top:8px">
   <label>还剩 <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="5" value="${b.left}" oninput="fLeftV.textContent=this.value">
@@ -316,6 +320,25 @@ window.startScan=async function(){
 };
 window.stopScan=function(){clearTimeout(scanTimer);if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;$("#scan").classList.remove("on")};
 window.manualCode=function(){const c=$("#scanManual").value.replace(/\D/g,"");if(c.length<8){$("#scanManual").focus();return}stopScan();lookup(c)};
+
+/* ---------- brand search ---------- */
+function brandPool(){
+ const mine=[];const seen=new Set();
+ S.bottles.concat(Object.values(S.barcodes||{})).forEach(b=>{if(b.brand&&!seen.has(b.brand)){seen.add(b.brand);mine.push([b.brand,"",b.type,b.size,1])}});
+ return mine.concat(BRANDS.filter(x=>!seen.has(x[0])));
+}
+window.brandSearch=function(q){
+ const box=$("#sugg");q=q.trim().toLowerCase();
+ if(!q){box.style.display="none";return}
+ const toks=q.split(/\s+/);
+ const hits=brandPool().filter(b=>{const h=(b[0]+" "+b[1]).toLowerCase();return toks.every(k=>h.includes(k))}).slice(0,6);
+ if(!hits.length){box.style.display="none";return}
+ window._hits=hits;
+ box.innerHTML=hits.map((b,i)=>`<div onclick="pickBrand(${i})"><span>${b[0]}${b[4]?' <small>我的</small>':''}</span><small>${nm(b[2])} · ${b[3]}ml</small></div>`).join("");
+ box.style.display="block";
+};
+window.pickBrand=function(i){const b=window._hits[i];$("#fBrand").value=b[0];$("#fType").value=b[2];setSize(b[3]);$("#sugg").style.display="none";
+ if($("#scanMsg"))document.querySelectorAll("#scanMsg .chip").forEach(c=>c.classList.remove("on"))};
 /* ---------- ui ---------- */
 function openSheet(h){$("#sheet").innerHTML=h;$("#modal").classList.add("on")}
 function closeSheet(){$("#modal").classList.remove("on")}
