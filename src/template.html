@@ -122,6 +122,8 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 <script>
 const DATA = __DATA__;
 const BRANDS = __BRANDS__;
+// 已知条码（公开库查不到的本地酒），条码: 品牌库里的显示名
+const KNOWN_CODES = {"8858820900022":"Regency 丽晶白兰地"};
 const I = DATA.ingredients, R = DATA.recipes;
 const ALWAYS = ["ice","hot_water","salt","sugar"];
 const COLORS = {gin:"#cfe8f2",vodka:"#e8eef5",white_rum:"#f3efe1",dark_rum:"#7a3b14",tequila:"#f1dc9a",bourbon:"#c9741f",scotch:"#d89a3a",brandy:"#9c4a1a",triple_sec:"#f6b54a",sweet_vermouth:"#7b1e2b",dry_vermouth:"#e9e4c7",campari:"#d8202f",aperol:"#ff6a1a",coffee_liqueur:"#3a1d0f",amaretto:"#b8661f",irish_cream:"#d9bf98",sparkling_wine:"#f4e7a6"};
@@ -269,8 +271,9 @@ function fillForm(info){
 }
 async function lookup(code){
  window._code=code;
- const known=(S.barcodes||{})[code];
- if(known){fillForm(known);scanMsg("✓ 认出来了（你之前添加过这瓶）","ok");return}
+ let known=(S.barcodes||{})[code];
+ if(!known&&KNOWN_CODES[code]){const b=BRANDS.find(x=>x[0]===KNOWN_CODES[code]);if(b)known={brand:b[0],type:b[2],size:b[3]}}
+ if(known){fillForm(known);scanMsg("✓ 认出来了："+known.brand,"ok");return}
  scanMsg("条码 "+code+"，正在查询…");
  try{
   const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_zh,brands,quantity,categories_tags,generic_name`);
@@ -291,10 +294,11 @@ async function upcLookup(code){ // 第二数据源，失败就忽略
   if(!it)return null;return{product_name:it.title||"",brands:it.brand||"",quantity:(it.title||"")+" "+(it.size||""),categories_tags:[it.category||""]}}catch(e){return null}}
 function notFound(code){
  $("#fBrand").value="";
+ setTimeout(()=>$("#fBrand").focus(),300);
  const where=code.startsWith("885")?"泰国本地商品在公开库里很少，":"";
  const e=$("#scanMsg");e.className="scanMsg err";
  const quick=["gin","vodka","white_rum","dark_rum","tequila","scotch","bourbon","brandy"];
- e.innerHTML=`条码 ${code} 没查到。${where}点一下种类、填个名字，保存后下次再扫这瓶就会秒认：
+ e.innerHTML=`条码 ${code} 没查到。${where}在下面「品牌」框里输入名字搜一下（比如 regency），保存后下次再扫这瓶就会秒认。也可以直接点种类：
   <div class="chips" style="margin-top:8px">${quick.map(k=>`<button class="chip" onclick="pickType('${k}',this)">${nm(k)}</button>`).join("")}</div>`;
 }
 window.pickType=(k,el)=>{$("#fType").value=k;document.querySelectorAll("#scanMsg .chip").forEach(c=>c.classList.toggle("on",c===el));$("#fBrand").focus()};
