@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1426">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="摇一杯">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>摇一杯 · 打工人宅家调酒</title>
+<style>
+:root{--bg:#1b1426;--card:#271d36;--card2:#33274a;--ink:#f4eee6;--mute:#a99fb8;--gold:#f2b84b;--pink:#ff7a8a;--green:#6fd3a0;--line:#3d3156}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{padding:calc(14px + env(safe-area-inset-top)) 18px 6px}
+header h1{margin:0;font-size:22px}
+header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+main{padding:8px 16px}
+.tab{display:none}.tab.on{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#140f1d;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{flex:1;background:none;border:0;color:var(--mute);padding:10px 0 8px;font-size:12px}
+nav button b{display:block;font-size:22px;line-height:1.2}
+nav button.on{color:var(--gold)}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
+.btn{background:var(--gold);color:#2a1d05;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:600;width:100%}
+.btn.ghost{background:var(--card2);color:var(--ink)}
+.btn.small{width:auto;padding:7px 12px;font-size:14px}
+.row{display:flex;gap:8px;align-items:center}
+.mute{color:var(--mute);font-size:13px}
+h2{font-size:17px;margin:18px 0 10px}
+/* shake */
+#shakeZone{text-align:center;padding:26px 10px 18px}
+#shaker{font-size:84px;display:inline-block;transition:transform .2s}
+#shaker.go{animation:shake .12s linear 8}
+@keyframes shake{0%{transform:rotate(-18deg) translateY(-6px)}50%{transform:rotate(18deg) translateY(6px)}100%{transform:rotate(-18deg)}}
+.stat{display:flex;justify-content:center;gap:22px;margin:10px 0 16px}
+.stat div{text-align:center}.stat b{display:block;font-size:24px;color:var(--gold)}
+.result h3{margin:0 0 2px;font-size:24px}
+.ing{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ing.miss{color:var(--pink)}
+ol{padding-left:20px;margin:8px 0}
+.tags span{display:inline-block;background:var(--card2);border-radius:20px;padding:1px 9px;font-size:12px;margin:0 4px 4px 0;color:var(--mute)}
+/* cabinet */
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bottle{background:var(--card);border-radius:14px;padding:10px 6px 8px;text-align:center;position:relative}
+.bottle svg,.bottle img{width:100%;height:110px;object-fit:contain}
+.bottle img{border-radius:8px}
+.bottle .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottle .ml{font-size:12px;color:var(--mute)}
+.bottle.low .ml{color:var(--pink)}
+.bar{height:4px;background:var(--line);border-radius:3px;margin:4px 6px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.low .bar i{background:var(--pink)}
+.add{border:2px dashed var(--line);background:none;color:var(--mute);border-radius:14px;min-height:170px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;color:var(--mute);border-radius:20px;padding:6px 12px;font-size:14px}
+.chip.on{background:var(--green);border-color:var(--green);color:#0d2a1c;font-weight:600}
+/* recipes */
+.rc{display:flex;justify-content:space-between;align-items:center;padding:11px 14px}
+.rc .st{font-size:12px;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.st.ok{background:var(--green);color:#0d2a1c}.st.one{background:var(--gold);color:#2a1d05}.st.no{background:var(--card2);color:var(--mute)}
+.filter{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:20}
+.modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
+input[type=range]{padding:0;accent-color:var(--gold)}
+.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--green);color:#0d2a1c;padding:9px 16px;border-radius:20px;font-weight:600;display:none;z-index:30}
+</style>
+</head>
+<body>
+<header><h1>🍸 摇一杯</h1><p id="sub">打工人宅家调酒手册</p></header>
+<main>
+ <section class="tab on" id="t-shake">
+  <div id="shakeZone">
+   <div id="shaker">🍸</div>
+   <div class="stat"><div><b id="sCan">0</b><span class="mute">现在能做</span></div><div><b id="sOne">0</b><span class="mute">差一样</span></div><div><b id="sMade">0</b><span class="mute">已做过</span></div></div>
+   <button class="btn" id="shakeBtn">摇一摇，今晚喝什么</button>
+   <p class="mute" id="motionHint">也可以直接晃动手机</p>
+  </div>
+  <div id="result"></div>
+ </section>
+ <section class="tab" id="t-cab">
+  <h2>我的酒柜</h2>
+  <div class="shelf" id="shelf"></div>
+  <h2>家里有的辅料</h2>
+  <p class="mute" style="margin-top:-6px">点亮你手边有的，摇一摇只会推荐材料齐全的酒</p>
+  <div class="chips" id="mixers"></div>
+ </section>
+ <section class="tab" id="t-rec">
+  <h2>全部酒谱</h2>
+  <div class="filter" id="filter"></div>
+  <div id="recList"></div>
+ </section>
+</main>
+<nav>
+ <button class="on" data-t="shake"><b>🎲</b>摇一摇</button>
+ <button data-t="cab"><b>🍾</b>酒柜</button>
+ <button data-t="rec"><b>📖</b>酒谱</button>
+</nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = __DATA__;
+const I = DATA.ingredients, R = DATA.recipes;
+const ALWAYS = ["ice","hot_water","salt","sugar"];
+const COLORS = {gin:"#cfe8f2",vodka:"#e8eef5",white_rum:"#f3efe1",dark_rum:"#7a3b14",tequila:"#f1dc9a",bourbon:"#c9741f",scotch:"#d89a3a",brandy:"#9c4a1a",triple_sec:"#f6b54a",sweet_vermouth:"#7b1e2b",dry_vermouth:"#e9e4c7",campari:"#d8202f",aperol:"#ff6a1a",coffee_liqueur:"#3a1d0f",amaretto:"#b8661f",irish_cream:"#d9bf98",sparkling_wine:"#f4e7a6"};
+const SHAPE = {gin:"tall",vodka:"tall",white_rum:"tall",dark_rum:"tall",tequila:"tall",bourbon:"square",scotch:"square",brandy:"round",sparkling_wine:"wine",sweet_vermouth:"wine",dry_vermouth:"wine"};
+const $ = s=>document.querySelector(s);
+let S = JSON.parse(localStorage.getItem("yaoyibei")||"null") || {bottles:[],mixers:ALWAYS.slice(),made:0,log:[]};
+const save=()=>localStorage.setItem("yaoyibei",JSON.stringify(S));
+const nm=k=>I[k].name.split(" ")[0];
+const isTracked=k=>I[k].type!=="mixer";
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",1800)};
+
+function stock(k){return S.bottles.filter(b=>b.type===k).reduce((a,b)=>a+b.left,0)}
+function check(r){ // returns list of missing required items
+  return r.ingredients.filter(g=>!g.optional).filter(g=>isTracked(g.item)? stock(g.item)<(g.ml||0) : !S.mixers.includes(g.item)).map(g=>g.item);
+}
+function bottleSVG(type,pct){
+  const c=COLORS[type]||"#ddd", sh=SHAPE[type]||"liq", id="c"+Math.random().toString(36).slice(2,8);
+  const paths={
+   tall:"M42 8h16v22c0 6 10 10 10 20v58c0 4-3 6-6 6H38c-3 0-6-2-6-6V50c0-10 10-14 10-20z",
+   square:"M43 8h14v18c0 3 4 4 10 6 3 1 5 3 5 6v70c0 3-2 6-6 6H34c-4 0-6-3-6-6V38c0-3 2-5 5-6 6-2 10-3 10-6z",
+   round:"M44 8h12v28c14 5 22 18 22 36 0 22-12 40-28 40S22 94 22 72c0-18 8-31 22-36z",
+   wine:"M45 8h10v30c0 10 12 14 12 26v46c0 3-2 6-5 6H38c-3 0-5-3-5-6V64c0-12 12-16 12-26z",
+   liq:"M44 8h12v24c10 4 16 10 16 20v56c0 4-3 6-6 6H34c-3 0-6-2-6-6V52c0-10 6-16 16-20z"};
+  const p=paths[sh], top=30, bot=114, y=bot-(bot-top)*Math.max(0,Math.min(1,pct));
+  return `<svg viewBox="0 0 100 120"><defs><clipPath id="${id}"><path d="${p}"/></clipPath></defs>
+  <path d="${p}" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+  <rect x="0" y="${y}" width="100" height="120" fill="${c}" opacity=".9" clip-path="url(#${id})"/>
+  <rect x="32" y="62" width="36" height="26" rx="3" fill="rgba(0,0,0,.25)"/>
+  <rect x="40" y="4" width="20" height="8" rx="2" fill="#555"/></svg>`;
+}
+/* ---------- render ---------- */
+function renderStats(){
+  let can=0,one=0;R.forEach(r=>{const m=check(r).length;if(!m)can++;else if(m===1)one++});
+  $("#sCan").textContent=can;$("#sOne").textContent=one;$("#sMade").textContent=S.made;
+  $("#sub").textContent=S.bottles.length?`酒柜里有 ${S.bottles.length} 瓶酒`:"先去酒柜添加你家的酒吧 →";
+}
+function renderShelf(){
+  $("#shelf").innerHTML=S.bottles.map((b,i)=>{const pct=b.left/b.size, low=pct<.15;
+   return `<div class="bottle ${low?"low":""}" onclick="editBottle(${i})">${b.photo?`<img src="${b.photo}">`:bottleSVG(b.type,pct)}
+   <div class="nm">${b.brand||nm(b.type)}</div><div class="ml">${b.brand?nm(b.type)+" · ":""}${Math.round(b.left)}/${b.size}ml</div><div class="bar"><i style="width:${pct*100}%"></i></div></div>`}).join("")
+   +`<button class="add" onclick="editBottle(-1)">＋<br>添加一瓶酒</button>`;
+  const mix=Object.keys(I).filter(k=>I[k].type==="mixer"&&!ALWAYS.includes(k));
+  $("#mixers").innerHTML=mix.map(k=>`<button class="chip ${S.mixers.includes(k)?"on":""}" onclick="toggleMix('${k}')">${I[k].name}</button>`).join("");
+}
+let filt="all";
+function renderRecipes(){
+  const fs=[["all","全部"],["ok","现在能做"],["one","差一样"]];
+  $("#filter").innerHTML=fs.map(([k,t])=>`<button class="chip ${filt===k?"on":""}" onclick="filt='${k}';renderRecipes()">${t}</button>`).join("");
+  const list=R.map(r=>({r,m:check(r)})).filter(x=>filt==="all"||(filt==="ok"?!x.m.length:x.m.length===1)).sort((a,b)=>a.m.length-b.m.length);
+  $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${r.name}</b> <span class="mute">${r.nameEn}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.join(" · ")}</div></div>
+   <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?"能做":m.length===1?"缺"+nm(m[0]):"缺"+m.length+"样"}</span></div>`).join("")||`<p class="mute">还没有，去酒柜添加更多酒和辅料吧</p>`;
+}
+function renderAll(){renderStats();renderShelf();renderRecipes()}
+function recipeHTML(r,withMake){
+  const m=check(r);
+  return `<div class="card result"><h3>${r.name}</h3><div class="mute">${r.nameEn} · ${r.glass} · ${"⭐".repeat(r.difficulty)}</div>
+  <div class="tags" style="margin:8px 0">${r.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+  ${r.ingredients.map(g=>`<div class="ing ${m.includes(g.item)?"miss":""}"><span>${I[g.item].name}${g.optional?' <span class="mute">可选</span>':""}</span><span>${g.ml?g.ml+" ml":g.qty}</span></div>`).join("")}
+  <ol>${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+  ${withMake&&!m.length?`<button class="btn" onclick="makeIt('${r.id}')">我做了这杯 🥂（自动扣减酒量）</button><div style="height:8px"></div><button class="btn ghost" onclick="doShake()">换一杯</button>`:""}
+  ${m.length?`<p class="mute">还缺：${m.map(nm).join("、")}</p>`:""}</div>`;
+}
+window.showRecipe=id=>{const r=R.find(x=>x.id===id);openSheet(recipeHTML(r,true))};
+/* ---------- shake ---------- */
+let last=null,busy=false;
+window.doShake=function(){
+  closeSheet();
+  if(busy)return;busy=true;
+  const pool=R.filter(r=>!check(r).length&&r.id!==last);
+  const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
+  if(navigator.vibrate)navigator.vibrate([60,40,60]);
+  setTimeout(()=>{busy=false;
+    if(!pool.length&&!R.some(r=>!check(r).length)){
+      const near=R.map(r=>({r,m:check(r)})).filter(x=>x.m.length===1);
+      $("#result").innerHTML=`<div class="card"><b>现在的材料还凑不齐一杯 🥲</b><p class="mute">${S.bottles.length?"差一样就能做的有："+(near.slice(0,5).map(x=>x.r.name+"（缺"+nm(x.m[0])+"）").join("、")||"暂无"):"先去「酒柜」添加家里的酒，再点亮手边的辅料。"}</p></div>`;return}
+    const r=(pool.length?pool:R.filter(r=>!check(r).length))[Math.floor(Math.random()*(pool.length||1))];
+    last=r.id;$("#result").innerHTML=recipeHTML(r,true);$("#result").scrollIntoView({behavior:"smooth"});
+  },1000);
+};
+$("#shakeBtn").onclick=()=>{askMotion();doShake()};
+let lastShake=0,motionOn=false;
+function onMotion(e){const a=e.accelerationIncludingGravity;if(!a)return;const f=Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z);
+  if(f>38&&Date.now()-lastShake>2000&&$("#t-shake").classList.contains("on")){lastShake=Date.now();doShake()}}
+function askMotion(){if(motionOn)return;
+  if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission){DeviceMotionEvent.requestPermission().then(s=>{if(s==="granted"){addEventListener("devicemotion",onMotion);motionOn=true}}).catch(()=>{})}
+  else if("ondevicemotion" in window){addEventListener("devicemotion",onMotion);motionOn=true}}
+if(!(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission))askMotion();
+else $("#motionHint").textContent="iPhone 首次点按钮后会请求「摇一摇」权限";
+window.makeIt=function(id){
+  const r=R.find(x=>x.id===id);
+  r.ingredients.filter(g=>g.ml&&isTracked(g.item)).forEach(g=>{let need=g.ml;
+    S.bottles.filter(b=>b.type===g.item&&b.left>0).sort((a,b)=>a.left-b.left).forEach(b=>{const t=Math.min(need,b.left);b.left-=t;need-=t})});
+  S.made++;S.log.unshift({id,t:Date.now()});S.log=S.log.slice(0,200);save();
+  const low=S.bottles.filter(b=>b.left/b.size<.15).map(b=>b.brand||nm(b.type));
+  toast(low.length?`干杯！${low[0]} 快喝完了`:"干杯！已从酒柜扣减");
+  closeSheet();renderAll();$("#result").innerHTML="";
+};
+/* ---------- cabinet editing ---------- */
+window.toggleMix=k=>{S.mixers.includes(k)?S.mixers=S.mixers.filter(x=>x!==k):S.mixers.push(k);save();renderAll()};
+const SIZES=[200,350,500,700,750,1000];
+window.editBottle=function(i){
+  const b=i>=0?S.bottles[i]:{type:"gin",brand:"",size:700,left:700,photo:""};
+  const types=Object.keys(I).filter(isTracked);
+  openSheet(`<h3 style="margin:0">${i>=0?"编辑":"添加"}一瓶酒</h3>
+  <label>种类</label><select id="fType">${types.map(k=>`<option value="${k}" ${k===b.type?"selected":""}>${I[k].name}</option>`).join("")}</select>
+  <label>品牌 / 名字（可不填）</label><input id="fBrand" value="${(b.brand||"").replace(/"/g,"&quot;")}" placeholder="比如：孟买蓝宝石">
+  <label>瓶子容量</label><div class="chips">${SIZES.map(s=>`<button class="chip ${s==b.size?"on":""}" onclick="setSize(${s})">${s}ml</button>`).join("")}</div>
+  <input id="fSize" type="number" value="${b.size}" style="margin-top:8px">
+  <label>还剩 <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="5" value="${b.left}" oninput="fLeftV.textContent=this.value">
+  <label>照片（可选，用你自己那瓶的照片）</label><input id="fPhoto" type="file" accept="image/*">
+  ${b.photo?`<label><input type="checkbox" id="fNoPhoto" style="width:auto"> 去掉照片，用插画</label>`:""}
+  <div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">保存</button>
+  ${i>=0?`<div style="height:8px"></div><button class="btn ghost" onclick="delBottle(${i})">这瓶喝完了 / 删除</button>`:""}`);
+  window._photo=b.photo||"";
+  $("#fPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),k=240/Math.max(img.width,img.height);c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);window._photo=c.toDataURL("image/jpeg",.8)};img.src=URL.createObjectURL(f)};
+};
+window.setSize=s=>{$("#fSize").value=s;const l=$("#fLeft");l.max=s;l.value=s;$("#fLeftV").textContent=s;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
+window.saveBottle=function(i){
+  const size=Math.max(1,+$("#fSize").value||700);
+  const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:Math.min(size,+$("#fLeft").value),photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,added:i>=0?S.bottles[i].added:Date.now()};
+  if(i>=0)S.bottles[i]=b;else S.bottles.push(b);save();closeSheet();renderAll();toast("已放进酒柜");
+};
+window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
+/* ---------- ui ---------- */
+function openSheet(h){$("#sheet").innerHTML=h;$("#modal").classList.add("on")}
+function closeSheet(){$("#modal").classList.remove("on")}
+window.closeSheet=closeSheet;
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeSheet()};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));scrollTo(0,0)});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+renderAll();
+</script>
+</body>
+</html>

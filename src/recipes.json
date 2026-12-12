@@ -1,0 +1,1439 @@
+{
+ "version": 1,
+ "ingredients": {
+  "gin": {
+   "name": "金酒 Gin",
+   "type": "spirit"
+  },
+  "vodka": {
+   "name": "伏特加 Vodka",
+   "type": "spirit"
+  },
+  "white_rum": {
+   "name": "白朗姆 White Rum",
+   "type": "spirit"
+  },
+  "dark_rum": {
+   "name": "黑朗姆 Dark Rum",
+   "type": "spirit"
+  },
+  "tequila": {
+   "name": "龙舌兰 Tequila",
+   "type": "spirit"
+  },
+  "bourbon": {
+   "name": "波本威士忌 Bourbon",
+   "type": "spirit"
+  },
+  "scotch": {
+   "name": "苏格兰威士忌 Scotch",
+   "type": "spirit"
+  },
+  "brandy": {
+   "name": "白兰地 Brandy",
+   "type": "spirit"
+  },
+  "triple_sec": {
+   "name": "橙味利口酒 Triple Sec/君度",
+   "type": "liqueur"
+  },
+  "sweet_vermouth": {
+   "name": "甜味美思 Sweet Vermouth",
+   "type": "liqueur"
+  },
+  "dry_vermouth": {
+   "name": "干味美思 Dry Vermouth",
+   "type": "liqueur"
+  },
+  "campari": {
+   "name": "金巴利 Campari",
+   "type": "liqueur"
+  },
+  "aperol": {
+   "name": "阿佩罗 Aperol",
+   "type": "liqueur"
+  },
+  "coffee_liqueur": {
+   "name": "咖啡利口酒 Kahlúa",
+   "type": "liqueur"
+  },
+  "amaretto": {
+   "name": "杏仁利口酒 Amaretto",
+   "type": "liqueur"
+  },
+  "irish_cream": {
+   "name": "百利甜 Irish Cream",
+   "type": "liqueur"
+  },
+  "sparkling_wine": {
+   "name": "起泡酒 Prosecco",
+   "type": "liqueur"
+  },
+  "lime": {
+   "name": "青柠汁",
+   "type": "mixer"
+  },
+  "lemon": {
+   "name": "柠檬汁",
+   "type": "mixer"
+  },
+  "simple_syrup": {
+   "name": "糖浆",
+   "type": "mixer"
+  },
+  "soda": {
+   "name": "苏打水",
+   "type": "mixer"
+  },
+  "tonic": {
+   "name": "汤力水",
+   "type": "mixer"
+  },
+  "cola": {
+   "name": "可乐",
+   "type": "mixer"
+  },
+  "ginger_beer": {
+   "name": "姜汁啤酒",
+   "type": "mixer"
+  },
+  "orange_juice": {
+   "name": "橙汁",
+   "type": "mixer"
+  },
+  "cranberry_juice": {
+   "name": "蔓越莓汁",
+   "type": "mixer"
+  },
+  "pineapple_juice": {
+   "name": "菠萝汁",
+   "type": "mixer"
+  },
+  "grapefruit_juice": {
+   "name": "西柚汁",
+   "type": "mixer"
+  },
+  "tomato_juice": {
+   "name": "番茄汁",
+   "type": "mixer"
+  },
+  "coconut_cream": {
+   "name": "椰浆",
+   "type": "mixer"
+  },
+  "cream": {
+   "name": "淡奶油/牛奶",
+   "type": "mixer"
+  },
+  "espresso": {
+   "name": "浓缩咖啡",
+   "type": "mixer"
+  },
+  "honey": {
+   "name": "蜂蜜糖浆",
+   "type": "mixer"
+  },
+  "grenadine": {
+   "name": "红石榴糖浆",
+   "type": "mixer"
+  },
+  "bitters": {
+   "name": "苦精 Angostura",
+   "type": "mixer"
+  },
+  "mint": {
+   "name": "薄荷叶",
+   "type": "mixer"
+  },
+  "egg_white": {
+   "name": "蛋清",
+   "type": "mixer"
+  },
+  "sugar": {
+   "name": "方糖/白砂糖",
+   "type": "mixer"
+  },
+  "salt": {
+   "name": "盐",
+   "type": "mixer"
+  },
+  "ice": {
+   "name": "冰块",
+   "type": "mixer"
+  },
+  "hot_water": {
+   "name": "热水",
+   "type": "mixer"
+  }
+ },
+ "recipes": [
+  {
+   "id": "gin_tonic",
+   "name": "金汤力",
+   "nameEn": "Gin & Tonic",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 45
+    },
+    {
+     "item": "tonic",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 5,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "倒入金酒",
+    "沿杯壁倒入汤力水，轻搅一下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "清爽",
+    "入门"
+   ]
+  },
+  {
+   "id": "negroni",
+   "name": "尼格罗尼",
+   "nameEn": "Negroni",
+   "difficulty": 1,
+   "glass": "古典杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 30
+    },
+    {
+     "item": "campari",
+     "ml": 30
+    },
+    {
+     "item": "sweet_vermouth",
+     "ml": 30
+    }
+   ],
+   "steps": [
+    "三种酒倒入加冰的杯中",
+    "搅拌 20 秒",
+    "放一片橙皮"
+   ],
+   "tags": [
+    "苦甜",
+    "经典"
+   ]
+  },
+  {
+   "id": "martini",
+   "name": "干马天尼",
+   "nameEn": "Dry Martini",
+   "difficulty": 2,
+   "glass": "马天尼杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 60
+    },
+    {
+     "item": "dry_vermouth",
+     "ml": 10
+    }
+   ],
+   "steps": [
+    "加冰搅拌 30 秒",
+    "滤入冰过的杯子",
+    "橄榄或柠檬皮装饰"
+   ],
+   "tags": [
+    "烈",
+    "经典"
+   ]
+  },
+  {
+   "id": "gimlet",
+   "name": "吉姆雷特",
+   "nameEn": "Gimlet",
+   "difficulty": 1,
+   "glass": "碟形杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 60
+    },
+    {
+     "item": "lime",
+     "ml": 20
+    },
+    {
+     "item": "simple_syrup",
+     "ml": 15
+    }
+   ],
+   "steps": [
+    "加冰摇匀约 10 秒，滤入杯中"
+   ],
+   "tags": [
+    "酸甜"
+   ]
+  },
+  {
+   "id": "tom_collins",
+   "name": "汤姆柯林斯",
+   "nameEn": "Tom Collins",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 45
+    },
+    {
+     "item": "lemon",
+     "ml": 25
+    },
+    {
+     "item": "simple_syrup",
+     "ml": 15
+    },
+    {
+     "item": "soda",
+     "ml": 90
+    }
+   ],
+   "steps": [
+    "金酒、柠檬汁、糖浆加冰摇匀",
+    "倒入装冰高球杯",
+    "补满苏打水"
+   ],
+   "tags": [
+    "清爽"
+   ]
+  },
+  {
+   "id": "gin_fizz",
+   "name": "金菲士",
+   "nameEn": "Gin Fizz",
+   "difficulty": 2,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 45
+    },
+    {
+     "item": "lemon",
+     "ml": 25
+    },
+    {
+     "item": "simple_syrup",
+     "ml": 15
+    },
+    {
+     "item": "soda",
+     "ml": 60
+    },
+    {
+     "item": "egg_white",
+     "qty": "1 个",
+     "optional": true
+    }
+   ],
+   "steps": [
+    "除苏打水外全部材料先无冰干摇，再加冰摇",
+    "滤入杯中",
+    "补苏打水"
+   ],
+   "tags": [
+    "绵密",
+    "清爽"
+   ]
+  },
+  {
+   "id": "bees_knees",
+   "name": "蜜蜂之膝",
+   "nameEn": "Bee's Knees",
+   "difficulty": 1,
+   "glass": "碟形杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 60
+    },
+    {
+     "item": "lemon",
+     "ml": 22
+    },
+    {
+     "item": "honey",
+     "ml": 22
+    }
+   ],
+   "steps": [
+    "加冰摇匀约 10 秒，滤入杯中"
+   ],
+   "tags": [
+    "酸甜"
+   ]
+  },
+  {
+   "id": "french75",
+   "name": "法式 75",
+   "nameEn": "French 75",
+   "difficulty": 2,
+   "glass": "香槟杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 30
+    },
+    {
+     "item": "lemon",
+     "ml": 15
+    },
+    {
+     "item": "simple_syrup",
+     "ml": 10
+    },
+    {
+     "item": "sparkling_wine",
+     "ml": 60
+    }
+   ],
+   "steps": [
+    "金酒、柠檬汁、糖浆加冰摇匀",
+    "滤入香槟杯",
+    "补满起泡酒"
+   ],
+   "tags": [
+    "气泡",
+    "派对"
+   ]
+  },
+  {
+   "id": "white_lady",
+   "name": "白色佳人",
+   "nameEn": "White Lady",
+   "difficulty": 2,
+   "glass": "碟形杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 40
+    },
+    {
+     "item": "triple_sec",
+     "ml": 30
+    },
+    {
+     "item": "lemon",
+     "ml": 20
+    }
+   ],
+   "steps": [
+    "加冰摇匀约 10 秒，滤入杯中"
+   ],
+   "tags": [
+    "酸甜"
+   ]
+  },
+  {
+   "id": "moscow_mule",
+   "name": "莫斯科骡子",
+   "nameEn": "Moscow Mule",
+   "difficulty": 1,
+   "glass": "铜杯/高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "ginger_beer",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 10
+    }
+   ],
+   "steps": [
+    "杯中加冰",
+    "倒入伏特加和青柠汁",
+    "补满姜汁啤酒"
+   ],
+   "tags": [
+    "清爽",
+    "入门"
+   ]
+  },
+  {
+   "id": "screwdriver",
+   "name": "螺丝刀",
+   "nameEn": "Screwdriver",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "orange_juice",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加冰",
+    "倒入伏特加和橙汁，搅一下"
+   ],
+   "tags": [
+    "入门",
+    "果味"
+   ]
+  },
+  {
+   "id": "cosmopolitan",
+   "name": "大都会",
+   "nameEn": "Cosmopolitan",
+   "difficulty": 2,
+   "glass": "马天尼杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 40
+    },
+    {
+     "item": "triple_sec",
+     "ml": 15
+    },
+    {
+     "item": "cranberry_juice",
+     "ml": 30
+    },
+    {
+     "item": "lime",
+     "ml": 15
+    }
+   ],
+   "steps": [
+    "加冰摇匀约 10 秒，滤入杯中"
+   ],
+   "tags": [
+    "果味"
+   ]
+  },
+  {
+   "id": "bloody_mary",
+   "name": "血腥玛丽",
+   "nameEn": "Bloody Mary",
+   "difficulty": 2,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "tomato_juice",
+     "ml": 90
+    },
+    {
+     "item": "lemon",
+     "ml": 15
+    },
+    {
+     "item": "salt",
+     "qty": "少许"
+    }
+   ],
+   "steps": [
+    "所有材料加冰在杯中搅匀",
+    "可加黑胡椒、辣酱"
+   ],
+   "tags": [
+    "咸鲜",
+    "早午餐"
+   ]
+  },
+  {
+   "id": "espresso_martini",
+   "name": "浓缩咖啡马天尼",
+   "nameEn": "Espresso Martini",
+   "difficulty": 2,
+   "glass": "马天尼杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "coffee_liqueur",
+     "ml": 20
+    },
+    {
+     "item": "espresso",
+     "ml": 30
+    }
+   ],
+   "steps": [
+    "用力加冰摇 15 秒",
+    "滤入杯中，表面有泡沫",
+    "放三颗咖啡豆"
+   ],
+   "tags": [
+    "咖啡",
+    "提神"
+   ]
+  },
+  {
+   "id": "black_russian",
+   "name": "黑俄罗斯",
+   "nameEn": "Black Russian",
+   "difficulty": 1,
+   "glass": "古典杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 50
+    },
+    {
+     "item": "coffee_liqueur",
+     "ml": 20
+    }
+   ],
+   "steps": [
+    "加冰搅拌即可"
+   ],
+   "tags": [
+    "咖啡",
+    "入门"
+   ]
+  },
+  {
+   "id": "white_russian",
+   "name": "白俄罗斯",
+   "nameEn": "White Russian",
+   "difficulty": 1,
+   "glass": "古典杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "coffee_liqueur",
+     "ml": 20
+    },
+    {
+     "item": "cream",
+     "ml": 30
+    }
+   ],
+   "steps": [
+    "伏特加和咖啡利口酒倒入加冰的杯中",
+    "缓缓倒入奶油"
+   ],
+   "tags": [
+    "奶香",
+    "甜"
+   ]
+  },
+  {
+   "id": "sea_breeze",
+   "name": "海风",
+   "nameEn": "Sea Breeze",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 40
+    },
+    {
+     "item": "cranberry_juice",
+     "ml": 90
+    },
+    {
+     "item": "grapefruit_juice",
+     "ml": 30
+    }
+   ],
+   "steps": [
+    "加冰在杯中搅匀"
+   ],
+   "tags": [
+    "果味",
+    "清爽"
+   ]
+  },
+  {
+   "id": "mojito",
+   "name": "莫吉托",
+   "nameEn": "Mojito",
+   "difficulty": 2,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "white_rum",
+     "ml": 45
+    },
+    {
+     "item": "lime",
+     "ml": 20
+    },
+    {
+     "item": "simple_syrup",
+     "ml": 20
+    },
+    {
+     "item": "mint",
+     "qty": "8-10 片"
+    },
+    {
+     "item": "soda",
+     "ml": 60
+    }
+   ],
+   "steps": [
+    "薄荷、青柠汁、糖浆在杯中轻压",
+    "加白朗姆和碎冰",
+    "补苏打水，搅拌"
+   ],
+   "tags": [
+    "清爽",
+    "夏天"
+   ]
+  },
+  {
+   "id": "daiquiri",
+   "name": "代基里",
+   "nameEn": "Daiquiri",
+   "difficulty": 1,
+   "glass": "碟形杯",
+   "ingredients": [
+    {
+     "item": "white_rum",
+     "ml": 60
+    },
+    {
+     "item": "lime",
+     "ml": 25
+    },
+    {
+     "item": "simple_syrup",
+     "ml": 15
+    }
+   ],
+   "steps": [
+    "加冰摇匀约 10 秒，滤入杯中"
+   ],
+   "tags": [
+    "酸甜",
+    "经典"
+   ]
+  },
+  {
+   "id": "cuba_libre",
+   "name": "自由古巴",
+   "nameEn": "Cuba Libre",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "white_rum",
+     "ml": 45
+    },
+    {
+     "item": "cola",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 10
+    }
+   ],
+   "steps": [
+    "杯中加冰",
+    "倒入朗姆和青柠汁",
+    "补满可乐"
+   ],
+   "tags": [
+    "入门"
+   ]
+  },
+  {
+   "id": "pina_colada",
+   "name": "椰林飘香",
+   "nameEn": "Piña Colada",
+   "difficulty": 2,
+   "glass": "飓风杯",
+   "ingredients": [
+    {
+     "item": "white_rum",
+     "ml": 45
+    },
+    {
+     "item": "coconut_cream",
+     "ml": 30
+    },
+    {
+     "item": "pineapple_juice",
+     "ml": 90
+    }
+   ],
+   "steps": [
+    "所有材料加冰摇匀或用搅拌机打碎",
+    "倒入杯中"
+   ],
+   "tags": [
+    "热带",
+    "甜"
+   ]
+  },
+  {
+   "id": "dark_stormy",
+   "name": "月黑风高",
+   "nameEn": "Dark 'n' Stormy",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "dark_rum",
+     "ml": 50
+    },
+    {
+     "item": "ginger_beer",
+     "ml": 100
+    },
+    {
+     "item": "lime",
+     "ml": 10
+    }
+   ],
+   "steps": [
+    "杯中加冰倒入姜汁啤酒",
+    "缓缓倒入黑朗姆浮在上层"
+   ],
+   "tags": [
+    "辛香"
+   ]
+  },
+  {
+   "id": "mai_tai",
+   "name": "迈泰",
+   "nameEn": "Mai Tai",
+   "difficulty": 3,
+   "glass": "古典杯",
+   "ingredients": [
+    {
+     "item": "white_rum",
+     "ml": 30
+    },
+    {
+     "item": "dark_rum",
+     "ml": 30
+    },
+    {
+     "item": "triple_sec",
+     "ml": 15
+    },
+    {
+     "item": "lime",
+     "ml": 25
+    },
+    {
+     "item": "amaretto",
+     "ml": 10
+    }
+   ],
+   "steps": [
+    "加冰摇匀约 10 秒，滤入杯中",
+    "倒在碎冰上，薄荷装饰"
+   ],
+   "tags": [
+    "热带",
+    "进阶"
+   ]
+  },
+  {
+   "id": "margarita",
+   "name": "玛格丽特",
+   "nameEn": "Margarita",
+   "difficulty": 2,
+   "glass": "玛格丽特杯",
+   "ingredients": [
+    {
+     "item": "tequila",
+     "ml": 50
+    },
+    {
+     "item": "triple_sec",
+     "ml": 20
+    },
+    {
+     "item": "lime",
+     "ml": 25
+    },
+    {
+     "item": "salt",
+     "qty": "杯口一圈"
+    }
+   ],
+   "steps": [
+    "杯口沾盐",
+    "加冰摇匀约 10 秒，滤入杯中"
+   ],
+   "tags": [
+    "酸爽",
+    "经典"
+   ]
+  },
+  {
+   "id": "paloma",
+   "name": "帕洛玛",
+   "nameEn": "Paloma",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "tequila",
+     "ml": 50
+    },
+    {
+     "item": "grapefruit_juice",
+     "ml": 60
+    },
+    {
+     "item": "lime",
+     "ml": 10
+    },
+    {
+     "item": "soda",
+     "ml": 60
+    },
+    {
+     "item": "salt",
+     "qty": "少许",
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加冰",
+    "倒入所有材料，搅拌"
+   ],
+   "tags": [
+    "清爽"
+   ]
+  },
+  {
+   "id": "tequila_sunrise",
+   "name": "龙舌兰日出",
+   "nameEn": "Tequila Sunrise",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "tequila",
+     "ml": 45
+    },
+    {
+     "item": "orange_juice",
+     "ml": 90
+    },
+    {
+     "item": "grenadine",
+     "ml": 15
+    }
+   ],
+   "steps": [
+    "杯中加冰倒入龙舌兰和橙汁",
+    "沿杯壁倒入红石榴糖浆，形成渐层"
+   ],
+   "tags": [
+    "颜值",
+    "果味"
+   ]
+  },
+  {
+   "id": "old_fashioned",
+   "name": "古典鸡尾酒",
+   "nameEn": "Old Fashioned",
+   "difficulty": 2,
+   "glass": "古典杯",
+   "ingredients": [
+    {
+     "item": "bourbon",
+     "ml": 60
+    },
+    {
+     "item": "sugar",
+     "qty": "1 块"
+    },
+    {
+     "item": "bitters",
+     "qty": "2 抖"
+    },
+    {
+     "item": "soda",
+     "qty": "少许"
+    }
+   ],
+   "steps": [
+    "方糖加苦精和少量水压碎",
+    "加大冰块和威士忌",
+    "搅拌 30 秒，橙皮装饰"
+   ],
+   "tags": [
+    "烈",
+    "经典"
+   ]
+  },
+  {
+   "id": "whisky_sour",
+   "name": "威士忌酸",
+   "nameEn": "Whisky Sour",
+   "difficulty": 2,
+   "glass": "古典杯",
+   "ingredients": [
+    {
+     "item": "bourbon",
+     "ml": 50
+    },
+    {
+     "item": "lemon",
+     "ml": 25
+    },
+    {
+     "item": "simple_syrup",
+     "ml": 20
+    },
+    {
+     "item": "egg_white",
+     "qty": "1 个",
+     "optional": true
+    }
+   ],
+   "steps": [
+    "先无冰干摇，再加冰摇",
+    "滤入加冰的杯中"
+   ],
+   "tags": [
+    "酸甜",
+    "绵密"
+   ]
+  },
+  {
+   "id": "manhattan",
+   "name": "曼哈顿",
+   "nameEn": "Manhattan",
+   "difficulty": 2,
+   "glass": "马天尼杯",
+   "ingredients": [
+    {
+     "item": "bourbon",
+     "ml": 50
+    },
+    {
+     "item": "sweet_vermouth",
+     "ml": 20
+    },
+    {
+     "item": "bitters",
+     "qty": "2 抖"
+    }
+   ],
+   "steps": [
+    "加冰搅拌 30 秒",
+    "滤入杯中，樱桃装饰"
+   ],
+   "tags": [
+    "烈",
+    "经典"
+   ]
+  },
+  {
+   "id": "highball",
+   "name": "威士忌嗨棒",
+   "nameEn": "Whisky Highball",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 45
+    },
+    {
+     "item": "soda",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "倒威士忌搅拌 13 圈",
+    "沿杯壁倒苏打水，轻搅一次"
+   ],
+   "tags": [
+    "清爽",
+    "入门"
+   ]
+  },
+  {
+   "id": "boulevardier",
+   "name": "花花公子",
+   "nameEn": "Boulevardier",
+   "difficulty": 1,
+   "glass": "古典杯",
+   "ingredients": [
+    {
+     "item": "bourbon",
+     "ml": 40
+    },
+    {
+     "item": "campari",
+     "ml": 30
+    },
+    {
+     "item": "sweet_vermouth",
+     "ml": 30
+    }
+   ],
+   "steps": [
+    "加冰搅拌",
+    "橙皮装饰"
+   ],
+   "tags": [
+    "苦甜"
+   ]
+  },
+  {
+   "id": "godfather",
+   "name": "教父",
+   "nameEn": "Godfather",
+   "difficulty": 1,
+   "glass": "古典杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 45
+    },
+    {
+     "item": "amaretto",
+     "ml": 20
+    }
+   ],
+   "steps": [
+    "加冰搅拌即可"
+   ],
+   "tags": [
+    "甜",
+    "入门"
+   ]
+  },
+  {
+   "id": "penicillin_lite",
+   "name": "简易盘尼西林",
+   "nameEn": "Penicillin (Easy)",
+   "difficulty": 2,
+   "glass": "古典杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 50
+    },
+    {
+     "item": "lemon",
+     "ml": 20
+    },
+    {
+     "item": "honey",
+     "ml": 20
+    }
+   ],
+   "steps": [
+    "加冰摇匀约 10 秒，滤入杯中",
+    "可加一片姜"
+   ],
+   "tags": [
+    "暖身"
+   ]
+  },
+  {
+   "id": "hot_toddy",
+   "name": "热托蒂",
+   "nameEn": "Hot Toddy",
+   "difficulty": 1,
+   "glass": "马克杯",
+   "ingredients": [
+    {
+     "item": "bourbon",
+     "ml": 45
+    },
+    {
+     "item": "honey",
+     "ml": 15
+    },
+    {
+     "item": "lemon",
+     "ml": 10
+    },
+    {
+     "item": "hot_water",
+     "ml": 100
+    }
+   ],
+   "steps": [
+    "杯中放蜂蜜和柠檬汁",
+    "倒入威士忌",
+    "冲入热水搅匀"
+   ],
+   "tags": [
+    "暖身",
+    "冬天"
+   ]
+  },
+  {
+   "id": "irish_coffee_lite",
+   "name": "爱尔兰咖啡",
+   "nameEn": "Irish Coffee (Easy)",
+   "difficulty": 2,
+   "glass": "玻璃杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 40
+    },
+    {
+     "item": "espresso",
+     "ml": 60
+    },
+    {
+     "item": "sugar",
+     "qty": "1 茶匙"
+    },
+    {
+     "item": "hot_water",
+     "ml": 60
+    },
+    {
+     "item": "cream",
+     "ml": 20
+    }
+   ],
+   "steps": [
+    "咖啡、热水和糖搅匀",
+    "倒入威士忌",
+    "表面缓缓铺上奶油"
+   ],
+   "tags": [
+    "咖啡",
+    "冬天"
+   ]
+  },
+  {
+   "id": "sidecar",
+   "name": "边车",
+   "nameEn": "Sidecar",
+   "difficulty": 2,
+   "glass": "碟形杯",
+   "ingredients": [
+    {
+     "item": "brandy",
+     "ml": 50
+    },
+    {
+     "item": "triple_sec",
+     "ml": 20
+    },
+    {
+     "item": "lemon",
+     "ml": 20
+    }
+   ],
+   "steps": [
+    "加冰摇匀约 10 秒，滤入杯中"
+   ],
+   "tags": [
+    "酸甜",
+    "经典"
+   ]
+  },
+  {
+   "id": "brandy_alexander",
+   "name": "亚历山大",
+   "nameEn": "Brandy Alexander",
+   "difficulty": 2,
+   "glass": "碟形杯",
+   "ingredients": [
+    {
+     "item": "brandy",
+     "ml": 30
+    },
+    {
+     "item": "coffee_liqueur",
+     "ml": 30
+    },
+    {
+     "item": "cream",
+     "ml": 30
+    }
+   ],
+   "steps": [
+    "加冰摇匀约 10 秒，滤入杯中",
+    "撒一点肉桂或豆蔻"
+   ],
+   "tags": [
+    "奶香",
+    "甜点"
+   ]
+  },
+  {
+   "id": "aperol_spritz",
+   "name": "阿佩罗橙光",
+   "nameEn": "Aperol Spritz",
+   "difficulty": 1,
+   "glass": "红酒杯",
+   "ingredients": [
+    {
+     "item": "aperol",
+     "ml": 60
+    },
+    {
+     "item": "sparkling_wine",
+     "ml": 90
+    },
+    {
+     "item": "soda",
+     "ml": 30
+    }
+   ],
+   "steps": [
+    "杯中加冰",
+    "倒入起泡酒、Aperol、苏打水",
+    "橙片装饰"
+   ],
+   "tags": [
+    "气泡",
+    "低度"
+   ]
+  },
+  {
+   "id": "americano",
+   "name": "美国佬",
+   "nameEn": "Americano",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "campari",
+     "ml": 30
+    },
+    {
+     "item": "sweet_vermouth",
+     "ml": 30
+    },
+    {
+     "item": "soda",
+     "ml": 90
+    }
+   ],
+   "steps": [
+    "加冰倒入两种酒",
+    "补满苏打水"
+   ],
+   "tags": [
+    "低度",
+    "苦甜"
+   ]
+  },
+  {
+   "id": "amaretto_sour",
+   "name": "杏仁酸",
+   "nameEn": "Amaretto Sour",
+   "difficulty": 1,
+   "glass": "古典杯",
+   "ingredients": [
+    {
+     "item": "amaretto",
+     "ml": 50
+    },
+    {
+     "item": "lemon",
+     "ml": 25
+    },
+    {
+     "item": "simple_syrup",
+     "ml": 10
+    }
+   ],
+   "steps": [
+    "加冰摇匀约 10 秒，滤入杯中"
+   ],
+   "tags": [
+    "甜",
+    "低度"
+   ]
+  },
+  {
+   "id": "baileys_coffee",
+   "name": "百利甜咖啡",
+   "nameEn": "Irish Cream Latte",
+   "difficulty": 1,
+   "glass": "马克杯",
+   "ingredients": [
+    {
+     "item": "irish_cream",
+     "ml": 40
+    },
+    {
+     "item": "espresso",
+     "ml": 30
+    },
+    {
+     "item": "cream",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "咖啡倒入杯中",
+    "加热牛奶和百利甜，搅匀"
+   ],
+   "tags": [
+    "奶香",
+    "低度"
+   ]
+  },
+  {
+   "id": "mudslide",
+   "name": "泥石流",
+   "nameEn": "Mudslide",
+   "difficulty": 1,
+   "glass": "古典杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 30
+    },
+    {
+     "item": "coffee_liqueur",
+     "ml": 30
+    },
+    {
+     "item": "irish_cream",
+     "ml": 30
+    }
+   ],
+   "steps": [
+    "加冰搅拌或摇匀"
+   ],
+   "tags": [
+    "甜点"
+   ]
+  }
+ ]
+}
