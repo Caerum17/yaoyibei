@@ -70,6 +70,14 @@ label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 input,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
 input[type=range]{padding:0;accent-color:var(--gold)}
 .toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--green);color:#0d2a1c;padding:9px 16px;border-radius:20px;font-weight:600;display:none;z-index:30}
+/* scanner */
+#scan{position:fixed;inset:0;background:#000;z-index:40;display:none;flex-direction:column}
+#scan.on{display:flex}
+#scan video{flex:1;width:100%;object-fit:cover}
+#scan .frame{position:absolute;left:10%;right:10%;top:35%;height:22%;border:3px solid var(--gold);border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.45)}
+#scan .bar2{padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--card)}
+.scanMsg{font-size:13px;color:var(--mute);margin:6px 0 0;min-height:18px}
+.scanMsg.ok{color:var(--green)}.scanMsg.err{color:var(--pink)}
 </style>
 </head>
 <body>
@@ -103,6 +111,10 @@ input[type=range]{padding:0;accent-color:var(--gold)}
  <button data-t="rec"><b>📖</b>酒谱</button>
 </nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="scan"><video id="scanVideo" playsinline muted></video><div class="frame"></div>
+ <div class="bar2"><p style="margin:0 0 8px">把酒瓶背面的条形码对准黄框</p>
+ <div class="row"><input id="scanManual" inputmode="numeric" placeholder="扫不出来？手动输入条码数字"><button class="btn small" onclick="manualCode()">查询</button></div>
+ <div style="height:8px"></div><button class="btn ghost" onclick="stopScan()">取消</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const DATA = __DATA__;
@@ -210,6 +222,7 @@ window.editBottle=function(i){
   const b=i>=0?S.bottles[i]:{type:"gin",brand:"",size:700,left:700,photo:""};
   const types=Object.keys(I).filter(isTracked);
   openSheet(`<h3 style="margin:0">${i>=0?"编辑":"添加"}一瓶酒</h3>
+  ${i<0?`<button class="btn ghost" onclick="startScan()">📷 扫条形码自动填写</button><p class="scanMsg" id="scanMsg"></p>`:""}
   <label>种类</label><select id="fType">${types.map(k=>`<option value="${k}" ${k===b.type?"selected":""}>${I[k].name}</option>`).join("")}</select>
   <label>品牌 / 名字（可不填）</label><input id="fBrand" value="${(b.brand||"").replace(/"/g,"&quot;")}" placeholder="比如：孟买蓝宝石">
   <label>瓶子容量</label><div class="chips">${SIZES.map(s=>`<button class="chip ${s==b.size?"on":""}" onclick="setSize(${s})">${s}ml</button>`).join("")}</div>
@@ -219,16 +232,75 @@ window.editBottle=function(i){
   ${b.photo?`<label><input type="checkbox" id="fNoPhoto" style="width:auto"> 去掉照片，用插画</label>`:""}
   <div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">保存</button>
   ${i>=0?`<div style="height:8px"></div><button class="btn ghost" onclick="delBottle(${i})">这瓶喝完了 / 删除</button>`:""}`);
-  window._photo=b.photo||"";
+  window._photo=b.photo||"";window._code="";
   $("#fPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),k=240/Math.max(img.width,img.height);c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);window._photo=c.toDataURL("image/jpeg",.8)};img.src=URL.createObjectURL(f)};
 };
 window.setSize=s=>{$("#fSize").value=s;const l=$("#fLeft");l.max=s;l.value=s;$("#fLeftV").textContent=s;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
 window.saveBottle=function(i){
   const size=Math.max(1,+$("#fSize").value||700);
-  const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:Math.min(size,+$("#fLeft").value),photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,added:i>=0?S.bottles[i].added:Date.now()};
-  if(i>=0)S.bottles[i]=b;else S.bottles.push(b);save();closeSheet();renderAll();toast("已放进酒柜");
+  const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:Math.min(size,+$("#fLeft").value),photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,barcode:i>=0?S.bottles[i].barcode:window._code,added:i>=0?S.bottles[i].added:Date.now()};
+  if(i>=0)S.bottles[i]=b;else S.bottles.push(b);if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}save();closeSheet();renderAll();toast("已放进酒柜");
 };
 window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
+
+/* ---------- barcode scan ---------- */
+const TYPE_RULES=[
+ ["bourbon",/bourbon|波本|tennessee/],["irish_cream",/irish.?cream|baileys|百利/],["coffee_liqueur",/coffee.?liqueur|kahl[uú]a|咖啡利口/],
+ ["amaretto",/amaretto|disaronno|杏仁/],["campari",/campari|金巴利/],["aperol",/aperol/],
+ ["triple_sec",/triple.?sec|cointreau|cura[cç]ao|grand.?marnier|君度|橙皮/],
+ ["dry_vermouth",/(dry|extra.?dry|bianco).{0,20}vermouth|vermouth.{0,20}(dry|bianco)|干味美思/],["sweet_vermouth",/vermouth|味美思|rosso/],
+ ["sparkling_wine",/prosecco|champagne|sparkling|cava|起泡|香槟/],
+ ["scotch",/whisk(e)?y|scotch|威士忌/],["gin",/\bgins?\b|金酒|杜松子/],["vodka",/vodka|伏特加/],
+ ["dark_rum",/(dark|black|spiced|gold|a[nñ]ejo).{0,20}rum|rum.{0,20}(dark|black|spiced)|黑朗姆/],["white_rum",/\brums?\b|ron |朗姆/],
+ ["tequila",/tequila|mezcal|龙舌兰/],["brandy",/brand(y|ies)|cognac|armagnac|白兰地|干邑/]];
+function guessType(txt){txt=txt.toLowerCase();for(const [k,re] of TYPE_RULES)if(re.test(txt))return k;return null}
+function parseSize(q){if(!q)return null;const m=String(q).replace(",",".").match(/(\d+(?:\.\d+)?)\s*(ml|cl|l|litre|liter)\b/i);if(!m)return null;
+ const v=+m[1],u=m[2].toLowerCase();const ml=u==="ml"?v:u==="cl"?v*10:v*1000;return ml>=50&&ml<=3000?Math.round(ml):null}
+function scanMsg(t,c){const e=$("#scanMsg");if(e){e.textContent=t;e.className="scanMsg "+(c||"")}}
+function fillForm(info){
+ if(info.type)$("#fType").value=info.type;
+ if(info.brand)$("#fBrand").value=info.brand;
+ if(info.size)setSize(info.size);
+}
+async function lookup(code){
+ window._code=code;
+ const known=(S.barcodes||{})[code];
+ if(known){fillForm(known);scanMsg("✓ 认出来了（你之前添加过这瓶）","ok");return}
+ scanMsg("条码 "+code+"，正在查询…");
+ try{
+  const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_zh,brands,quantity,categories_tags,generic_name`);
+  const d=await r.json();
+  if(d.status!==1||!d.product){scanMsg("条码 "+code+" 在公开商品库里没找到，请手动选一下种类。以后再扫这瓶会记住。","err");return}
+  const p=d.product, name=(p.product_name_zh||p.product_name||"").trim(), brand=(p.brands||"").split(",")[0].trim();
+  const type=guessType([(p.categories_tags||[]).join(" "),name,p.generic_name||"",brand].join(" "));
+  const size=parseSize(p.quantity);
+  const label=name&&brand&&!name.toLowerCase().includes(brand.toLowerCase())?brand+" "+name:(name||brand);
+  fillForm({type,brand:label,size});
+  scanMsg("✓ "+(label||"已找到")+(type?"":"（种类没认出来，请手动选）")+(size?"":"（容量请确认）"),type?"ok":"err");
+ }catch(e){scanMsg("网络查询失败，请手动填写","err")}
+}
+let scanStream=null,scanTimer=null;
+async function getDetector(){
+ const fm=["ean_13","ean_8","upc_a","upc_e","code_128"];
+ if("BarcodeDetector" in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes("ean_13"))return new BarcodeDetector({formats:fm})}catch(e){}}
+ if(!window.BarcodeDetectionAPI)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="vendor/barcode-detector.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ BarcodeDetectionAPI.setZXingModuleOverrides({locateFile:(f,pre)=>f.endsWith(".wasm")?new URL("vendor/"+f,location.href).href:pre+f});
+ return new BarcodeDetectionAPI.BarcodeDetector({formats:fm});
+}
+window.startScan=async function(){
+ $("#scan").classList.add("on");$("#scanManual").value="";
+ try{
+  const det=await getDetector();
+  scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280}},audio:false});
+  const v=$("#scanVideo");v.srcObject=scanStream;await v.play();
+  const tick=async()=>{if(!scanStream)return;
+   try{const c=await det.detect(v);if(c.length){const code=c[0].rawValue;stopScan();if(navigator.vibrate)navigator.vibrate(80);lookup(code);return}}catch(e){}
+   scanTimer=setTimeout(tick,250)};
+  tick();
+ }catch(e){scanMsg("打不开相机："+(e.name==="NotAllowedError"?"请在浏览器设置里允许使用相机":"可以在下方手动输入条码"),"err")}
+};
+window.stopScan=function(){clearTimeout(scanTimer);if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;$("#scan").classList.remove("on")};
+window.manualCode=function(){const c=$("#scanManual").value.replace(/\D/g,"");if(c.length<8){$("#scanManual").focus();return}stopScan();lookup(c)};
 /* ---------- ui ---------- */
 function openSheet(h){$("#sheet").innerHTML=h;$("#modal").classList.add("on")}
 function closeSheet(){$("#modal").classList.remove("on")}
