@@ -245,6 +245,7 @@ window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
 
 /* ---------- barcode scan ---------- */
 const TYPE_RULES=[
+ ["dark_rum",/sangsom|แสงโสม|mekhong|แม่โขง|sailor.?jerry|kraken/],["brandy",/regency|รีเจนซี่/],["scotch",/hong.?thong|หงส์ทอง|blend.?285|spey.?royal|100.?pipers|ร้อยไปเปอร์|chivas|johnnie|jameson|jack.?daniel/],
  ["bourbon",/bourbon|波本|tennessee/],["irish_cream",/irish.?cream|baileys|百利/],["coffee_liqueur",/coffee.?liqueur|kahl[uú]a|咖啡利口/],
  ["amaretto",/amaretto|disaronno|杏仁/],["campari",/campari|金巴利/],["aperol",/aperol/],
  ["triple_sec",/triple.?sec|cointreau|cura[cç]ao|grand.?marnier|君度|橙皮/],
@@ -270,8 +271,10 @@ async function lookup(code){
  try{
   const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_zh,brands,quantity,categories_tags,generic_name`);
   const d=await r.json();
-  if(d.status!==1||!d.product){scanMsg("条码 "+code+" 在公开商品库里没找到，请手动选一下种类。以后再扫这瓶会记住。","err");return}
-  const p=d.product, name=(p.product_name_zh||p.product_name||"").trim(), brand=(p.brands||"").split(",")[0].trim();
+  let p=(d.status===1&&d.product)?d.product:null;
+  if(!p)p=await upcLookup(code);
+  if(!p){notFound(code);return}
+  const name=(p.product_name_zh||p.product_name||"").trim(), brand=(p.brands||"").split(",")[0].trim();
   const type=guessType([(p.categories_tags||[]).join(" "),name,p.generic_name||"",brand].join(" "));
   const size=parseSize(p.quantity);
   const label=name&&brand&&!name.toLowerCase().includes(brand.toLowerCase())?brand+" "+name:(name||brand);
@@ -279,6 +282,18 @@ async function lookup(code){
   scanMsg("✓ "+(label||"已找到")+(type?"":"（种类没认出来，请手动选）")+(size?"":"（容量请确认）"),type?"ok":"err");
  }catch(e){scanMsg("网络查询失败，请手动填写","err")}
 }
+async function upcLookup(code){ // 第二数据源，失败就忽略
+ try{const r=await fetch("https://api.upcitemdb.com/prod/trial/lookup?upc="+code);if(!r.ok)return null;const d=await r.json();const it=(d.items||[])[0];
+  if(!it)return null;return{product_name:it.title||"",brands:it.brand||"",quantity:(it.title||"")+" "+(it.size||""),categories_tags:[it.category||""]}}catch(e){return null}}
+function notFound(code){
+ $("#fBrand").value="";
+ const where=code.startsWith("885")?"泰国本地商品在公开库里很少，":"";
+ const e=$("#scanMsg");e.className="scanMsg err";
+ const quick=["gin","vodka","white_rum","dark_rum","tequila","scotch","bourbon","brandy"];
+ e.innerHTML=`条码 ${code} 没查到。${where}点一下种类、填个名字，保存后下次再扫这瓶就会秒认：
+  <div class="chips" style="margin-top:8px">${quick.map(k=>`<button class="chip" onclick="pickType('${k}',this)">${nm(k)}</button>`).join("")}</div>`;
+}
+window.pickType=(k,el)=>{$("#fType").value=k;document.querySelectorAll("#scanMsg .chip").forEach(c=>c.classList.toggle("on",c===el));$("#fBrand").focus()};
 let scanStream=null,scanTimer=null;
 async function getDetector(){
  const fm=["ean_13","ean_8","upc_a","upc_e","code_128"];
