@@ -8,6 +8,7 @@
 <title>撕纸实验室 · 摇一杯 TEST</title>
 <style>
   @font-face{font-family:"YYB Serif SC";src:url(fonts/serif-sc-600.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:"YYB Serif SC Light";src:url(fonts/serif-sc-400.woff2) format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:"YYB Serif Thai";src:url(fonts/serif-thai-600.woff2) format("woff2");font-weight:600;font-display:swap}
   @font-face{font-family:"YYB Serif Latin";src:url(fonts/serif-latin-600.woff2) format("woff2");font-weight:600;font-display:swap}
   /* 测试页外壳：故意保持中性，不代表正式美术风格 */
@@ -48,7 +49,7 @@
   <h1>撕纸实验室 · TEST</h1>
   <p class="note">独立测试页，不影响正式网站。图片全部是临时测试图，只用来验证撕纸手感和构图能力。<br>摇一杯后，从海报上翘起的纸角开始，用手指拖动撕开。</p>
   <div class="chips" id="chips"></div>
-  <div class="chips" id="langs"><button class="chip on" data-l="zh">中文</button><button class="chip" data-l="en">English</button><button class="chip" data-l="th">ไทย</button><button class="chip" id="longest">最长文案</button><button class="chip" id="another">换一句</button></div>
+  <div class="chips" id="langs"><button class="chip on" data-l="zh">中文</button><button class="chip" data-l="en">English</button><button class="chip" data-l="th">ไทย</button><button class="chip on" id="fixed">固定对照文案</button><button class="chip" id="longest">最长文案</button><button class="chip" id="another">换一句</button></div>
   <div class="stage">
     <div class="idle" id="idle">点「摇一杯」或摇动手机</div>
     <div id="poster"></div>
@@ -84,8 +85,13 @@ var DRINKS = [
   { id:'test-double', name:'莫吉托（测试）', sub:'朗姆 45ml · 青柠 · 薄荷 · 苏打水', steps:['薄荷青柠加糖轻捣','加冰和朗姆酒','补满苏打水'], mood:['慢一点也没关系','今晚不用赶时间，冰块会等你。'] },
   { id:'no-art', name:'螺丝起子（无美术）', sub:'伏特加 45ml · 橙汁 120ml', steps:['杯中加冰','倒入伏特加','补满橙汁'], mood:['还没有海报的酒，继续用原来的展示方式。','这就是降级效果。'] }
 ];
-var cur = null, tp = null, debug = false, statTimer = 0, LANG = 'zh', forceLongest = false;
+var cur = null, tp = null, debug = false, statTimer = 0, LANG = 'zh', forceLongest = false, fixedRef = true;
 // 文案：用正式站 MOODS（{0} 换成酒名），和正式站 moodLine 的写法一致
+// 视觉验收阶段：Negroni 固定用效果图上的文案做对照；关掉后恢复三语随机 MOODS
+function setPosterText(d){
+  if (d.id === 'negroni' && fixedRef) tp.setText('不必讨好\n所有人的口味。', '生活也是。', 'zh');
+  else tp.setText(moodFor(d), d.id === 'negroni' ? '' : d.mood[1], LANG);
+}
 function moodFor(d){
   var pool = window.LAB_MOODS[LANG], line;
   if (forceLongest) line = pool.slice().sort(function(a,b){ return b.length - a.length; })[0];
@@ -124,7 +130,7 @@ function show(d){
     onProgress: function(p){ $('pbar').style.width = (p*100).toFixed(0)+'%'; },
     onComplete: function(){ $('meta').textContent = '撕开完成 ✓ 最终构图保留'; }
   });
-  tp.setText(moodFor(d), d.mood[1], LANG);
+  setPosterText(d);
   void poster.offsetWidth; poster.classList.add('show');
   $('meta').textContent = '从翘起的纸角开始拖动';
 }
@@ -139,7 +145,8 @@ $('langs').onclick = function(e){
   var b = e.target.closest('.chip'); if (!b) return;
   if (b.dataset.l){ LANG = b.dataset.l; document.querySelectorAll('#langs [data-l]').forEach(function(x){ x.classList.toggle('on', x===b); }); }
   if (b.id === 'longest') { forceLongest = !forceLongest; b.classList.toggle('on', forceLongest); }
-  if (tp && cur) tp.setText(moodFor(cur), cur.mood[1], LANG);
+  if (b.id === 'fixed') { fixedRef = !fixedRef; b.classList.toggle('on', fixedRef); }
+  if (tp && cur) setPosterText(cur);
   else if (cur) show(cur);
 };
 $('reset').onclick = function(){ if (tp) tp.reset(); else if (cur) show(cur); $('meta').textContent = ''; };

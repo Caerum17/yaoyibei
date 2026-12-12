@@ -4,7 +4,7 @@
  * 字段说明（坐标都是海报相对坐标 0~1，角度 0°=向右、90°=向下）
  *  image        海报正面图片
  *  under        撕开后露出的底层 {color, image}
- *  paper        纸张 {back 纸背颜色, backImage 纸背纹理图, backTint 纸背着色强度, fibers 纤维强度, flapEdge 翘片描边, curlShade 卷曲明暗强度, grain 纸背颗粒, fiber 纤维颜色, core 撕口纸芯颜色, edge 纸芯白边宽度(占宽比例), shadow 洞内阴影}
+ *  paper        纸张 {back 纸背颜色, backImage 纸背纹理图, backTint 纸背着色强度, fibers 纤维强度, flapEdge 翘片描边, curlShade 卷曲明暗强度, grain 纸背颗粒, coreAlpha 纸芯透明度, shadowBlur/shadowY 洞内阴影（占宽比例）, castShadow 翘片投影强度, contact 接触阴影, fiber 纤维颜色, core 撕口纸芯颜色, edge 纸芯白边宽度(占宽比例), shadow 洞内阴影}
  *  tears[]      撕口，可以多个
  *    origin     起撕点（通常在边缘上）
  *    angle      撕的方向
@@ -17,6 +17,8 @@
  *    maxBend    手指可以偏离方向多少度
  *    complete   撕到多少比例算完成（0~1）
  *    final      完成后纸片停在哪个位置（0~1）；finalBend 完成时纸片的偏转角
+ *    flapRough  翘片外缘撕口起伏
+ *    flapScale  翘片长度缩放（0.75 = 缩短 25%）；flapBend 翘片自然弯曲角度（度）
  *    flapTip    完成后翘片尖端停在哪里 [x,y]（可选）
  *    curl       纸片卷成锥形的程度 0~1；curlPivot 卷向折线哪一端（-1~1）
  *    finalFold  最终折线两个端点 [[x1,y1],[x2,y2]]，设置后优先于 final/finalBend
@@ -33,20 +35,23 @@ window.COMPOSITIONS = {
     label: 'Negroni art-v1',
     image: 'assets/posters/negroni/front.webp',
     under: { color: '#e4d8c6', image: 'assets/posters/negroni/under.webp' },
-    paper: { back: '#bfb2a1', backImage: 'assets/posters/negroni/under.webp', backTint: 0.85, curlShade: 1.3, grain: 0.8, core: '#f1ebe1', edge: 0.011, fibers: 0.45, flapEdge: 'rgba(250,246,238,.75)', shadow: 'rgba(40,12,0,.6)' },
+    paper: { back: '#cfc3b2', backImage: 'assets/posters/negroni/under.webp', backTint: 0.7, curlShade: 1.3, grain: 0.4, core: '#efe8dc', coreAlpha: 0.85, edge: 0.006, fibers: 0.6, flapEdge: 'rgba(250,246,238,.55)', shadow: 'rgba(40,16,4,.32)', shadowBlur: 0.02, shadowY: 0.004, castShadow: 0.7, contact: 0.35 },
     tears: [{
       origin: [1, 0.49], angle: 168, length: 0.38, width: [0.48, 0.3], endRound: 0.35, jag: 0.1, jagFine: 0.55, wander: 0.2, seed: 8,
       maxBend: 35, complete: 0.5,
-      finalFold: [[0.46, 0.56], [0.61, 0.74]], finalLift: 0.7, curl: 0.95, curlPivot: -0.2, lift: 0.6, flapTip: [0.34, 0.9]
+      finalFold: [[0.46, 0.56], [0.61, 0.74]], finalLift: 0.7, curl: 0.95, curlPivot: -0.2, lift: 0.6, flapTip: [0.34, 0.9], flapScale: 0.75, flapBend: 18, flapRough: 1.2
     }],
     // 调试叠加：美术给的参考揭露区（绿色虚线）
     refPolygon: [[1,0.3],[0.91,0.35],[0.76,0.39],[0.63,0.39],[0.53,0.43],[0.47,0.5],[0.44,0.57],[0.6,0.75],[0.73,0.7],[0.87,0.7],[1,0.68]],
+    // 文字层级按 final_reference 量出来：主句约 0.058W、行距 1.2；副句约 0.028W、字距 0.33em、缩进 0.065W
     reveal: [{
-      lines: ['l1'], x: 0.56, y: 0.465, w: 0.4, h: 0.185, align: 'left',
-      // 字体随测试页打包（fonts/，只含用到的字，约 80KB，离线可用）；缺字时回落到系统衬线
+      lines: ['l1', 'l2'], x: 0.56, y: 0.465, w: 0.42, h: 0.2, align: 'left',
+      // 字体随测试页打包（fonts/，只含用到的字，离线可用）；缺字时回落到系统衬线
       font: { zh: '"YYB Serif SC","Noto Serif SC","Songti SC",serif', th: '"YYB Serif Thai","Noto Serif Thai",serif', en: '"YYB Serif Latin",Georgia,serif' },
-      weight: 600, size: 0.054, minSize: 0.034, lineHeight: { zh: 1.35, th: 1.55, en: 1.35 },
-      gradient: ['#1d1714', '#2B211D', '#4a2a20'], gradientAngle: 90  // 对齐 final_reference：接近黑色，只带一点暖色
+      weight: 600, size: 0.058, minSize: 0.034, lineHeight: { zh: 1.2, th: 1.55, en: 1.25 },
+      gradient: ['#1d1714', '#2B211D', '#4a2a20'], gradientAngle: 90,
+      l2: { size: 0.029, tracking: 0.33, indent: 0.065, marginTop: 0.045, weight: 400, color: '#1d1714', opacity: 1,
+            font: { zh: '"YYB Serif SC Light","YYB Serif SC","Noto Serif SC",serif', th: '"YYB Serif Thai",serif', en: '"YYB Serif Latin",Georgia,serif' } }
     }]
   },
   'test-diagonal': {

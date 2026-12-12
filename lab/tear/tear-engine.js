@@ -25,6 +25,17 @@
       return k[i] * (1 - f) + k[i + 1] * f;
     };
   }
+  // 不规则间距的噪声：节点间距随机，避免出现规律的波浪
+  function noiseIrr(rand, n) {
+    var xs = [0], ys = [rand() * 2 - 1], x = 0;
+    while (x < 1) { x += (0.2 + rand() * 1.8) / n; xs.push(x); ys.push(rand() * 2 - 1); }
+    return function (u) {
+      var lo = 0, hi = xs.length - 1;
+      while (hi - lo > 1) { var m = (lo + hi) >> 1; if (xs[m] <= u) lo = m; else hi = m; }
+      var f = (u - xs[lo]) / (xs[hi] - xs[lo] || 1); f = f * f * (3 - 2 * f);
+      return ys[lo] * (1 - f) + ys[hi] * f;
+    };
+  }
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var lerp = function (a, b, t) { return a + (b - a) * t; };
   var smooth = function (a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -59,8 +70,8 @@
       '.tp{position:relative;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}' +
       '.tp-under{position:absolute;inset:0;background-size:cover;background-position:center}' +
       '.tp-reveal{position:absolute;pointer-events:none;will-change:opacity,filter,transform}' +
-      '.tp-reveal .l1{font-weight:800;line-height:1.35;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone}' +
-      '.tp-reveal .l2{margin-top:.5em;line-height:1.5;opacity:.8}' +
+      '.tp-reveal .l1{white-space:pre-line;font-weight:800;line-height:1.35;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone}' +
+      '.tp-reveal .l2{white-space:pre-line;margin-top:.5em;line-height:1.5;opacity:.8}' +
       '.tp-reveal.done{transition:opacity .9s,filter .9s,transform .9s;opacity:1!important;filter:none!important;transform:none!important}' +
       '.tp canvas{position:absolute;pointer-events:none}';
     document.head.appendChild(s);
@@ -155,6 +166,15 @@
       var lh = r.lineHeight && typeof r.lineHeight === 'object' ? r.lineHeight[self.lang] : r.lineHeight;
       if (self.lang === 'th') lh = Math.max(lh || 1.55, 1.5);
       if (a) a.style.lineHeight = lh || '';
+      // 副句（l2）单独的层级：字号、字距、缩进、字重、颜色
+      var c2 = r.l2;
+      if (b && c2) {
+        if (c2.font) b.style.fontFamily = typeof c2.font === 'object' ? (c2.font[self.lang] || c2.font.zh) : c2.font;
+        if (c2.weight) b.style.fontWeight = c2.weight;
+        b.style.letterSpacing = self.lang === 'th' ? '0' : (c2.tracking || 0) + 'em';
+        if (c2.color) b.style.color = c2.color;
+        b.style.opacity = c2.opacity == null ? 1 : c2.opacity;
+      }
     });
     this._fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { self._fit(); });
@@ -166,10 +186,21 @@
     var W = this.W, H = this.H;
     this.reveals.forEach(function (R) {
       var r = R.r, size = (r.size || 0.064) * W, min = (r.minSize || r.size || 0.064) * W;
-      R.el.style.fontSize = size + 'px';
+      var b = R.el.querySelector('.l2'), c2 = r.l2, base = (r.size || 0.064) * W;
+      var apply = function () {
+        R.el.style.fontSize = size + 'px';
+        if (b && c2) {
+          var k = size / base;
+          b.style.fontSize = (c2.size || 0.03) * W * k + 'px';
+          b.style.marginTop = (c2.marginTop == null ? 0.03 : c2.marginTop) * W * k + 'px';
+          b.style.paddingLeft = (c2.indent || 0) * W + 'px';
+          b.style.lineHeight = '1.5';
+        }
+      };
+      apply();
       if (!r.h) return;
       var maxH = r.h * H, guard = 0;
-      while (R.el.scrollHeight > maxH && size > min && guard++ < 30) { size = Math.max(min, size * 0.94); R.el.style.fontSize = size + 'px'; }
+      while (R.el.scrollHeight > maxH && size > min && guard++ < 30) { size = Math.max(min, size * 0.94); apply(); }
       R.fitted = size / W;
     });
   };
@@ -252,8 +283,9 @@
       var w0 = (c.width ? c.width[0] : 0.3) * W / 2, w1 = (c.width ? c.width[1] : 0.25) * W / 2;
       var jag = c.jag == null ? 0.18 : c.jag;
       var nl = noise1D(rand, 7), nr = noise1D(rand, 7), drift = noise1D(rand, 3);
-      var jf = (c.jagFine == null ? 0 : c.jagFine) * W / 360, fl = noise1D(rand, 70), fr = noise1D(rand, 70), fl2 = noise1D(rand, 160), fr2 = noise1D(rand, 160);
-      var rwl = noise1D(rand, 40), rwr = noise1D(rand, 40);
+      var jf = (c.jagFine == null ? 0 : c.jagFine) * W / 360;
+      var fl = noiseIrr(rand, 22), fr = noiseIrr(rand, 22), fl2 = noiseIrr(rand, 60), fr2 = noiseIrr(rand, 60), fl3 = noiseIrr(rand, 150), fr3 = noiseIrr(rand, 150);
+      var rwl = noiseIrr(rand, 30), rwr = noiseIrr(rand, 30), notchL = 0, notchR = 0;
       var jit = c.jagFine ? 0.9 : 2.4;
       var t0 = -0.25 * L, step = 3.5, N = Math.ceil((L - t0) / step);
       var left = [], right = [], fibL = [], fibR = [];
@@ -262,10 +294,14 @@
         var base = lerp(w0, w1, u), rr = c.endRound || 0;
         if (rr > 0 && u > 1 - rr) { var q = (u - (1 - rr)) / rr; base *= Math.sqrt(Math.max(0, 1 - q * q)) * 0.92 + 0.08; } // 撕口末端收圆
         var off = drift(u) * base * 0.35 * (c.wander == null ? 1 : c.wander);
-        var j1 = (rand() - 0.5) * jit + jf * (3 * fl(u) + 1.6 * fl2(u)), j2 = (rand() - 0.5) * jit + jf * (3 * fr(u) + 1.6 * fr2(u)); // 细碎毛边
+        // 偶尔出现的小缺口/断裂
+        if (jf && rand() < 0.025) notchL = (1 + rand() * 3) * jf; if (jf && rand() < 0.025) notchR = (1 + rand() * 3) * jf;
+        notchL *= 0.6; notchR *= 0.6;
+        var j1 = (rand() - 0.5) * jit + jf * (3.2 * fl(u) + 1.5 * fl2(u) + 0.7 * fl3(u)) - notchL;
+        var j2 = (rand() - 0.5) * jit + jf * (3.2 * fr(u) + 1.5 * fr2(u) + 0.7 * fr3(u)) + notchR; // 细碎毛边
         var sl = off + base * (1 + jag * nl(u)) + j1, sr = off - base * (1 + jag * nr(u)) + j2;
-        left.push({ t: t, p: [O[0] + d[0] * t + n[0] * sl, O[1] + d[1] * t + n[1] * sl], rw: 0.75 + 0.55 * rwl(u) + (rand() - 0.5) * 0.3 });
-        right.push({ t: t, p: [O[0] + d[0] * t + n[0] * sr, O[1] + d[1] * t + n[1] * sr], rw: 0.75 + 0.55 * rwr(u) + (rand() - 0.5) * 0.3 });
+        left.push({ t: t, p: [O[0] + d[0] * t + n[0] * sl, O[1] + d[1] * t + n[1] * sl], rw: 0.55 + 0.75 * rwl(u) + (rand() - 0.5) * 0.4 });
+        right.push({ t: t, p: [O[0] + d[0] * t + n[0] * sr, O[1] + d[1] * t + n[1] * sr], rw: 0.55 + 0.75 * rwr(u) + (rand() - 0.5) * 0.4 });
         fibL.push([rand(), rand(), rand()]); fibR.push([rand(), rand(), rand()]);
       }
       // 末端锯齿收口
@@ -519,16 +555,16 @@
         if (open.length > 1) {
           // 纸芯白边：宽度沿边缘起伏的带子（洞那一侧稍后被挖掉）
           var ew = (paper.edge || 0.012) * W, ox = nn[0] * sg, oy = nn[1] * sg;
-          var outer = open.map(function (q) { var w = ew * Math.max(0.25, q.rw); return [q.p[0] + ox * w, q.p[1] + oy * w]; });
+          var outer = open.map(function (q) { var w = ew * Math.max(0, q.rw); return [q.p[0] + ox * w, q.p[1] + oy * w]; });
           ctx.beginPath(); ctx.moveTo(open[0].p[0] - ox * ew, open[0].p[1] - oy * ew);
           for (var a = 1; a < open.length; a++) ctx.lineTo(open[a].p[0] - ox * ew, open[a].p[1] - oy * ew);
           for (var a2 = outer.length - 1; a2 >= 0; a2--) ctx.lineTo(outer[a2][0], outer[a2][1]);
           ctx.closePath();
-          ctx.fillStyle = core; ctx.fill();
+          ctx.fillStyle = core; ctx.globalAlpha = paper.coreAlpha == null ? 1 : paper.coreAlpha; ctx.fill(); ctx.globalAlpha = 1;
           // 照片层和纸芯交界处的一道淡淡暗线
           ctx.beginPath(); ctx.moveTo(outer[0][0], outer[0][1]);
           for (var a3 = 1; a3 < outer.length; a3++) ctx.lineTo(outer[a3][0], outer[a3][1]);
-          ctx.strokeStyle = 'rgba(40,20,10,.22)'; ctx.lineWidth = 0.8; ctx.stroke();
+          ctx.strokeStyle = 'rgba(40,20,10,.16)'; ctx.lineWidth = 0.6; ctx.stroke();
         }
         if (flat.length > 1) {
           ctx.beginPath(); ctx.moveTo(flat[0][0], flat[0][1]);
@@ -555,7 +591,8 @@
       ctx.save();
       ctx.beginPath(); pathPoly(ctx, s.hole.poly); ctx.clip();
       ctx.beginPath(); ctx.rect(-M, -M, W + 2 * M, H + 2 * M); pathPoly(ctx, s.hole.poly);
-      ctx.shadowColor = paper.shadow || 'rgba(30,18,6,.55)'; ctx.shadowBlur = 9;
+      ctx.shadowColor = paper.shadow || 'rgba(30,18,6,.55)'; ctx.shadowBlur = paper.shadowBlur ? paper.shadowBlur * W : 9;
+      ctx.shadowOffsetY = paper.shadowY ? paper.shadowY * W : 0;
       ctx.fillStyle = '#000'; ctx.fill('evenodd');
       ctx.restore();
     });
@@ -563,7 +600,7 @@
     // 5) 纤维毛边：从撕口伸出的细纤维
     ctx.save();
     ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-    ctx.strokeStyle = core; ctx.lineWidth = 0.6; ctx.globalAlpha = paper.fibers == null ? 0.85 : paper.fibers;
+    ctx.strokeStyle = core; ctx.lineWidth = paper.fibers == null ? 0.6 : 0.45; ctx.globalAlpha = paper.fibers == null ? 0.85 : paper.fibers;
     ctx.beginPath();
     states.forEach(function (s) {
       if (s.D <= 0) return;
@@ -574,9 +611,10 @@
           if (side[i].t > s.D) break;
           var f = fib[i]; if (f[0] < (paper.fibers == null ? 0.45 : 0.7)) continue;
           var p = side[i].p; if (s.hole.u[0] * p[0] + s.hole.u[1] * p[1] > s.hole.c) continue;
-          p = side[i].p; var l = (paper.fibers == null ? 1.5 + f[1] * 4.5 : 0.8 + f[1] * 2.2), a = (f[2] - 0.5) * 1.2;
+          p = side[i].p; var l = (paper.fibers == null ? 1.5 + f[1] * 4.5 : (0.6 + f[1] * f[1] * 5) * W / 360), a = (f[2] - 0.5) * 1.6;
           var dx = n[0] * sg * Math.cos(a) - n[1] * sg * Math.sin(a), dy = n[1] * sg * Math.cos(a) + n[0] * sg * Math.sin(a);
-          ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + dx * l, p[1] + dy * l);
+          var bend = (f[0] - 0.85) * 4;
+          ctx.moveTo(p[0], p[1]); ctx.quadraticCurveTo(p[0] + dx * l * 0.5 - dy * bend, p[1] + dy * l * 0.5 + dx * bend, p[0] + dx * l, p[1] + dy * l);
         }
       });
     });
@@ -614,13 +652,54 @@
           flap = flap.map(function (q) { var f = clamp((ux * q[0] + uy * q[1] - c) / smx, 0, 1) * amt; return [q[0] + dx * f, q[1] + dy * f]; });
         }
       }
-      var h = s.h;
+      // 翘片外缘也是撕出来的：沿轮廓加不规则起伏（离折线越远越明显）
+      var rough = (s.T.c.flapRough || 0) * W / 360;
+      if (rough) {
+        if (!s.T._rn) { var rr2 = mulberry32((s.T.c.seed || 1) + 99); s.T._rn = [noiseIrr(rr2, 30), noiseIrr(rr2, 90)]; }
+        var smr = 1e-6; flap.forEach(function (q) { var sd = ux * q[0] + uy * q[1] - c; if (sd > smr) smr = sd; });
+        var nf = flap.length;
+        flap = flap.map(function (q, i) {
+          var sd = ux * q[0] + uy * q[1] - c, f = clamp(sd / smr, 0, 1), u2 = i / nf;
+          var o = rough * f * (3 * s.T._rn[0](u2) + 1.4 * s.T._rn[1](u2));
+          return [q[0] + ux * o, q[1] + uy * o];
+        });
+      }
+      // 缩短翘片 + 自然弯曲（离折线越远转得越多，边缘变成弧线）
+      var fs = s.T.c.flapScale, fb = (s.T.c.flapBend || 0) * RAD;
+      if ((fs && fs !== 1) || fb) {
+        var done = s.T.done ? (s.T.tipT == null ? 1 : s.T.tipT) : clamp(s.T.D / s.T.L, 0, 1);
+        var bx0 = 0, by0 = 0, bn0 = 0, sm = 1e-6;
+        flap.forEach(function (q) { var sd = ux * q[0] + uy * q[1] - c; if (sd < 2) { bx0 += q[0]; by0 += q[1]; bn0++; } if (sd > sm) sm = sd; });
+        if (bn0) { bx0 /= bn0; by0 /= bn0; }
+        var scl = 1 - (1 - (fs || 1)) * done;
+        flap = flap.map(function (q) {
+          var sd = Math.max(0, ux * q[0] + uy * q[1] - c);
+          var x = q[0] - (1 - scl) * sd * ux, y = q[1] - (1 - scl) * sd * uy;
+          if (fb) {
+            var th = fb * done * Math.pow(sd / sm, 1.6), cs = Math.cos(th), sn = Math.sin(th), rx = x - bx0, ry = y - by0;
+            x = bx0 + rx * cs - ry * sn; y = by0 + rx * sn + ry * cs;
+          }
+          return [x, y];
+        });
+      }
+      var h = s.h, soft = paper.castShadow == null ? 1 : paper.castShadow;
       ctx.save();
-      ctx.shadowColor = 'rgba(20,10,0,' + (0.28 + Math.min(0.17, h / 900)) + ')';
-      ctx.shadowBlur = 6 + Math.min(18, h * 0.08);
-      var lift = 1.6 - s.T.k; ctx.shadowOffsetX = (1 + Math.min(6, h * 0.025)) * lift; ctx.shadowOffsetY = (2 + Math.min(10, h * 0.04)) * lift;
+      ctx.shadowColor = 'rgba(20,10,0,' + (0.28 + Math.min(0.17, h / 900)) * soft + ')';
+      ctx.shadowBlur = (6 + Math.min(18, h * 0.08)) * (0.6 + 0.4 * soft);
+      var lift = 1.6 - s.T.k; ctx.shadowOffsetX = (1 + Math.min(6, h * 0.025)) * lift * soft; ctx.shadowOffsetY = (2 + Math.min(10, h * 0.04)) * lift * soft;
       ctx.beginPath(); pathPoly(ctx, flap); ctx.fillStyle = paper.back || '#ece4d4'; ctx.fill();
       ctx.restore();
+      // 接触阴影：纸片贴着纸面的折线处有一道很窄的暗影
+      if (paper.contact) {
+        var cpts = flap.filter(function (q) { return ux * q[0] + uy * q[1] - c < 2; });
+        if (cpts.length > 1) {
+          cpts.sort(function (a, b) { return (-uy * a[0] + ux * a[1]) - (-uy * b[0] + ux * b[1]); });
+          ctx.save(); ctx.beginPath(); ctx.moveTo(cpts[0][0], cpts[0][1]);
+          for (var ci = 1; ci < cpts.length; ci++) ctx.lineTo(cpts[ci][0], cpts[ci][1]);
+          ctx.strokeStyle = 'rgba(25,12,4,' + paper.contact + ')'; ctx.lineWidth = 2.2; ctx.shadowColor = 'rgba(25,12,4,' + paper.contact + ')'; ctx.shadowBlur = 5;
+          ctx.stroke(); ctx.restore();
+        }
+      }
 
       ctx.save();
       ctx.beginPath(); pathPoly(ctx, flap); ctx.clip();
@@ -649,6 +728,13 @@
           gc.addColorStop(0.84, 'rgba(30,20,10,' + 0.14 * st + ')');
           gc.addColorStop(1, 'rgba(30,20,10,' + 0.36 * st + ')');
           ctx.fillStyle = gc; ctx.fillRect(-M, -M, W + 2 * M, H + 2 * M);
+          // 沿纸片方向的曲面明暗：根部暗（贴近纸面）、中段亮、尖端稍暗
+          var ga = ctx.createLinearGradient(bx, by, far[0], far[1]);
+          ga.addColorStop(0, 'rgba(30,20,10,' + 0.3 * st + ')');
+          ga.addColorStop(0.15, 'rgba(30,20,10,0)');
+          ga.addColorStop(0.45, 'rgba(255,250,240,' + 0.12 * st + ')');
+          ga.addColorStop(1, 'rgba(30,20,10,' + 0.18 * st + ')');
+          ctx.fillStyle = ga; ctx.fillRect(-M, -M, W + 2 * M, H + 2 * M);
         }
       }
       // 纸片沿折线的卷曲：暗→高光→平，越远越亮一点
