@@ -27,7 +27,7 @@ nav button.on{color:var(--gold)}
 .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
 .btn{background:var(--gold);color:#2a1d05;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:600;width:100%}
 .btn.ghost{background:var(--card2);color:var(--ink)}
-.btn.small{width:auto;padding:7px 12px;font-size:14px}
+.btn.small{width:auto;white-space:nowrap;padding:7px 12px;font-size:14px}
 .row{display:flex;gap:8px;align-items:center}
 .mute{color:var(--mute);font-size:13px}
 h2{font-size:17px;margin:18px 0 10px}
@@ -45,8 +45,8 @@ ol{padding-left:20px;margin:8px 0}
 .tags span{display:inline-block;background:var(--card2);border-radius:20px;padding:1px 9px;font-size:12px;margin:0 4px 4px 0;color:var(--mute)}
 /* cabinet */
 .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.bottle{background:var(--card);border-radius:14px;padding:10px 6px 8px;text-align:center;position:relative}
-.bottle svg,.bottle img{width:100%;height:110px;object-fit:contain}
+.bottle{background:radial-gradient(ellipse at 50% 30%,#3a2d52 0%,var(--card) 70%);border-radius:14px;padding:10px 6px 8px;text-align:center;position:relative}
+.bottle svg,.bottle img{width:100%;height:130px;object-fit:contain}
 .bottle img{border-radius:8px}
 .bottle .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottle .ml{font-size:12px;color:var(--mute)}
@@ -129,8 +129,6 @@ const BRANDS = __BRANDS__;
 const KNOWN_CODES = {"8858820900022":"Regency 丽晶白兰地"};
 const I = DATA.ingredients, R = DATA.recipes;
 const ALWAYS = ["ice","hot_water","salt","sugar"];
-const COLORS = {gin:"#cfe8f2",vodka:"#e8eef5",white_rum:"#f3efe1",dark_rum:"#7a3b14",tequila:"#f1dc9a",bourbon:"#c9741f",scotch:"#d89a3a",brandy:"#9c4a1a",triple_sec:"#f6b54a",sweet_vermouth:"#7b1e2b",dry_vermouth:"#e9e4c7",campari:"#d8202f",aperol:"#ff6a1a",coffee_liqueur:"#3a1d0f",amaretto:"#b8661f",irish_cream:"#d9bf98",sparkling_wine:"#f4e7a6"};
-const SHAPE = {gin:"tall",vodka:"tall",white_rum:"tall",dark_rum:"tall",tequila:"tall",bourbon:"square",scotch:"square",brandy:"round",sparkling_wine:"wine",sweet_vermouth:"wine",dry_vermouth:"wine"};
 const $ = s=>document.querySelector(s);
 const U={
 zh:{shakeNear:"也摇「差一样」的",seeNear:"看看买什么能解锁更多",nearTitle:"差一样就能做的 {0} 款",nearIntro:"按缺的材料分组，买一样能解锁最多的排在前面。",buyUnlock:"缺{0} · 解锁 {1} 款",addIt:"添加这瓶",haveIt:"我家有",homeTitle:"☁️ 家庭共享酒柜",homeIntro:"和室友、对象共用一个酒柜，换手机也不丢。",homeCreate:"创建家庭酒柜",homeJoinPh:"输入邀请码",homeJoin:"加入",homeDefault:"我家酒柜",homeCode:"邀请码（发给要共享的人）",homeCopy:"复制",homeCopied:"已复制邀请码",homeLeave:"退出共享",homeLeaveQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",homeJoinQ:"加入后，这台手机上现有的酒柜会被家庭酒柜替换。确定吗？",synced:"已同步",syncing:"同步中…",syncFail:"同步失败，稍后自动重试",badCode:"邀请码不对，请检查一下",cloudFail:"连接云端失败：",members:"{0} 人共享",appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
@@ -187,20 +185,53 @@ function stock(k){return S.bottles.filter(b=>b.type===k).reduce((a,b)=>a+b.left,
 function check(r){ // returns list of missing required items
   return r.ingredients.filter(g=>!g.optional).filter(g=>isTracked(g.item)? stock(g.item)<(g.ml||0) : !S.mixers.includes(g.item)).map(g=>g.item);
 }
+const BOT={ // shape, glass tint, liquid color, cap color, label bg, label fg, label text
+ gin:["tall","#dff1f7","#d6eef6","#1f3b73","#e8f3f8","#1f3b73","GIN"],
+ vodka:["tall","#eef2f7","#e9eef4","#b9c3cf","#ffffff","#8a1c2b","VODKA"],
+ white_rum:["tall","#f3efe1","#f2ead2","#c49a3a","#fff7e3","#7a4d12","RUM"],
+ dark_rum:["tall","#5a3a22","#7a3b14","#2b1a0e","#e9d6b0","#4a2410","DARK RUM"],
+ tequila:["tall","#f7efd1","#f1dc9a","#6b8f3a","#f6f0dc","#466022","TEQUILA"],
+ bourbon:["square","#e2b57a","#c9741f","#2a1a10","#1d1d1d","#e5b55c","BOURBON"],
+ scotch:["square","#ecc98a","#d89a3a","#3a2414","#f3e6c8","#4a2b14","WHISKY"],
+ brandy:["round","#c98a5a","#9c4a1a","#7a2e12","#f1e2c4","#6b2a10","BRANDY"],
+ triple_sec:["squat","#fbd9a0","#f6b54a","#c05a10","#ff9a2a","#fff3df","TRIPLE SEC"],
+ sweet_vermouth:["wine","#6a2330","#7b1e2b","#2b0d12","#f0e1c4","#7b1e2b","VERMOUTH"],
+ dry_vermouth:["wine","#eef0dc","#e9e4c7","#4a5a2a","#ffffff","#3d4a22","DRY VERMOUTH"],
+ campari:["squat","#e46a72","#d8202f","#6a0c12","#ffffff","#c4101f","CAMPARI"],
+ aperol:["squat","#ff9e62","#ff6a1a","#9a3a08","#fff0e2","#d0490a","APEROL"],
+ coffee_liqueur:["squat","#4a2a18","#3a1d0f","#c9a227","#f2c94c","#2b160b","COFFEE"],
+ amaretto:["square","#d79a5a","#b8661f","#3a1e0c","#f5e3c2","#6b3510","AMARETTO"],
+ irish_cream:["squat","#e6d2b2","#d9bf98","#2b4a2a","#1f3d2a","#f2e4c8","IRISH CREAM"],
+ sparkling_wine:["wine","#3f5a3a","#f4e7a6","#d6b24a","#f7f1dd","#3f5a3a","PROSECCO"]};
+const SHP={
+ tall:{p:"M44 16H56V44C56 52 72 56 72 68V136Q72 142 66 142H34Q28 142 28 136V68C28 56 44 52 44 44Z",top:52,l:[30,70],lab:[34,88,32,34]},
+ square:{p:"M44 18H56V40C56 46 74 46 74 54V136Q74 142 68 142H32Q26 142 26 136V54C26 46 44 46 44 40Z",top:46,l:[28,72],lab:[31,80,38,36]},
+ round:{p:"M45 16H55V50C72 56 82 74 82 96C82 124 68 142 50 142C32 142 18 124 18 96C18 74 28 56 45 50Z",top:52,l:[22,78],lab:[30,86,40,28]},
+ wine:{p:"M45 10H55V40C55 58 70 60 70 76V136Q70 142 64 142H36Q30 142 30 136V76C30 60 45 58 45 40Z",top:62,l:[32,68],lab:[33,92,34,32]},
+ squat:{p:"M43 20H57V50C57 56 76 58 76 72V134Q76 142 68 142H32Q24 142 24 134V72C24 58 43 56 43 50Z",top:56,l:[26,74],lab:[29,86,42,34]}};
 function bottleSVG(type,pct){
-  const c=COLORS[type]||"#ddd", sh=SHAPE[type]||"liq", id="c"+Math.random().toString(36).slice(2,8);
-  const paths={
-   tall:"M42 8h16v22c0 6 10 10 10 20v58c0 4-3 6-6 6H38c-3 0-6-2-6-6V50c0-10 10-14 10-20z",
-   square:"M43 8h14v18c0 3 4 4 10 6 3 1 5 3 5 6v70c0 3-2 6-6 6H34c-4 0-6-3-6-6V38c0-3 2-5 5-6 6-2 10-3 10-6z",
-   round:"M44 8h12v28c14 5 22 18 22 36 0 22-12 40-28 40S22 94 22 72c0-18 8-31 22-36z",
-   wine:"M45 8h10v30c0 10 12 14 12 26v46c0 3-2 6-5 6H38c-3 0-5-3-5-6V64c0-12 12-16 12-26z",
-   liq:"M44 8h12v24c10 4 16 10 16 20v56c0 4-3 6-6 6H34c-3 0-6-2-6-6V52c0-10 6-16 16-20z"};
-  const p=paths[sh], top=30, bot=114, y=bot-(bot-top)*Math.max(0,Math.min(1,pct));
-  return `<svg viewBox="0 0 100 120"><defs><clipPath id="${id}"><path d="${p}"/></clipPath></defs>
-  <path d="${p}" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
-  <rect x="0" y="${y}" width="100" height="120" fill="${c}" opacity=".9" clip-path="url(#${id})"/>
-  <rect x="32" y="62" width="36" height="26" rx="3" fill="rgba(0,0,0,.25)"/>
-  <rect x="40" y="4" width="20" height="8" rx="2" fill="#555"/></svg>`;
+ const d=BOT[type]||BOT.vodka,s=SHP[d[0]],id="b"+Math.random().toString(36).slice(2,8);
+ pct=Math.max(0,Math.min(1,pct));const bot=141,y=bot-(bot-s.top)*pct;
+ const [lx,ly,lw,lh]=s.lab, fs=d[6].length>9?5.4:d[6].length>6?6.4:8, fit=d[6].length*fs*.68>lw-6?`textLength="${lw-6}" lengthAdjust="spacingAndGlyphs"`:"";
+ const cap=type==="sparkling_wine"?`<path d="M44 8H56V44C56 46 53 47 50 47S44 46 44 44Z" fill="${d[3]}"/><path d="M44 30H56" stroke="#fff" stroke-opacity=".4"/>`
+  :`<rect x="42.5" y="${s.p.match(/M\d+ (\d+)/)[1]-8}" width="15" height="12" rx="2.5" fill="${d[3]}"/><rect x="42.5" y="${s.p.match(/M\d+ (\d+)/)[1]-8}" width="15" height="3" rx="1.5" fill="#fff" opacity=".25"/>`;
+ return `<svg viewBox="0 0 100 150"><defs>
+ <clipPath id="${id}c"><path d="${s.p}"/></clipPath>
+ <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="${d[1]}" stop-opacity=".55"/><stop offset=".5" stop-color="${d[1]}" stop-opacity=".18"/><stop offset="1" stop-color="${d[1]}" stop-opacity=".6"/></linearGradient>
+ <linearGradient id="${id}l" x1="0" x2="1"><stop offset="0" stop-color="${d[2]}" stop-opacity=".95"/><stop offset=".45" stop-color="${d[2]}" stop-opacity=".75"/><stop offset="1" stop-color="${d[2]}"/></linearGradient>
+ <linearGradient id="${id}h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ </defs>
+ <ellipse cx="50" cy="144" rx="${(s.l[1]-s.l[0])/2+4}" ry="3.5" fill="#000" opacity=".35"/>
+ <path d="${s.p}" fill="url(#${id}g)"/>
+ <g clip-path="url(#${id}c)">${pct>0?`<rect x="0" y="${y}" width="100" height="150" fill="url(#${id}l)"/><ellipse cx="50" cy="${y}" rx="30" ry="2.2" fill="#fff" opacity=".35"/>`:""}
+  <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="3" fill="${d[4]}"/>
+  <rect x="${lx+2}" y="${ly+2}" width="${lw-4}" height="${lh-4}" rx="2" fill="none" stroke="${d[5]}" stroke-width=".6" opacity=".6"/>
+  <text x="50" y="${ly+lh/2+fs*.3-2}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${fs}" fill="${d[5]}" letter-spacing=".4" ${fit}>${d[6]}</text>
+  <rect x="${50-lw/4}" y="${ly+lh-7}" width="${lw/2}" height=".8" fill="${d[5]}" opacity=".5"/>
+  <rect x="${s.l[0]+3}" y="0" width="6" height="150" fill="url(#${id}h)"/>
+ </g>
+ <path d="${s.p}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+ ${cap}</svg>`;
 }
 /* ---------- render ---------- */
 function renderStats(){
