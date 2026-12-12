@@ -84,40 +84,40 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 </style>
 </head>
 <body>
-<header><h1>🍸 摇一杯</h1><p id="sub">打工人宅家调酒手册</p></header>
+<header><div class="row" style="justify-content:space-between"><h1>🍸 <span data-i18n="appName"></span></h1><select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:4px 8px;font-size:14px"><option value="zh">中文</option><option value="en">English</option><option value="th">ไทย</option></select></div><p id="sub"></p></header>
 <main>
  <section class="tab on" id="t-shake">
   <div id="shakeZone">
    <div id="shaker">🍸</div>
-   <div class="stat"><div><b id="sCan">0</b><span class="mute">现在能做</span></div><div><b id="sOne">0</b><span class="mute">差一样</span></div><div><b id="sMade">0</b><span class="mute">已做过</span></div></div>
-   <button class="btn" id="shakeBtn">摇一摇，今晚喝什么</button>
-   <p class="mute" id="motionHint">也可以直接晃动手机</p>
+   <div class="stat"><div><b id="sCan">0</b><span class="mute" data-i18n="can"></span></div><div><b id="sOne">0</b><span class="mute" data-i18n="one"></span></div><div><b id="sMade">0</b><span class="mute" data-i18n="made"></span></div></div>
+   <button class="btn" id="shakeBtn" data-i18n="shakeBtn"></button>
+   <p class="mute" id="motionHint" data-i18n="motion"></p>
   </div>
   <div id="result"></div>
  </section>
  <section class="tab" id="t-cab">
-  <h2>我的酒柜</h2>
+  <h2 data-i18n="cab"></h2>
   <div class="shelf" id="shelf"></div>
-  <h2>家里有的辅料</h2>
-  <p class="mute" style="margin-top:-6px">点亮你手边有的，摇一摇只会推荐材料齐全的酒</p>
+  <h2 data-i18n="mixers"></h2>
+  <p class="mute" style="margin-top:-6px" data-i18n="mixersHint"></p>
   <div class="chips" id="mixers"></div>
  </section>
  <section class="tab" id="t-rec">
-  <h2>全部酒谱</h2>
+  <h2 data-i18n="allRecipes"></h2>
   <div class="filter" id="filter"></div>
   <div id="recList"></div>
  </section>
 </main>
 <nav>
- <button class="on" data-t="shake"><b>🎲</b>摇一摇</button>
- <button data-t="cab"><b>🍾</b>酒柜</button>
- <button data-t="rec"><b>📖</b>酒谱</button>
+ <button class="on" data-t="shake"><b>🎲</b><span data-i18n="navShake"></span></button>
+ <button data-t="cab"><b>🍾</b><span data-i18n="navCab"></span></button>
+ <button data-t="rec"><b>📖</b><span data-i18n="navRec"></span></button>
 </nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div id="scan"><video id="scanVideo" playsinline muted></video><div class="frame"></div>
- <div class="bar2"><p style="margin:0 0 8px">把酒瓶背面的条形码对准黄框</p>
- <div class="row"><input id="scanManual" inputmode="numeric" placeholder="扫不出来？手动输入条码数字"><button class="btn small" onclick="manualCode()">查询</button></div>
- <div style="height:8px"></div><button class="btn ghost" onclick="stopScan()">取消</button></div></div>
+ <div class="bar2"><p style="margin:0 0 8px" data-i18n="scanAim"></p>
+ <div class="row"><input id="scanManual" inputmode="numeric" data-i18n-ph="scanManualPh"><button class="btn small" onclick="manualCode()" data-i18n="query"></button></div>
+ <div style="height:8px"></div><button class="btn ghost" onclick="stopScan()" data-i18n="cancel"></button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const DATA = {"version": 1, "ingredients": {"gin": {"name": "金酒 Gin", "type": "spirit"}, "vodka": {"name": "伏特加 Vodka", "type": "spirit"}, "white_rum": {"name": "白朗姆 White Rum", "type": "spirit"}, "dark_rum": {"name": "黑朗姆 Dark Rum", "type": "spirit"}, "tequila": {"name": "龙舌兰 Tequila", "type": "spirit"}, "bourbon": {"name": "波本威士忌 Bourbon", "type": "spirit"}, "scotch": {"name": "苏格兰威士忌 Scotch", "type": "spirit"}, "brandy": {"name": "白兰地 Brandy", "type": "spirit"}, "triple_sec": {"name": "橙味利口酒 Triple Sec/君度", "type": "liqueur"}, "sweet_vermouth": {"name": "甜味美思 Sweet Vermouth", "type": "liqueur"}, "dry_vermouth": {"name": "干味美思 Dry Vermouth", "type": "liqueur"}, "campari": {"name": "金巴利 Campari", "type": "liqueur"}, "aperol": {"name": "阿佩罗 Aperol", "type": "liqueur"}, "coffee_liqueur": {"name": "咖啡利口酒 Kahlúa", "type": "liqueur"}, "amaretto": {"name": "杏仁利口酒 Amaretto", "type": "liqueur"}, "irish_cream": {"name": "百利甜 Irish Cream", "type": "liqueur"}, "sparkling_wine": {"name": "起泡酒 Prosecco", "type": "liqueur"}, "lime": {"name": "青柠汁", "type": "mixer"}, "lemon": {"name": "柠檬汁", "type": "mixer"}, "simple_syrup": {"name": "糖浆", "type": "mixer"}, "soda": {"name": "苏打水", "type": "mixer"}, "tonic": {"name": "汤力水", "type": "mixer"}, "cola": {"name": "可乐", "type": "mixer"}, "ginger_beer": {"name": "姜汁啤酒", "type": "mixer"}, "orange_juice": {"name": "橙汁", "type": "mixer"}, "cranberry_juice": {"name": "蔓越莓汁", "type": "mixer"}, "pineapple_juice": {"name": "菠萝汁", "type": "mixer"}, "grapefruit_juice": {"name": "西柚汁", "type": "mixer"}, "tomato_juice": {"name": "番茄汁", "type": "mixer"}, "coconut_cream": {"name": "椰浆", "type": "mixer"}, "cream": {"name": "淡奶油/牛奶", "type": "mixer"}, "espresso": {"name": "浓缩咖啡", "type": "mixer"}, "honey": {"name": "蜂蜜糖浆", "type": "mixer"}, "grenadine": {"name": "红石榴糖浆", "type": "mixer"}, "bitters": {"name": "苦精 Angostura", "type": "mixer"}, "mint": {"name": "薄荷叶", "type": "mixer"}, "egg_white": {"name": "蛋清", "type": "mixer"}, "sugar": {"name": "方糖/白砂糖", "type": "mixer"}, "salt": {"name": "盐", "type": "mixer"}, "ice": {"name": "冰块", "type": "mixer"}, "hot_water": {"name": "热水", "type": "mixer"}}, "recipes": [{"id": "gin_tonic", "name": "金汤力", "nameEn": "Gin & Tonic", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "gin", "ml": 45}, {"item": "tonic", "ml": 120}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "倒入金酒", "沿杯壁倒入汤力水，轻搅一下", "挤一角青柠"], "tags": ["清爽", "入门"]}, {"id": "negroni", "name": "尼格罗尼", "nameEn": "Negroni", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "gin", "ml": 30}, {"item": "campari", "ml": 30}, {"item": "sweet_vermouth", "ml": 30}], "steps": ["三种酒倒入加冰的杯中", "搅拌 20 秒", "放一片橙皮"], "tags": ["苦甜", "经典"]}, {"id": "martini", "name": "干马天尼", "nameEn": "Dry Martini", "difficulty": 2, "glass": "马天尼杯", "ingredients": [{"item": "gin", "ml": 60}, {"item": "dry_vermouth", "ml": 10}], "steps": ["加冰搅拌 30 秒", "滤入冰过的杯子", "橄榄或柠檬皮装饰"], "tags": ["烈", "经典"]}, {"id": "gimlet", "name": "吉姆雷特", "nameEn": "Gimlet", "difficulty": 1, "glass": "碟形杯", "ingredients": [{"item": "gin", "ml": 60}, {"item": "lime", "ml": 20}, {"item": "simple_syrup", "ml": 15}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸甜"]}, {"id": "tom_collins", "name": "汤姆柯林斯", "nameEn": "Tom Collins", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "gin", "ml": 45}, {"item": "lemon", "ml": 25}, {"item": "simple_syrup", "ml": 15}, {"item": "soda", "ml": 90}], "steps": ["金酒、柠檬汁、糖浆加冰摇匀", "倒入装冰高球杯", "补满苏打水"], "tags": ["清爽"]}, {"id": "gin_fizz", "name": "金菲士", "nameEn": "Gin Fizz", "difficulty": 2, "glass": "高球杯", "ingredients": [{"item": "gin", "ml": 45}, {"item": "lemon", "ml": 25}, {"item": "simple_syrup", "ml": 15}, {"item": "soda", "ml": 60}, {"item": "egg_white", "qty": "1 个", "optional": true}], "steps": ["除苏打水外全部材料先无冰干摇，再加冰摇", "滤入杯中", "补苏打水"], "tags": ["绵密", "清爽"]}, {"id": "bees_knees", "name": "蜜蜂之膝", "nameEn": "Bee's Knees", "difficulty": 1, "glass": "碟形杯", "ingredients": [{"item": "gin", "ml": 60}, {"item": "lemon", "ml": 22}, {"item": "honey", "ml": 22}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸甜"]}, {"id": "french75", "name": "法式 75", "nameEn": "French 75", "difficulty": 2, "glass": "香槟杯", "ingredients": [{"item": "gin", "ml": 30}, {"item": "lemon", "ml": 15}, {"item": "simple_syrup", "ml": 10}, {"item": "sparkling_wine", "ml": 60}], "steps": ["金酒、柠檬汁、糖浆加冰摇匀", "滤入香槟杯", "补满起泡酒"], "tags": ["气泡", "派对"]}, {"id": "white_lady", "name": "白色佳人", "nameEn": "White Lady", "difficulty": 2, "glass": "碟形杯", "ingredients": [{"item": "gin", "ml": 40}, {"item": "triple_sec", "ml": 30}, {"item": "lemon", "ml": 20}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸甜"]}, {"id": "moscow_mule", "name": "莫斯科骡子", "nameEn": "Moscow Mule", "difficulty": 1, "glass": "铜杯/高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "ginger_beer", "ml": 120}, {"item": "lime", "ml": 10}], "steps": ["杯中加冰", "倒入伏特加和青柠汁", "补满姜汁啤酒"], "tags": ["清爽", "入门"]}, {"id": "screwdriver", "name": "螺丝刀", "nameEn": "Screwdriver", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "orange_juice", "ml": 120}], "steps": ["杯中加冰", "倒入伏特加和橙汁，搅一下"], "tags": ["入门", "果味"]}, {"id": "cosmopolitan", "name": "大都会", "nameEn": "Cosmopolitan", "difficulty": 2, "glass": "马天尼杯", "ingredients": [{"item": "vodka", "ml": 40}, {"item": "triple_sec", "ml": 15}, {"item": "cranberry_juice", "ml": 30}, {"item": "lime", "ml": 15}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["果味"]}, {"id": "bloody_mary", "name": "血腥玛丽", "nameEn": "Bloody Mary", "difficulty": 2, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "tomato_juice", "ml": 90}, {"item": "lemon", "ml": 15}, {"item": "salt", "qty": "少许"}], "steps": ["所有材料加冰在杯中搅匀", "可加黑胡椒、辣酱"], "tags": ["咸鲜", "早午餐"]}, {"id": "espresso_martini", "name": "浓缩咖啡马天尼", "nameEn": "Espresso Martini", "difficulty": 2, "glass": "马天尼杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "coffee_liqueur", "ml": 20}, {"item": "espresso", "ml": 30}], "steps": ["用力加冰摇 15 秒", "滤入杯中，表面有泡沫", "放三颗咖啡豆"], "tags": ["咖啡", "提神"]}, {"id": "black_russian", "name": "黑俄罗斯", "nameEn": "Black Russian", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "vodka", "ml": 50}, {"item": "coffee_liqueur", "ml": 20}], "steps": ["加冰搅拌即可"], "tags": ["咖啡", "入门"]}, {"id": "white_russian", "name": "白俄罗斯", "nameEn": "White Russian", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "coffee_liqueur", "ml": 20}, {"item": "cream", "ml": 30}], "steps": ["伏特加和咖啡利口酒倒入加冰的杯中", "缓缓倒入奶油"], "tags": ["奶香", "甜"]}, {"id": "sea_breeze", "name": "海风", "nameEn": "Sea Breeze", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 40}, {"item": "cranberry_juice", "ml": 90}, {"item": "grapefruit_juice", "ml": 30}], "steps": ["加冰在杯中搅匀"], "tags": ["果味", "清爽"]}, {"id": "mojito", "name": "莫吉托", "nameEn": "Mojito", "difficulty": 2, "glass": "高球杯", "ingredients": [{"item": "white_rum", "ml": 45}, {"item": "lime", "ml": 20}, {"item": "simple_syrup", "ml": 20}, {"item": "mint", "qty": "8-10 片"}, {"item": "soda", "ml": 60}], "steps": ["薄荷、青柠汁、糖浆在杯中轻压", "加白朗姆和碎冰", "补苏打水，搅拌"], "tags": ["清爽", "夏天"]}, {"id": "daiquiri", "name": "代基里", "nameEn": "Daiquiri", "difficulty": 1, "glass": "碟形杯", "ingredients": [{"item": "white_rum", "ml": 60}, {"item": "lime", "ml": 25}, {"item": "simple_syrup", "ml": 15}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸甜", "经典"]}, {"id": "cuba_libre", "name": "自由古巴", "nameEn": "Cuba Libre", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "white_rum", "ml": 45}, {"item": "cola", "ml": 120}, {"item": "lime", "ml": 10}], "steps": ["杯中加冰", "倒入朗姆和青柠汁", "补满可乐"], "tags": ["入门"]}, {"id": "pina_colada", "name": "椰林飘香", "nameEn": "Piña Colada", "difficulty": 2, "glass": "飓风杯", "ingredients": [{"item": "white_rum", "ml": 45}, {"item": "coconut_cream", "ml": 30}, {"item": "pineapple_juice", "ml": 90}], "steps": ["所有材料加冰摇匀或用搅拌机打碎", "倒入杯中"], "tags": ["热带", "甜"]}, {"id": "dark_stormy", "name": "月黑风高", "nameEn": "Dark 'n' Stormy", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "dark_rum", "ml": 50}, {"item": "ginger_beer", "ml": 100}, {"item": "lime", "ml": 10}], "steps": ["杯中加冰倒入姜汁啤酒", "缓缓倒入黑朗姆浮在上层"], "tags": ["辛香"]}, {"id": "mai_tai", "name": "迈泰", "nameEn": "Mai Tai", "difficulty": 3, "glass": "古典杯", "ingredients": [{"item": "white_rum", "ml": 30}, {"item": "dark_rum", "ml": 30}, {"item": "triple_sec", "ml": 15}, {"item": "lime", "ml": 25}, {"item": "amaretto", "ml": 10}], "steps": ["加冰摇匀约 10 秒，滤入杯中", "倒在碎冰上，薄荷装饰"], "tags": ["热带", "进阶"]}, {"id": "margarita", "name": "玛格丽特", "nameEn": "Margarita", "difficulty": 2, "glass": "玛格丽特杯", "ingredients": [{"item": "tequila", "ml": 50}, {"item": "triple_sec", "ml": 20}, {"item": "lime", "ml": 25}, {"item": "salt", "qty": "杯口一圈"}], "steps": ["杯口沾盐", "加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸爽", "经典"]}, {"id": "paloma", "name": "帕洛玛", "nameEn": "Paloma", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "tequila", "ml": 50}, {"item": "grapefruit_juice", "ml": 60}, {"item": "lime", "ml": 10}, {"item": "soda", "ml": 60}, {"item": "salt", "qty": "少许", "optional": true}], "steps": ["杯中加冰", "倒入所有材料，搅拌"], "tags": ["清爽"]}, {"id": "tequila_sunrise", "name": "龙舌兰日出", "nameEn": "Tequila Sunrise", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "tequila", "ml": 45}, {"item": "orange_juice", "ml": 90}, {"item": "grenadine", "ml": 15}], "steps": ["杯中加冰倒入龙舌兰和橙汁", "沿杯壁倒入红石榴糖浆，形成渐层"], "tags": ["颜值", "果味"]}, {"id": "old_fashioned", "name": "古典鸡尾酒", "nameEn": "Old Fashioned", "difficulty": 2, "glass": "古典杯", "ingredients": [{"item": "bourbon", "ml": 60}, {"item": "sugar", "qty": "1 块"}, {"item": "bitters", "qty": "2 抖"}, {"item": "soda", "qty": "少许"}], "steps": ["方糖加苦精和少量水压碎", "加大冰块和威士忌", "搅拌 30 秒，橙皮装饰"], "tags": ["烈", "经典"]}, {"id": "whisky_sour", "name": "威士忌酸", "nameEn": "Whisky Sour", "difficulty": 2, "glass": "古典杯", "ingredients": [{"item": "bourbon", "ml": 50}, {"item": "lemon", "ml": 25}, {"item": "simple_syrup", "ml": 20}, {"item": "egg_white", "qty": "1 个", "optional": true}], "steps": ["先无冰干摇，再加冰摇", "滤入加冰的杯中"], "tags": ["酸甜", "绵密"]}, {"id": "manhattan", "name": "曼哈顿", "nameEn": "Manhattan", "difficulty": 2, "glass": "马天尼杯", "ingredients": [{"item": "bourbon", "ml": 50}, {"item": "sweet_vermouth", "ml": 20}, {"item": "bitters", "qty": "2 抖"}], "steps": ["加冰搅拌 30 秒", "滤入杯中，樱桃装饰"], "tags": ["烈", "经典"]}, {"id": "highball", "name": "威士忌嗨棒", "nameEn": "Whisky Highball", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "scotch", "ml": 45}, {"item": "soda", "ml": 120}], "steps": ["杯中加满冰", "倒威士忌搅拌 13 圈", "沿杯壁倒苏打水，轻搅一次"], "tags": ["清爽", "入门"]}, {"id": "boulevardier", "name": "花花公子", "nameEn": "Boulevardier", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "bourbon", "ml": 40}, {"item": "campari", "ml": 30}, {"item": "sweet_vermouth", "ml": 30}], "steps": ["加冰搅拌", "橙皮装饰"], "tags": ["苦甜"]}, {"id": "godfather", "name": "教父", "nameEn": "Godfather", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "scotch", "ml": 45}, {"item": "amaretto", "ml": 20}], "steps": ["加冰搅拌即可"], "tags": ["甜", "入门"]}, {"id": "penicillin_lite", "name": "简易盘尼西林", "nameEn": "Penicillin (Easy)", "difficulty": 2, "glass": "古典杯", "ingredients": [{"item": "scotch", "ml": 50}, {"item": "lemon", "ml": 20}, {"item": "honey", "ml": 20}], "steps": ["加冰摇匀约 10 秒，滤入杯中", "可加一片姜"], "tags": ["暖身"]}, {"id": "hot_toddy", "name": "热托蒂", "nameEn": "Hot Toddy", "difficulty": 1, "glass": "马克杯", "ingredients": [{"item": "bourbon", "ml": 45}, {"item": "honey", "ml": 15}, {"item": "lemon", "ml": 10}, {"item": "hot_water", "ml": 100}], "steps": ["杯中放蜂蜜和柠檬汁", "倒入威士忌", "冲入热水搅匀"], "tags": ["暖身", "冬天"]}, {"id": "irish_coffee_lite", "name": "爱尔兰咖啡", "nameEn": "Irish Coffee (Easy)", "difficulty": 2, "glass": "玻璃杯", "ingredients": [{"item": "scotch", "ml": 40}, {"item": "espresso", "ml": 60}, {"item": "sugar", "qty": "1 茶匙"}, {"item": "hot_water", "ml": 60}, {"item": "cream", "ml": 20}], "steps": ["咖啡、热水和糖搅匀", "倒入威士忌", "表面缓缓铺上奶油"], "tags": ["咖啡", "冬天"]}, {"id": "sidecar", "name": "边车", "nameEn": "Sidecar", "difficulty": 2, "glass": "碟形杯", "ingredients": [{"item": "brandy", "ml": 50}, {"item": "triple_sec", "ml": 20}, {"item": "lemon", "ml": 20}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸甜", "经典"]}, {"id": "brandy_alexander", "name": "亚历山大", "nameEn": "Brandy Alexander", "difficulty": 2, "glass": "碟形杯", "ingredients": [{"item": "brandy", "ml": 30}, {"item": "coffee_liqueur", "ml": 30}, {"item": "cream", "ml": 30}], "steps": ["加冰摇匀约 10 秒，滤入杯中", "撒一点肉桂或豆蔻"], "tags": ["奶香", "甜点"]}, {"id": "aperol_spritz", "name": "阿佩罗橙光", "nameEn": "Aperol Spritz", "difficulty": 1, "glass": "红酒杯", "ingredients": [{"item": "aperol", "ml": 60}, {"item": "sparkling_wine", "ml": 90}, {"item": "soda", "ml": 30}], "steps": ["杯中加冰", "倒入起泡酒、Aperol、苏打水", "橙片装饰"], "tags": ["气泡", "低度"]}, {"id": "americano", "name": "美国佬", "nameEn": "Americano", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "campari", "ml": 30}, {"item": "sweet_vermouth", "ml": 30}, {"item": "soda", "ml": 90}], "steps": ["加冰倒入两种酒", "补满苏打水"], "tags": ["低度", "苦甜"]}, {"id": "amaretto_sour", "name": "杏仁酸", "nameEn": "Amaretto Sour", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "amaretto", "ml": 50}, {"item": "lemon", "ml": 25}, {"item": "simple_syrup", "ml": 10}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["甜", "低度"]}, {"id": "baileys_coffee", "name": "百利甜咖啡", "nameEn": "Irish Cream Latte", "difficulty": 1, "glass": "马克杯", "ingredients": [{"item": "irish_cream", "ml": 40}, {"item": "espresso", "ml": 30}, {"item": "cream", "ml": 120}], "steps": ["咖啡倒入杯中", "加热牛奶和百利甜，搅匀"], "tags": ["奶香", "低度"]}, {"id": "mudslide", "name": "泥石流", "nameEn": "Mudslide", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "vodka", "ml": 30}, {"item": "coffee_liqueur", "ml": 30}, {"item": "irish_cream", "ml": 30}], "steps": ["加冰搅拌或摇匀"], "tags": ["甜点"]}]};
@@ -129,9 +129,54 @@ const ALWAYS = ["ice","hot_water","salt","sugar"];
 const COLORS = {gin:"#cfe8f2",vodka:"#e8eef5",white_rum:"#f3efe1",dark_rum:"#7a3b14",tequila:"#f1dc9a",bourbon:"#c9741f",scotch:"#d89a3a",brandy:"#9c4a1a",triple_sec:"#f6b54a",sweet_vermouth:"#7b1e2b",dry_vermouth:"#e9e4c7",campari:"#d8202f",aperol:"#ff6a1a",coffee_liqueur:"#3a1d0f",amaretto:"#b8661f",irish_cream:"#d9bf98",sparkling_wine:"#f4e7a6"};
 const SHAPE = {gin:"tall",vodka:"tall",white_rum:"tall",dark_rum:"tall",tequila:"tall",bourbon:"square",scotch:"square",brandy:"round",sparkling_wine:"wine",sweet_vermouth:"wine",dry_vermouth:"wine"};
 const $ = s=>document.querySelector(s);
+const U={
+zh:{appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
+cab:"我的酒柜",mixers:"家里有的辅料",mixersHint:"点亮你手边有的，摇一摇只会推荐材料齐全的酒",allRecipes:"全部酒谱",navShake:"摇一摇",navCab:"酒柜",navRec:"酒谱",
+scanAim:"把酒瓶背面的条形码对准黄框",scanManualPh:"扫不出来？手动输入条码数字",query:"查询",cancel:"取消",subCount:"酒柜里有 {0} 瓶酒",subEmpty:"先去酒柜添加你家的酒吧 →",
+addBottle:"添加一瓶酒",all:"全部",stOk:"能做",miss1:"缺{0}",missN:"缺{0}样",noneYet:"还没有，去酒柜添加更多酒和辅料吧",optional:"可选",
+makeIt:"我做了这杯 🥂（自动扣减酒量）",another:"换一杯",stillMiss:"还缺：{0}",sep:"、",cantMake:"现在的材料还凑不齐一杯 🥲",near:"差一样就能做的有：",nearItem:"{0}（缺{1}）",
+none:"暂无",emptyHint:"先去「酒柜」添加家里的酒，再点亮手边的辅料。",cheers:"干杯！已从酒柜扣减",cheersLow:"干杯！{0} 快喝完了",editTitle:"编辑一瓶酒",addTitle:"添加一瓶酒",
+scanBtn:"📷 扫条形码自动填写",type:"种类",brand:"品牌 / 名字（输入可搜索）",brandPh:"输入品牌搜索，比如：孟买、sangsom、芝华士",size:"瓶子容量",left:"还剩",
+photo:"照片（可选，用你自己那瓶的照片）",noPhoto:"去掉照片，用插画",save:"保存",del:"这瓶喝完了 / 删除",saved:"已放进酒柜",recognized:"✓ 认出来了：{0}",querying:"条码 {0}，正在查询…",
+found:"已找到",typeUnknown:"（种类没认出来，请手动选）",sizeConfirm:"（容量请确认）",netFail:"网络查询失败，请手动填写",notFound:"条码 {0} 没查到。",thaiHint:"泰国本地商品在公开库里很少，",
+notFoundHint:"在下面「品牌」框里输入名字搜一下（比如 regency），保存后下次再扫这瓶就会秒认。也可以直接点种类：",camFail:"打不开相机：",camDenied:"请在浏览器设置里允许使用相机",camManual:"可以在下方手动输入条码",mine:"我的"},
+en:{appName:"Shake One",sub:"Home cocktails for busy people",can:"Can make",one:"1 missing",made:"Made",shakeBtn:"Shake! What's tonight's drink?",motion:"Or just shake your phone",motionIOS:"On iPhone, tap the button once to allow shake detection",
+cab:"My bar",mixers:"Mixers at home",mixersHint:"Light up what you have. Shake only picks drinks you can fully make.",allRecipes:"All recipes",navShake:"Shake",navCab:"My bar",navRec:"Recipes",
+scanAim:"Line up the barcode on the back of the bottle inside the frame",scanManualPh:"Can't scan? Type the barcode number",query:"Look up",cancel:"Cancel",subCount:"{0} bottles in your bar",subEmpty:"Add your bottles in My bar first →",
+addBottle:"Add a bottle",all:"All",stOk:"Ready",miss1:"Need {0}",missN:"Need {0}",noneYet:"Nothing yet. Add more bottles and mixers in My bar.",optional:"optional",
+makeIt:"I made this 🥂 (deduct from my bar)",another:"Shake again",stillMiss:"Still missing: {0}",sep:", ",cantMake:"Not enough ingredients for a drink yet 🥲",near:"One ingredient away: ",nearItem:"{0} (need {1})",
+none:"none",emptyHint:"Add your bottles in My bar, then light up the mixers you have.",cheers:"Cheers! Deducted from your bar",cheersLow:"Cheers! {0} is almost empty",editTitle:"Edit bottle",addTitle:"Add a bottle",
+scanBtn:"📷 Scan barcode to fill in",type:"Type",brand:"Brand / name (type to search)",brandPh:"Search brands, e.g. Bombay, SangSom, Chivas",size:"Bottle size",left:"Left:",
+photo:"Photo (optional, your own bottle)",noPhoto:"Remove photo, use illustration",save:"Save",del:"Finished / delete",saved:"Added to your bar",recognized:"✓ Recognized: {0}",querying:"Barcode {0}, looking up…",
+found:"Found",typeUnknown:" (type not recognized, please pick)",sizeConfirm:" (please check size)",netFail:"Lookup failed, please fill in manually",notFound:"Barcode {0} not found. ",thaiHint:"Thai local products are rarely in public databases. ",
+notFoundHint:"Search the name in the Brand box below (e.g. regency). After saving, this bottle will be recognized instantly next time. Or pick a type:",camFail:"Can't open camera: ",camDenied:"please allow camera access in browser settings",camManual:"you can type the barcode below",mine:"mine"},
+th:{appName:"เขย่าสักแก้ว",sub:"คู่มือค็อกเทลทำเองที่บ้านสำหรับคนทำงาน",can:"ทำได้เลย",one:"ขาด 1 อย่าง",made:"ทำไปแล้ว",shakeBtn:"เขย่าเลย! คืนนี้ดื่มอะไรดี",motion:"หรือเขย่าโทรศัพท์ได้เลย",motionIOS:"บน iPhone แตะปุ่มครั้งแรกเพื่ออนุญาตการเขย่า",
+cab:"บาร์ของฉัน",mixers:"มิกเซอร์ที่มีที่บ้าน",mixersHint:"เลือกสิ่งที่คุณมี การเขย่าจะสุ่มเฉพาะเมนูที่ทำได้ครบ",allRecipes:"สูตรทั้งหมด",navShake:"เขย่า",navCab:"บาร์",navRec:"สูตร",
+scanAim:"เล็งบาร์โค้ดด้านหลังขวดให้อยู่ในกรอบ",scanManualPh:"สแกนไม่ได้? พิมพ์เลขบาร์โค้ด",query:"ค้นหา",cancel:"ยกเลิก",subCount:"มี {0} ขวดในบาร์",subEmpty:"เพิ่มขวดเหล้าในบาร์ของคุณก่อน →",
+addBottle:"เพิ่มขวด",all:"ทั้งหมด",stOk:"ทำได้",miss1:"ขาด{0}",missN:"ขาด {0} อย่าง",noneYet:"ยังไม่มี เพิ่มเหล้าและมิกเซอร์ในบาร์ก่อนนะ",optional:"ไม่ใส่ก็ได้",
+makeIt:"ทำแก้วนี้แล้ว 🥂 (หักปริมาณจากบาร์)",another:"สุ่มใหม่",stillMiss:"ยังขาด: {0}",sep:", ",cantMake:"ส่วนผสมยังไม่พอทำสักแก้ว 🥲",near:"ขาดอีกแค่อย่างเดียว: ",nearItem:"{0} (ขาด{1})",
+none:"ไม่มี",emptyHint:"เพิ่มขวดเหล้าในบาร์ของฉัน แล้วเลือกมิกเซอร์ที่มี",cheers:"ชนแก้ว! หักปริมาณจากบาร์แล้ว",cheersLow:"ชนแก้ว! {0} ใกล้หมดแล้ว",editTitle:"แก้ไขขวด",addTitle:"เพิ่มขวด",
+scanBtn:"📷 สแกนบาร์โค้ดเพื่อกรอกอัตโนมัติ",type:"ประเภท",brand:"ยี่ห้อ / ชื่อ (พิมพ์เพื่อค้นหา)",brandPh:"ค้นหายี่ห้อ เช่น แสงโสม, Regency, Chivas",size:"ขนาดขวด",left:"เหลือ",
+photo:"รูปภาพ (ไม่บังคับ ใช้รูปขวดของคุณเอง)",noPhoto:"ลบรูป ใช้ภาพวาดแทน",save:"บันทึก",del:"หมดขวดแล้ว / ลบ",saved:"เพิ่มเข้าบาร์แล้ว",recognized:"✓ จำได้แล้ว: {0}",querying:"บาร์โค้ด {0} กำลังค้นหา…",
+found:"พบแล้ว",typeUnknown:" (ไม่รู้ประเภท กรุณาเลือกเอง)",sizeConfirm:" (กรุณาตรวจสอบขนาด)",netFail:"ค้นหาไม่สำเร็จ กรุณากรอกเอง",notFound:"ไม่พบบาร์โค้ด {0} ",thaiHint:"สินค้าไทยมักไม่มีในฐานข้อมูลสาธารณะ ",
+notFoundHint:"ค้นหาชื่อในช่องยี่ห้อด้านล่าง (เช่น regency) หลังบันทึกแล้ว ครั้งหน้าสแกนขวดนี้จะจำได้ทันที หรือเลือกประเภท:",camFail:"เปิดกล้องไม่ได้: ",camDenied:"กรุณาอนุญาตกล้องในการตั้งค่าเบราว์เซอร์",camManual:"พิมพ์บาร์โค้ดด้านล่างได้",mine:"ของฉัน"}};
+const TR={"P": {"杯中加满冰": ["Fill the glass with ice", "ใส่น้ำแข็งให้เต็มแก้ว"], "倒入金酒": ["Pour in the gin", "เทจินลงไป"], "沿杯壁倒入汤力水，轻搅一下": ["Pour tonic down the side of the glass, stir gently", "เททอนิกลงข้างแก้ว คนเบาๆ"], "挤一角青柠": ["Squeeze in a lime wedge", "บีบมะนาวลงไปหนึ่งชิ้น"], "三种酒倒入加冰的杯中": ["Pour all three into a glass with ice", "เทเหล้าทั้งสามอย่างลงแก้วที่ใส่น้ำแข็ง"], "搅拌 20 秒": ["Stir for 20 seconds", "คน 20 วินาที"], "放一片橙皮": ["Garnish with orange peel", "ตกแต่งด้วยผิวส้ม"], "加冰搅拌 30 秒": ["Stir with ice for 30 seconds", "ใส่น้ำแข็งแล้วคน 30 วินาที"], "滤入冰过的杯子": ["Strain into a chilled glass", "กรองลงแก้วที่แช่เย็นไว้"], "橄榄或柠檬皮装饰": ["Garnish with an olive or lemon peel", "ตกแต่งด้วยมะกอกหรือผิวเลมอน"], "加冰摇匀约 10 秒，滤入杯中": ["Shake with ice for about 10 seconds, strain into the glass", "เขย่ากับน้ำแข็งประมาณ 10 วินาที แล้วกรองลงแก้ว"], "金酒、柠檬汁、糖浆加冰摇匀": ["Shake gin, lemon juice and syrup with ice", "เขย่าจิน น้ำเลมอน และไซรัปกับน้ำแข็ง"], "倒入装冰高球杯": ["Pour into a highball glass with ice", "เทลงแก้วไฮบอลที่ใส่น้ำแข็ง"], "补满苏打水": ["Top up with soda water", "เติมโซดาให้เต็ม"], "除苏打水外全部材料先无冰干摇，再加冰摇": ["Dry shake everything except soda without ice, then shake again with ice", "เขย่าทุกอย่างยกเว้นโซดาโดยไม่ใส่น้ำแข็งก่อน แล้วเขย่าอีกครั้งกับน้ำแข็ง"], "滤入杯中": ["Strain into the glass", "กรองลงแก้ว"], "补苏打水": ["Top with soda water", "เติมโซดา"], "滤入香槟杯": ["Strain into a champagne flute", "กรองลงแก้วแชมเปญ"], "补满起泡酒": ["Top up with sparkling wine", "เติมสปาร์กลิงไวน์ให้เต็ม"], "杯中加冰": ["Add ice to the glass", "ใส่น้ำแข็งในแก้ว"], "倒入伏特加和青柠汁": ["Pour in vodka and lime juice", "เทวอดก้าและน้ำมะนาว"], "补满姜汁啤酒": ["Top up with ginger beer", "เติมจินเจอร์เบียร์ให้เต็ม"], "倒入伏特加和橙汁，搅一下": ["Pour in vodka and orange juice, stir", "เทวอดก้าและน้ำส้ม แล้วคน"], "所有材料加冰在杯中搅匀": ["Stir everything with ice in the glass", "คนส่วนผสมทั้งหมดกับน้ำแข็งในแก้ว"], "可加黑胡椒、辣酱": ["Add black pepper or hot sauce if you like", "เติมพริกไทยดำหรือซอสพริกได้ตามชอบ"], "用力加冰摇 15 秒": ["Shake hard with ice for 15 seconds", "เขย่าแรงๆ กับน้ำแข็ง 15 วินาที"], "滤入杯中，表面有泡沫": ["Strain into the glass, it should have foam on top", "กรองลงแก้ว ด้านบนจะมีฟอง"], "放三颗咖啡豆": ["Garnish with three coffee beans", "ตกแต่งด้วยเมล็ดกาแฟสามเม็ด"], "加冰搅拌即可": ["Just stir with ice", "คนกับน้ำแข็งก็พร้อมดื่ม"], "伏特加和咖啡利口酒倒入加冰的杯中": ["Pour vodka and coffee liqueur into a glass with ice", "เทวอดก้าและเหล้ากาแฟลงแก้วที่ใส่น้ำแข็ง"], "缓缓倒入奶油": ["Slowly pour in the cream", "ค่อยๆ เทครีมลงไป"], "加冰在杯中搅匀": ["Stir with ice in the glass", "คนกับน้ำแข็งในแก้ว"], "薄荷、青柠汁、糖浆在杯中轻压": ["Gently muddle mint, lime juice and syrup in the glass", "บดใบมินต์ น้ำมะนาว และไซรัปเบาๆ ในแก้ว"], "加白朗姆和碎冰": ["Add white rum and crushed ice", "ใส่รัมขาวและน้ำแข็งบด"], "补苏打水，搅拌": ["Top with soda water and stir", "เติมโซดาแล้วคน"], "倒入朗姆和青柠汁": ["Pour in rum and lime juice", "เทรัมและน้ำมะนาว"], "补满可乐": ["Top up with cola", "เติมโคล่าให้เต็ม"], "所有材料加冰摇匀或用搅拌机打碎": ["Shake everything with ice, or blend", "เขย่าทุกอย่างกับน้ำแข็ง หรือปั่นด้วยเครื่องปั่น"], "倒入杯中": ["Pour into the glass", "เทลงแก้ว"], "杯中加冰倒入姜汁啤酒": ["Fill glass with ice and pour in ginger beer", "ใส่น้ำแข็งในแก้วแล้วเทจินเจอร์เบียร์"], "缓缓倒入黑朗姆浮在上层": ["Slowly float the dark rum on top", "ค่อยๆ เทดาร์กรัมให้ลอยอยู่ด้านบน"], "倒在碎冰上，薄荷装饰": ["Pour over crushed ice, garnish with mint", "เทลงบนน้ำแข็งบด ตกแต่งด้วยใบมินต์"], "杯口沾盐": ["Rim the glass with salt", "ทาเกลือรอบขอบแก้ว"], "倒入所有材料，搅拌": ["Pour in everything and stir", "เทส่วนผสมทั้งหมดแล้วคน"], "杯中加冰倒入龙舌兰和橙汁": ["Fill glass with ice, add tequila and orange juice", "ใส่น้ำแข็งในแก้ว เทเตกีล่าและน้ำส้ม"], "沿杯壁倒入红石榴糖浆，形成渐层": ["Pour grenadine down the side to create a sunrise layer", "เทเกรนาดีนลงข้างแก้วให้เกิดชั้นสีไล่ระดับ"], "方糖加苦精和少量水压碎": ["Muddle a sugar cube with bitters and a splash of water", "บดน้ำตาลก้อนกับบิทเทอร์และน้ำเล็กน้อย"], "加大冰块和威士忌": ["Add a large ice cube and the whisky", "ใส่น้ำแข็งก้อนใหญ่และวิสกี้"], "搅拌 30 秒，橙皮装饰": ["Stir for 30 seconds, garnish with orange peel", "คน 30 วินาที ตกแต่งด้วยผิวส้ม"], "先无冰干摇，再加冰摇": ["Dry shake without ice, then shake with ice", "เขย่าโดยไม่ใส่น้ำแข็งก่อน แล้วเขย่ากับน้ำแข็ง"], "滤入加冰的杯中": ["Strain into a glass with ice", "กรองลงแก้วที่ใส่น้ำแข็ง"], "滤入杯中，樱桃装饰": ["Strain into the glass, garnish with a cherry", "กรองลงแก้ว ตกแต่งด้วยเชอร์รี่"], "倒威士忌搅拌 13 圈": ["Pour in whisky and stir 13 times", "เทวิสกี้แล้วคน 13 รอบ"], "沿杯壁倒苏打水，轻搅一次": ["Pour soda down the side, stir once gently", "เทโซดาลงข้างแก้ว คนเบาๆ หนึ่งครั้ง"], "加冰搅拌": ["Stir with ice", "คนกับน้ำแข็ง"], "橙皮装饰": ["Garnish with orange peel", "ตกแต่งด้วยผิวส้ม"], "可加一片姜": ["Add a slice of ginger if you like", "ใส่ขิงหนึ่งแว่นได้ตามชอบ"], "杯中放蜂蜜和柠檬汁": ["Put honey and lemon juice in the mug", "ใส่น้ำผึ้งและน้ำเลมอนในแก้ว"], "倒入威士忌": ["Pour in the whisky", "เทวิสกี้ลงไป"], "冲入热水搅匀": ["Top with hot water and stir", "เติมน้ำร้อนแล้วคน"], "咖啡、热水和糖搅匀": ["Stir coffee, hot water and sugar together", "คนกาแฟ น้ำร้อน และน้ำตาลให้เข้ากัน"], "表面缓缓铺上奶油": ["Gently float cream on top", "ค่อยๆ วางครีมไว้ด้านบน"], "撒一点肉桂或豆蔻": ["Dust with cinnamon or nutmeg", "โรยอบเชยหรือลูกจันทน์เทศเล็กน้อย"], "倒入起泡酒、Aperol、苏打水": ["Pour in sparkling wine, Aperol and soda", "เทสปาร์กลิงไวน์ อาเปรอล และโซดา"], "橙片装饰": ["Garnish with an orange slice", "ตกแต่งด้วยส้มฝาน"], "加冰倒入两种酒": ["Pour both over ice", "เทเหล้าทั้งสองอย่างลงบนน้ำแข็ง"], "咖啡倒入杯中": ["Pour the coffee into the mug", "เทกาแฟลงแก้ว"], "加热牛奶和百利甜，搅匀": ["Add warm milk and Irish cream, stir", "เติมนมอุ่นและไอริชครีม แล้วคน"], "加冰搅拌或摇匀": ["Stir or shake with ice", "คนหรือเขย่ากับน้ำแข็ง"], "低度": ["Light", "ดีกรีต่ำ"], "入门": ["Easy", "มือใหม่"], "冬天": ["Winter", "หน้าหนาว"], "咖啡": ["Coffee", "กาแฟ"], "咸鲜": ["Savory", "รสเค็ม"], "夏天": ["Summer", "หน้าร้อน"], "奶香": ["Creamy", "หอมนม"], "提神": ["Pick-me-up", "สดชื่น"], "早午餐": ["Brunch", "บรันช์"], "暖身": ["Warming", "อุ่นร่างกาย"], "果味": ["Fruity", "รสผลไม้"], "气泡": ["Bubbly", "ซ่า"], "派对": ["Party", "ปาร์ตี้"], "清爽": ["Refreshing", "สดชื่น"], "烈": ["Strong", "แรง"], "热带": ["Tropical", "ทรอปิคอล"], "甜": ["Sweet", "หวาน"], "甜点": ["Dessert", "ของหวาน"], "经典": ["Classic", "คลาสสิก"], "绵密": ["Silky", "นุ่มละมุน"], "苦甜": ["Bittersweet", "ขมอมหวาน"], "辛香": ["Spicy", "เผ็ดร้อน"], "进阶": ["Advanced", "ขั้นสูง"], "酸爽": ["Tangy", "เปรี้ยวจี๊ด"], "酸甜": ["Sweet & sour", "เปรี้ยวหวาน"], "颜值": ["Pretty", "สวยงาม"], "古典杯": ["Rocks glass", "แก้วร็อก"], "玛格丽特杯": ["Margarita glass", "แก้วมาร์การิต้า"], "玻璃杯": ["Glass mug", "แก้วใส"], "碟形杯": ["Coupe", "แก้วคูป"], "红酒杯": ["Wine glass", "แก้วไวน์"], "铜杯/高球杯": ["Copper mug / highball", "แก้วทองแดง/ไฮบอล"], "飓风杯": ["Hurricane glass", "แก้วเฮอริเคน"], "香槟杯": ["Champagne flute", "แก้วแชมเปญ"], "马克杯": ["Mug", "แก้วมัค"], "马天尼杯": ["Martini glass", "แก้วมาร์ตินี่"], "高球杯": ["Highball glass", "แก้วไฮบอล"], "1 个": ["1", "1 ฟอง"], "1 块": ["1 cube", "1 ก้อน"], "1 茶匙": ["1 tsp", "1 ช้อนชา"], "2 抖": ["2 dashes", "2 หยด"], "8-10 片": ["8-10 leaves", "8-10 ใบ"], "少许": ["A pinch", "เล็กน้อย"], "杯口一圈": ["For the rim", "รอบขอบแก้ว"]}, "ING": {"gin": ["Gin", "จิน"], "vodka": ["Vodka", "วอดก้า"], "white_rum": ["White rum", "รัมขาว"], "dark_rum": ["Dark rum", "ดาร์กรัม"], "tequila": ["Tequila", "เตกีล่า"], "bourbon": ["Bourbon", "เบอร์เบิน"], "scotch": ["Scotch / whisky", "สก๊อตวิสกี้"], "brandy": ["Brandy", "บรั่นดี"], "triple_sec": ["Triple sec / Cointreau", "ทริปเปิลเซค"], "sweet_vermouth": ["Sweet vermouth", "สวีทเวอร์มุท"], "dry_vermouth": ["Dry vermouth", "ดรายเวอร์มุท"], "campari": ["Campari", "คัมปารี"], "aperol": ["Aperol", "อาเปรอล"], "coffee_liqueur": ["Coffee liqueur", "เหล้ากาแฟ"], "amaretto": ["Amaretto", "อมาเร็ตโต้"], "irish_cream": ["Irish cream", "ไอริชครีม"], "sparkling_wine": ["Sparkling wine", "สปาร์กลิงไวน์"], "lime": ["Lime juice", "น้ำมะนาว"], "lemon": ["Lemon juice", "น้ำเลมอน"], "simple_syrup": ["Simple syrup", "น้ำเชื่อม"], "soda": ["Soda water", "โซดา"], "tonic": ["Tonic water", "ทอนิก"], "cola": ["Cola", "โคล่า"], "ginger_beer": ["Ginger beer", "จินเจอร์เบียร์"], "orange_juice": ["Orange juice", "น้ำส้ม"], "cranberry_juice": ["Cranberry juice", "น้ำแครนเบอร์รี่"], "pineapple_juice": ["Pineapple juice", "น้ำสับปะรด"], "grapefruit_juice": ["Grapefruit juice", "น้ำเกรปฟรุต"], "tomato_juice": ["Tomato juice", "น้ำมะเขือเทศ"], "coconut_cream": ["Coconut cream", "กะทิ"], "cream": ["Cream / milk", "ครีม/นม"], "espresso": ["Espresso", "เอสเปรสโซ่"], "honey": ["Honey syrup", "น้ำผึ้ง"], "grenadine": ["Grenadine", "เกรนาดีน"], "bitters": ["Angostura bitters", "บิทเทอร์"], "mint": ["Mint leaves", "ใบมินต์"], "egg_white": ["Egg white", "ไข่ขาว"], "sugar": ["Sugar", "น้ำตาล"], "salt": ["Salt", "เกลือ"], "ice": ["Ice", "น้ำแข็ง"], "hot_water": ["Hot water", "น้ำร้อน"]}, "NAME_TH": {"gin_tonic": "จินโทนิค", "negroni": "เนโกรนี", "martini": "ดรายมาร์ตินี่", "gimlet": "จิมเล็ต", "tom_collins": "ทอม คอลลินส์", "gin_fizz": "จินฟิซ", "bees_knees": "บีส์นีส์", "french75": "เฟรนช์ 75", "white_lady": "ไวท์เลดี้", "moscow_mule": "มอสโคว์ มิวล์", "screwdriver": "สกรูไดรเวอร์", "cosmopolitan": "คอสโมโพลิแทน", "bloody_mary": "บลัดดี้แมรี่", "espresso_martini": "เอสเปรสโซ่ มาร์ตินี่", "black_russian": "แบล็ค รัสเซียน", "white_russian": "ไวท์ รัสเซียน", "sea_breeze": "ซีบรีซ", "mojito": "โมจิโต้", "daiquiri": "ไดคิรี", "cuba_libre": "คิวบา ลิเบร", "pina_colada": "ปิญ่าโคลาด้า", "dark_stormy": "ดาร์ก แอนด์ สตอร์มมี่", "mai_tai": "ไมไท", "margarita": "มาร์การิต้า", "paloma": "พาโลมา", "tequila_sunrise": "เตกีล่า ซันไรส์", "old_fashioned": "โอลด์แฟชั่น", "whisky_sour": "วิสกี้ซาวร์", "manhattan": "แมนฮัตตัน", "highball": "วิสกี้ไฮบอล", "boulevardier": "บูเลอวาร์เดียร์", "godfather": "ก็อดฟาเธอร์", "penicillin_lite": "เพนิซิลลิน (แบบง่าย)", "hot_toddy": "ฮอท ทอดดี้", "irish_coffee_lite": "ไอริชคอฟฟี่ (แบบง่าย)", "sidecar": "ไซด์คาร์", "brandy_alexander": "บรั่นดี อเล็กซานเดอร์", "aperol_spritz": "อาเปรอล สปริตซ์", "americano": "อเมริกาโน่", "amaretto_sour": "อมาเร็ตโต้ ซาวร์", "baileys_coffee": "ไอริชครีม ลาเต้", "mudslide": "มัดสไลด์"}}, LI={en:0,th:1};
+let LANG=localStorage.getItem("yaoyibei_lang")||((navigator.language||"").startsWith("th")?"th":(navigator.language||"").startsWith("zh")?"zh":"en");
+const t=(k,...a)=>(U[LANG][k]??U.zh[k]).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const tp=s=>LANG==="zh"||!TR.P[s]?s:TR.P[s][LI[LANG]];
+const ingName=k=>LANG==="zh"?I[k].name:TR.ING[k][LI[LANG]];
+const rname=r=>LANG==="zh"?r.name:LANG==="en"?r.nameEn:TR.NAME_TH[r.id];
+const rsub=r=>LANG==="zh"?r.nameEn:LANG==="en"?r.name:r.nameEn;
+function applyStatic(){document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
+ document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+ document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+ $("#langSel").value=LANG;}
+window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();renderAll();
+ if(last&&$("#result").innerHTML)$("#result").innerHTML=recipeHTML(R.find(x=>x.id===last),true)};
+
 let S = JSON.parse(localStorage.getItem("yaoyibei")||"null") || {bottles:[],mixers:ALWAYS.slice(),made:0,log:[]};
 const save=()=>localStorage.setItem("yaoyibei",JSON.stringify(S));
-const nm=k=>I[k].name.split(" ")[0];
+const nm=k=>LANG==="zh"?I[k].name.split(" ")[0]:TR.ING[k][LI[LANG]];
 const isTracked=k=>I[k].type!=="mixer";
 const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",1800)};
 
@@ -158,33 +203,33 @@ function bottleSVG(type,pct){
 function renderStats(){
   let can=0,one=0;R.forEach(r=>{const m=check(r).length;if(!m)can++;else if(m===1)one++});
   $("#sCan").textContent=can;$("#sOne").textContent=one;$("#sMade").textContent=S.made;
-  $("#sub").textContent=S.bottles.length?`酒柜里有 ${S.bottles.length} 瓶酒`:"先去酒柜添加你家的酒吧 →";
+  $("#sub").textContent=S.bottles.length?t("subCount",S.bottles.length):t("subEmpty");
 }
 function renderShelf(){
   $("#shelf").innerHTML=S.bottles.map((b,i)=>{const pct=b.left/b.size, low=pct<.15;
    return `<div class="bottle ${low?"low":""}" onclick="editBottle(${i})">${b.photo?`<img src="${b.photo}">`:bottleSVG(b.type,pct)}
    <div class="nm">${b.brand||nm(b.type)}</div><div class="ml">${b.brand?nm(b.type)+" · ":""}${Math.round(b.left)}/${b.size}ml</div><div class="bar"><i style="width:${pct*100}%"></i></div></div>`}).join("")
-   +`<button class="add" onclick="editBottle(-1)">＋<br>添加一瓶酒</button>`;
+   +`<button class="add" onclick="editBottle(-1)">＋<br>${t("addBottle")}</button>`;
   const mix=Object.keys(I).filter(k=>I[k].type==="mixer"&&!ALWAYS.includes(k));
-  $("#mixers").innerHTML=mix.map(k=>`<button class="chip ${S.mixers.includes(k)?"on":""}" onclick="toggleMix('${k}')">${I[k].name}</button>`).join("");
+  $("#mixers").innerHTML=mix.map(k=>`<button class="chip ${S.mixers.includes(k)?"on":""}" onclick="toggleMix('${k}')">${ingName(k)}</button>`).join("");
 }
 let filt="all";
 function renderRecipes(){
-  const fs=[["all","全部"],["ok","现在能做"],["one","差一样"]];
+  const fs=[["all",t("all")],["ok",t("can")],["one",t("one")]];
   $("#filter").innerHTML=fs.map(([k,t])=>`<button class="chip ${filt===k?"on":""}" onclick="filt='${k}';renderRecipes()">${t}</button>`).join("");
   const list=R.map(r=>({r,m:check(r)})).filter(x=>filt==="all"||(filt==="ok"?!x.m.length:x.m.length===1)).sort((a,b)=>a.m.length-b.m.length);
-  $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${r.name}</b> <span class="mute">${r.nameEn}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.join(" · ")}</div></div>
-   <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?"能做":m.length===1?"缺"+nm(m[0]):"缺"+m.length+"样"}</span></div>`).join("")||`<p class="mute">还没有，去酒柜添加更多酒和辅料吧</p>`;
+  $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${rname(r)}</b> <span class="mute">${rsub(r)}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.map(tp).join(" · ")}</div></div>
+   <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?t("stOk"):m.length===1?t("miss1",nm(m[0])):t("missN",m.length)}</span></div>`).join("")||`<p class="mute">${t("noneYet")}</p>`;
 }
 function renderAll(){renderStats();renderShelf();renderRecipes()}
 function recipeHTML(r,withMake){
   const m=check(r);
-  return `<div class="card result"><h3>${r.name}</h3><div class="mute">${r.nameEn} · ${r.glass} · ${"⭐".repeat(r.difficulty)}</div>
-  <div class="tags" style="margin:8px 0">${r.tags.map(t=>`<span>${t}</span>`).join("")}</div>
-  ${r.ingredients.map(g=>`<div class="ing ${m.includes(g.item)?"miss":""}"><span>${I[g.item].name}${g.optional?' <span class="mute">可选</span>':""}</span><span>${g.ml?g.ml+" ml":g.qty}</span></div>`).join("")}
-  <ol>${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
-  ${withMake&&!m.length?`<button class="btn" onclick="makeIt('${r.id}')">我做了这杯 🥂（自动扣减酒量）</button><div style="height:8px"></div><button class="btn ghost" onclick="doShake()">换一杯</button>`:""}
-  ${m.length?`<p class="mute">还缺：${m.map(nm).join("、")}</p>`:""}</div>`;
+  return `<div class="card result"><h3>${rname(r)}</h3><div class="mute">${rsub(r)} · ${tp(r.glass)} · ${"⭐".repeat(r.difficulty)}</div>
+  <div class="tags" style="margin:8px 0">${r.tags.map(x=>`<span>${tp(x)}</span>`).join("")}</div>
+  ${r.ingredients.map(g=>`<div class="ing ${m.includes(g.item)?"miss":""}"><span>${ingName(g.item)}${g.optional?` <span class="mute">${t('optional')}</span>`:""}</span><span>${g.ml?g.ml+" ml":tp(g.qty)}</span></div>`).join("")}
+  <ol>${r.steps.map(s=>`<li>${tp(s)}</li>`).join("")}</ol>
+  ${withMake&&!m.length?`<button class="btn" onclick="makeIt('${r.id}')">${t("makeIt")}</button><div style="height:8px"></div><button class="btn ghost" onclick="doShake()">${t("another")}</button>`:""}
+  ${m.length?`<p class="mute">${t("stillMiss",m.map(nm).join(t("sep")))}</p>`:""}</div>`;
 }
 window.showRecipe=id=>{const r=R.find(x=>x.id===id);openSheet(recipeHTML(r,true))};
 /* ---------- shake ---------- */
@@ -198,7 +243,7 @@ window.doShake=function(){
   setTimeout(()=>{busy=false;
     if(!pool.length&&!R.some(r=>!check(r).length)){
       const near=R.map(r=>({r,m:check(r)})).filter(x=>x.m.length===1);
-      $("#result").innerHTML=`<div class="card"><b>现在的材料还凑不齐一杯 🥲</b><p class="mute">${S.bottles.length?"差一样就能做的有："+(near.slice(0,5).map(x=>x.r.name+"（缺"+nm(x.m[0])+"）").join("、")||"暂无"):"先去「酒柜」添加家里的酒，再点亮手边的辅料。"}</p></div>`;return}
+      $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.length?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p></div>`;return}
     const r=(pool.length?pool:R.filter(r=>!check(r).length))[Math.floor(Math.random()*(pool.length||1))];
     last=r.id;$("#result").innerHTML=recipeHTML(r,true);$("#result").scrollIntoView({behavior:"smooth"});
   },1000);
@@ -211,14 +256,14 @@ function askMotion(){if(motionOn)return;
   if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission){DeviceMotionEvent.requestPermission().then(s=>{if(s==="granted"){addEventListener("devicemotion",onMotion);motionOn=true}}).catch(()=>{})}
   else if("ondevicemotion" in window){addEventListener("devicemotion",onMotion);motionOn=true}}
 if(!(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission))askMotion();
-else $("#motionHint").textContent="iPhone 首次点按钮后会请求「摇一摇」权限";
+else $("#motionHint").dataset.i18n="motionIOS";
 window.makeIt=function(id){
   const r=R.find(x=>x.id===id);
   r.ingredients.filter(g=>g.ml&&isTracked(g.item)).forEach(g=>{let need=g.ml;
     S.bottles.filter(b=>b.type===g.item&&b.left>0).sort((a,b)=>a.left-b.left).forEach(b=>{const t=Math.min(need,b.left);b.left-=t;need-=t})});
   S.made++;S.log.unshift({id,t:Date.now()});S.log=S.log.slice(0,200);save();
   const low=S.bottles.filter(b=>b.left/b.size<.15).map(b=>b.brand||nm(b.type));
-  toast(low.length?`干杯！${low[0]} 快喝完了`:"干杯！已从酒柜扣减");
+  toast(low.length?t("cheersLow",low[0]):t("cheers"));
   closeSheet();renderAll();$("#result").innerHTML="";
 };
 /* ---------- cabinet editing ---------- */
@@ -227,17 +272,17 @@ const SIZES=[200,350,500,700,750,1000];
 window.editBottle=function(i){
   const b=i>=0?S.bottles[i]:{type:"gin",brand:"",size:700,left:700,photo:""};
   const types=Object.keys(I).filter(isTracked);
-  openSheet(`<h3 style="margin:0">${i>=0?"编辑":"添加"}一瓶酒</h3>
-  ${i<0?`<button class="btn ghost" onclick="startScan()">📷 扫条形码自动填写</button><p class="scanMsg" id="scanMsg"></p>`:""}
-  <label>种类</label><select id="fType">${types.map(k=>`<option value="${k}" ${k===b.type?"selected":""}>${I[k].name}</option>`).join("")}</select>
-  <label>品牌 / 名字（输入可搜索）</label><input id="fBrand" value="${(b.brand||"").replace(/"/g,"&quot;")}" placeholder="输入品牌搜索，比如：孟买、sangsom、芝华士" autocomplete="off" oninput="brandSearch(this.value)"><div class="sugg" id="sugg" style="display:none"></div>
-  <label>瓶子容量</label><div class="chips">${SIZES.map(s=>`<button class="chip ${s==b.size?"on":""}" onclick="setSize(${s})">${s}ml</button>`).join("")}</div>
+  openSheet(`<h3 style="margin:0">${i>=0?t("editTitle"):t("addTitle")}</h3>
+  ${i<0?`<button class="btn ghost" onclick="startScan()">${t("scanBtn")}</button><p class="scanMsg" id="scanMsg"></p>`:""}
+  <label>${t("type")}</label><select id="fType">${types.map(k=>`<option value="${k}" ${k===b.type?"selected":""}>${ingName(k)}</option>`).join("")}</select>
+  <label>${t("brand")}</label><input id="fBrand" value="${(b.brand||"").replace(/"/g,"&quot;")}" placeholder="${t("brandPh")}" autocomplete="off" oninput="brandSearch(this.value)"><div class="sugg" id="sugg" style="display:none"></div>
+  <label>${t("size")}</label><div class="chips">${SIZES.map(s=>`<button class="chip ${s==b.size?"on":""}" onclick="setSize(${s})">${s}ml</button>`).join("")}</div>
   <input id="fSize" type="number" value="${b.size}" style="margin-top:8px">
-  <label>还剩 <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="5" value="${b.left}" oninput="fLeftV.textContent=this.value">
-  <label>照片（可选，用你自己那瓶的照片）</label><input id="fPhoto" type="file" accept="image/*">
-  ${b.photo?`<label><input type="checkbox" id="fNoPhoto" style="width:auto"> 去掉照片，用插画</label>`:""}
-  <div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">保存</button>
-  ${i>=0?`<div style="height:8px"></div><button class="btn ghost" onclick="delBottle(${i})">这瓶喝完了 / 删除</button>`:""}`);
+  <label>${t("left")} <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="5" value="${b.left}" oninput="fLeftV.textContent=this.value">
+  <label>${t("photo")}</label><input id="fPhoto" type="file" accept="image/*">
+  ${b.photo?`<label><input type="checkbox" id="fNoPhoto" style="width:auto"> ${t("noPhoto")}</label>`:""}
+  <div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">${t("save")}</button>
+  ${i>=0?`<div style="height:8px"></div><button class="btn ghost" onclick="delBottle(${i})">${t("del")}</button>`:""}`);
   window._photo=b.photo||"";window._code="";
   $("#fPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),k=240/Math.max(img.width,img.height);c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);window._photo=c.toDataURL("image/jpeg",.8)};img.src=URL.createObjectURL(f)};
 };
@@ -245,7 +290,7 @@ window.setSize=s=>{$("#fSize").value=s;const l=$("#fLeft");l.max=s;l.value=s;$("
 window.saveBottle=function(i){
   const size=Math.max(1,+$("#fSize").value||700);
   const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:Math.min(size,+$("#fLeft").value),photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,barcode:i>=0?S.bottles[i].barcode:window._code,added:i>=0?S.bottles[i].added:Date.now()};
-  if(i>=0)S.bottles[i]=b;else S.bottles.push(b);if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}save();closeSheet();renderAll();toast("已放进酒柜");
+  if(i>=0)S.bottles[i]=b;else S.bottles.push(b);if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}save();closeSheet();renderAll();toast(t("saved"));
 };
 window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
 
@@ -273,8 +318,8 @@ async function lookup(code){
  window._code=code;
  let known=(S.barcodes||{})[code];
  if(!known&&KNOWN_CODES[code]){const b=BRANDS.find(x=>x[0]===KNOWN_CODES[code]);if(b)known={brand:b[0],type:b[2],size:b[3]}}
- if(known){fillForm(known);scanMsg("✓ 认出来了："+known.brand,"ok");return}
- scanMsg("条码 "+code+"，正在查询…");
+ if(known){fillForm(known);scanMsg(t("recognized",known.brand),"ok");return}
+ scanMsg(t("querying",code));
  try{
   const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_zh,brands,quantity,categories_tags,generic_name`);
   const d=await r.json();
@@ -286,8 +331,8 @@ async function lookup(code){
   const size=parseSize(p.quantity);
   const label=name&&brand&&!name.toLowerCase().includes(brand.toLowerCase())?brand+" "+name:(name||brand);
   fillForm({type,brand:label,size});
-  scanMsg("✓ "+(label||"已找到")+(type?"":"（种类没认出来，请手动选）")+(size?"":"（容量请确认）"),type?"ok":"err");
- }catch(e){scanMsg("网络查询失败，请手动填写","err")}
+  scanMsg("✓ "+(label||t("found"))+(type?"":t("typeUnknown"))+(size?"":t("sizeConfirm")),type?"ok":"err");
+ }catch(e){scanMsg(t("netFail"),"err")}
 }
 async function upcLookup(code){ // 第二数据源，失败就忽略
  try{const r=await fetch("https://api.upcitemdb.com/prod/trial/lookup?upc="+code);if(!r.ok)return null;const d=await r.json();const it=(d.items||[])[0];
@@ -295,10 +340,10 @@ async function upcLookup(code){ // 第二数据源，失败就忽略
 function notFound(code){
  $("#fBrand").value="";
  setTimeout(()=>$("#fBrand").focus(),300);
- const where=code.startsWith("885")?"泰国本地商品在公开库里很少，":"";
+ const where=code.startsWith("885")?t("thaiHint"):"";
  const e=$("#scanMsg");e.className="scanMsg err";
  const quick=["gin","vodka","white_rum","dark_rum","tequila","scotch","bourbon","brandy"];
- e.innerHTML=`条码 ${code} 没查到。${where}在下面「品牌」框里输入名字搜一下（比如 regency），保存后下次再扫这瓶就会秒认。也可以直接点种类：
+ e.innerHTML=`${t("notFound",code)}${where}${t("notFoundHint")}
   <div class="chips" style="margin-top:8px">${quick.map(k=>`<button class="chip" onclick="pickType('${k}',this)">${nm(k)}</button>`).join("")}</div>`;
 }
 window.pickType=(k,el)=>{$("#fType").value=k;document.querySelectorAll("#scanMsg .chip").forEach(c=>c.classList.toggle("on",c===el));$("#fBrand").focus()};
@@ -320,7 +365,7 @@ window.startScan=async function(){
    try{const c=await det.detect(v);if(c.length){const code=c[0].rawValue;stopScan();if(navigator.vibrate)navigator.vibrate(80);lookup(code);return}}catch(e){}
    scanTimer=setTimeout(tick,250)};
   tick();
- }catch(e){scanMsg("打不开相机："+(e.name==="NotAllowedError"?"请在浏览器设置里允许使用相机":"可以在下方手动输入条码"),"err")}
+ }catch(e){scanMsg(t("camFail")+(e.name==="NotAllowedError"?t("camDenied"):t("camManual")),"err")}
 };
 window.stopScan=function(){clearTimeout(scanTimer);if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;$("#scan").classList.remove("on")};
 window.manualCode=function(){const c=$("#scanManual").value.replace(/\D/g,"");if(c.length<8){$("#scanManual").focus();return}stopScan();lookup(c)};
@@ -338,7 +383,7 @@ window.brandSearch=function(q){
  const hits=brandPool().filter(b=>{const h=(b[0]+" "+b[1]).toLowerCase();return toks.every(k=>h.includes(k))}).slice(0,6);
  if(!hits.length){box.style.display="none";return}
  window._hits=hits;
- box.innerHTML=hits.map((b,i)=>`<div onclick="pickBrand(${i})"><span>${b[0]}${b[4]?' <small>我的</small>':''}</span><small>${nm(b[2])} · ${b[3]}ml</small></div>`).join("");
+ box.innerHTML=hits.map((b,i)=>`<div onclick="pickBrand(${i})"><span>${b[0]}${b[4]?` <small>${t('mine')}</small>`:''}</span><small>${nm(b[2])} · ${b[3]}ml</small></div>`).join("");
  box.style.display="block";
 };
 window.pickBrand=function(i){const b=window._hits[i];$("#fBrand").value=b[0];$("#fType").value=b[2];setSize(b[3]);$("#sugg").style.display="none";
@@ -352,7 +397,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));scrollTo(0,0)});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
-renderAll();
+applyStatic();renderAll();
 </script>
 </body>
 </html>

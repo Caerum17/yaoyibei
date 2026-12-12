@@ -84,40 +84,40 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 </style>
 </head>
 <body>
-<header><h1>🍸 摇一杯</h1><p id="sub">打工人宅家调酒手册</p></header>
+<header><div class="row" style="justify-content:space-between"><h1>🍸 <span data-i18n="appName"></span></h1><select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:4px 8px;font-size:14px"><option value="zh">中文</option><option value="en">English</option><option value="th">ไทย</option></select></div><p id="sub"></p></header>
 <main>
  <section class="tab on" id="t-shake">
   <div id="shakeZone">
    <div id="shaker">🍸</div>
-   <div class="stat"><div><b id="sCan">0</b><span class="mute">现在能做</span></div><div><b id="sOne">0</b><span class="mute">差一样</span></div><div><b id="sMade">0</b><span class="mute">已做过</span></div></div>
-   <button class="btn" id="shakeBtn">摇一摇，今晚喝什么</button>
-   <p class="mute" id="motionHint">也可以直接晃动手机</p>
+   <div class="stat"><div><b id="sCan">0</b><span class="mute" data-i18n="can"></span></div><div><b id="sOne">0</b><span class="mute" data-i18n="one"></span></div><div><b id="sMade">0</b><span class="mute" data-i18n="made"></span></div></div>
+   <button class="btn" id="shakeBtn" data-i18n="shakeBtn"></button>
+   <p class="mute" id="motionHint" data-i18n="motion"></p>
   </div>
   <div id="result"></div>
  </section>
  <section class="tab" id="t-cab">
-  <h2>我的酒柜</h2>
+  <h2 data-i18n="cab"></h2>
   <div class="shelf" id="shelf"></div>
-  <h2>家里有的辅料</h2>
-  <p class="mute" style="margin-top:-6px">点亮你手边有的，摇一摇只会推荐材料齐全的酒</p>
+  <h2 data-i18n="mixers"></h2>
+  <p class="mute" style="margin-top:-6px" data-i18n="mixersHint"></p>
   <div class="chips" id="mixers"></div>
  </section>
  <section class="tab" id="t-rec">
-  <h2>全部酒谱</h2>
+  <h2 data-i18n="allRecipes"></h2>
   <div class="filter" id="filter"></div>
   <div id="recList"></div>
  </section>
 </main>
 <nav>
- <button class="on" data-t="shake"><b>🎲</b>摇一摇</button>
- <button data-t="cab"><b>🍾</b>酒柜</button>
- <button data-t="rec"><b>📖</b>酒谱</button>
+ <button class="on" data-t="shake"><b>🎲</b><span data-i18n="navShake"></span></button>
+ <button data-t="cab"><b>🍾</b><span data-i18n="navCab"></span></button>
+ <button data-t="rec"><b>📖</b><span data-i18n="navRec"></span></button>
 </nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div id="scan"><video id="scanVideo" playsinline muted></video><div class="frame"></div>
- <div class="bar2"><p style="margin:0 0 8px">把酒瓶背面的条形码对准黄框</p>
- <div class="row"><input id="scanManual" inputmode="numeric" placeholder="扫不出来？手动输入条码数字"><button class="btn small" onclick="manualCode()">查询</button></div>
- <div style="height:8px"></div><button class="btn ghost" onclick="stopScan()">取消</button></div></div>
+ <div class="bar2"><p style="margin:0 0 8px" data-i18n="scanAim"></p>
+ <div class="row"><input id="scanManual" inputmode="numeric" data-i18n-ph="scanManualPh"><button class="btn small" onclick="manualCode()" data-i18n="query"></button></div>
+ <div style="height:8px"></div><button class="btn ghost" onclick="stopScan()" data-i18n="cancel"></button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const DATA = __DATA__;
@@ -129,9 +129,54 @@ const ALWAYS = ["ice","hot_water","salt","sugar"];
 const COLORS = {gin:"#cfe8f2",vodka:"#e8eef5",white_rum:"#f3efe1",dark_rum:"#7a3b14",tequila:"#f1dc9a",bourbon:"#c9741f",scotch:"#d89a3a",brandy:"#9c4a1a",triple_sec:"#f6b54a",sweet_vermouth:"#7b1e2b",dry_vermouth:"#e9e4c7",campari:"#d8202f",aperol:"#ff6a1a",coffee_liqueur:"#3a1d0f",amaretto:"#b8661f",irish_cream:"#d9bf98",sparkling_wine:"#f4e7a6"};
 const SHAPE = {gin:"tall",vodka:"tall",white_rum:"tall",dark_rum:"tall",tequila:"tall",bourbon:"square",scotch:"square",brandy:"round",sparkling_wine:"wine",sweet_vermouth:"wine",dry_vermouth:"wine"};
 const $ = s=>document.querySelector(s);
+const U={
+zh:{appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
+cab:"我的酒柜",mixers:"家里有的辅料",mixersHint:"点亮你手边有的，摇一摇只会推荐材料齐全的酒",allRecipes:"全部酒谱",navShake:"摇一摇",navCab:"酒柜",navRec:"酒谱",
+scanAim:"把酒瓶背面的条形码对准黄框",scanManualPh:"扫不出来？手动输入条码数字",query:"查询",cancel:"取消",subCount:"酒柜里有 {0} 瓶酒",subEmpty:"先去酒柜添加你家的酒吧 →",
+addBottle:"添加一瓶酒",all:"全部",stOk:"能做",miss1:"缺{0}",missN:"缺{0}样",noneYet:"还没有，去酒柜添加更多酒和辅料吧",optional:"可选",
+makeIt:"我做了这杯 🥂（自动扣减酒量）",another:"换一杯",stillMiss:"还缺：{0}",sep:"、",cantMake:"现在的材料还凑不齐一杯 🥲",near:"差一样就能做的有：",nearItem:"{0}（缺{1}）",
+none:"暂无",emptyHint:"先去「酒柜」添加家里的酒，再点亮手边的辅料。",cheers:"干杯！已从酒柜扣减",cheersLow:"干杯！{0} 快喝完了",editTitle:"编辑一瓶酒",addTitle:"添加一瓶酒",
+scanBtn:"📷 扫条形码自动填写",type:"种类",brand:"品牌 / 名字（输入可搜索）",brandPh:"输入品牌搜索，比如：孟买、sangsom、芝华士",size:"瓶子容量",left:"还剩",
+photo:"照片（可选，用你自己那瓶的照片）",noPhoto:"去掉照片，用插画",save:"保存",del:"这瓶喝完了 / 删除",saved:"已放进酒柜",recognized:"✓ 认出来了：{0}",querying:"条码 {0}，正在查询…",
+found:"已找到",typeUnknown:"（种类没认出来，请手动选）",sizeConfirm:"（容量请确认）",netFail:"网络查询失败，请手动填写",notFound:"条码 {0} 没查到。",thaiHint:"泰国本地商品在公开库里很少，",
+notFoundHint:"在下面「品牌」框里输入名字搜一下（比如 regency），保存后下次再扫这瓶就会秒认。也可以直接点种类：",camFail:"打不开相机：",camDenied:"请在浏览器设置里允许使用相机",camManual:"可以在下方手动输入条码",mine:"我的"},
+en:{appName:"Shake One",sub:"Home cocktails for busy people",can:"Can make",one:"1 missing",made:"Made",shakeBtn:"Shake! What's tonight's drink?",motion:"Or just shake your phone",motionIOS:"On iPhone, tap the button once to allow shake detection",
+cab:"My bar",mixers:"Mixers at home",mixersHint:"Light up what you have. Shake only picks drinks you can fully make.",allRecipes:"All recipes",navShake:"Shake",navCab:"My bar",navRec:"Recipes",
+scanAim:"Line up the barcode on the back of the bottle inside the frame",scanManualPh:"Can't scan? Type the barcode number",query:"Look up",cancel:"Cancel",subCount:"{0} bottles in your bar",subEmpty:"Add your bottles in My bar first →",
+addBottle:"Add a bottle",all:"All",stOk:"Ready",miss1:"Need {0}",missN:"Need {0}",noneYet:"Nothing yet. Add more bottles and mixers in My bar.",optional:"optional",
+makeIt:"I made this 🥂 (deduct from my bar)",another:"Shake again",stillMiss:"Still missing: {0}",sep:", ",cantMake:"Not enough ingredients for a drink yet 🥲",near:"One ingredient away: ",nearItem:"{0} (need {1})",
+none:"none",emptyHint:"Add your bottles in My bar, then light up the mixers you have.",cheers:"Cheers! Deducted from your bar",cheersLow:"Cheers! {0} is almost empty",editTitle:"Edit bottle",addTitle:"Add a bottle",
+scanBtn:"📷 Scan barcode to fill in",type:"Type",brand:"Brand / name (type to search)",brandPh:"Search brands, e.g. Bombay, SangSom, Chivas",size:"Bottle size",left:"Left:",
+photo:"Photo (optional, your own bottle)",noPhoto:"Remove photo, use illustration",save:"Save",del:"Finished / delete",saved:"Added to your bar",recognized:"✓ Recognized: {0}",querying:"Barcode {0}, looking up…",
+found:"Found",typeUnknown:" (type not recognized, please pick)",sizeConfirm:" (please check size)",netFail:"Lookup failed, please fill in manually",notFound:"Barcode {0} not found. ",thaiHint:"Thai local products are rarely in public databases. ",
+notFoundHint:"Search the name in the Brand box below (e.g. regency). After saving, this bottle will be recognized instantly next time. Or pick a type:",camFail:"Can't open camera: ",camDenied:"please allow camera access in browser settings",camManual:"you can type the barcode below",mine:"mine"},
+th:{appName:"เขย่าสักแก้ว",sub:"คู่มือค็อกเทลทำเองที่บ้านสำหรับคนทำงาน",can:"ทำได้เลย",one:"ขาด 1 อย่าง",made:"ทำไปแล้ว",shakeBtn:"เขย่าเลย! คืนนี้ดื่มอะไรดี",motion:"หรือเขย่าโทรศัพท์ได้เลย",motionIOS:"บน iPhone แตะปุ่มครั้งแรกเพื่ออนุญาตการเขย่า",
+cab:"บาร์ของฉัน",mixers:"มิกเซอร์ที่มีที่บ้าน",mixersHint:"เลือกสิ่งที่คุณมี การเขย่าจะสุ่มเฉพาะเมนูที่ทำได้ครบ",allRecipes:"สูตรทั้งหมด",navShake:"เขย่า",navCab:"บาร์",navRec:"สูตร",
+scanAim:"เล็งบาร์โค้ดด้านหลังขวดให้อยู่ในกรอบ",scanManualPh:"สแกนไม่ได้? พิมพ์เลขบาร์โค้ด",query:"ค้นหา",cancel:"ยกเลิก",subCount:"มี {0} ขวดในบาร์",subEmpty:"เพิ่มขวดเหล้าในบาร์ของคุณก่อน →",
+addBottle:"เพิ่มขวด",all:"ทั้งหมด",stOk:"ทำได้",miss1:"ขาด{0}",missN:"ขาด {0} อย่าง",noneYet:"ยังไม่มี เพิ่มเหล้าและมิกเซอร์ในบาร์ก่อนนะ",optional:"ไม่ใส่ก็ได้",
+makeIt:"ทำแก้วนี้แล้ว 🥂 (หักปริมาณจากบาร์)",another:"สุ่มใหม่",stillMiss:"ยังขาด: {0}",sep:", ",cantMake:"ส่วนผสมยังไม่พอทำสักแก้ว 🥲",near:"ขาดอีกแค่อย่างเดียว: ",nearItem:"{0} (ขาด{1})",
+none:"ไม่มี",emptyHint:"เพิ่มขวดเหล้าในบาร์ของฉัน แล้วเลือกมิกเซอร์ที่มี",cheers:"ชนแก้ว! หักปริมาณจากบาร์แล้ว",cheersLow:"ชนแก้ว! {0} ใกล้หมดแล้ว",editTitle:"แก้ไขขวด",addTitle:"เพิ่มขวด",
+scanBtn:"📷 สแกนบาร์โค้ดเพื่อกรอกอัตโนมัติ",type:"ประเภท",brand:"ยี่ห้อ / ชื่อ (พิมพ์เพื่อค้นหา)",brandPh:"ค้นหายี่ห้อ เช่น แสงโสม, Regency, Chivas",size:"ขนาดขวด",left:"เหลือ",
+photo:"รูปภาพ (ไม่บังคับ ใช้รูปขวดของคุณเอง)",noPhoto:"ลบรูป ใช้ภาพวาดแทน",save:"บันทึก",del:"หมดขวดแล้ว / ลบ",saved:"เพิ่มเข้าบาร์แล้ว",recognized:"✓ จำได้แล้ว: {0}",querying:"บาร์โค้ด {0} กำลังค้นหา…",
+found:"พบแล้ว",typeUnknown:" (ไม่รู้ประเภท กรุณาเลือกเอง)",sizeConfirm:" (กรุณาตรวจสอบขนาด)",netFail:"ค้นหาไม่สำเร็จ กรุณากรอกเอง",notFound:"ไม่พบบาร์โค้ด {0} ",thaiHint:"สินค้าไทยมักไม่มีในฐานข้อมูลสาธารณะ ",
+notFoundHint:"ค้นหาชื่อในช่องยี่ห้อด้านล่าง (เช่น regency) หลังบันทึกแล้ว ครั้งหน้าสแกนขวดนี้จะจำได้ทันที หรือเลือกประเภท:",camFail:"เปิดกล้องไม่ได้: ",camDenied:"กรุณาอนุญาตกล้องในการตั้งค่าเบราว์เซอร์",camManual:"พิมพ์บาร์โค้ดด้านล่างได้",mine:"ของฉัน"}};
+const TR=__I18N__, LI={en:0,th:1};
+let LANG=localStorage.getItem("yaoyibei_lang")||((navigator.language||"").startsWith("th")?"th":(navigator.language||"").startsWith("zh")?"zh":"en");
+const t=(k,...a)=>(U[LANG][k]??U.zh[k]).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const tp=s=>LANG==="zh"||!TR.P[s]?s:TR.P[s][LI[LANG]];
+const ingName=k=>LANG==="zh"?I[k].name:TR.ING[k][LI[LANG]];
+const rname=r=>LANG==="zh"?r.name:LANG==="en"?r.nameEn:TR.NAME_TH[r.id];
+const rsub=r=>LANG==="zh"?r.nameEn:LANG==="en"?r.name:r.nameEn;
+function applyStatic(){document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
+ document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+ document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+ $("#langSel").value=LANG;}
+window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();renderAll();
+ if(last&&$("#result").innerHTML)$("#result").innerHTML=recipeHTML(R.find(x=>x.id===last),true)};
+
 let S = JSON.parse(localStorage.getItem("yaoyibei")||"null") || {bottles:[],mixers:ALWAYS.slice(),made:0,log:[]};
 const save=()=>localStorage.setItem("yaoyibei",JSON.stringify(S));
-const nm=k=>I[k].name.split(" ")[0];
+const nm=k=>LANG==="zh"?I[k].name.split(" ")[0]:TR.ING[k][LI[LANG]];
 const isTracked=k=>I[k].type!=="mixer";
 const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",1800)};
 
@@ -158,33 +203,33 @@ function bottleSVG(type,pct){
 function renderStats(){
   let can=0,one=0;R.forEach(r=>{const m=check(r).length;if(!m)can++;else if(m===1)one++});
   $("#sCan").textContent=can;$("#sOne").textContent=one;$("#sMade").textContent=S.made;
-  $("#sub").textContent=S.bottles.length?`酒柜里有 ${S.bottles.length} 瓶酒`:"先去酒柜添加你家的酒吧 →";
+  $("#sub").textContent=S.bottles.length?t("subCount",S.bottles.length):t("subEmpty");
 }
 function renderShelf(){
   $("#shelf").innerHTML=S.bottles.map((b,i)=>{const pct=b.left/b.size, low=pct<.15;
    return `<div class="bottle ${low?"low":""}" onclick="editBottle(${i})">${b.photo?`<img src="${b.photo}">`:bottleSVG(b.type,pct)}
    <div class="nm">${b.brand||nm(b.type)}</div><div class="ml">${b.brand?nm(b.type)+" · ":""}${Math.round(b.left)}/${b.size}ml</div><div class="bar"><i style="width:${pct*100}%"></i></div></div>`}).join("")
-   +`<button class="add" onclick="editBottle(-1)">＋<br>添加一瓶酒</button>`;
+   +`<button class="add" onclick="editBottle(-1)">＋<br>${t("addBottle")}</button>`;
   const mix=Object.keys(I).filter(k=>I[k].type==="mixer"&&!ALWAYS.includes(k));
-  $("#mixers").innerHTML=mix.map(k=>`<button class="chip ${S.mixers.includes(k)?"on":""}" onclick="toggleMix('${k}')">${I[k].name}</button>`).join("");
+  $("#mixers").innerHTML=mix.map(k=>`<button class="chip ${S.mixers.includes(k)?"on":""}" onclick="toggleMix('${k}')">${ingName(k)}</button>`).join("");
 }
 let filt="all";
 function renderRecipes(){
-  const fs=[["all","全部"],["ok","现在能做"],["one","差一样"]];
+  const fs=[["all",t("all")],["ok",t("can")],["one",t("one")]];
   $("#filter").innerHTML=fs.map(([k,t])=>`<button class="chip ${filt===k?"on":""}" onclick="filt='${k}';renderRecipes()">${t}</button>`).join("");
   const list=R.map(r=>({r,m:check(r)})).filter(x=>filt==="all"||(filt==="ok"?!x.m.length:x.m.length===1)).sort((a,b)=>a.m.length-b.m.length);
-  $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${r.name}</b> <span class="mute">${r.nameEn}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.join(" · ")}</div></div>
-   <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?"能做":m.length===1?"缺"+nm(m[0]):"缺"+m.length+"样"}</span></div>`).join("")||`<p class="mute">还没有，去酒柜添加更多酒和辅料吧</p>`;
+  $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${rname(r)}</b> <span class="mute">${rsub(r)}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.map(tp).join(" · ")}</div></div>
+   <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?t("stOk"):m.length===1?t("miss1",nm(m[0])):t("missN",m.length)}</span></div>`).join("")||`<p class="mute">${t("noneYet")}</p>`;
 }
 function renderAll(){renderStats();renderShelf();renderRecipes()}
 function recipeHTML(r,withMake){
   const m=check(r);
-  return `<div class="card result"><h3>${r.name}</h3><div class="mute">${r.nameEn} · ${r.glass} · ${"⭐".repeat(r.difficulty)}</div>
-  <div class="tags" style="margin:8px 0">${r.tags.map(t=>`<span>${t}</span>`).join("")}</div>
-  ${r.ingredients.map(g=>`<div class="ing ${m.includes(g.item)?"miss":""}"><span>${I[g.item].name}${g.optional?' <span class="mute">可选</span>':""}</span><span>${g.ml?g.ml+" ml":g.qty}</span></div>`).join("")}
-  <ol>${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
-  ${withMake&&!m.length?`<button class="btn" onclick="makeIt('${r.id}')">我做了这杯 🥂（自动扣减酒量）</button><div style="height:8px"></div><button class="btn ghost" onclick="doShake()">换一杯</button>`:""}
-  ${m.length?`<p class="mute">还缺：${m.map(nm).join("、")}</p>`:""}</div>`;
+  return `<div class="card result"><h3>${rname(r)}</h3><div class="mute">${rsub(r)} · ${tp(r.glass)} · ${"⭐".repeat(r.difficulty)}</div>
+  <div class="tags" style="margin:8px 0">${r.tags.map(x=>`<span>${tp(x)}</span>`).join("")}</div>
+  ${r.ingredients.map(g=>`<div class="ing ${m.includes(g.item)?"miss":""}"><span>${ingName(g.item)}${g.optional?` <span class="mute">${t('optional')}</span>`:""}</span><span>${g.ml?g.ml+" ml":tp(g.qty)}</span></div>`).join("")}
+  <ol>${r.steps.map(s=>`<li>${tp(s)}</li>`).join("")}</ol>
+  ${withMake&&!m.length?`<button class="btn" onclick="makeIt('${r.id}')">${t("makeIt")}</button><div style="height:8px"></div><button class="btn ghost" onclick="doShake()">${t("another")}</button>`:""}
+  ${m.length?`<p class="mute">${t("stillMiss",m.map(nm).join(t("sep")))}</p>`:""}</div>`;
 }
 window.showRecipe=id=>{const r=R.find(x=>x.id===id);openSheet(recipeHTML(r,true))};
 /* ---------- shake ---------- */
@@ -198,7 +243,7 @@ window.doShake=function(){
   setTimeout(()=>{busy=false;
     if(!pool.length&&!R.some(r=>!check(r).length)){
       const near=R.map(r=>({r,m:check(r)})).filter(x=>x.m.length===1);
-      $("#result").innerHTML=`<div class="card"><b>现在的材料还凑不齐一杯 🥲</b><p class="mute">${S.bottles.length?"差一样就能做的有："+(near.slice(0,5).map(x=>x.r.name+"（缺"+nm(x.m[0])+"）").join("、")||"暂无"):"先去「酒柜」添加家里的酒，再点亮手边的辅料。"}</p></div>`;return}
+      $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.length?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p></div>`;return}
     const r=(pool.length?pool:R.filter(r=>!check(r).length))[Math.floor(Math.random()*(pool.length||1))];
     last=r.id;$("#result").innerHTML=recipeHTML(r,true);$("#result").scrollIntoView({behavior:"smooth"});
   },1000);
@@ -211,14 +256,14 @@ function askMotion(){if(motionOn)return;
   if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission){DeviceMotionEvent.requestPermission().then(s=>{if(s==="granted"){addEventListener("devicemotion",onMotion);motionOn=true}}).catch(()=>{})}
   else if("ondevicemotion" in window){addEventListener("devicemotion",onMotion);motionOn=true}}
 if(!(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission))askMotion();
-else $("#motionHint").textContent="iPhone 首次点按钮后会请求「摇一摇」权限";
+else $("#motionHint").dataset.i18n="motionIOS";
 window.makeIt=function(id){
   const r=R.find(x=>x.id===id);
   r.ingredients.filter(g=>g.ml&&isTracked(g.item)).forEach(g=>{let need=g.ml;
     S.bottles.filter(b=>b.type===g.item&&b.left>0).sort((a,b)=>a.left-b.left).forEach(b=>{const t=Math.min(need,b.left);b.left-=t;need-=t})});
   S.made++;S.log.unshift({id,t:Date.now()});S.log=S.log.slice(0,200);save();
   const low=S.bottles.filter(b=>b.left/b.size<.15).map(b=>b.brand||nm(b.type));
-  toast(low.length?`干杯！${low[0]} 快喝完了`:"干杯！已从酒柜扣减");
+  toast(low.length?t("cheersLow",low[0]):t("cheers"));
   closeSheet();renderAll();$("#result").innerHTML="";
 };
 /* ---------- cabinet editing ---------- */
@@ -227,17 +272,17 @@ const SIZES=[200,350,500,700,750,1000];
 window.editBottle=function(i){
   const b=i>=0?S.bottles[i]:{type:"gin",brand:"",size:700,left:700,photo:""};
   const types=Object.keys(I).filter(isTracked);
-  openSheet(`<h3 style="margin:0">${i>=0?"编辑":"添加"}一瓶酒</h3>
-  ${i<0?`<button class="btn ghost" onclick="startScan()">📷 扫条形码自动填写</button><p class="scanMsg" id="scanMsg"></p>`:""}
-  <label>种类</label><select id="fType">${types.map(k=>`<option value="${k}" ${k===b.type?"selected":""}>${I[k].name}</option>`).join("")}</select>
-  <label>品牌 / 名字（输入可搜索）</label><input id="fBrand" value="${(b.brand||"").replace(/"/g,"&quot;")}" placeholder="输入品牌搜索，比如：孟买、sangsom、芝华士" autocomplete="off" oninput="brandSearch(this.value)"><div class="sugg" id="sugg" style="display:none"></div>
-  <label>瓶子容量</label><div class="chips">${SIZES.map(s=>`<button class="chip ${s==b.size?"on":""}" onclick="setSize(${s})">${s}ml</button>`).join("")}</div>
+  openSheet(`<h3 style="margin:0">${i>=0?t("editTitle"):t("addTitle")}</h3>
+  ${i<0?`<button class="btn ghost" onclick="startScan()">${t("scanBtn")}</button><p class="scanMsg" id="scanMsg"></p>`:""}
+  <label>${t("type")}</label><select id="fType">${types.map(k=>`<option value="${k}" ${k===b.type?"selected":""}>${ingName(k)}</option>`).join("")}</select>
+  <label>${t("brand")}</label><input id="fBrand" value="${(b.brand||"").replace(/"/g,"&quot;")}" placeholder="${t("brandPh")}" autocomplete="off" oninput="brandSearch(this.value)"><div class="sugg" id="sugg" style="display:none"></div>
+  <label>${t("size")}</label><div class="chips">${SIZES.map(s=>`<button class="chip ${s==b.size?"on":""}" onclick="setSize(${s})">${s}ml</button>`).join("")}</div>
   <input id="fSize" type="number" value="${b.size}" style="margin-top:8px">
-  <label>还剩 <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="5" value="${b.left}" oninput="fLeftV.textContent=this.value">
-  <label>照片（可选，用你自己那瓶的照片）</label><input id="fPhoto" type="file" accept="image/*">
-  ${b.photo?`<label><input type="checkbox" id="fNoPhoto" style="width:auto"> 去掉照片，用插画</label>`:""}
-  <div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">保存</button>
-  ${i>=0?`<div style="height:8px"></div><button class="btn ghost" onclick="delBottle(${i})">这瓶喝完了 / 删除</button>`:""}`);
+  <label>${t("left")} <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="5" value="${b.left}" oninput="fLeftV.textContent=this.value">
+  <label>${t("photo")}</label><input id="fPhoto" type="file" accept="image/*">
+  ${b.photo?`<label><input type="checkbox" id="fNoPhoto" style="width:auto"> ${t("noPhoto")}</label>`:""}
+  <div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">${t("save")}</button>
+  ${i>=0?`<div style="height:8px"></div><button class="btn ghost" onclick="delBottle(${i})">${t("del")}</button>`:""}`);
   window._photo=b.photo||"";window._code="";
   $("#fPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),k=240/Math.max(img.width,img.height);c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);window._photo=c.toDataURL("image/jpeg",.8)};img.src=URL.createObjectURL(f)};
 };
@@ -245,7 +290,7 @@ window.setSize=s=>{$("#fSize").value=s;const l=$("#fLeft");l.max=s;l.value=s;$("
 window.saveBottle=function(i){
   const size=Math.max(1,+$("#fSize").value||700);
   const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:Math.min(size,+$("#fLeft").value),photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,barcode:i>=0?S.bottles[i].barcode:window._code,added:i>=0?S.bottles[i].added:Date.now()};
-  if(i>=0)S.bottles[i]=b;else S.bottles.push(b);if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}save();closeSheet();renderAll();toast("已放进酒柜");
+  if(i>=0)S.bottles[i]=b;else S.bottles.push(b);if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}save();closeSheet();renderAll();toast(t("saved"));
 };
 window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
 
@@ -273,8 +318,8 @@ async function lookup(code){
  window._code=code;
  let known=(S.barcodes||{})[code];
  if(!known&&KNOWN_CODES[code]){const b=BRANDS.find(x=>x[0]===KNOWN_CODES[code]);if(b)known={brand:b[0],type:b[2],size:b[3]}}
- if(known){fillForm(known);scanMsg("✓ 认出来了："+known.brand,"ok");return}
- scanMsg("条码 "+code+"，正在查询…");
+ if(known){fillForm(known);scanMsg(t("recognized",known.brand),"ok");return}
+ scanMsg(t("querying",code));
  try{
   const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_zh,brands,quantity,categories_tags,generic_name`);
   const d=await r.json();
@@ -286,8 +331,8 @@ async function lookup(code){
   const size=parseSize(p.quantity);
   const label=name&&brand&&!name.toLowerCase().includes(brand.toLowerCase())?brand+" "+name:(name||brand);
   fillForm({type,brand:label,size});
-  scanMsg("✓ "+(label||"已找到")+(type?"":"（种类没认出来，请手动选）")+(size?"":"（容量请确认）"),type?"ok":"err");
- }catch(e){scanMsg("网络查询失败，请手动填写","err")}
+  scanMsg("✓ "+(label||t("found"))+(type?"":t("typeUnknown"))+(size?"":t("sizeConfirm")),type?"ok":"err");
+ }catch(e){scanMsg(t("netFail"),"err")}
 }
 async function upcLookup(code){ // 第二数据源，失败就忽略
  try{const r=await fetch("https://api.upcitemdb.com/prod/trial/lookup?upc="+code);if(!r.ok)return null;const d=await r.json();const it=(d.items||[])[0];
@@ -295,10 +340,10 @@ async function upcLookup(code){ // 第二数据源，失败就忽略
 function notFound(code){
  $("#fBrand").value="";
  setTimeout(()=>$("#fBrand").focus(),300);
- const where=code.startsWith("885")?"泰国本地商品在公开库里很少，":"";
+ const where=code.startsWith("885")?t("thaiHint"):"";
  const e=$("#scanMsg");e.className="scanMsg err";
  const quick=["gin","vodka","white_rum","dark_rum","tequila","scotch","bourbon","brandy"];
- e.innerHTML=`条码 ${code} 没查到。${where}在下面「品牌」框里输入名字搜一下（比如 regency），保存后下次再扫这瓶就会秒认。也可以直接点种类：
+ e.innerHTML=`${t("notFound",code)}${where}${t("notFoundHint")}
   <div class="chips" style="margin-top:8px">${quick.map(k=>`<button class="chip" onclick="pickType('${k}',this)">${nm(k)}</button>`).join("")}</div>`;
 }
 window.pickType=(k,el)=>{$("#fType").value=k;document.querySelectorAll("#scanMsg .chip").forEach(c=>c.classList.toggle("on",c===el));$("#fBrand").focus()};
@@ -320,7 +365,7 @@ window.startScan=async function(){
    try{const c=await det.detect(v);if(c.length){const code=c[0].rawValue;stopScan();if(navigator.vibrate)navigator.vibrate(80);lookup(code);return}}catch(e){}
    scanTimer=setTimeout(tick,250)};
   tick();
- }catch(e){scanMsg("打不开相机："+(e.name==="NotAllowedError"?"请在浏览器设置里允许使用相机":"可以在下方手动输入条码"),"err")}
+ }catch(e){scanMsg(t("camFail")+(e.name==="NotAllowedError"?t("camDenied"):t("camManual")),"err")}
 };
 window.stopScan=function(){clearTimeout(scanTimer);if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;$("#scan").classList.remove("on")};
 window.manualCode=function(){const c=$("#scanManual").value.replace(/\D/g,"");if(c.length<8){$("#scanManual").focus();return}stopScan();lookup(c)};
@@ -338,7 +383,7 @@ window.brandSearch=function(q){
  const hits=brandPool().filter(b=>{const h=(b[0]+" "+b[1]).toLowerCase();return toks.every(k=>h.includes(k))}).slice(0,6);
  if(!hits.length){box.style.display="none";return}
  window._hits=hits;
- box.innerHTML=hits.map((b,i)=>`<div onclick="pickBrand(${i})"><span>${b[0]}${b[4]?' <small>我的</small>':''}</span><small>${nm(b[2])} · ${b[3]}ml</small></div>`).join("");
+ box.innerHTML=hits.map((b,i)=>`<div onclick="pickBrand(${i})"><span>${b[0]}${b[4]?` <small>${t('mine')}</small>`:''}</span><small>${nm(b[2])} · ${b[3]}ml</small></div>`).join("");
  box.style.display="block";
 };
 window.pickBrand=function(i){const b=window._hits[i];$("#fBrand").value=b[0];$("#fType").value=b[2];setSize(b[3]);$("#sugg").style.display="none";
@@ -352,7 +397,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));scrollTo(0,0)});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
-renderAll();
+applyStatic();renderAll();
 </script>
 </body>
 </html>
