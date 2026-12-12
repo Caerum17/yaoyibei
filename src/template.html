@@ -69,6 +69,7 @@ ol{padding-left:20px;margin:8px 0}
 label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 input,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
 input[type=range]{padding:0;accent-color:var(--gold)}
+.code{font:700 22px ui-monospace,Menlo,monospace;letter-spacing:3px;color:var(--gold)}
 .toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--green);color:#0d2a1c;padding:9px 16px;border-radius:20px;font-weight:600;display:none;z-index:30}
 /* scanner */
 #scan{position:fixed;inset:0;background:#000;z-index:40;display:none;flex-direction:column}
@@ -97,6 +98,7 @@ input[type=range]{padding:0;accent-color:var(--gold)}
  </section>
  <section class="tab" id="t-cab">
   <h2 data-i18n="cab"></h2>
+  <div class="card" id="homeCard"></div>
   <div class="shelf" id="shelf"></div>
   <h2 data-i18n="mixers"></h2>
   <p class="mute" style="margin-top:-6px" data-i18n="mixersHint"></p>
@@ -130,7 +132,7 @@ const COLORS = {gin:"#cfe8f2",vodka:"#e8eef5",white_rum:"#f3efe1",dark_rum:"#7a3
 const SHAPE = {gin:"tall",vodka:"tall",white_rum:"tall",dark_rum:"tall",tequila:"tall",bourbon:"square",scotch:"square",brandy:"round",sparkling_wine:"wine",sweet_vermouth:"wine",dry_vermouth:"wine"};
 const $ = s=>document.querySelector(s);
 const U={
-zh:{appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
+zh:{homeTitle:"☁️ 家庭共享酒柜",homeIntro:"和室友、对象共用一个酒柜，换手机也不丢。",homeCreate:"创建家庭酒柜",homeJoinPh:"输入邀请码",homeJoin:"加入",homeDefault:"我家酒柜",homeCode:"邀请码（发给要共享的人）",homeCopy:"复制",homeCopied:"已复制邀请码",homeLeave:"退出共享",homeLeaveQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",homeJoinQ:"加入后，这台手机上现有的酒柜会被家庭酒柜替换。确定吗？",synced:"已同步",syncing:"同步中…",syncFail:"同步失败，稍后自动重试",badCode:"邀请码不对，请检查一下",cloudFail:"连接云端失败：",members:"{0} 人共享",appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
 cab:"我的酒柜",mixers:"家里有的辅料",mixersHint:"点亮你手边有的，摇一摇只会推荐材料齐全的酒",allRecipes:"全部酒谱",navShake:"摇一摇",navCab:"酒柜",navRec:"酒谱",
 scanAim:"把酒瓶背面的条形码对准黄框",scanManualPh:"扫不出来？手动输入条码数字",query:"查询",cancel:"取消",subCount:"酒柜里有 {0} 瓶酒",subEmpty:"先去酒柜添加你家的酒吧 →",
 addBottle:"添加一瓶酒",all:"全部",stOk:"能做",miss1:"缺{0}",missN:"缺{0}样",noneYet:"还没有，去酒柜添加更多酒和辅料吧",optional:"可选",
@@ -140,7 +142,7 @@ scanBtn:"📷 扫条形码自动填写",type:"种类",brand:"品牌 / 名字（�
 photo:"照片（可选，用你自己那瓶的照片）",noPhoto:"去掉照片，用插画",save:"保存",del:"这瓶喝完了 / 删除",saved:"已放进酒柜",recognized:"✓ 认出来了：{0}",querying:"条码 {0}，正在查询…",
 found:"已找到",typeUnknown:"（种类没认出来，请手动选）",sizeConfirm:"（容量请确认）",netFail:"网络查询失败，请手动填写",notFound:"条码 {0} 没查到。",thaiHint:"泰国本地商品在公开库里很少，",
 notFoundHint:"在下面「品牌」框里输入名字搜一下（比如 regency），保存后下次再扫这瓶就会秒认。也可以直接点种类：",camFail:"打不开相机：",camDenied:"请在浏览器设置里允许使用相机",camManual:"可以在下方手动输入条码",mine:"我的"},
-en:{appName:"Shake One",sub:"Home cocktails for busy people",can:"Can make",one:"1 missing",made:"Made",shakeBtn:"Shake! What's tonight's drink?",motion:"Or just shake your phone",motionIOS:"On iPhone, tap the button once to allow shake detection",
+en:{homeTitle:"☁️ Shared home bar",homeIntro:"Share one bar with roommates or your partner, and keep it when you change phones.",homeCreate:"Create a shared bar",homeJoinPh:"Invite code",homeJoin:"Join",homeDefault:"Our bar",homeCode:"Invite code (send it to people you share with)",homeCopy:"Copy",homeCopied:"Invite code copied",homeLeave:"Stop sharing",homeLeaveQ:"This phone keeps a copy of the bar but stops syncing. Continue?",homeJoinQ:"Joining replaces the bar on this phone with the shared one. Continue?",synced:"Synced",syncing:"Syncing…",syncFail:"Sync failed, will retry",badCode:"That invite code is not valid",cloudFail:"Cloud connection failed: ",members:"{0} people sharing",appName:"Shake One",sub:"Home cocktails for busy people",can:"Can make",one:"1 missing",made:"Made",shakeBtn:"Shake! What's tonight's drink?",motion:"Or just shake your phone",motionIOS:"On iPhone, tap the button once to allow shake detection",
 cab:"My bar",mixers:"Mixers at home",mixersHint:"Light up what you have. Shake only picks drinks you can fully make.",allRecipes:"All recipes",navShake:"Shake",navCab:"My bar",navRec:"Recipes",
 scanAim:"Line up the barcode on the back of the bottle inside the frame",scanManualPh:"Can't scan? Type the barcode number",query:"Look up",cancel:"Cancel",subCount:"{0} bottles in your bar",subEmpty:"Add your bottles in My bar first →",
 addBottle:"Add a bottle",all:"All",stOk:"Ready",miss1:"Need {0}",missN:"Need {0}",noneYet:"Nothing yet. Add more bottles and mixers in My bar.",optional:"optional",
@@ -150,7 +152,7 @@ scanBtn:"📷 Scan barcode to fill in",type:"Type",brand:"Brand / name (type to 
 photo:"Photo (optional, your own bottle)",noPhoto:"Remove photo, use illustration",save:"Save",del:"Finished / delete",saved:"Added to your bar",recognized:"✓ Recognized: {0}",querying:"Barcode {0}, looking up…",
 found:"Found",typeUnknown:" (type not recognized, please pick)",sizeConfirm:" (please check size)",netFail:"Lookup failed, please fill in manually",notFound:"Barcode {0} not found. ",thaiHint:"Thai local products are rarely in public databases. ",
 notFoundHint:"Search the name in the Brand box below (e.g. regency). After saving, this bottle will be recognized instantly next time. Or pick a type:",camFail:"Can't open camera: ",camDenied:"please allow camera access in browser settings",camManual:"you can type the barcode below",mine:"mine"},
-th:{appName:"เขย่าสักแก้ว",sub:"คู่มือค็อกเทลทำเองที่บ้านสำหรับคนทำงาน",can:"ทำได้เลย",one:"ขาด 1 อย่าง",made:"ทำไปแล้ว",shakeBtn:"เขย่าเลย! คืนนี้ดื่มอะไรดี",motion:"หรือเขย่าโทรศัพท์ได้เลย",motionIOS:"บน iPhone แตะปุ่มครั้งแรกเพื่ออนุญาตการเขย่า",
+th:{homeTitle:"☁️ บาร์แชร์ในบ้าน",homeIntro:"ใช้บาร์เดียวกันกับรูมเมทหรือแฟน และข้อมูลไม่หายเมื่อเปลี่ยนโทรศัพท์",homeCreate:"สร้างบาร์แชร์",homeJoinPh:"รหัสเชิญ",homeJoin:"เข้าร่วม",homeDefault:"บาร์ของเรา",homeCode:"รหัสเชิญ (ส่งให้คนที่จะแชร์ด้วย)",homeCopy:"คัดลอก",homeCopied:"คัดลอกรหัสเชิญแล้ว",homeLeave:"เลิกแชร์",homeLeaveQ:"โทรศัพท์นี้จะเก็บสำเนาบาร์ไว้ แต่จะไม่ซิงก์อีก ตกลงไหม?",homeJoinQ:"เมื่อเข้าร่วม บาร์ในโทรศัพท์นี้จะถูกแทนที่ด้วยบาร์ที่แชร์ ตกลงไหม?",synced:"ซิงก์แล้ว",syncing:"กำลังซิงก์…",syncFail:"ซิงก์ไม่สำเร็จ จะลองใหม่",badCode:"รหัสเชิญไม่ถูกต้อง",cloudFail:"เชื่อมต่อคลาวด์ไม่ได้: ",members:"แชร์กัน {0} คน",appName:"เขย่าสักแก้ว",sub:"คู่มือค็อกเทลทำเองที่บ้านสำหรับคนทำงาน",can:"ทำได้เลย",one:"ขาด 1 อย่าง",made:"ทำไปแล้ว",shakeBtn:"เขย่าเลย! คืนนี้ดื่มอะไรดี",motion:"หรือเขย่าโทรศัพท์ได้เลย",motionIOS:"บน iPhone แตะปุ่มครั้งแรกเพื่ออนุญาตการเขย่า",
 cab:"บาร์ของฉัน",mixers:"มิกเซอร์ที่มีที่บ้าน",mixersHint:"เลือกสิ่งที่คุณมี การเขย่าจะสุ่มเฉพาะเมนูที่ทำได้ครบ",allRecipes:"สูตรทั้งหมด",navShake:"เขย่า",navCab:"บาร์",navRec:"สูตร",
 scanAim:"เล็งบาร์โค้ดด้านหลังขวดให้อยู่ในกรอบ",scanManualPh:"สแกนไม่ได้? พิมพ์เลขบาร์โค้ด",query:"ค้นหา",cancel:"ยกเลิก",subCount:"มี {0} ขวดในบาร์",subEmpty:"เพิ่มขวดเหล้าในบาร์ของคุณก่อน →",
 addBottle:"เพิ่มขวด",all:"ทั้งหมด",stOk:"ทำได้",miss1:"ขาด{0}",missN:"ขาด {0} อย่าง",noneYet:"ยังไม่มี เพิ่มเหล้าและมิกเซอร์ในบาร์ก่อนนะ",optional:"ไม่ใส่ก็ได้",
@@ -175,7 +177,7 @@ window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();
  if(last&&$("#result").innerHTML)$("#result").innerHTML=recipeHTML(R.find(x=>x.id===last),true)};
 
 let S = JSON.parse(localStorage.getItem("yaoyibei")||"null") || {bottles:[],mixers:ALWAYS.slice(),made:0,log:[]};
-const save=()=>localStorage.setItem("yaoyibei",JSON.stringify(S));
+const save=()=>{localStorage.setItem("yaoyibei",JSON.stringify(S));if(S.home&&!window._applying)schedulePush()};
 const nm=k=>LANG==="zh"?I[k].name.split(" ")[0]:TR.ING[k][LI[LANG]];
 const isTracked=k=>I[k].type!=="mixer";
 const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",1800)};
@@ -221,7 +223,7 @@ function renderRecipes(){
   $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${rname(r)}</b> <span class="mute">${rsub(r)}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.map(tp).join(" · ")}</div></div>
    <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?t("stOk"):m.length===1?t("miss1",nm(m[0])):t("missN",m.length)}</span></div>`).join("")||`<p class="mute">${t("noneYet")}</p>`;
 }
-function renderAll(){renderStats();renderShelf();renderRecipes()}
+function renderAll(){renderStats();renderShelf();renderRecipes();renderHome()}
 function recipeHTML(r,withMake){
   const m=check(r);
   return `<div class="card result"><h3>${rname(r)}</h3><div class="mute">${rsub(r)} · ${tp(r.glass)} · ${"⭐".repeat(r.difficulty)}</div>
@@ -388,6 +390,72 @@ window.brandSearch=function(q){
 };
 window.pickBrand=function(i){const b=window._hits[i];$("#fBrand").value=b[0];$("#fType").value=b[2];setSize(b[3]);$("#sugg").style.display="none";
  if($("#scanMsg"))document.querySelectorAll("#scanMsg .chip").forEach(c=>c.classList.remove("on"))};
+
+/* ---------- cloud: shared home bar (Supabase) ---------- */
+const SB_URL="https://ctbzixfcdxqmldoalztd.supabase.co", SB_KEY="sb_publishable_RN-Yqptsj4oCA_lPs4LKsA_t1UjKIEy";
+let sb=null,pushTimer=null,chan=null,syncState="",memberCount=0;
+async function sbReady(){
+ if(!window.supabase)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="vendor/supabase.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ if(!sb)sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"yaoyibei-auth"}});
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error}
+ return sb;
+}
+const cabData=()=>({bottles:S.bottles,mixers:S.mixers,barcodes:S.barcodes||{},made:S.made,log:S.log});
+function applyRemote(row){
+ if(!row||row.updated_at===S.cloudAt)return;
+ window._applying=true;Object.assign(S,row.data||{});S.cloudAt=row.updated_at;save();window._applying=false;renderAll();
+}
+function setSync(s){syncState=s;const e=$("#syncState");if(e)e.textContent=s?t(s):""}
+function schedulePush(){clearTimeout(pushTimer);setSync("syncing");pushTimer=setTimeout(push,800)}
+async function push(){
+ try{await sbReady();const {data,error}=await sb.from("cabinets").update({data:cabData()}).eq("household_id",S.home.id).select("updated_at").single();
+  if(error)throw error;S.cloudAt=data.updated_at;localStorage.setItem("yaoyibei",JSON.stringify(S));setSync("synced")}
+ catch(e){setSync("syncFail");clearTimeout(pushTimer);pushTimer=setTimeout(push,15000)}
+}
+async function pull(){
+ if(!S.home)return;
+ try{await sbReady();const {data,error}=await sb.from("cabinets").select("data,updated_at").eq("household_id",S.home.id).single();
+  if(error)throw error;if(!pushTimer||syncState==="synced")applyRemote(data);setSync("synced");
+  const m=await sb.from("household_members").select("user_id",{count:"exact",head:true}).eq("household_id",S.home.id);memberCount=m.count||0;renderHome()}
+ catch(e){setSync("syncFail")}
+}
+function subscribe(){
+ if(!S.home||chan)return;
+ chan=sb.channel("cab-"+S.home.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"cabinets",filter:"household_id=eq."+S.home.id},
+  p=>{if(syncState!=="syncing")applyRemote(p.new)}).subscribe();
+}
+async function startCloud(){if(!S.home)return;try{await pull();subscribe()}catch(e){}}
+window.createHome=async function(){
+ try{await sbReady();const {data,error}=await sb.rpc("create_household",{p_name:t("homeDefault"),p_data:cabData()});if(error)throw error;
+  S.home={id:data.id,name:data.name,code:data.invite_code};save();setSync("synced");startCloud();renderHome()}
+ catch(e){toast(t("cloudFail")+(e.message||e))}
+};
+window.joinHome=async function(){
+ const code=($("#homeJoinCode").value||"").trim();if(code.length<4)return;
+ if(S.bottles.length&&!confirm(t("homeJoinQ")))return;
+ try{await sbReady();const {data,error}=await sb.rpc("join_household",{p_code:code});if(error)throw error;
+  S.home={id:data.id,name:data.name,code:data.invite_code};S.cloudAt=null;localStorage.setItem("yaoyibei",JSON.stringify(S));await startCloud();renderAll()}
+ catch(e){toast(/invalid code/.test(e.message||"")?t("badCode"):t("cloudFail")+(e.message||e))}
+};
+window.leaveHome=async function(){
+ if(!confirm(t("homeLeaveQ")))return;
+ try{await sbReady();await sb.rpc("leave_household",{p_id:S.home.id})}catch(e){}
+ if(chan){sb.removeChannel(chan);chan=null}
+ delete S.home;delete S.cloudAt;save();renderAll();
+};
+window.copyCode=()=>{navigator.clipboard&&navigator.clipboard.writeText(S.home.code);toast(t("homeCopied"))};
+function renderHome(){
+ const e=$("#homeCard");if(!e)return;
+ if(!S.home){e.innerHTML=`<b>${t("homeTitle")}</b><p class="mute" style="margin:4px 0 10px">${t("homeIntro")}</p>
+  <button class="btn" onclick="createHome()">${t("homeCreate")}</button>
+  <div class="row" style="margin-top:8px"><input id="homeJoinCode" placeholder="${t("homeJoinPh")}" autocapitalize="characters" style="text-transform:uppercase"><button class="btn small ghost" onclick="joinHome()">${t("homeJoin")}</button></div>`;return}
+ e.innerHTML=`<div class="row" style="justify-content:space-between"><b>☁️ ${S.home.name}</b><span class="mute" id="syncState">${syncState?t(syncState):""}</span></div>
+  <p class="mute" style="margin:6px 0 2px">${t("homeCode")}${memberCount?" · "+t("members",memberCount):""}</p>
+  <div class="row" style="justify-content:space-between"><span class="code">${S.home.code}</span><button class="btn small ghost" onclick="copyCode()">${t("homeCopy")}</button></div>
+  <button class="btn ghost small" style="margin-top:10px" onclick="leaveHome()">${t("homeLeave")}</button>`;
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
 /* ---------- ui ---------- */
 function openSheet(h){$("#sheet").innerHTML=h;$("#modal").classList.add("on")}
 function closeSheet(){$("#modal").classList.remove("on")}
@@ -397,7 +465,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));scrollTo(0,0)});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
-applyStatic();renderAll();
+applyStatic();renderAll();startCloud();
 </script>
 </body>
 </html>
