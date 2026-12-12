@@ -51,7 +51,7 @@ ol{padding-left:20px;margin:8px 0}
 .tags span{display:inline-block;background:var(--card2);border-radius:20px;padding:1px 9px;font-size:12px;margin:0 4px 4px 0;color:var(--mute)}
 /* cabinet */
 .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.bottle{background:radial-gradient(ellipse at 50% 30%,#3a2d52 0%,var(--card) 70%);border-radius:14px;padding:10px 6px 8px;text-align:center;position:relative}
+.bottle{background:var(--card);border-radius:14px;padding:10px 6px 8px;text-align:center;position:relative}
 .bottle svg,.bottle img{width:100%;height:130px;object-fit:contain}
 .bottle img{border-radius:8px}
 .bottle .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -217,26 +217,19 @@ const SHP={
  squat:{p:"M43 20H57V50C57 56 76 58 76 72V134Q76 142 68 142H32Q24 142 24 134V72C24 58 43 56 43 50Z",top:56,l:[26,74],lab:[29,86,42,34]}};
 function bottleSVG(type,pct){
  const d=BOT[type]||BOT.vodka,s=SHP[d[0]],id="b"+Math.random().toString(36).slice(2,8);
- pct=Math.max(0,Math.min(1,pct));const bot=141,y=bot-(bot-s.top)*pct;
- const [lx,ly,lw,lh]=s.lab, fs=d[6].length>9?5.4:d[6].length>6?6.4:8, fit=d[6].length*fs*.68>lw-6?`textLength="${lw-6}" lengthAdjust="spacingAndGlyphs"`:"";
- const cap=type==="sparkling_wine"?`<path d="M44 8H56V44C56 46 53 47 50 47S44 46 44 44Z" fill="${d[3]}"/><path d="M44 30H56" stroke="#fff" stroke-opacity=".4"/>`
-  :`<rect x="42.5" y="${s.p.match(/M\d+ (\d+)/)[1]-8}" width="15" height="12" rx="2.5" fill="${d[3]}"/><rect x="42.5" y="${s.p.match(/M\d+ (\d+)/)[1]-8}" width="15" height="3" rx="1.5" fill="#fff" opacity=".25"/>`;
- return `<svg viewBox="0 0 100 150"><defs>
- <clipPath id="${id}c"><path d="${s.p}"/></clipPath>
- <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="${d[1]}" stop-opacity=".55"/><stop offset=".5" stop-color="${d[1]}" stop-opacity=".18"/><stop offset="1" stop-color="${d[1]}" stop-opacity=".6"/></linearGradient>
- <linearGradient id="${id}l" x1="0" x2="1"><stop offset="0" stop-color="${d[2]}" stop-opacity=".95"/><stop offset=".45" stop-color="${d[2]}" stop-opacity=".75"/><stop offset="1" stop-color="${d[2]}"/></linearGradient>
- <linearGradient id="${id}h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
- </defs>
- <ellipse cx="50" cy="144" rx="${(s.l[1]-s.l[0])/2+4}" ry="3.5" fill="#000" opacity=".35"/>
- <path d="${s.p}" fill="url(#${id}g)"/>
- <g clip-path="url(#${id}c)">${pct>0?`<rect x="0" y="${y}" width="100" height="150" fill="url(#${id}l)"/><ellipse cx="50" cy="${y}" rx="30" ry="2.2" fill="#fff" opacity=".35"/>`:""}
-  <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="3" fill="${d[4]}"/>
-  <rect x="${lx+2}" y="${ly+2}" width="${lw-4}" height="${lh-4}" rx="2" fill="none" stroke="${d[5]}" stroke-width=".6" opacity=".6"/>
-  <text x="50" y="${ly+lh/2+fs*.3-2}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${fs}" fill="${d[5]}" letter-spacing=".4" ${fit}>${d[6]}</text>
-  <rect x="${50-lw/4}" y="${ly+lh-7}" width="${lw/2}" height=".8" fill="${d[5]}" opacity=".5"/>
-  <rect x="${s.l[0]+3}" y="0" width="6" height="150" fill="url(#${id}h)"/>
+ pct=Math.max(0,Math.min(1,pct));const bot=142,y=bot-(bot-s.top)*pct;
+ const [lx,ly,lw,lh]=s.lab, fs=d[6].length>9?5.6:d[6].length>6?6.6:8.4, fit=d[6].length*fs*.66>s.l[1]-s.l[0]-8?`textLength="${s.l[1]-s.l[0]-8}" lengthAdjust="spacingAndGlyphs"`:"";
+ const ny=+s.p.match(/M\d+ (\d+)/)[1];
+ const cap=type==="sparkling_wine"?`<path d="M44 6H56V42Q50 46 44 42Z" fill="${d[3]}"/>`:`<rect x="42" y="${ny-9}" width="16" height="13" rx="3" fill="${d[3]}"/>`;
+ return `<svg viewBox="0 0 100 150"><defs><clipPath id="${id}"><path d="${s.p}"/></clipPath></defs>
+ <circle cx="50" cy="92" r="46" fill="${d[2]}" opacity=".16"/>
+ <g clip-path="url(#${id})">
+  <rect width="100" height="150" fill="#ffffff" opacity=".14"/>
+  ${pct>0?`<rect x="0" y="${y}" width="100" height="150" fill="${d[2]}"/><rect x="0" y="${y}" width="100" height="3" fill="#fff" opacity=".25"/>`:""}
+  <rect x="0" y="${ly}" width="100" height="${lh}" fill="${d[4]}"/>
+  <text x="50" y="${ly+lh/2+fs*.36}" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-weight="800" font-size="${fs}" fill="${d[5]}" letter-spacing=".6" ${fit}>${d[6]}</text>
+  <rect x="${s.l[0]+5}" y="${s.top+6}" width="3.5" height="${ly-s.top-10}" rx="1.75" fill="#fff" opacity=".55"/>
  </g>
- <path d="${s.p}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
  ${cap}</svg>`;
 }
 /* ---------- render ---------- */
