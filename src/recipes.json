@@ -208,6 +208,10 @@
   "yogurt_drink": {
    "name": "养乐多",
    "type": "mixer"
+  },
+  "beer": {
+   "name": "啤酒 Beer",
+   "type": "spirit"
   }
  },
  "recipes": [
@@ -2877,6 +2881,229 @@
    "tags": [
     "随手搭",
     "气泡"
+   ]
+  },
+  {
+   "id": "thai_beer_ice",
+   "name": "泰式冰啤",
+   "nameEn": "Thai Beer on Ice",
+   "difficulty": 1,
+   "glass": "啤酒杯",
+   "ingredients": [
+    {
+     "item": "beer",
+     "ml": 330
+    },
+    {
+     "item": "lime",
+     "ml": 5,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "倒入冰镇啤酒",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "啤酒",
+    "清爽"
+   ]
+  },
+  {
+   "id": "shandy",
+   "name": "柠檬香蒂",
+   "nameEn": "Shandy",
+   "difficulty": 1,
+   "glass": "啤酒杯",
+   "ingredients": [
+    {
+     "item": "beer",
+     "ml": 200
+    },
+    {
+     "item": "sprite",
+     "ml": 150
+    }
+   ],
+   "steps": [
+    "啤酒和雪碧都先冰好",
+    "先倒啤酒，再慢慢倒入雪碧"
+   ],
+   "tags": [
+    "随手搭",
+    "啤酒",
+    "低度"
+   ]
+  },
+  {
+   "id": "grapefruit_radler",
+   "name": "西柚啤酒",
+   "nameEn": "Grapefruit Radler",
+   "difficulty": 1,
+   "glass": "啤酒杯",
+   "ingredients": [
+    {
+     "item": "beer",
+     "ml": 200
+    },
+    {
+     "item": "grapefruit_juice",
+     "ml": 100
+    },
+    {
+     "item": "soda",
+     "ml": 50
+    }
+   ],
+   "steps": [
+    "先倒西柚汁和苏打水",
+    "再慢慢倒入冰啤酒"
+   ],
+   "tags": [
+    "随手搭",
+    "啤酒",
+    "果味"
+   ]
+  },
+  {
+   "id": "michelada",
+   "name": "米切拉达",
+   "nameEn": "Michelada",
+   "difficulty": 1,
+   "glass": "啤酒杯",
+   "ingredients": [
+    {
+     "item": "beer",
+     "ml": 300
+    },
+    {
+     "item": "lime",
+     "ml": 20
+    },
+    {
+     "item": "tomato_juice",
+     "ml": 60
+    },
+    {
+     "item": "salt",
+     "qty": "杯口一圈"
+    }
+   ],
+   "steps": [
+    "杯口沾盐，加冰",
+    "倒入青柠汁和番茄汁",
+    "补满啤酒，可加辣酱"
+   ],
+   "tags": [
+    "随手搭",
+    "啤酒",
+    "咸鲜"
+   ]
+  },
+  {
+   "id": "red_eye",
+   "name": "红眼啤酒",
+   "nameEn": "Red Eye",
+   "difficulty": 1,
+   "glass": "啤酒杯",
+   "ingredients": [
+    {
+     "item": "beer",
+     "ml": 250
+    },
+    {
+     "item": "tomato_juice",
+     "ml": 100
+    }
+   ],
+   "steps": [
+    "先倒番茄汁",
+    "再慢慢倒入冰啤酒"
+   ],
+   "tags": [
+    "随手搭",
+    "啤酒",
+    "咸鲜"
+   ]
+  },
+  {
+   "id": "shandygaff",
+   "name": "姜汁啤酒混饮",
+   "nameEn": "Shandygaff",
+   "difficulty": 1,
+   "glass": "啤酒杯",
+   "ingredients": [
+    {
+     "item": "beer",
+     "ml": 200
+    },
+    {
+     "item": "ginger_ale",
+     "ml": 150
+    }
+   ],
+   "steps": [
+    "啤酒和干姜水都先冰好",
+    "先倒啤酒，再慢慢倒入干姜水"
+   ],
+   "tags": [
+    "随手搭",
+    "啤酒",
+    "辛香"
+   ]
+  },
+  {
+   "id": "beer_cola",
+   "name": "可乐啤酒",
+   "nameEn": "Beer & Cola",
+   "difficulty": 1,
+   "glass": "啤酒杯",
+   "ingredients": [
+    {
+     "item": "beer",
+     "ml": 200
+    },
+    {
+     "item": "cola",
+     "ml": 150
+    }
+   ],
+   "steps": [
+    "啤酒和可乐都先冰好",
+    "先倒啤酒，再慢慢倒入可乐"
+   ],
+   "tags": [
+    "随手搭",
+    "啤酒",
+    "甜"
+   ]
+  },
+  {
+   "id": "lychee_beer",
+   "name": "荔枝啤酒",
+   "nameEn": "Lychee Beer",
+   "difficulty": 1,
+   "glass": "啤酒杯",
+   "ingredients": [
+    {
+     "item": "beer",
+     "ml": 250
+    },
+    {
+     "item": "lychee_juice",
+     "ml": 80
+    }
+   ],
+   "steps": [
+    "先倒荔枝汁",
+    "再慢慢倒入冰啤酒"
+   ],
+   "tags": [
+    "随手搭",
+    "啤酒",
+    "果味"
    ]
   }
  ]

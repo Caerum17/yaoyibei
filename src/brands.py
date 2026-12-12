@@ -81,6 +81,22 @@ Regency 丽晶白兰地|regency รีเจนซี่ 丽晶|brandy|700
 百利甜 Baileys|baileys 百利甜 百利|irish_cream|700
 马天尼起泡 Martini Prosecco|martini prosecco 起泡|sparkling_wine|750
 酩悦香槟 Moët & Chandon|moet 酩悦 香槟 champagne|sparkling_wine|750
+象牌 Chang|chang ช้าง 象牌 象|beer|620
+狮牌 Leo|leo ลีโอ 狮牌 豹|beer|620
+胜狮 Singha|singha สิงห์ 胜狮|beer|630
+Archa|archa อาชา|beer|620
+Federbräu|federbrau federbräu เฟดเดอร์บรอย|beer|620
+喜力 Heineken|heineken 喜力|beer|330
+虎牌 Tiger|tiger 虎牌|beer|330
+朝日 Asahi|asahi 朝日 super dry|beer|330
+麒麟 Kirin|kirin 麒麟 一番榨|beer|330
+科罗娜 Corona|corona 科罗娜|beer|355
+青岛 Tsingtao|tsingtao 青岛|beer|330
+雪花 Snow|snow 雪花 勇闯天涯|beer|500
+百威 Budweiser|budweiser 百威|beer|330
+嘉士伯 Carlsberg|carlsberg 嘉士伯|beer|330
+生力 San Miguel|san miguel 生力|beer|330
+福佳白 Hoegaarden|hoegaarden 福佳 白啤|beer|330
 """
 def rows():
     for line in B.strip().splitlines():

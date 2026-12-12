@@ -214,8 +214,10 @@ const BOT={ // shape, glass tint, liquid color, cap color, label bg, label fg, l
  coffee_liqueur:["squat","#4a2a18","#3a1d0f","#c9a227","#f2c94c","#2b160b","COFFEE"],
  amaretto:["square","#d79a5a","#b8661f","#3a1e0c","#f5e3c2","#6b3510","AMARETTO"],
  irish_cream:["squat","#e6d2b2","#d9bf98","#2b4a2a","#1f3d2a","#f2e4c8","IRISH CREAM"],
+ beer:["beer","#7a4a12","#f2c14e","#c9c9c9","#ffffff","#0a6b3a","BEER"],
  sparkling_wine:["wine","#3f5a3a","#f4e7a6","#d6b24a","#f7f1dd","#3f5a3a","PROSECCO"]};
 const SHP={
+ beer:{p:"M45 16H55V48C55 56 68 58 68 70V136Q68 142 62 142H38Q32 142 32 136V70C32 58 45 56 45 48Z",top:60,l:[34,66],lab:[36,92,28,24]},
  tall:{p:"M44 16H56V44C56 52 72 56 72 68V136Q72 142 66 142H34Q28 142 28 136V68C28 56 44 52 44 44Z",top:52,l:[30,70],lab:[34,88,32,34]},
  square:{p:"M44 18H56V40C56 46 74 46 74 54V136Q74 142 68 142H32Q26 142 26 136V54C26 46 44 46 44 40Z",top:46,l:[28,72],lab:[31,80,38,36]},
  round:{p:"M45 16H55V50C72 56 82 74 82 96C82 124 68 142 50 142C32 142 18 124 18 96C18 74 28 56 45 50Z",top:52,l:[22,78],lab:[30,86,40,28]},
@@ -379,7 +381,7 @@ window.makeIt=function(id){
 };
 /* ---------- cabinet editing ---------- */
 window.toggleMix=k=>{S.mixers.includes(k)?S.mixers=S.mixers.filter(x=>x!==k):S.mixers.push(k);save();renderAll()};
-const SIZES=[200,350,500,700,750,1000];
+const SIZES=[200,330,350,500,620,700,750,1000];
 window.editBottle=function(i){
   const b=i>=0?S.bottles[i]:{type:"gin",brand:"",size:700,left:700,photo:""};
   const types=Object.keys(I).filter(isTracked);
@@ -407,6 +409,7 @@ window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
 
 /* ---------- barcode scan ---------- */
 const TYPE_RULES=[
+ ["beer",/^(?!.*ginger).*(\bbeers?\b|lager|pilsner|\bale\b|stout|เบียร์|啤酒|chang|ช้าง|\bleo\b|singha|สิงห์|heineken|tiger beer|asahi|tsingtao|青岛)/],
  ["dark_rum",/sangsom|แสงโสม|mekhong|แม่โขง|sailor.?jerry|kraken/],["brandy",/regency|รีเจนซี่/],["scotch",/hong.?thong|หงส์ทอง|blend.?285|spey.?royal|100.?pipers|ร้อยไปเปอร์|chivas|johnnie|jameson|jack.?daniel/],
  ["bourbon",/bourbon|波本|tennessee/],["irish_cream",/irish.?cream|baileys|百利/],["coffee_liqueur",/coffee.?liqueur|kahl[uú]a|咖啡利口/],
  ["amaretto",/amaretto|disaronno|杏仁/],["campari",/campari|金巴利/],["aperol",/aperol/],
@@ -582,13 +585,13 @@ window.addTyped=function(k){editBottle(-1);$("#fType").value=k};
 const MOODS={
 zh:{any:["辛苦了，今晚就用一杯{0}收工。","工作做不完，但今天可以先到这里。来杯{0}。","把手机调成静音，{0}已经在等你了。","今天的你也很努力，奖励一杯{0}刚刚好。","不用回消息的时间开始了，配一杯{0}。","下班后的世界只属于你，和这杯{0}。","慢慢喝，今晚不赶时间。","明天的事明天再说，今晚先干杯。"],
  fri:["周五了！这杯{0}敬一整周的自己。"],late:["夜深了，一杯{0}，喝完早点睡。"],
- tag:{"清爽":"冰块叮当响的那一刻，烦恼也跟着化了。","酸甜":"生活有酸有甜，今晚只留下甜的那部分。","苦甜":"先苦后甜，就像这一周。","暖身":"外面再冷，手里这杯是暖的。","咖啡":"咖啡给白天，{0}给晚上。","热带":"闭上眼，假装这里是海边。","派对":"叫上朋友，今晚热闹一点。","奶香":"甜甜的，像被温柔地抱了一下。","经典":"经典之所以经典，是因为它从不让人失望。","气泡":"冒泡的不只是酒，还有终于下班的心情。"}},
+ tag:{"啤酒":"冰块和泡沫，是夏天最好的声音。","清爽":"冰块叮当响的那一刻，烦恼也跟着化了。","酸甜":"生活有酸有甜，今晚只留下甜的那部分。","苦甜":"先苦后甜，就像这一周。","暖身":"外面再冷，手里这杯是暖的。","咖啡":"咖啡给白天，{0}给晚上。","热带":"闭上眼，假装这里是海边。","派对":"叫上朋友，今晚热闹一点。","奶香":"甜甜的，像被温柔地抱了一下。","经典":"经典之所以经典，是因为它从不让人失望。","气泡":"冒泡的不只是酒，还有终于下班的心情。"}},
 en:{any:["You made it through today. Wrap it up with a {0}.","The to-do list can wait. Tonight, a {0}.","Phone on silent. Your {0} is ready.","You worked hard today. A {0} sounds just right.","No more replying to messages. Just you and a {0}.","The evening is yours, and so is this {0}.","Sip slowly. Nowhere to be tonight.","Tomorrow's problems are tomorrow's. Cheers."],
  fri:["It's Friday! This {0} is for surviving the week."],late:["It's late. One {0}, then off to bed."],
- tag:{"清爽":"The clink of ice, and the day melts away.","酸甜":"Life is sweet and sour. Tonight, keep the sweet.","苦甜":"Bitter first, then sweet. Just like this week.","暖身":"Cold outside, warm in your hands.","咖啡":"Coffee for the day, {0} for the night.","热带":"Close your eyes. You're on a beach.","派对":"Call your friends. Make tonight a little louder.","奶香":"Sweet and soft, like a gentle hug.","经典":"Classics are classics because they never let you down.","气泡":"It's not just the drink that's bubbly. So is your off-work mood."}},
+ tag:{"啤酒":"Ice, foam and a cold glass. That's the sound of the weekend.","清爽":"The clink of ice, and the day melts away.","酸甜":"Life is sweet and sour. Tonight, keep the sweet.","苦甜":"Bitter first, then sweet. Just like this week.","暖身":"Cold outside, warm in your hands.","咖啡":"Coffee for the day, {0} for the night.","热带":"Close your eyes. You're on a beach.","派对":"Call your friends. Make tonight a little louder.","奶香":"Sweet and soft, like a gentle hug.","经典":"Classics are classics because they never let you down.","气泡":"It's not just the drink that's bubbly. So is your off-work mood."}},
 th:{any:["วันนี้เหนื่อยแล้ว ปิดท้ายด้วย{0}สักแก้ว","งานไม่มีวันหมด แต่วันนี้พอแค่นี้ก่อน ขอ{0}สักแก้ว","ปิดเสียงโทรศัพท์ {0}รออยู่แล้ว","วันนี้คุณทำดีมาก รางวัลคือ{0}หนึ่งแก้ว","ช่วงเวลาที่ไม่ต้องตอบแชตเริ่มแล้ว จิบ{0}กัน","ค่ำคืนนี้เป็นของคุณ กับ{0}แก้วนี้","ค่อยๆ จิบ คืนนี้ไม่ต้องรีบ","เรื่องพรุ่งนี้ไว้ค่อยว่ากัน คืนนี้ชนแก้วก่อน"],
  fri:["ศุกร์แล้ว! {0}แก้วนี้ให้ตัวเองที่ผ่านมาทั้งสัปดาห์"],late:["ดึกแล้ว {0}แก้วเดียว แล้วไปนอนนะ"],
- tag:{"清爽":"เสียงน้ำแข็งกระทบแก้ว ความเครียดก็ละลายไปด้วย","酸甜":"ชีวิตมีทั้งเปรี้ยวและหวาน คืนนี้เก็บไว้แต่ความหวาน","苦甜":"ขมก่อนแล้วค่อยหวาน เหมือนสัปดาห์นี้เลย","暖身":"ข้างนอกหนาวแค่ไหน แก้วในมือก็ยังอุ่น","咖啡":"กาแฟสำหรับกลางวัน {0}สำหรับกลางคืน","热带":"หลับตาสิ แล้วนึกว่าอยู่ริมทะเล","派对":"ชวนเพื่อนมา คืนนี้คึกคักหน่อย","奶香":"หวานนุ่ม เหมือนได้กอดอุ่นๆ","经典":"คลาสสิกเพราะไม่เคยทำให้ผิดหวัง","气泡":"ไม่ใช่แค่เครื่องดื่มที่ซ่า อารมณ์เลิกงานก็ซ่าด้วย"}}};
+ tag:{"啤酒":"น้ำแข็ง ฟองเบียร์ และแก้วเย็นๆ เสียงของวันหยุดแท้ๆ","清爽":"เสียงน้ำแข็งกระทบแก้ว ความเครียดก็ละลายไปด้วย","酸甜":"ชีวิตมีทั้งเปรี้ยวและหวาน คืนนี้เก็บไว้แต่ความหวาน","苦甜":"ขมก่อนแล้วค่อยหวาน เหมือนสัปดาห์นี้เลย","暖身":"ข้างนอกหนาวแค่ไหน แก้วในมือก็ยังอุ่น","咖啡":"กาแฟสำหรับกลางวัน {0}สำหรับกลางคืน","热带":"หลับตาสิ แล้วนึกว่าอยู่ริมทะเล","派对":"ชวนเพื่อนมา คืนนี้คึกคักหน่อย","奶香":"หวานนุ่ม เหมือนได้กอดอุ่นๆ","经典":"คลาสสิกเพราะไม่เคยทำให้ผิดหวัง","气泡":"ไม่ใช่แค่เครื่องดื่มที่ซ่า อารมณ์เลิกงานก็ซ่าด้วย"}}};
 function moodLine(r){
   const M=MOODS[LANG],now=new Date(),h=now.getHours(),pool=[...M.any,...M.any];
   if(now.getDay()===5)pool.push(...M.fri,...M.fri,...M.fri);
