@@ -33,7 +33,13 @@ nav button.on{color:var(--gold)}
 h2{font-size:17px;margin:18px 0 10px}
 /* shake */
 #shakeZone{text-align:center;padding:26px 10px 18px}
-#shaker{font-size:84px;display:inline-block;transition:transform .2s}
+#stage{position:relative;height:130px;display:flex;align-items:center;justify-content:center}
+#shaker{font-size:84px;display:inline-block;transition:opacity .7s ease,filter .7s ease,transform .7s ease}
+#stage.mood #shaker{opacity:0;filter:blur(8px);transform:scale(.6)}
+#mood{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px;opacity:0;filter:blur(8px);transform:translateY(10px);transition:opacity .9s ease .25s,filter .9s ease .25s,transform .9s ease .25s;pointer-events:none}
+#stage.mood #mood{opacity:1;filter:blur(0);transform:none}
+#mood .m1{font-size:21px;font-weight:700;line-height:1.45;background:linear-gradient(90deg,#f2b84b,#ff7a8a,#c9a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#mood .m2{font-size:13px;color:var(--mute);margin-top:6px}
 #shaker.go{animation:shake .12s linear 8}
 @keyframes shake{0%{transform:rotate(-18deg) translateY(-6px)}50%{transform:rotate(18deg) translateY(6px)}100%{transform:rotate(-18deg)}}
 .stat{display:flex;justify-content:center;gap:22px;margin:10px 0 16px}
@@ -89,7 +95,7 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 <main>
  <section class="tab on" id="t-shake">
   <div id="shakeZone">
-   <div id="shaker">🍸</div>
+   <div id="stage"><div id="shaker">🍸</div><div id="mood"><div class="m1"></div><div class="m2"></div></div></div>
    <div class="stat"><div><b id="sCan">0</b><span class="mute" data-i18n="can"></span></div><div onclick="openNear()" style="cursor:pointer"><b id="sOne" style="text-decoration:underline dotted">0</b><span class="mute" data-i18n="one"></span></div><div><b id="sMade">0</b><span class="mute" data-i18n="made"></span></div></div>
    <button class="btn" id="shakeBtn" data-i18n="shakeBtn"></button>
    <label style="display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px;color:var(--ink)"><input type="checkbox" id="nearChk" style="width:auto" onchange="S.shakeNear=this.checked;localStorage.setItem('yaoyibei',JSON.stringify(S))"><span data-i18n="shakeNear"></span></label>
@@ -131,7 +137,7 @@ const I = DATA.ingredients, R = DATA.recipes;
 const ALWAYS = ["ice","hot_water","salt","sugar"];
 const $ = s=>document.querySelector(s);
 const U={
-zh:{shakeNear:"也摇「差一样」的",seeNear:"看看买什么能解锁更多",nearTitle:"差一样就能做的 {0} 款",nearIntro:"按缺的材料分组，买一样能解锁最多的排在前面。",buyUnlock:"缺{0} · 解锁 {1} 款",addIt:"添加这瓶",haveIt:"我家有",homeTitle:"☁️ 家庭共享酒柜",homeIntro:"和室友、对象共用一个酒柜，换手机也不丢。",homeCreate:"创建家庭酒柜",homeJoinPh:"输入邀请码",homeJoin:"加入",homeDefault:"我家酒柜",homeCode:"邀请码（发给要共享的人）",homeCopy:"复制",homeCopied:"已复制邀请码",homeLeave:"退出共享",homeLeaveQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",homeJoinQ:"加入后，这台手机上现有的酒柜会被家庭酒柜替换。确定吗？",synced:"已同步",syncing:"同步中…",syncFail:"同步失败，稍后自动重试",badCode:"邀请码不对，请检查一下",cloudFail:"连接云端失败：",members:"{0} 人共享",appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
+zh:{tapAgain:"再摇一次，换一杯",shakeNear:"也摇「差一样」的",seeNear:"看看买什么能解锁更多",nearTitle:"差一样就能做的 {0} 款",nearIntro:"按缺的材料分组，买一样能解锁最多的排在前面。",buyUnlock:"缺{0} · 解锁 {1} 款",addIt:"添加这瓶",haveIt:"我家有",homeTitle:"☁️ 家庭共享酒柜",homeIntro:"和室友、对象共用一个酒柜，换手机也不丢。",homeCreate:"创建家庭酒柜",homeJoinPh:"输入邀请码",homeJoin:"加入",homeDefault:"我家酒柜",homeCode:"邀请码（发给要共享的人）",homeCopy:"复制",homeCopied:"已复制邀请码",homeLeave:"退出共享",homeLeaveQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",homeJoinQ:"加入后，这台手机上现有的酒柜会被家庭酒柜替换。确定吗？",synced:"已同步",syncing:"同步中…",syncFail:"同步失败，稍后自动重试",badCode:"邀请码不对，请检查一下",cloudFail:"连接云端失败：",members:"{0} 人共享",appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
 cab:"我的酒柜",mixers:"家里有的辅料",mixersHint:"点亮你手边有的，摇一摇只会推荐材料齐全的酒",allRecipes:"全部酒谱",navShake:"摇一摇",navCab:"酒柜",navRec:"酒谱",
 scanAim:"把酒瓶背面的条形码对准黄框",scanManualPh:"扫不出来？手动输入条码数字",query:"查询",cancel:"取消",subCount:"酒柜里有 {0} 瓶酒",subEmpty:"先去酒柜添加你家的酒吧 →",
 addBottle:"添加一瓶酒",all:"全部",stOk:"能做",miss1:"缺{0}",missN:"缺{0}样",noneYet:"还没有，去酒柜添加更多酒和辅料吧",optional:"可选",
@@ -141,7 +147,7 @@ scanBtn:"📷 扫条形码自动填写",type:"种类",brand:"品牌 / 名字（�
 photo:"照片（可选，用你自己那瓶的照片）",noPhoto:"去掉照片，用插画",save:"保存",del:"这瓶喝完了 / 删除",saved:"已放进酒柜",recognized:"✓ 认出来了：{0}",querying:"条码 {0}，正在查询…",
 found:"已找到",typeUnknown:"（种类没认出来，请手动选）",sizeConfirm:"（容量请确认）",netFail:"网络查询失败，请手动填写",notFound:"条码 {0} 没查到。",thaiHint:"泰国本地商品在公开库里很少，",
 notFoundHint:"在下面「品牌」框里输入名字搜一下（比如 regency），保存后下次再扫这瓶就会秒认。也可以直接点种类：",camFail:"打不开相机：",camDenied:"请在浏览器设置里允许使用相机",camManual:"可以在下方手动输入条码",mine:"我的"},
-en:{shakeNear:"Also shake drinks missing 1 item",seeNear:"What to buy to unlock more",nearTitle:"{0} drinks just 1 item away",nearIntro:"Grouped by the missing item. Items that unlock the most drinks come first.",buyUnlock:"Need {0} · unlocks {1}",addIt:"Add bottle",haveIt:"I have it",homeTitle:"☁️ Shared home bar",homeIntro:"Share one bar with roommates or your partner, and keep it when you change phones.",homeCreate:"Create a shared bar",homeJoinPh:"Invite code",homeJoin:"Join",homeDefault:"Our bar",homeCode:"Invite code (send it to people you share with)",homeCopy:"Copy",homeCopied:"Invite code copied",homeLeave:"Stop sharing",homeLeaveQ:"This phone keeps a copy of the bar but stops syncing. Continue?",homeJoinQ:"Joining replaces the bar on this phone with the shared one. Continue?",synced:"Synced",syncing:"Syncing…",syncFail:"Sync failed, will retry",badCode:"That invite code is not valid",cloudFail:"Cloud connection failed: ",members:"{0} people sharing",appName:"Shake One",sub:"Home cocktails for busy people",can:"Can make",one:"1 missing",made:"Made",shakeBtn:"Shake! What's tonight's drink?",motion:"Or just shake your phone",motionIOS:"On iPhone, tap the button once to allow shake detection",
+en:{tapAgain:"Shake again for another",shakeNear:"Also shake drinks missing 1 item",seeNear:"What to buy to unlock more",nearTitle:"{0} drinks just 1 item away",nearIntro:"Grouped by the missing item. Items that unlock the most drinks come first.",buyUnlock:"Need {0} · unlocks {1}",addIt:"Add bottle",haveIt:"I have it",homeTitle:"☁️ Shared home bar",homeIntro:"Share one bar with roommates or your partner, and keep it when you change phones.",homeCreate:"Create a shared bar",homeJoinPh:"Invite code",homeJoin:"Join",homeDefault:"Our bar",homeCode:"Invite code (send it to people you share with)",homeCopy:"Copy",homeCopied:"Invite code copied",homeLeave:"Stop sharing",homeLeaveQ:"This phone keeps a copy of the bar but stops syncing. Continue?",homeJoinQ:"Joining replaces the bar on this phone with the shared one. Continue?",synced:"Synced",syncing:"Syncing…",syncFail:"Sync failed, will retry",badCode:"That invite code is not valid",cloudFail:"Cloud connection failed: ",members:"{0} people sharing",appName:"Shake One",sub:"Home cocktails for busy people",can:"Can make",one:"1 missing",made:"Made",shakeBtn:"Shake! What's tonight's drink?",motion:"Or just shake your phone",motionIOS:"On iPhone, tap the button once to allow shake detection",
 cab:"My bar",mixers:"Mixers at home",mixersHint:"Light up what you have. Shake only picks drinks you can fully make.",allRecipes:"All recipes",navShake:"Shake",navCab:"My bar",navRec:"Recipes",
 scanAim:"Line up the barcode on the back of the bottle inside the frame",scanManualPh:"Can't scan? Type the barcode number",query:"Look up",cancel:"Cancel",subCount:"{0} bottles in your bar",subEmpty:"Add your bottles in My bar first →",
 addBottle:"Add a bottle",all:"All",stOk:"Ready",miss1:"Need {0}",missN:"Need {0}",noneYet:"Nothing yet. Add more bottles and mixers in My bar.",optional:"optional",
@@ -151,7 +157,7 @@ scanBtn:"📷 Scan barcode to fill in",type:"Type",brand:"Brand / name (type to 
 photo:"Photo (optional, your own bottle)",noPhoto:"Remove photo, use illustration",save:"Save",del:"Finished / delete",saved:"Added to your bar",recognized:"✓ Recognized: {0}",querying:"Barcode {0}, looking up…",
 found:"Found",typeUnknown:" (type not recognized, please pick)",sizeConfirm:" (please check size)",netFail:"Lookup failed, please fill in manually",notFound:"Barcode {0} not found. ",thaiHint:"Thai local products are rarely in public databases. ",
 notFoundHint:"Search the name in the Brand box below (e.g. regency). After saving, this bottle will be recognized instantly next time. Or pick a type:",camFail:"Can't open camera: ",camDenied:"please allow camera access in browser settings",camManual:"you can type the barcode below",mine:"mine"},
-th:{shakeNear:"สุ่มเมนูที่ขาด 1 อย่างด้วย",seeNear:"ดูว่าควรซื้ออะไรเพิ่ม",nearTitle:"ขาดอีกแค่ 1 อย่าง {0} เมนู",nearIntro:"จัดกลุ่มตามสิ่งที่ขาด สิ่งที่ปลดล็อกได้มากที่สุดอยู่บนสุด",buyUnlock:"ขาด{0} · ปลดล็อก {1} เมนู",addIt:"เพิ่มขวด",haveIt:"มีแล้ว",homeTitle:"☁️ บาร์แชร์ในบ้าน",homeIntro:"ใช้บาร์เดียวกันกับรูมเมทหรือแฟน และข้อมูลไม่หายเมื่อเปลี่ยนโทรศัพท์",homeCreate:"สร้างบาร์แชร์",homeJoinPh:"รหัสเชิญ",homeJoin:"เข้าร่วม",homeDefault:"บาร์ของเรา",homeCode:"รหัสเชิญ (ส่งให้คนที่จะแชร์ด้วย)",homeCopy:"คัดลอก",homeCopied:"คัดลอกรหัสเชิญแล้ว",homeLeave:"เลิกแชร์",homeLeaveQ:"โทรศัพท์นี้จะเก็บสำเนาบาร์ไว้ แต่จะไม่ซิงก์อีก ตกลงไหม?",homeJoinQ:"เมื่อเข้าร่วม บาร์ในโทรศัพท์นี้จะถูกแทนที่ด้วยบาร์ที่แชร์ ตกลงไหม?",synced:"ซิงก์แล้ว",syncing:"กำลังซิงก์…",syncFail:"ซิงก์ไม่สำเร็จ จะลองใหม่",badCode:"รหัสเชิญไม่ถูกต้อง",cloudFail:"เชื่อมต่อคลาวด์ไม่ได้: ",members:"แชร์กัน {0} คน",appName:"เขย่าสักแก้ว",sub:"คู่มือค็อกเทลทำเองที่บ้านสำหรับคนทำงาน",can:"ทำได้เลย",one:"ขาด 1 อย่าง",made:"ทำไปแล้ว",shakeBtn:"เขย่าเลย! คืนนี้ดื่มอะไรดี",motion:"หรือเขย่าโทรศัพท์ได้เลย",motionIOS:"บน iPhone แตะปุ่มครั้งแรกเพื่ออนุญาตการเขย่า",
+th:{tapAgain:"เขย่าอีกครั้งเพื่อสุ่มใหม่",shakeNear:"สุ่มเมนูที่ขาด 1 อย่างด้วย",seeNear:"ดูว่าควรซื้ออะไรเพิ่ม",nearTitle:"ขาดอีกแค่ 1 อย่าง {0} เมนู",nearIntro:"จัดกลุ่มตามสิ่งที่ขาด สิ่งที่ปลดล็อกได้มากที่สุดอยู่บนสุด",buyUnlock:"ขาด{0} · ปลดล็อก {1} เมนู",addIt:"เพิ่มขวด",haveIt:"มีแล้ว",homeTitle:"☁️ บาร์แชร์ในบ้าน",homeIntro:"ใช้บาร์เดียวกันกับรูมเมทหรือแฟน และข้อมูลไม่หายเมื่อเปลี่ยนโทรศัพท์",homeCreate:"สร้างบาร์แชร์",homeJoinPh:"รหัสเชิญ",homeJoin:"เข้าร่วม",homeDefault:"บาร์ของเรา",homeCode:"รหัสเชิญ (ส่งให้คนที่จะแชร์ด้วย)",homeCopy:"คัดลอก",homeCopied:"คัดลอกรหัสเชิญแล้ว",homeLeave:"เลิกแชร์",homeLeaveQ:"โทรศัพท์นี้จะเก็บสำเนาบาร์ไว้ แต่จะไม่ซิงก์อีก ตกลงไหม?",homeJoinQ:"เมื่อเข้าร่วม บาร์ในโทรศัพท์นี้จะถูกแทนที่ด้วยบาร์ที่แชร์ ตกลงไหม?",synced:"ซิงก์แล้ว",syncing:"กำลังซิงก์…",syncFail:"ซิงก์ไม่สำเร็จ จะลองใหม่",badCode:"รหัสเชิญไม่ถูกต้อง",cloudFail:"เชื่อมต่อคลาวด์ไม่ได้: ",members:"แชร์กัน {0} คน",appName:"เขย่าสักแก้ว",sub:"คู่มือค็อกเทลทำเองที่บ้านสำหรับคนทำงาน",can:"ทำได้เลย",one:"ขาด 1 อย่าง",made:"ทำไปแล้ว",shakeBtn:"เขย่าเลย! คืนนี้ดื่มอะไรดี",motion:"หรือเขย่าโทรศัพท์ได้เลย",motionIOS:"บน iPhone แตะปุ่มครั้งแรกเพื่ออนุญาตการเขย่า",
 cab:"บาร์ของฉัน",mixers:"มิกเซอร์ที่มีที่บ้าน",mixersHint:"เลือกสิ่งที่คุณมี การเขย่าจะสุ่มเฉพาะเมนูที่ทำได้ครบ",allRecipes:"สูตรทั้งหมด",navShake:"เขย่า",navCab:"บาร์",navRec:"สูตร",
 scanAim:"เล็งบาร์โค้ดด้านหลังขวดให้อยู่ในกรอบ",scanManualPh:"สแกนไม่ได้? พิมพ์เลขบาร์โค้ด",query:"ค้นหา",cancel:"ยกเลิก",subCount:"มี {0} ขวดในบาร์",subEmpty:"เพิ่มขวดเหล้าในบาร์ของคุณก่อน →",
 addBottle:"เพิ่มขวด",all:"ทั้งหมด",stOk:"ทำได้",miss1:"ขาด{0}",missN:"ขาด {0} อย่าง",noneYet:"ยังไม่มี เพิ่มเหล้าและมิกเซอร์ในบาร์ก่อนนะ",optional:"ไม่ใส่ก็ได้",
@@ -173,7 +179,7 @@ function applyStatic(){document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
  $("#langSel").value=LANG;$("#nearChk").checked=!!S.shakeNear;}
 window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();renderAll();
- if(last&&$("#result").innerHTML)$("#result").innerHTML=recipeHTML(R.find(x=>x.id===last),true)};
+ if(last&&$("#result").innerHTML){const r=R.find(x=>x.id===last);$("#result").innerHTML=recipeHTML(r,true);if($("#stage").classList.contains("mood"))showMood(r)}};
 
 let S = JSON.parse(localStorage.getItem("yaoyibei")||"null") || {bottles:[],mixers:ALWAYS.slice(),made:0,log:[]};
 const save=()=>{localStorage.setItem("yaoyibei",JSON.stringify(S));if(S.home&&!window._applying)schedulePush()};
@@ -273,14 +279,14 @@ window.doShake=function(){
   if(busy)return;busy=true;
   const okR=r=>{const n=check(r).length;return n===0||(S.shakeNear&&n===1)};
   let pool=R.filter(r=>okR(r)&&r.id!==last);if(!pool.length)pool=R.filter(okR);
-  const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
+  $("#stage").classList.remove("mood");const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
   if(navigator.vibrate)navigator.vibrate([60,40,60]);
   setTimeout(()=>{busy=false;
     if(!pool.length){
       const near=R.map(r=>({r,m:check(r)})).filter(x=>x.m.length===1);
       $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.length?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p>${near.length?`<button class="btn ghost" onclick="openNear()">${t("seeNear")}</button>`:""}</div>`;return}
     const r=pool[Math.floor(Math.random()*pool.length)];
-    last=r.id;$("#result").innerHTML=recipeHTML(r,true);$("#result").scrollIntoView({behavior:"smooth"});
+    last=r.id;showMood(r);$("#result").innerHTML=recipeHTML(r,true);scrollTo({top:0,behavior:"smooth"});
   },1000);
 };
 $("#shakeBtn").onclick=()=>{askMotion();doShake()};
@@ -501,6 +507,30 @@ window.openNear=function(){
     <div class="chips" style="margin-top:8px">${groups[k].map(r=>`<button class="chip" onclick="showRecipe('${r.id}')">${rname(r)}</button>`).join("")}</div></div>`).join(""));
 };
 window.addTyped=function(k){editBottle(-1);$("#fType").value=k};
+
+/* ---------- mood line after shaking ---------- */
+const MOODS={
+zh:{any:["辛苦了，今晚就用一杯{0}收工。","工作做不完，但今天可以先到这里。来杯{0}。","把手机调成静音，{0}已经在等你了。","今天的你也很努力，奖励一杯{0}刚刚好。","不用回消息的时间开始了，配一杯{0}。","下班后的世界只属于你，和这杯{0}。","慢慢喝，今晚不赶时间。","明天的事明天再说，今晚先干杯。"],
+ fri:["周五了！这杯{0}敬一整周的自己。"],late:["夜深了，一杯{0}，喝完早点睡。"],
+ tag:{"清爽":"冰块叮当响的那一刻，烦恼也跟着化了。","酸甜":"生活有酸有甜，今晚只留下甜的那部分。","苦甜":"先苦后甜，就像这一周。","暖身":"外面再冷，手里这杯是暖的。","咖啡":"咖啡给白天，{0}给晚上。","热带":"闭上眼，假装这里是海边。","派对":"叫上朋友，今晚热闹一点。","奶香":"甜甜的，像被温柔地抱了一下。","经典":"经典之所以经典，是因为它从不让人失望。","气泡":"冒泡的不只是酒，还有终于下班的心情。"}},
+en:{any:["You made it through today. Wrap it up with a {0}.","The to-do list can wait. Tonight, a {0}.","Phone on silent. Your {0} is ready.","You worked hard today. A {0} sounds just right.","No more replying to messages. Just you and a {0}.","The evening is yours, and so is this {0}.","Sip slowly. Nowhere to be tonight.","Tomorrow's problems are tomorrow's. Cheers."],
+ fri:["It's Friday! This {0} is for surviving the week."],late:["It's late. One {0}, then off to bed."],
+ tag:{"清爽":"The clink of ice, and the day melts away.","酸甜":"Life is sweet and sour. Tonight, keep the sweet.","苦甜":"Bitter first, then sweet. Just like this week.","暖身":"Cold outside, warm in your hands.","咖啡":"Coffee for the day, {0} for the night.","热带":"Close your eyes. You're on a beach.","派对":"Call your friends. Make tonight a little louder.","奶香":"Sweet and soft, like a gentle hug.","经典":"Classics are classics because they never let you down.","气泡":"It's not just the drink that's bubbly. So is your off-work mood."}},
+th:{any:["วันนี้เหนื่อยแล้ว ปิดท้ายด้วย{0}สักแก้ว","งานไม่มีวันหมด แต่วันนี้พอแค่นี้ก่อน ขอ{0}สักแก้ว","ปิดเสียงโทรศัพท์ {0}รออยู่แล้ว","วันนี้คุณทำดีมาก รางวัลคือ{0}หนึ่งแก้ว","ช่วงเวลาที่ไม่ต้องตอบแชตเริ่มแล้ว จิบ{0}กัน","ค่ำคืนนี้เป็นของคุณ กับ{0}แก้วนี้","ค่อยๆ จิบ คืนนี้ไม่ต้องรีบ","เรื่องพรุ่งนี้ไว้ค่อยว่ากัน คืนนี้ชนแก้วก่อน"],
+ fri:["ศุกร์แล้ว! {0}แก้วนี้ให้ตัวเองที่ผ่านมาทั้งสัปดาห์"],late:["ดึกแล้ว {0}แก้วเดียว แล้วไปนอนนะ"],
+ tag:{"清爽":"เสียงน้ำแข็งกระทบแก้ว ความเครียดก็ละลายไปด้วย","酸甜":"ชีวิตมีทั้งเปรี้ยวและหวาน คืนนี้เก็บไว้แต่ความหวาน","苦甜":"ขมก่อนแล้วค่อยหวาน เหมือนสัปดาห์นี้เลย","暖身":"ข้างนอกหนาวแค่ไหน แก้วในมือก็ยังอุ่น","咖啡":"กาแฟสำหรับกลางวัน {0}สำหรับกลางคืน","热带":"หลับตาสิ แล้วนึกว่าอยู่ริมทะเล","派对":"ชวนเพื่อนมา คืนนี้คึกคักหน่อย","奶香":"หวานนุ่ม เหมือนได้กอดอุ่นๆ","经典":"คลาสสิกเพราะไม่เคยทำให้ผิดหวัง","气泡":"ไม่ใช่แค่เครื่องดื่มที่ซ่า อารมณ์เลิกงานก็ซ่าด้วย"}}};
+function moodLine(r){
+  const M=MOODS[LANG],now=new Date(),h=now.getHours(),pool=[...M.any,...M.any];
+  if(now.getDay()===5)pool.push(...M.fri,...M.fri,...M.fri);
+  if(h>=23||h<4)pool.push(...M.late,...M.late);
+  r.tags.forEach(x=>{if(M.tag[x])pool.push(M.tag[x],M.tag[x],M.tag[x])});
+  return pool[Math.floor(Math.random()*pool.length)].replace("{0}",LANG==="en"?rname(r):"「"+rname(r)+"」").replace(/「(.+?)」/g,LANG==="th"?"$1":"「$1」");
+}
+function showMood(r){
+  const m=$("#mood");m.querySelector(".m1").textContent=moodLine(r);
+  m.querySelector(".m2").textContent=t("tapAgain");
+  $("#stage").classList.add("mood");
+}
 /* ---------- ui ---------- */
 function openSheet(h){$("#sheet").innerHTML=h;$("#modal").classList.add("on")}
 function closeSheet(){$("#modal").classList.remove("on")}
