@@ -450,7 +450,7 @@ function renderHome(){
  if(!S.home){e.innerHTML=`<b>${t("homeTitle")}</b><p class="mute" style="margin:4px 0 10px">${t("homeIntro")}</p>
   <button class="btn" onclick="createHome()">${t("homeCreate")}</button>
   <div class="row" style="margin-top:8px"><input id="homeJoinCode" placeholder="${t("homeJoinPh")}" autocapitalize="characters" style="text-transform:uppercase"><button class="btn small ghost" onclick="joinHome()">${t("homeJoin")}</button></div>`;return}
- e.innerHTML=`<div class="row" style="justify-content:space-between"><b>☁️ ${S.home.name}</b><span class="mute" id="syncState">${syncState?t(syncState):""}</span></div>
+ e.innerHTML=`<div class="row" style="justify-content:space-between"><b>☁️ ${["我家酒柜","Our bar","บาร์ของเรา"].includes(S.home.name)?t("homeDefault"):S.home.name}</b><span class="mute" id="syncState">${syncState?t(syncState):""}</span></div>
   <p class="mute" style="margin:6px 0 2px">${t("homeCode")}${memberCount?" · "+t("members",memberCount):""}</p>
   <div class="row" style="justify-content:space-between"><span class="code">${S.home.code}</span><button class="btn small ghost" onclick="copyCode()">${t("homeCopy")}</button></div>
   <button class="btn ghost small" style="margin-top:10px" onclick="leaveHome()">${t("homeLeave")}</button>`;
