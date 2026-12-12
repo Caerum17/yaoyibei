@@ -215,9 +215,9 @@ function renderShelf(){
 }
 let filt="all";
 function renderRecipes(){
-  const fs=[["all",t("all")],["ok",t("can")],["one",t("one")]];
+  const fs=[["all",t("all")],["ok",t("can")],["quick",tp("随手搭")],["one",t("one")]];
   $("#filter").innerHTML=fs.map(([k,t])=>`<button class="chip ${filt===k?"on":""}" onclick="filt='${k}';renderRecipes()">${t}</button>`).join("");
-  const list=R.map(r=>({r,m:check(r)})).filter(x=>filt==="all"||(filt==="ok"?!x.m.length:x.m.length===1)).sort((a,b)=>a.m.length-b.m.length);
+  const list=R.map(r=>({r,m:check(r)})).filter(x=>filt==="all"||(filt==="ok"?!x.m.length:filt==="quick"?x.r.tags.includes("随手搭"):x.m.length===1)).sort((a,b)=>a.m.length-b.m.length);
   $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${rname(r)}</b> <span class="mute">${rsub(r)}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.map(tp).join(" · ")}</div></div>
    <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?t("stOk"):m.length===1?t("miss1",nm(m[0])):t("missN",m.length)}</span></div>`).join("")||`<p class="mute">${t("noneYet")}</p>`;
 }

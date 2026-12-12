@@ -164,6 +164,50 @@
   "hot_water": {
    "name": "热水",
    "type": "mixer"
+  },
+  "sprite": {
+   "name": "雪碧/七喜 Sprite",
+   "type": "mixer"
+  },
+  "ginger_ale": {
+   "name": "干姜水 Ginger Ale",
+   "type": "mixer"
+  },
+  "energy_drink": {
+   "name": "红牛/能量饮料",
+   "type": "mixer"
+  },
+  "green_tea": {
+   "name": "无糖绿茶",
+   "type": "mixer"
+  },
+  "oolong_tea": {
+   "name": "乌龙茶",
+   "type": "mixer"
+  },
+  "lemon_tea": {
+   "name": "柠檬茶",
+   "type": "mixer"
+  },
+  "apple_juice": {
+   "name": "苹果汁",
+   "type": "mixer"
+  },
+  "coconut_water": {
+   "name": "椰子水",
+   "type": "mixer"
+  },
+  "milk": {
+   "name": "牛奶",
+   "type": "mixer"
+  },
+  "lychee_juice": {
+   "name": "荔枝汁",
+   "type": "mixer"
+  },
+  "yogurt_drink": {
+   "name": "养乐多",
+   "type": "mixer"
   }
  },
  "recipes": [
@@ -1433,6 +1477,1406 @@
    ],
    "tags": [
     "甜点"
+   ]
+  },
+  {
+   "id": "whisky_cola",
+   "name": "威士忌可乐",
+   "nameEn": "Whisky & Cola",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 45
+    },
+    {
+     "item": "cola",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "入门"
+   ]
+  },
+  {
+   "id": "whisky_ginger",
+   "name": "威士忌干姜",
+   "nameEn": "Whisky Ginger",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 45
+    },
+    {
+     "item": "ginger_ale",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "清爽"
+   ]
+  },
+  {
+   "id": "whisky_greentea",
+   "name": "绿茶威士忌",
+   "nameEn": "Whisky Green Tea",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 40
+    },
+    {
+     "item": "green_tea",
+     "ml": 150
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "清爽"
+   ]
+  },
+  {
+   "id": "whisky_oolong",
+   "name": "乌龙威士忌",
+   "nameEn": "Whisky Oolong",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 40
+    },
+    {
+     "item": "oolong_tea",
+     "ml": 150
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "清爽"
+   ]
+  },
+  {
+   "id": "whisky_soda_lime",
+   "name": "泰式威士忌苏打",
+   "nameEn": "Thai Whisky Soda",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 45
+    },
+    {
+     "item": "soda",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 10,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "清爽"
+   ]
+  },
+  {
+   "id": "whisky_apple",
+   "name": "苹果威士忌",
+   "nameEn": "Whisky Apple",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 45
+    },
+    {
+     "item": "apple_juice",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "果味"
+   ]
+  },
+  {
+   "id": "whisky_lemontea",
+   "name": "柠檬茶威士忌",
+   "nameEn": "Whisky Lemon Tea",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 45
+    },
+    {
+     "item": "lemon_tea",
+     "ml": 150
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "酸甜"
+   ]
+  },
+  {
+   "id": "whisky_sprite",
+   "name": "威士忌雪碧",
+   "nameEn": "Whisky & Sprite",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "scotch",
+     "ml": 45
+    },
+    {
+     "item": "sprite",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "入门"
+   ]
+  },
+  {
+   "id": "bourbon_cola",
+   "name": "波本可乐",
+   "nameEn": "Bourbon & Cola",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "bourbon",
+     "ml": 45
+    },
+    {
+     "item": "cola",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 5,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "入门"
+   ]
+  },
+  {
+   "id": "bourbon_ginger",
+   "name": "波本干姜",
+   "nameEn": "Bourbon Ginger",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "bourbon",
+     "ml": 45
+    },
+    {
+     "item": "ginger_ale",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "辛香"
+   ]
+  },
+  {
+   "id": "gin_sprite",
+   "name": "金酒雪碧",
+   "nameEn": "Gin & Sprite",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 45
+    },
+    {
+     "item": "sprite",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 5,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "入门"
+   ]
+  },
+  {
+   "id": "gin_grapefruit",
+   "name": "西柚金酒",
+   "nameEn": "Gin Grapefruit",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 45
+    },
+    {
+     "item": "grapefruit_juice",
+     "ml": 90
+    },
+    {
+     "item": "soda",
+     "ml": 30
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "果味"
+   ]
+  },
+  {
+   "id": "gin_apple",
+   "name": "苹果金汤力",
+   "nameEn": "Apple Gin Tonic",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 45
+    },
+    {
+     "item": "apple_juice",
+     "ml": 90
+    },
+    {
+     "item": "tonic",
+     "ml": 60
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "果味"
+   ]
+  },
+  {
+   "id": "gin_lychee",
+   "name": "荔枝金酒苏打",
+   "nameEn": "Lychee Gin Soda",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 40
+    },
+    {
+     "item": "lychee_juice",
+     "ml": 60
+    },
+    {
+     "item": "soda",
+     "ml": 60
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "果味"
+   ]
+  },
+  {
+   "id": "gin_ginger",
+   "name": "金酒干姜",
+   "nameEn": "Gin Buck",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "gin",
+     "ml": 45
+    },
+    {
+     "item": "ginger_ale",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 10,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "辛香"
+   ]
+  },
+  {
+   "id": "vodka_sprite",
+   "name": "伏特加雪碧",
+   "nameEn": "Vodka & Sprite",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "sprite",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 5,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "入门"
+   ]
+  },
+  {
+   "id": "vodka_energy",
+   "name": "伏特加红牛",
+   "nameEn": "Vodka & Energy",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 40
+    },
+    {
+     "item": "energy_drink",
+     "ml": 150
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "派对"
+   ]
+  },
+  {
+   "id": "cape_codder",
+   "name": "鳕鱼角",
+   "nameEn": "Cape Codder",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "cranberry_juice",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 5,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "果味"
+   ]
+  },
+  {
+   "id": "greyhound",
+   "name": "灵缇犬",
+   "nameEn": "Greyhound",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "grapefruit_juice",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "清爽"
+   ]
+  },
+  {
+   "id": "vodka_apple",
+   "name": "苹果伏特加",
+   "nameEn": "Vodka Apple",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "apple_juice",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "果味"
+   ]
+  },
+  {
+   "id": "vodka_lemontea",
+   "name": "柠檬茶伏特加",
+   "nameEn": "Vodka Lemon Tea",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "lemon_tea",
+     "ml": 150
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "酸甜"
+   ]
+  },
+  {
+   "id": "vodka_lychee",
+   "name": "荔枝伏特加",
+   "nameEn": "Lychee Vodka",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "lychee_juice",
+     "ml": 90
+    },
+    {
+     "item": "soda",
+     "ml": 30
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "果味"
+   ]
+  },
+  {
+   "id": "vodka_yakult",
+   "name": "养乐多伏特加",
+   "nameEn": "Yakult Vodka",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 30
+    },
+    {
+     "item": "yogurt_drink",
+     "ml": 100
+    },
+    {
+     "item": "sprite",
+     "ml": 60
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "甜"
+   ]
+  },
+  {
+   "id": "vodka_pineapple",
+   "name": "菠萝伏特加",
+   "nameEn": "Vodka Pineapple",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "pineapple_juice",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "热带"
+   ]
+  },
+  {
+   "id": "vodka_tonic",
+   "name": "伏特加汤力",
+   "nameEn": "Vodka Tonic",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "vodka",
+     "ml": 45
+    },
+    {
+     "item": "tonic",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 5,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "清爽"
+   ]
+  },
+  {
+   "id": "rum_sprite",
+   "name": "朗姆雪碧",
+   "nameEn": "Rum & Sprite",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "white_rum",
+     "ml": 45
+    },
+    {
+     "item": "sprite",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 5,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "入门"
+   ]
+  },
+  {
+   "id": "rum_coconut",
+   "name": "椰子水朗姆",
+   "nameEn": "Rum & Coconut Water",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "white_rum",
+     "ml": 45
+    },
+    {
+     "item": "coconut_water",
+     "ml": 150
+    },
+    {
+     "item": "lime",
+     "ml": 5,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "热带"
+   ]
+  },
+  {
+   "id": "rum_pineapple",
+   "name": "菠萝朗姆",
+   "nameEn": "Rum Pineapple",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "white_rum",
+     "ml": 45
+    },
+    {
+     "item": "pineapple_juice",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "热带"
+   ]
+  },
+  {
+   "id": "rum_orange",
+   "name": "橙汁朗姆",
+   "nameEn": "Rum & Orange",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "white_rum",
+     "ml": 45
+    },
+    {
+     "item": "orange_juice",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "果味"
+   ]
+  },
+  {
+   "id": "thai_rum_energy",
+   "name": "泰式红牛可乐朗姆",
+   "nameEn": "Thai Rum Energy",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "dark_rum",
+     "ml": 45
+    },
+    {
+     "item": "cola",
+     "ml": 60
+    },
+    {
+     "item": "energy_drink",
+     "ml": 60
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "派对"
+   ]
+  },
+  {
+   "id": "rum_ginger",
+   "name": "朗姆干姜",
+   "nameEn": "Rum Ginger",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "dark_rum",
+     "ml": 45
+    },
+    {
+     "item": "ginger_ale",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 5,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "辛香"
+   ]
+  },
+  {
+   "id": "rum_soda",
+   "name": "泰式朗姆苏打",
+   "nameEn": "Thai Rum Soda",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "dark_rum",
+     "ml": 45
+    },
+    {
+     "item": "soda",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 5,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "清爽"
+   ]
+  },
+  {
+   "id": "tequila_sprite",
+   "name": "龙舌兰雪碧",
+   "nameEn": "Tequila & Sprite",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "tequila",
+     "ml": 45
+    },
+    {
+     "item": "sprite",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 10,
+     "optional": true
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "入门"
+   ]
+  },
+  {
+   "id": "ranch_water",
+   "name": "牧场水",
+   "nameEn": "Ranch Water",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "tequila",
+     "ml": 45
+    },
+    {
+     "item": "soda",
+     "ml": 120
+    },
+    {
+     "item": "lime",
+     "ml": 15
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下",
+    "挤一角青柠"
+   ],
+   "tags": [
+    "随手搭",
+    "清爽"
+   ]
+  },
+  {
+   "id": "tequila_pineapple",
+   "name": "菠萝龙舌兰",
+   "nameEn": "Tequila Pineapple",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "tequila",
+     "ml": 45
+    },
+    {
+     "item": "pineapple_juice",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "热带"
+   ]
+  },
+  {
+   "id": "brandy_soda",
+   "name": "白兰地苏打",
+   "nameEn": "Brandy Soda",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "brandy",
+     "ml": 45
+    },
+    {
+     "item": "soda",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "清爽"
+   ]
+  },
+  {
+   "id": "brandy_cola",
+   "name": "白兰地可乐",
+   "nameEn": "Brandy & Cola",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "brandy",
+     "ml": 45
+    },
+    {
+     "item": "cola",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "入门"
+   ]
+  },
+  {
+   "id": "brandy_ginger",
+   "name": "白兰地干姜",
+   "nameEn": "Brandy Ginger",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "brandy",
+     "ml": 45
+    },
+    {
+     "item": "ginger_ale",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "辛香"
+   ]
+  },
+  {
+   "id": "brandy_greentea",
+   "name": "绿茶白兰地",
+   "nameEn": "Brandy Green Tea",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "brandy",
+     "ml": 40
+    },
+    {
+     "item": "green_tea",
+     "ml": 150
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "清爽"
+   ]
+  },
+  {
+   "id": "garibaldi",
+   "name": "金巴利橙汁",
+   "nameEn": "Garibaldi",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "campari",
+     "ml": 45
+    },
+    {
+     "item": "orange_juice",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "苦甜"
+   ]
+  },
+  {
+   "id": "campari_soda",
+   "name": "金巴利苏打",
+   "nameEn": "Campari Soda",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "campari",
+     "ml": 45
+    },
+    {
+     "item": "soda",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "低度"
+   ]
+  },
+  {
+   "id": "aperol_soda",
+   "name": "阿佩罗苏打",
+   "nameEn": "Aperol Soda",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "aperol",
+     "ml": 60
+    },
+    {
+     "item": "soda",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "低度"
+   ]
+  },
+  {
+   "id": "kahlua_milk",
+   "name": "咖啡利口酒牛奶",
+   "nameEn": "Kahlúa Milk",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "coffee_liqueur",
+     "ml": 45
+    },
+    {
+     "item": "milk",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "奶香"
+   ]
+  },
+  {
+   "id": "baileys_milk",
+   "name": "百利甜牛奶",
+   "nameEn": "Irish Cream Milk",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "irish_cream",
+     "ml": 50
+    },
+    {
+     "item": "milk",
+     "ml": 100
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "奶香"
+   ]
+  },
+  {
+   "id": "coffee_tonic",
+   "name": "咖啡利口酒汤力",
+   "nameEn": "Coffee Liqueur Tonic",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "coffee_liqueur",
+     "ml": 30
+    },
+    {
+     "item": "tonic",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "咖啡"
+   ]
+  },
+  {
+   "id": "amaretto_cola",
+   "name": "杏仁可乐",
+   "nameEn": "Amaretto & Cola",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "amaretto",
+     "ml": 45
+    },
+    {
+     "item": "cola",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "甜"
+   ]
+  },
+  {
+   "id": "amaretto_ginger",
+   "name": "杏仁干姜",
+   "nameEn": "Amaretto Ginger",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "amaretto",
+     "ml": 45
+    },
+    {
+     "item": "ginger_ale",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "甜"
+   ]
+  },
+  {
+   "id": "orange_liqueur_soda",
+   "name": "橙酒苏打",
+   "nameEn": "Orange Liqueur Soda",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "triple_sec",
+     "ml": 40
+    },
+    {
+     "item": "soda",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "低度"
+   ]
+  },
+  {
+   "id": "vermouth_tonic",
+   "name": "味美思汤力",
+   "nameEn": "Vermouth Tonic",
+   "difficulty": 1,
+   "glass": "高球杯",
+   "ingredients": [
+    {
+     "item": "sweet_vermouth",
+     "ml": 60
+    },
+    {
+     "item": "tonic",
+     "ml": 120
+    }
+   ],
+   "steps": [
+    "杯中加满冰",
+    "先倒酒，再补满软饮",
+    "轻轻搅两下"
+   ],
+   "tags": [
+    "随手搭",
+    "低度"
+   ]
+  },
+  {
+   "id": "mimosa",
+   "name": "含羞草",
+   "nameEn": "Mimosa",
+   "difficulty": 1,
+   "glass": "香槟杯",
+   "ingredients": [
+    {
+     "item": "sparkling_wine",
+     "ml": 90
+    },
+    {
+     "item": "orange_juice",
+     "ml": 60
+    }
+   ],
+   "steps": [
+    "先倒橙汁",
+    "再慢慢补满起泡酒"
+   ],
+   "tags": [
+    "随手搭",
+    "气泡"
    ]
   }
  ]
