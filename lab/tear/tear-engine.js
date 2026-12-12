@@ -92,6 +92,11 @@
       if (l2 && r.color2) l2.style.color = r.color2;
       if (l2 && lines[0] === 'l2') { l2.style.marginTop = '0'; l2.style.opacity = '1'; }
       if (r.rotate) e.style.rotate = r.rotate + 'deg';
+      if (r.font) e.style.fontFamily = r.font;
+      if (r.weight && l1) l1.style.fontWeight = r.weight;
+      if (r.tracking) e.style.letterSpacing = r.tracking + 'em';
+      if (r.vertical) { e.style.writingMode = 'vertical-rl'; e.style.height = 'auto'; }
+      if (r.color && l1) { l1.style.backgroundImage = 'none'; l1.style.color = r.color; }
       el.appendChild(e);
       return { r: r, el: e };
     });

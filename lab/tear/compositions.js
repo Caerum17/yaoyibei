@@ -17,7 +17,8 @@
  *    final      完成后纸片停在哪个位置（0~1）；finalBend 完成时纸片的偏转角
  *    lift       拖动时纸片翘起程度（0.4 很翘 ~ 1 贴平，默认 0.6）；finalLift 完成后（默认 0.95）
  *  need         'all' 所有撕口都撕开才算完成，'any' 任意一个即可
- *  reveal       隐藏文字 {x, y, w, size(字号占宽比例), align, gradient[], gradientAngle, color2, rotate}
+ *  reveal       隐藏文字 {x, y, w, size(字号占宽比例), align, gradient[], gradientAngle, color2, rotate,
+ *               font 字体, weight 粗细, tracking 字距(em), vertical 竖排, color 纯色(不用渐变)}
  *               也可以是数组：每块用 tear 绑定某个撕口，lines 选 ['l1'] 主句 / ['l2'] 副句
  */
 window.COMPOSITIONS = {
