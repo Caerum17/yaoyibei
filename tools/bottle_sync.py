@@ -26,6 +26,19 @@ def app_types():
     body = t[t.index("const BOT={"):t.index("};", t.index("const BOT={"))]
     return re.findall(r"\n\s*(\w+):\[", body)
 
+def fill_range(im):
+    """估算瓶身（可装酒部分）的上下沿 y：从上往下找第一行宽度达到最大宽度 80% 的位置当作肩部。
+    用于在静态图上按库存比例显示液面（GPT 给出分层素材前的过渡做法）。"""
+    a = im.getchannel("A").point(lambda v: 255 if v > 24 else 0); w, h = im.size
+    px = a.load(); widths = []
+    for y in range(h):
+        xs = [x for x in range(0, w, 2) if px[x, y]]
+        widths.append(xs[-1] - xs[0] if xs else 0)
+    mx = max(widths); bot = max(y for y in range(h) if widths[y])
+    top = next(y for y in range(h) if widths[y] >= mx * 0.8)
+    top = top + (bot - top) * 0.06; bot = bot - (bot - top) * 0.04  # 留出肩部弧线和瓶底厚度
+    return [round(top), round(bot)]
+
 def vnum(name):
     m = re.search(r"_v(\d+)", name); return int(m.group(1)) if m else None
 
@@ -63,7 +76,7 @@ def main(zips):
     for cat, apps in tm["map"].items():
         for a in apps:
             if a not in ids: errs.append(f"type-map: {cat} → {a} 不是 App 里的酒种 ID")
-    index = {"canvas": {"width": CANVAS[0], "height": CANVAS[1], "baseline_y": BASELINE}, "skins": {k: {} for k in tm["skins"]}, "from": {}}
+    index = {"canvas": {"width": CANVAS[0], "height": CANVAS[1], "baseline_y": BASELINE}, "skins": {k: {} for k in tm["skins"]}, "from": {}, "fill": {}}
     for s in sources:
         d = B / s["dir"]; man = json.loads((d / "manifest.json").read_text())
         c = man.get("canvas", {})
@@ -96,6 +109,7 @@ def main(zips):
                     lock = tm.get("locked", {}).get(f"{skin}/{app}")
                     if lock and lock != s["dir"]: continue
                     index["skins"][skin][app] = f"{s['dir']}/{f}"; index["from"][f"{skin}/{app}"] = s["dir"]
+                index["fill"][f"{s['dir']}/{f}"] = fill_range(im)
     (B / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     for skin, m in index["skins"].items():
         report.append(f"- {skin}：{len(m)}/{len(ids)} 个酒种有图；缺 {', '.join(sorted(ids - set(m))) or '无'}")
