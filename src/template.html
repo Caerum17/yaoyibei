@@ -149,7 +149,7 @@ const BRANDS = __BRANDS__;
 // 已知条码（公开库查不到的本地酒），条码: 品牌库里的显示名
 // 内置条码库（公开库查不到的东南亚酒）：条码 → 品牌库显示名，或 [显示名, 该条码对应容量ml]
 const KNOWN_CODES = {"8858820900022":"Regency 丽晶白兰地",
- "4802306689110":["Gilbey's 金酒 Gilbey's Special Dry Gin",1000],"4802306662151":["Gilbey's 金酒 Gilbey's Special Dry Gin",700]};
+ "4802306689110":["Gilbey's 伏特加 Gilbey's Vodka",1000],"4802306662151":["Gilbey's 金酒 Gilbey's Special Dry Gin",700]};
 const I = DATA.ingredients, R = DATA.recipes;
 const ALWAYS = ["ice","hot_water","salt","sugar"];
 const $ = s=>document.querySelector(s);
@@ -200,6 +200,12 @@ window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();
 
 let S = JSON.parse(localStorage.getItem("yaoyibei")||"null") || {bottles:[],mixers:ALWAYS.slice(),made:0,log:[]};
 const save=()=>{localStorage.setItem("yaoyibei",JSON.stringify(S));if(S.home&&!window._applying)schedulePush()};
+// 2026-12-13 修正：4802306689110 曾被内置成 Gilbey's 金酒，其实是 Gilbey's 伏特加 1L。只改仍是旧错误值的记录，用户自己改过的不动
+function fixKnownCodes(){let ch=false;const C="4802306689110",bad="Gilbey's 金酒 Gilbey's Special Dry Gin",good="Gilbey's 伏特加 Gilbey's Vodka";
+ const bc=(S.barcodes||{})[C];if(bc&&bc.brand===bad){bc.brand=good;bc.type="vodka";ch=true}
+ (S.bottles||[]).forEach(b=>{if(b.barcode===C&&b.brand===bad){b.brand=good;if(b.type==="gin")b.type="vodka";ch=true}});
+ return ch}
+if(fixKnownCodes())localStorage.setItem("yaoyibei",JSON.stringify(S)); // 云端的会在 pull 后由 applyRemote 修正并推送
 const nm=k=>LANG==="zh"?I[k].name.split(" ")[0]:TR.ING[k][LI[LANG]];
 const isTracked=k=>I[k].type!=="mixer";
 const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",1800)};
@@ -516,7 +522,7 @@ async function sbReady(){
 const cabData=()=>({bottles:S.bottles,mixers:S.mixers,barcodes:S.barcodes||{},made:S.made,log:S.log});
 function applyRemote(row){
  if(!row||row.updated_at===S.cloudAt)return;
- window._applying=true;Object.assign(S,row.data||{});S.cloudAt=row.updated_at;save();window._applying=false;renderAll();
+ window._applying=true;Object.assign(S,row.data||{});S.cloudAt=row.updated_at;save();window._applying=false;if(fixKnownCodes())save();renderAll();
 }
 function setSync(s){syncState=s;const e=$("#syncState");if(e)e.textContent=s?t(s):""}
 function schedulePush(){clearTimeout(pushTimer);setSync("syncing");pushTimer=setTimeout(push,800)}
