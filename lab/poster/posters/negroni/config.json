@@ -1,118 +1,120 @@
 {
-  "id": "negroni",
-  "version": "v2-type-1.0",
-  "note": "文字参数来自 GPT《艺术海报动态文字规范 V1.0》（typography/layout/color/animation 原样）。poster.webp 由 final_reference 去掉固定文案得到（临时）。像素值以 canvas.width=1080 为基准；textArea 为海报相对坐标。",
-  "poster": "poster.webp",
-  "canvas": {
-    "width": 1080,
-    "height": 1350
+ "id": "negroni",
+ "version": "v2-type-1.1",
+ "note": "v1.1（Yip 视觉验收反馈）：主句 8° 右倾（编辑式斜体宋），字重 500，行高 1.22，字距 0.035em，暖墨色 #22170F；副句约主句 57%，字距 0.16em，在文字安全区内居中，深暖棕 #2E211A。行末全角标点按半字宽悬挂。基准：final_reference.webp。 副句安全区 subX 0.555 / subW 0.30：到红色斜线左侧为止，副句在这个范围内居中。",
+ "poster": "poster.webp",
+ "canvas": {
+  "width": 1080,
+  "height": 1350
+ },
+ "background": "#1a100c",
+ "fonts": [
+  {
+   "family": "Noto Serif SC",
+   "src": "../../fonts/noto-serif-sc-500.woff2",
+   "weight": 500
   },
-  "background": "#1a100c",
-  "fonts": [
-    {
-      "family": "Noto Serif SC",
-      "src": "../../fonts/noto-serif-sc-500.woff2",
-      "weight": 500
-    },
-    {
-      "family": "Noto Serif SC",
-      "src": "../../fonts/noto-serif-sc-400.woff2",
-      "weight": 400
-    },
-    {
-      "family": "Noto Serif Thai",
-      "src": "../../fonts/noto-serif-thai-500.woff2",
-      "weight": 500
-    },
-    {
-      "family": "Noto Serif Thai",
-      "src": "../../fonts/noto-serif-thai-400.woff2",
-      "weight": 400
-    },
-    {
-      "family": "Cormorant Garamond",
-      "src": "../../fonts/cormorant-garamond-600.woff2",
-      "weight": 600
-    },
-    {
-      "family": "Cormorant Garamond",
-      "src": "../../fonts/cormorant-garamond-500.woff2",
-      "weight": 500
-    }
-  ],
-  "textArea": {
-    "x": 0.56,
-    "y": 0.465,
-    "w": 0.42,
-    "h": 0.2,
-    "rotate": 0
+  {
+   "family": "Noto Serif SC",
+   "src": "../../fonts/noto-serif-sc-400.woff2",
+   "weight": 400
   },
-  "textAreaByLang": {
-    "en": {
-      "w": 0.31
-    },
-    "th": {
-      "w": 0.31
-    }
+  {
+   "family": "Noto Serif Thai",
+   "src": "../../fonts/noto-serif-thai-500.woff2",
+   "weight": 500
   },
-  "typography": {
-    "zh": {
-      "fontFamily": "Noto Serif SC",
-      "mainWeight": 500,
-      "subWeight": 400,
-      "mainSize": 70,
-      "minSize": 46,
-      "subSize": 45,
-      "lineHeight": 1.3,
-      "subLineHeight": 1.4,
-      "letterSpacing": 0.02
-    },
-    "th": {
-      "fontFamily": "Noto Serif Thai",
-      "mainWeight": 500,
-      "subWeight": 400,
-      "mainSize": 64,
-      "minSize": 44,
-      "subSize": 44,
-      "lineHeight": 1.55,
-      "subLineHeight": 1.55,
-      "letterSpacing": 0
-    },
-    "en": {
-      "fontFamily": "Cormorant Garamond",
-      "mainWeight": 600,
-      "subWeight": 500,
-      "mainSize": 76,
-      "minSize": 50,
-      "subSize": 48,
-      "lineHeight": 1.12,
-      "subLineHeight": 1.2,
-      "letterSpacing": -0.015
-    }
+  {
+   "family": "Noto Serif Thai",
+   "src": "../../fonts/noto-serif-thai-400.woff2",
+   "weight": 400
   },
-  "layout": {
-    "align": "left",
-    "paragraphGap": 28,
-    "maxMainLines": 3,
-    "maxSubLines": 2,
-    "protectDrinkNames": true,
-    "avoidOrphanLine": true,
-    "allowEllipsis": false
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-600.woff2",
+   "weight": 600
   },
-  "color": {
-    "gradient": [
-      "#241C18",
-      "#79372C"
-    ],
-    "gradientAngle": 135,
-    "secondary": "#715647"
-  },
-  "animation": {
-    "posterDuration": 600,
-    "textDelay": 250,
-    "textDuration": 900,
-    "blurFrom": 4,
-    "translateYFrom": 6,
-    "easing": "cubic-bezier(0.22,1,0.36,1)"
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-500.woff2",
+   "weight": 500
   }
+ ],
+ "textArea": {
+  "x": 0.555,
+  "y": 0.452,
+  "w": 0.445,
+  "h": 0.2,
+  "rotate": 0,
+  "subX": 0.555,
+  "subW": 0.3
+ },
+ "textAreaByLang": {
+  "en": {
+   "w": 0.31
+  },
+  "th": {
+   "w": 0.31
+  }
+ },
+ "typography": {
+  "zh": {
+   "fontFamily": "Noto Serif SC",
+   "mainWeight": 500,
+   "subWeight": 400,
+   "mainSize": 70,
+   "minSize": 52,
+   "subSize": 40,
+   "lineHeight": 1.22,
+   "subLineHeight": 1.4,
+   "letterSpacing": 0.035,
+   "subLetterSpacing": 0.16,
+   "mainSkew": 8,
+   "subAlign": "center"
+  },
+  "th": {
+   "fontFamily": "Noto Serif Thai",
+   "mainWeight": 500,
+   "subWeight": 400,
+   "mainSize": 64,
+   "minSize": 44,
+   "subSize": 44,
+   "lineHeight": 1.55,
+   "subLineHeight": 1.55,
+   "letterSpacing": 0
+  },
+  "en": {
+   "fontFamily": "Cormorant Garamond",
+   "mainWeight": 600,
+   "subWeight": 500,
+   "mainSize": 76,
+   "minSize": 50,
+   "subSize": 48,
+   "lineHeight": 1.12,
+   "subLineHeight": 1.2,
+   "letterSpacing": -0.015
+  }
+ },
+ "layout": {
+  "align": "left",
+  "paragraphGap": 30,
+  "maxMainLines": 3,
+  "maxSubLines": 2,
+  "protectDrinkNames": true,
+  "avoidOrphanLine": true,
+  "allowEllipsis": false
+ },
+ "color": {
+  "main": "#22170F",
+  "secondary": "#2E211A",
+  "gradient": null
+ },
+ "animation": {
+  "posterDuration": 600,
+  "textDelay": 250,
+  "textDuration": 900,
+  "blurFrom": 4,
+  "translateYFrom": 6,
+  "easing": "cubic-bezier(0.22,1,0.36,1)"
+ }
 }

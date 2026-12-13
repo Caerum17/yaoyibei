@@ -105,14 +105,22 @@
   var _mctx;
   function measurer(font, lsPx) {
     _mctx = _mctx || document.createElement('canvas').getContext('2d');
-    _mctx.font = font;
     var hasLS = 'letterSpacing' in _mctx;
-    if (hasLS) _mctx.letterSpacing = lsPx + 'px';
     return function (str) {
+      _mctx.font = font; if (hasLS) _mctx.letterSpacing = lsPx + 'px';
       var w = _mctx.measureText(str).width;
       if (!hasLS) w += lsPx * graphemes(str).length;
       return w;
     };
+  }
+
+  // 视觉宽度：去掉末字后多出的字距；行末全角标点（。，、等）只算半个字宽（标点悬挂）；斜体加上顶部右倾的伸出量
+  var HANG = '。，、．：；';
+  function visW(measure, str, px, lsEm, skewDeg) {
+    var g = graphemes(str), w = measure(str) - lsEm * px;
+    if (g.length > 1 && HANG.indexOf(g[g.length - 1]) >= 0) w -= px * 0.5;
+    if (skewDeg) w += Math.tan(Math.abs(skewDeg) * Math.PI / 180) * px * 0.82;
+    return w;
   }
 
   // 把块排成行。mode: 'semantic' 只在 \n 断；'phrase' 再加短语边界；'free' 任意块边界
@@ -201,33 +209,39 @@
     var sp = this._spec(o.lang), ty = sp.ty, ar = sp.area, lay = sp.layout;
     var cw = (this.cfg.canvas || { width: 1080 }).width, s = W / cw;
     var maxW = (ar.w || 0.4) * W, maxH = (ar.h || 0.2) * H;
+    // 副句可以有自己的安全区（只定 x/w，避开画面元素，例如 Negroni 的红色斜线）；没有就用整个文字区
+    var subX = ar.subX == null ? (ar.x || 0) : ar.subX, subW = ar.subW == null ? (ar.w || 0.4) : ar.subW, maxSW = subW * W;
     var fam = '"' + ty.fontFamily + '", serif';
     var mainP = String(o.main || '').split('\n').map(function (x) { return tokenize(x, o.lang, o.names); });
     var subP = o.sub ? String(o.sub).split('\n').map(function (x) { return tokenize(x, o.lang, o.names); }) : null;
     var maxMain = lay.maxMainLines || 3, maxSub = lay.maxSubLines || 2, gap = (lay.paragraphGap || 0) * s;
-    var ls = ty.letterSpacing || 0, avoid = lay.avoidOrphanLine !== false;
+    var ls = ty.letterSpacing || 0, sls = ty.subLetterSpacing == null ? ls : ty.subLetterSpacing, avoid = lay.avoidOrphanLine !== false;
+    var skew = ty.mainSkew || 0;
     var strategies = ['semantic', 'phrase', 'free'];
     var minK = (ty.minSize || ty.mainSize) / ty.mainSize;
     for (var si = 0; si < strategies.length; si++) {
       for (var k = 1; k >= minK - 1e-6; k -= 0.02) {
         var kk = Math.max(k, minK);
         var mPx = ty.mainSize * s * kk, sPx = (ty.subSize || ty.mainSize * 0.6) * s * kk;
-        var mm = measurer((ty.mainWeight || 500) + ' ' + mPx + 'px ' + fam, ls * mPx);
+        var mm0 = measurer((ty.mainWeight || 500) + ' ' + mPx + 'px ' + fam, ls * mPx);
+        var mm = (function (f, px) { return function (l) { return visW(f, l, px, ls, skew); }; })(mm0, mPx);
         var ml = wrap(mainP, strategies[si], mm, maxW, avoid);
         if (ml.length > maxMain || ml.some(function (l) { return mm(l) > maxW + 0.5; })) continue;
         var sl = [], sm = null;
         if (subP) {
-          sm = measurer((ty.subWeight || 400) + ' ' + sPx + 'px ' + fam, ls * sPx);
-          sl = wrap(subP, strategies[si] === 'semantic' ? 'semantic' : 'free', sm, maxW, avoid);
-          if (sl.length > maxSub || sl.some(function (l) { return sm(l) > maxW + 0.5; })) {
-            sl = wrap(subP, 'free', sm, maxW, avoid);
-            if (sl.length > maxSub || sl.some(function (l) { return sm(l) > maxW + 0.5; })) continue;
+          sm = (function (f, px) { return function (l) { return visW(f, l, px, sls, 0); }; })(measurer((ty.subWeight || 400) + ' ' + sPx + 'px ' + fam, sls * sPx), sPx);
+          sl = wrap(subP, strategies[si] === 'semantic' ? 'semantic' : 'free', sm, maxSW, avoid);
+          if (sl.length > maxSub || sl.some(function (l) { return sm(l) > maxSW + 0.5; })) {
+            sl = wrap(subP, 'free', sm, maxSW, avoid);
+            if (sl.length > maxSub || sl.some(function (l) { return sm(l) > maxSW + 0.5; })) continue;
           }
         }
         var lh = ty.lineHeight || 1.3, slh = ty.subLineHeight || 1.4;
         var total = ml.length * mPx * lh + (sl.length ? gap + sl.length * sPx * slh : 0);
         if (total > maxH + 0.5) continue;
-        return { fits: true, k: kk, strategy: strategies[si], main: { lines: ml, size: mPx, lh: lh }, sub: { lines: sl, size: sPx, lh: slh }, gap: gap, ty: ty, area: ar, fam: fam, ls: ls };
+        return { fits: true, k: kk, strategy: strategies[si], gap: gap, ty: ty, area: ar, fam: fam, ls: ls, sls: sls, skew: skew,
+          main: { lines: ml, size: mPx, lh: lh, widths: ml.map(mm), align: ty.mainAlign || lay.align || 'left' },
+          sub: { lines: sl, size: sPx, lh: slh, widths: sl.map(function (l) { return sm(l); }), align: ty.subAlign || lay.align || 'left', dx: subX - (ar.x || 0), w: subW } };
       }
     }
     return { fits: false };
@@ -249,17 +263,20 @@
     this.box.lang = o.lang;
     var esc = function (t) { return t.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
     var m = this.mainEl, sb = this.subEl;
-    m.innerHTML = L.main.lines.map(function (l) { return '<span class="ap-line">' + esc(l) + '</span>'; }).join('');
+    var bw = (ar.w || 0.4) * W;
+    var off = function (al, w, blk) { var aw = blk && blk.w != null ? blk.w * W : bw, d = blk && blk.dx ? blk.dx * W : 0; return d + (al === 'right' ? aw - w : al === 'center' ? (aw - w) / 2 : 0); };
+    var skewCss = L.skew ? 'transform:skewX(' + (-L.skew) + 'deg);transform-origin:0 82%;' : '';
+    m.innerHTML = L.main.lines.map(function (l, i) { return '<span class="ap-line" style="text-align:left;' + skewCss + 'margin-left:' + off(L.main.align, L.main.widths[i]) + 'px">' + esc(l) + '</span>'; }).join('');
     m.style.fontFamily = L.fam; m.style.fontWeight = ty.mainWeight || 500; m.style.fontSize = L.main.size + 'px';
     m.style.lineHeight = L.main.lh; m.style.letterSpacing = L.ls + 'em';
     if (col.gradient && col.gradient.length > 1) {
       m.className = 'ap-main ap-grad'; m.style.backgroundImage = 'linear-gradient(' + (col.gradientAngle || 90) + 'deg,' + col.gradient.join(',') + ')'; m.style.color = '';
-    } else { m.className = 'ap-main'; m.style.backgroundImage = ''; m.style.color = (col.gradient && col.gradient[0]) || col.main || '#111'; }
-    m.style.display = 'inline-block'; // 渐变只铺在文字实际宽度上
-    sb.innerHTML = L.sub.lines.map(function (l) { return '<span class="ap-line">' + esc(l) + '</span>'; }).join('');
+      m.style.display = 'inline-block'; // 渐变只铺在文字实际宽度上
+    } else { m.className = 'ap-main'; m.style.backgroundImage = ''; m.style.color = col.main || (col.gradient && col.gradient[0]) || '#111'; m.style.display = 'block'; }
+    sb.innerHTML = L.sub.lines.map(function (l, i) { return '<span class="ap-line" style="text-align:left;margin-left:' + off(L.sub.align, L.sub.widths[i], L.sub) + 'px">' + esc(l) + '</span>'; }).join('');
     sb.style.display = L.sub.lines.length ? 'block' : 'none';
     sb.style.fontFamily = L.fam; sb.style.fontWeight = ty.subWeight || 400; sb.style.fontSize = L.sub.size + 'px';
-    sb.style.lineHeight = L.sub.lh; sb.style.letterSpacing = L.ls + 'em'; sb.style.color = col.secondary || '#555';
+    sb.style.lineHeight = L.sub.lh; sb.style.letterSpacing = L.sls + 'em'; sb.style.color = col.secondary || '#555';
     sb.style.marginTop = L.gap + 'px';
     return L;
   };
@@ -321,17 +338,21 @@
       x.save();
       if (ar.rotate) { x.translate(bx, by); x.rotate(ar.rotate * Math.PI / 180); x.translate(-bx, -by); }
       x.textBaseline = 'alphabetic';
-      var drawLines = function (lines, px, lh, weight, y0, fill) {
+      var drawLines = function (blk, weight, y0, fill, lsEm, skew) {
+        var lines = blk.lines, px = blk.size, lh = blk.lh, t = Math.tan((skew || 0) * Math.PI / 180);
         x.font = weight + ' ' + px + 'px ' + L.fam;
-        if ('letterSpacing' in x) x.letterSpacing = (L.ls * px) + 'px';
+        if ('letterSpacing' in x) x.letterSpacing = (lsEm * px) + 'px';
         var fm = x.measureText('国Hg'), asc = fm.fontBoundingBoxAscent || px * 0.88, desc = fm.fontBoundingBoxDescent || px * 0.12;
         var widest = 0; lines.forEach(function (l) { widest = Math.max(widest, x.measureText(l).width); });
         var f = typeof fill === 'function' ? fill(widest, lines.length * px * lh) : fill;
         x.fillStyle = f;
         lines.forEach(function (l, i) {
-          var w = x.measureText(l).width, lx = lay.align === 'right' ? bx + bw - w : lay.align === 'center' ? bx + (bw - w) / 2 : bx;
+          var w = blk.widths[i], al = blk.align, aw = blk.w != null ? blk.w * CW : bw, ax = bx + (blk.dx || 0) * CW;
+          var lx = al === 'right' ? ax + aw - w : al === 'center' ? ax + (aw - w) / 2 : ax;
           var lineTop = y0 + i * px * lh, base = lineTop + (px * lh - (asc + desc)) / 2 + asc;
-          x.fillText(l, lx, base);
+          var pivot = lineTop + px * lh * 0.82; // 与 CSS transform-origin:0 82% 一致
+          x.save(); if (t) x.transform(1, 0, -t, 1, t * pivot, 0);
+          x.fillText(l, lx, base); x.restore();
         });
         return y0 + lines.length * px * lh;
       };
@@ -342,9 +363,9 @@
         var g = x.createLinearGradient(cx - dx * half, cy - dy * half, cx + dx * half, cy + dy * half);
         col.gradient.forEach(function (cc, i) { g.addColorStop(i / (col.gradient.length - 1), cc); });
         return g;
-      } : ((col.gradient && col.gradient[0]) || '#111');
-      var y = drawLines(L.main.lines, L.main.size, L.main.lh, ty.mainWeight || 500, by, mainFill);
-      if (L.sub.lines.length) drawLines(L.sub.lines, L.sub.size, L.sub.lh, ty.subWeight || 400, y + L.gap, col.secondary || '#555');
+      } : (col.main || (col.gradient && col.gradient[0]) || '#111');
+      var y = drawLines(L.main, ty.mainWeight || 500, by, mainFill, L.ls, L.skew);
+      if (L.sub.lines.length) drawLines(L.sub, ty.subWeight || 400, y + L.gap, col.secondary || '#555', L.sls, 0);
       x.restore();
       return new Promise(function (r) { c.toBlob(r, 'image/png'); });
     });
