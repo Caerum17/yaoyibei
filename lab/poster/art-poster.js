@@ -76,15 +76,21 @@
         });
         return;
       }
-      // 中英文：中文按字，拉丁按单词，空白单独
-      var buf = '';
+      // 中英文：中文按词（Intl.Segmenter 词典分词，不把“屋檐”拆开；不支持时退回按字），拉丁按单词，空白单独
+      var buf = '', cjk = '';
       var flush = function () { if (buf) { units.push({ t: buf }); buf = ''; } };
+      var flushCJK = function () {
+        if (!cjk) return;
+        if (global.Intl && Intl.Segmenter) Array.from(new Intl.Segmenter('zh', { granularity: 'word' }).segment(cjk)).forEach(function (seg) { units.push({ t: seg.segment }); });
+        else graphemes(cjk).forEach(function (g) { units.push({ t: g }); });
+        cjk = '';
+      };
       graphemes(s).forEach(function (g) {
-        if (/^\s+$/.test(g)) { flush(); units.push({ t: ' ', ws: true }); }
-        else if (isCJK(g)) { flush(); units.push({ t: g }); }
-        else buf += g;
+        if (/^\s+$/.test(g)) { flush(); flushCJK(); units.push({ t: ' ', ws: true }); }
+        else if (isCJK(g)) { flush(); cjk += g; }
+        else { flushCJK(); buf += g; }
       });
-      flush();
+      flush(); flushCJK();
     });
 
     // 合并：行首禁则标点并到前一块；行尾禁则符号并到后一块
@@ -93,6 +99,8 @@
       var u = units[i];
       if (u.ws) { if (toks.length) toks[toks.length - 1].spaceAfter = true; continue; }
       var first = graphemes(u.t)[0];
+      // 泰文 ๆ（重复符）/ ฯ 不能出现在行首：连同前面的空格并到前一个词
+      if (toks.length && /^[ๆฯ]/.test(u.t)) { var pv = toks[toks.length - 1]; pv.t += (pv.spaceAfter ? '\u00a0' : '') + u.t; pv.spaceAfter = false; continue; }
       if (toks.length && !toks[toks.length - 1].spaceAfter && NO_START.indexOf(first) >= 0) { toks[toks.length - 1].t += u.t; continue; }
       if (toks.length && !toks[toks.length - 1].spaceAfter && NO_END.indexOf(graphemes(toks[toks.length - 1].t).slice(-1)[0]) >= 0) { toks[toks.length - 1].t += u.t; continue; }
       toks.push({ t: u.t, name: !!u.name });

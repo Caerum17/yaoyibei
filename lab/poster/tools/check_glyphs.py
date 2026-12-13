@@ -16,12 +16,30 @@ need = {'zh': chars('zh') | set(''.join(r['name'] for r in recipes)) | set('「�
         'en': chars('en') | set(''.join(r.get('nameEn', '') for r in recipes)),
         'th': chars('th')}
 import glob
+lib = json.load(open('lab/poster/copy-library.json', encoding='utf8'))['entries']   # 原创文案总库
+for e in lib:
+    for lang in ('zh', 'en', 'th'): need.setdefault(lang, set()).update(set(e.get(lang) or '') | set(''.join((e.get('line_breaks') or {}).get(lang) or [])))
 for cf in glob.glob('lab/poster/posters/*/copy.json'):   # 每款海报 copy.json 里的固定文案（推荐断行 + 副句）
     cj = json.load(open(cf, encoding='utf8'))
     for lang in ('zh', 'en', 'th'):
         t = ''.join((cj.get('line_breaks') or {}).get(lang) or []) + (cj.get(lang) or '') + ((cj.get('sub') or {}).get(lang) or '')
         need.setdefault(lang, set()).update(set(t) - set('\n'))
 fonts = {'zh': ['noto-serif-sc-500', 'noto-serif-sc-400'], 'th': ['noto-serif-thai-500', 'noto-serif-thai-400'], 'en': ['cormorant-garamond-600', 'cormorant-garamond-500', 'cormorant-garamond-600-italic', 'cormorant-garamond-500-italic']}
+if '--fix' in sys.argv:   # 缺字时：把需要的字并入 subset-chars.json，并从 Google Fonts 重新下载子集（需要网络）
+    import urllib.parse, urllib.request
+    cj = json.load(open('lab/poster/fonts/subset-chars.json', encoding='utf8'))
+    for lang in ('zh', 'en', 'th'): cj[lang] = ''.join(sorted((set(cj.get(lang, '')) | need[lang]) - set(' \n\t')))
+    json.dump(cj, open('lab/poster/fonts/subset-chars.json', 'w', encoding='utf8'), ensure_ascii=False)
+    UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'}
+    spec = {'noto-serif-sc-500': ('Noto Serif SC', 'wght@500', 'zh'), 'noto-serif-sc-400': ('Noto Serif SC', 'wght@400', 'zh'),
+            'noto-serif-thai-500': ('Noto Serif Thai', 'wght@500', 'th'), 'noto-serif-thai-400': ('Noto Serif Thai', 'wght@400', 'th'),
+            'cormorant-garamond-600': ('Cormorant Garamond', 'wght@600', 'en'), 'cormorant-garamond-500': ('Cormorant Garamond', 'wght@500', 'en'),
+            'cormorant-garamond-600-italic': ('Cormorant Garamond', 'ital,wght@1,600', 'en'), 'cormorant-garamond-500-italic': ('Cormorant Garamond', 'ital,wght@1,500', 'en')}
+    for out, (fam, axis, lang) in spec.items():
+        url = 'https://fonts.googleapis.com/css2?family=' + urllib.parse.quote(fam) + ':' + axis + '&text=' + urllib.parse.quote(cj[lang])
+        css = urllib.request.urlopen(urllib.request.Request(url, headers=UA)).read().decode()
+        us = re.findall(r'url\((https://[^)]+)\)', css); assert len(us) == 1, (out, len(us))
+        open(f'lab/poster/fonts/{out}.woff2', 'wb').write(urllib.request.urlopen(us[0]).read()); print('downloaded', out)
 bad = 0
 for lang, files in fonts.items():
     for f in files:

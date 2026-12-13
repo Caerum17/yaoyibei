@@ -6,19 +6,21 @@
    "不必讨好",
    "所有人的口味。"
   ],
-  "en": [
-   "Not made to please",
-   "every palate."
-  ],
   "th": [
    "ไม่จำเป็นต้อง",
    "ถูกปากทุกคน"
+  ],
+  "en": [
+   "Not everything has to suit",
+   "everyone's taste."
   ]
  },
  "sub": {
   "zh": "生活也是。",
-  "en": "Neither is life.",
-  "th": "ชีวิตก็เช่นกัน"
+  "th": "ชีวิตก็เช่นกัน",
+  "en": "Neither does life."
  },
- "status": "accepted (zh); en/th draft by Claude"
+ "status": "candidate（与原创文案总库 seed_negroni_001 一致；主句/副句拆分和断行是排版处理，文字未改）",
+ "th": "ไม่จำเป็นต้องถูกปากทุกคน ชีวิตก็เช่นกัน",
+ "en": "Not everything has to suit everyone's taste. Neither does life."
 }

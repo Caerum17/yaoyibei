@@ -1,0 +1,235 @@
+{
+ "source": "摇一杯｜原创文案总库 (Google Doc 1mCZtM7TUVw150BRXgYoAJU3tYYd3edV0JbwGV8pi-V0)",
+ "entries": [
+  {
+   "id": "seed_negroni_001",
+   "theme": "酒品专属",
+   "tags": [
+    "Negroni"
+   ],
+   "status": "candidate",
+   "zh": "不必讨好所有人的口味。生活也是。",
+   "th": "ไม่จำเป็นต้องถูกปากทุกคน ชีวิตก็เช่นกัน",
+   "en": "Not everything has to suit everyone's taste. Neither does life.",
+   "drinks": [
+    "negroni"
+   ]
+  },
+  {
+   "id": "seed_mojito_001",
+   "theme": "自由",
+   "tags": [
+    "Mojito"
+   ],
+   "status": "candidate",
+   "zh": "风没有形状，自由也没有。",
+   "th": "สายลมไม่มีรูปร่าง อิสรภาพก็เช่นกัน",
+   "en": "The wind has no shape. Neither does freedom.",
+   "drinks": [
+    "mojito"
+   ]
+  },
+  {
+   "id": "shake_20261213_am_01",
+   "theme": "酒品专属",
+   "tags": [
+    "Negroni",
+    "苦甜"
+   ],
+   "status": "candidate",
+   "zh": "橙皮负责香气，苦味不必道歉。",
+   "th": "เปลือกส้มให้กลิ่นหอม ส่วนความขมไม่ต้องขอโทษใคร",
+   "en": "Orange peel brings the fragrance. Bitterness owes no apology.",
+   "line_breaks": {
+    "zh": [
+     "橙皮负责香气，",
+     "苦味不必道歉。"
+    ]
+   },
+   "score": 43,
+   "score_detail": [
+    9,
+    8,
+    9,
+    9,
+    8
+   ],
+   "source": "原创；以感官意象、物件特写与电影式留白为方法，未引用外部作品",
+   "drinks": [
+    "negroni"
+   ]
+  },
+  {
+   "id": "shake_20261213_am_02",
+   "theme": "酒品专属",
+   "tags": [
+    "Margarita",
+    "盐边"
+   ],
+   "status": "candidate",
+   "zh": "海不在这里，盐却到了杯沿。",
+   "th": "ทะเลไม่ได้อยู่ตรงนี้ แต่เกลือมาถึงขอบแก้วแล้ว",
+   "en": "The sea is elsewhere. Its salt has reached the rim.",
+   "line_breaks": {
+    "zh": [
+     "海不在这里，",
+     "盐却到了杯沿。"
+    ]
+   },
+   "score": 44,
+   "score_detail": [
+    9,
+    8,
+    9,
+    9,
+    9
+   ],
+   "source": "原创；以感官意象、物件特写与电影式留白为方法，未引用外部作品",
+   "drinks": [
+    "margarita"
+   ]
+  },
+  {
+   "id": "shake_20261213_am_03",
+   "theme": "极简",
+   "tags": [
+    "Martini",
+    "清冽"
+   ],
+   "status": "candidate",
+   "zh": "橄榄是这场沉默里唯一的标点。",
+   "th": "มะกอกคือเครื่องหมายวรรคตอนเพียงหนึ่งเดียวในความเงียบนี้",
+   "en": "An olive is the only punctuation in this silence.",
+   "line_breaks": {
+    "zh": [
+     "橄榄是这场沉默里",
+     "唯一的标点。"
+    ]
+   },
+   "score": 43,
+   "score_detail": [
+    9,
+    8,
+    9,
+    9,
+    8
+   ],
+   "source": "原创；以感官意象、物件特写与电影式留白为方法，未引用外部作品",
+   "drinks": [
+    "martini"
+   ]
+  },
+  {
+   "id": "shake_20261213_am_04",
+   "theme": "曼谷生活",
+   "tags": [
+    "雨季",
+    "都市"
+   ],
+   "status": "candidate",
+   "zh": "雨停了，曼谷还在屋檐下滴答。",
+   "th": "ฝนหยุดแล้ว แต่กรุงเทพฯ ยังหยดติ๋ง ๆ จากชายคา",
+   "en": "The rain has stopped. Bangkok still drips from the eaves.",
+   "line_breaks": {
+    "zh": [
+     "雨停了，",
+     "曼谷还在屋檐下滴答。"
+    ]
+   },
+   "score": 45,
+   "score_detail": [
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "source": "原创；以感官意象、物件特写与电影式留白为方法，未引用外部作品",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261213_am_05",
+   "theme": "爱情与关系",
+   "tags": [
+    "通用",
+    "浪漫"
+   ],
+   "status": "candidate",
+   "zh": "你走后，窗边的椅子还是朝着我。",
+   "th": "หลังจากคุณไป เก้าอี้ริมหน้าต่างก็ยังหันมาทางฉัน",
+   "en": "After you left, the chair by the window still faced me.",
+   "line_breaks": {
+    "zh": [
+     "你走后，",
+     "窗边的椅子还是朝着我。"
+    ]
+   },
+   "score": 45,
+   "score_detail": [
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "source": "原创；以感官意象、物件特写与电影式留白为方法，未引用外部作品",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261213_am_06",
+   "theme": "轻松幽默",
+   "tags": [
+    "通用",
+    "日常"
+   ],
+   "status": "candidate",
+   "zh": "冰块正在融化。我的待办事项没有。",
+   "th": "น้ำแข็งกำลังละลาย แต่รายการสิ่งที่ต้องทำยังอยู่ครบ",
+   "en": "The ice is melting. My to-do list isn't.",
+   "line_breaks": {
+    "zh": [
+     "冰块正在融化。",
+     "我的待办事项没有。"
+    ]
+   },
+   "score": 43,
+   "score_detail": [
+    8,
+    9,
+    8,
+    9,
+    9
+   ],
+   "source": "原创；以感官意象、物件特写与电影式留白为方法，未引用外部作品",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261213_am_07",
+   "theme": "独处与自由",
+   "tags": [
+    "通用",
+    "居家"
+   ],
+   "status": "candidate",
+   "zh": "今晚的窗帘，只为月亮留了一条缝。",
+   "th": "คืนนี้ผ้าม่านแง้มไว้เพียงนิดเดียวให้แสงจันทร์ลอดเข้ามา",
+   "en": "Tonight the curtains leave a narrow opening just for the moon.",
+   "line_breaks": {
+    "zh": [
+     "今晚的窗帘，",
+     "只为月亮留了一条缝。"
+    ]
+   },
+   "score": 44,
+   "score_detail": [
+    8,
+    9,
+    9,
+    9,
+    9
+   ],
+   "source": "原创；以感官意象、物件特写与电影式留白为方法，未引用外部作品",
+   "drinks": []
+  }
+ ]
+}

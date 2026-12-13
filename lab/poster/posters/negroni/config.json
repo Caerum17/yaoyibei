@@ -91,7 +91,7 @@
    "mainWeight": 500,
    "subWeight": 400,
    "mainSize": 66,
-   "minSize": 46,
+   "minSize": 42,
    "subSize": 38,
    "lineHeight": 1.5,
    "subLineHeight": 1.5,
@@ -106,7 +106,7 @@
    "mainWeight": 600,
    "subWeight": 500,
    "mainSize": 84,
-   "minSize": 56,
+   "minSize": 46,
    "subSize": 46,
    "lineHeight": 1.04,
    "subLineHeight": 1.2,
@@ -217,6 +217,10 @@
  },
  "textAreaByLang": {
   "en": {
+   "w": 0.42,
+   "h": 0.24
+  },
+  "th": {
    "w": 0.42
   }
  }

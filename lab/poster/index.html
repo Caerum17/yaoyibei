@@ -37,7 +37,7 @@
   <h1>艺术海报 V2 · TEST</h1>
   <p class="note">独立测试页，不影响正式网站。摇出酒品后：海报由模糊到清晰淡入 → 文案渐变浮现。</p>
   <div class="chips" id="drinks"></div>
-  <div class="chips" id="langs"><button class="chip on" data-l="zh">中文</button><button class="chip" data-l="en">English</button><button class="chip" data-l="th">ไทย</button><button class="chip on" id="fixed">海报自带文案</button><button class="chip" id="longest">最长文案</button></div>
+  <div class="chips" id="langs"><button class="chip on" data-l="zh">中文</button><button class="chip" data-l="en">English</button><button class="chip" data-l="th">ไทย</button><button class="chip on" id="fixed">海报自带文案</button><button class="chip" id="lib">GPT 文案库（候选）</button><button class="chip" id="longest">最长文案</button></div>
   <div class="chips" id="inks"><span style="font-size:12px;opacity:.7;align-self:center">油墨材质</span><button class="chip" data-k="A">A 原版</button><button class="chip" data-k="B">B 轻度</button><button class="chip" data-k="C">C 中度</button><button class="chip" data-k="D">D 纸张融合</button></div>
   <div class="chips" id="grads"><span style="font-size:12px;opacity:.7;align-self:center">墨色渐变</span><button class="chip" data-g="none">无</button><button class="chip" data-g="G1">G1 轻</button><button class="chip" data-g="G2">G2 酒红</button><button class="chip" data-g="G3">G3 上墨下红</button></div>
   <div class="stage" id="stage">
@@ -72,7 +72,15 @@ var DRINKS = [
 var $ = function(id){ return document.getElementById(id); };
 var GRAD = (location.search.match(/[?&]grad=(none|G[123])/) || [])[1] || null;
 var INK = (location.search.match(/[?&]ink=([ABCD])/) || [])[1] || null;
-var cur = null, ap = null, LANG = 'zh', fixedRef = true, longest = false;
+var cur = null, ap = null, LANG = 'zh', fixedRef = true, longest = false, useLib = false;
+// 原创文案总库（tools/import_copy.py 从 Google Doc 导入）：酒品专属优先，通用文案进随机池
+var LIB = []; fetch('copy-library.json').then(function(r){ return r.json(); }).then(function(j){ LIB = j.entries || []; }).catch(function(){});
+function libPool(d){
+  var own = LIB.filter(function(e){ return (e.drinks||[]).indexOf(d.id) >= 0 && e[LANG]; });
+  var gen = LIB.filter(function(e){ return !(e.drinks||[]).length && e[LANG]; });
+  var shuffle = function(a){ return a.sort(function(){ return Math.random() - 0.5; }); };
+  return shuffle(own).concat(shuffle(gen)).map(function(e){ var lb = e.line_breaks && e.line_breaks[LANG]; return { id: e.id, main: lb ? lb.join('\n') : e[LANG] }; });
+}
 
 function fill(line, d){ var nm = d.names[LANG] || d.name; return line.replace('{0}', LANG==='zh' ? '「'+nm+'」' : nm); }
 function mood(d){ var pool = window.LAB_MOODS[LANG]; return fill(pool[Math.floor(Math.random()*pool.length)], d); }
@@ -82,9 +90,13 @@ function textFor(d){
   // 海报自带的固定文案（copy.json：line_breaks 为推荐断行，sub 可选）；原创文案总库另行维护
   var cp = ap && ap.copy;
   if (fixedRef && cp && cp.line_breaks && cp.line_breaks[LANG]) return { main: cp.line_breaks[LANG].join('\n'), sub: (cp.sub && cp.sub[LANG]) || '', lang: LANG, names:[d.names[LANG]] };
-  var pool = window.LAB_MOODS[LANG].map(function(l){ return fill(l, d); });
-  if (longest) pool.sort(function(a,b){ return b.length - a.length; });
-  else pool.sort(function(){ return Math.random() - 0.5; });
+  var pool;
+  if (useLib) { pool = libPool(d).map(function(x){ return x.main; }); if (longest) pool.sort(function(a,b){ return b.length - a.length; }); }
+  else {
+    pool = window.LAB_MOODS[LANG].map(function(l){ return fill(l, d); });
+    if (longest) pool.sort(function(a,b){ return b.length - a.length; });
+    else pool.sort(function(){ return Math.random() - 0.5; });
+  }
   skipped = [];
   for (var i = 0; i < pool.length; i++){
     var o = { main: pool[i], sub: '', lang: LANG, names: [d.names[LANG]] };
@@ -156,7 +168,8 @@ $('shareClose').onclick = function(){ $('share').style.display = 'none'; };
 $('langs').onclick = function(e){
   var b = e.target.closest('.chip'); if (!b) return;
   if (b.dataset.l){ LANG = b.dataset.l; document.querySelectorAll('#langs [data-l]').forEach(function(x){ x.classList.toggle('on', x===b); }); }
-  if (b.id==='fixed'){ fixedRef = !fixedRef; b.classList.toggle('on', fixedRef); }
+  if (b.id==='fixed'){ fixedRef = !fixedRef; b.classList.toggle('on', fixedRef); if (fixedRef){ useLib = false; $('lib').classList.remove('on'); } }
+  if (b.id==='lib'){ useLib = !useLib; b.classList.toggle('on', useLib); if (useLib){ fixedRef = false; $('fixed').classList.remove('on'); } }
   if (b.id==='longest'){ longest = !longest; b.classList.toggle('on', longest); }
   if (ap && cur) ap.show(textFor(cur)).then(metaDone); else if (cur) show(cur);
 };
