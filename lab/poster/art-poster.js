@@ -207,7 +207,8 @@
     var vd = ink.voidDepth || 0, vc = ink.voidCut == null ? 1 : ink.voidCut, vs = ink.voidScale || 5;
     var tone = ink.tone || 0, ts = ink.toneScale || 38, op = ink.opacity == null ? 1 : ink.opacity;
     var pap = ink.paper || 0, mul = ink.multiply || 0, ag = ink.coverageGamma || 0.7;
-    var ir = inkRGB[0], ig = inkRGB[1], ib = inkRGB[2];
+    var gradFn = typeof inkRGB === 'function' ? inkRGB : null;
+    var ir = gradFn ? 0 : inkRGB[0], ig = gradFn ? 0 : inkRGB[1], ib = gradFn ? 0 : inkRGB[2];
     var pw = paper ? paper.w : 0, ph = paper ? paper.h : 0, pd = paper ? paper.d : null, pb = paper ? paper.b : null, pbw = paper ? paper.bw : 0, pbs = paper ? paper.bs : 1;
     function alphaAt(fx, fy) {                            // 双线性取样 mask 的 alpha
       var x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0;
@@ -229,6 +230,7 @@
         if (grain) { var g = vnoise(px / gs, py / gs, seed + 3); a *= 1 - grain * g * g * 1.6; }
         if (vd) { var vv = vnoise(px / vs, py / vs, seed + 7) * 0.65 + vnoise(px / (vs * 0.4), py / (vs * 0.4), seed + 8) * 0.35; a *= 1 - vd * smooth(vc, vc + 0.07, vv); }
         var R = ir, G = ig, B = ib, P = null;
+        if (gradFn) { var gc = gradFn(px, py); R = gc[0]; G = gc[1]; B = gc[2]; }
         if (pd) {
           var qx = Math.min(pw - 1, Math.max(0, px | 0)), qy = Math.min(ph - 1, Math.max(0, py | 0)), q = (qy * pw + qx) * 4;
           P = [pd[q], pd[q + 1], pd[q + 2]];
@@ -248,6 +250,21 @@
     var oc = document.createElement('canvas'); oc.width = cw; oc.height = ch;
     oc.getContext('2d').putImageData(out, 0, 0);
     return oc;
+  }
+
+  // 墨色渐变（海报坐标）：在整个文字区（主句+副句）上连续过渡，角度同 CSS linear-gradient
+  function inkGradient(g, x, y, w, h) {
+    var cols = g.colors.map(hexRGB), n = cols.length, stops = g.stops || cols.map(function (_, i) { return i / (n - 1); });
+    var a = (g.angle == null ? 135 : g.angle) * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a);
+    var half = (Math.abs(w * dx) + Math.abs(h * dy)) / 2, cx = x + w / 2, cy = y + h / 2;
+    return function (px, py) {
+      var t = Math.max(0, Math.min(1, ((px - cx) * dx + (py - cy) * dy) / (2 * half) + 0.5));
+      for (var i = 1; i < n; i++) if (t <= stops[i] || i === n - 1) {
+        var u = Math.max(0, Math.min(1, (t - stops[i - 1]) / ((stops[i] - stops[i - 1]) || 1))), A = cols[i - 1], B = cols[i];
+        return [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, A[2] + (B[2] - A[2]) * u];
+      }
+      return cols[n - 1];
+    };
   }
 
   function ArtPoster(el, cfg) {
@@ -306,6 +323,13 @@
     return v || null;
   };
   ArtPoster.prototype.setInk = function (v) { this._inkOverride = v; return this._render(); };
+  // 墨色渐变：color.inkGradient 可以是预设名（cfg.inkGradientPresets）或对象；测试页可用 setGradient 覆盖
+  ArtPoster.prototype._grad = function () {
+    var v = this._gradOverride !== undefined ? this._gradOverride : (this.cfg.color || {}).inkGradient;
+    if (typeof v === 'string') v = (this.cfg.inkGradientPresets || {})[v];
+    return v && v.colors && v.colors.length > 1 ? v : null;
+  };
+  ArtPoster.prototype.setGradient = function (v) { this._gradOverride = v; return this._render(); };
 
   // 海报像素（按 canvas 尺寸）及其模糊亮度，用于“纸纹透过笔画”和 multiply 融合；只算一次
   ArtPoster.prototype._paper = function () {
@@ -418,14 +442,17 @@
     var bx = (ar.x || 0) * W, by = (ar.y || 0) * H, bw = (ar.w || 0.4) * W, s = W / ((this.cfg.canvas || {}).width || 1080);
     var r = Math.min(3, global.devicePixelRatio || 1), paper = this._paper();
     var mainH = L.main.lines.length * L.main.size * L.main.lh;
-    var blocks = [[m, L.main, ty.mainWeight || 500, L.ls, L.skew, by, col.main || '#111', 0]];
-    if (L.sub.lines.length) blocks.push([sb, L.sub, ty.subWeight || 400, L.sls, L.subSkew, by + mainH + L.gap, col.secondary || '#555', 1]);
+    var totalH = mainH + (L.sub.lines.length ? L.gap + L.sub.lines.length * L.sub.size * L.sub.lh : 0);
+    var ig = this._grad(), gf = ig ? inkGradient(ig, bx / s, by / s, bw / s, totalH / s) : null;
+    var gOn = function (part) { return gf && (!ig.applyTo || ig.applyTo.indexOf(part) >= 0); };
+    var blocks = [[m, L.main, ty.mainWeight || 500, L.ls, L.skew, by, gOn('main') ? gf : col.main || '#111', 0]];
+    if (L.sub.lines.length) blocks.push([sb, L.sub, ty.subWeight || 400, L.sls, L.subSkew, by + mainH + L.gap, gOn('sub') ? gf : col.secondary || '#555', 1]);
     blocks.forEach(function (bk) {
       var el = bk[0], blk = bk[1], top = bk[5], pad = blk.size * 0.3;
       // 画布对齐到设备像素网格，避免二次重采样把笔画变灰变虚
       var rx = Math.floor((bx - pad) * r) / r, ry = Math.floor((top - pad) * r) / r;
       var rect = { x: rx, y: ry, w: Math.ceil((bw + pad * 2) * r) / r, h: Math.ceil((blk.lines.length * blk.size * blk.lh + pad * 2) * r) / r };
-      var cv = renderInk(rect, r, s, ink, hexRGB(bk[6]), paper, function (x) { drawBlock(x, L, blk, bk[2], bk[3], bk[4], bx, top, bw, W, '#000'); });
+      var cv = renderInk(rect, r, s, ink, typeof bk[6] === 'function' ? bk[6] : hexRGB(bk[6]), paper, function (x) { drawBlock(x, L, blk, bk[2], bk[3], bk[4], bx, top, bw, W, '#000'); });
       cv.className = 'ap-ink';
       cv.style.cssText = 'position:absolute;pointer-events:none;left:' + (rx - bx) + 'px;top:' + (ry - top) + 'px;width:' + (cv.width / r) + 'px;height:' + (cv.height / r) + 'px';
       el.style.color = 'transparent';
@@ -500,14 +527,17 @@
         col.gradient.forEach(function (cc, i) { g.addColorStop(i / (col.gradient.length - 1), cc); });
         return g;
       } : (col.main || (col.gradient && col.gradient[0]) || '#111');
-      var blocks = [[L.main, ty.mainWeight || 500, L.ls, L.skew, by, mainFill, col.main || '#111']];
-      if (L.sub.lines.length) blocks.push([L.sub, ty.subWeight || 400, L.sls, L.subSkew, by + mainH + L.gap, col.secondary || '#555', col.secondary || '#555']);
+      var totalH = mainH + (L.sub.lines.length ? L.gap + L.sub.lines.length * L.sub.size * L.sub.lh : 0);
+      var ig = self._grad(), gf = ig ? inkGradient(ig, bx, by, bw, totalH) : null;
+      var gOn = function (part) { return gf && (!ig.applyTo || ig.applyTo.indexOf(part) >= 0); };
+      var blocks = [[L.main, ty.mainWeight || 500, L.ls, L.skew, by, mainFill, gOn('main') ? gf : col.main || '#111']];
+      if (L.sub.lines.length) blocks.push([L.sub, ty.subWeight || 400, L.sls, L.subSkew, by + mainH + L.gap, col.secondary || '#555', gOn('sub') ? gf : col.secondary || '#555']);
       blocks.forEach(function (bk) {
         var blk = bk[0];
         if (!ink) { drawBlock(x, L, blk, bk[1], bk[2], bk[3], bx, bk[4], bw, CW, bk[5]); return; }
         var pad = blk.size * 0.3, rr = (opts && opts.inkScale) || 2;
         var rect = { x: bx - pad, y: bk[4] - pad, w: bw + pad * 2, h: blk.lines.length * blk.size * blk.lh + pad * 2 };
-        var cvs = renderInk(rect, rr, 1, ink, hexRGB(bk[6]), paper, function (xx) { drawBlock(xx, L, blk, bk[1], bk[2], bk[3], bx, bk[4], bw, CW, '#000'); });
+        var cvs = renderInk(rect, rr, 1, ink, typeof bk[6] === 'function' ? bk[6] : hexRGB(bk[6]), paper, function (xx) { drawBlock(xx, L, blk, bk[1], bk[2], bk[3], bx, bk[4], bw, CW, '#000'); });
         x.imageSmoothingQuality = 'high';
         x.drawImage(cvs, rect.x, rect.y, rect.w, rect.h);
       });

@@ -39,6 +39,7 @@
   <div class="chips" id="drinks"></div>
   <div class="chips" id="langs"><button class="chip on" data-l="zh">中文</button><button class="chip" data-l="en">English</button><button class="chip" data-l="th">ไทย</button><button class="chip on" id="fixed">固定对照文案</button><button class="chip" id="longest">最长文案</button></div>
   <div class="chips" id="inks"><span style="font-size:12px;opacity:.7;align-self:center">油墨材质</span><button class="chip" data-k="A">A 原版</button><button class="chip" data-k="B">B 轻度</button><button class="chip" data-k="C">C 中度</button><button class="chip" data-k="D">D 纸张融合</button></div>
+  <div class="chips" id="grads"><span style="font-size:12px;opacity:.7;align-self:center">墨色渐变</span><button class="chip" data-g="none">无</button><button class="chip" data-g="G1">G1 轻</button><button class="chip" data-g="G2">G2 酒红</button><button class="chip" data-g="G3">G3 上墨下红</button></div>
   <div class="stage" id="stage">
     <div class="idle" id="idle">点「摇一杯」或摇动手机</div>
     <div id="poster"></div>
@@ -68,6 +69,7 @@ var DRINKS = [
   { id:'screwdriver', name:'螺丝起子（无海报）', names:{zh:'螺丝起子',en:'Screwdriver',th:'สกรูไดรเวอร์'}, sub:'伏特加 45ml · 橙汁 120ml', steps:['杯中加冰','倒入伏特加','补满橙汁'] }
 ];
 var $ = function(id){ return document.getElementById(id); };
+var GRAD = (location.search.match(/[?&]grad=(none|G[123])/) || [])[1] || null;
 var INK = (location.search.match(/[?&]ink=([ABCD])/) || [])[1] || null;
 var cur = null, ap = null, LANG = 'zh', fixedRef = true, longest = false;
 
@@ -117,6 +119,7 @@ function show(d){
     ap = new ArtPoster($('poster'), cfg);
     window.__ap = ap;
     if (INK) ap._inkOverride = INK;
+    if (GRAD) ap._gradOverride = GRAD === 'none' ? null : GRAD;
     renderInks();
     return ap._fonts().then(function(){ return ap.show(textFor(d)); }).then(metaDone);
   }).catch(function(e){ $('meta').textContent = '海报加载失败：'+e.message; });
@@ -151,7 +154,12 @@ $('langs').onclick = function(e){
   if (b.id==='longest'){ longest = !longest; b.classList.toggle('on', longest); }
   if (ap && cur) ap.show(textFor(cur)).then(metaDone); else if (cur) show(cur);
 };
-function renderInks(){ var k = ap ? (ap._inkOverride !== undefined ? ap._inkOverride : ap.cfg.ink) : INK; document.querySelectorAll('#inks [data-k]').forEach(function(x){ x.classList.toggle('on', x.dataset.k===k); }); }
+function renderGrads(){ var g = ap ? (ap._gradOverride !== undefined ? (ap._gradOverride || 'none') : (ap.cfg.color.inkGradient || 'none')) : (GRAD || 'none'); document.querySelectorAll('#grads [data-g]').forEach(function(x){ x.classList.toggle('on', x.dataset.g===g); }); }
+$('grads').onclick = function(e){
+  var b = e.target.closest('.chip'); if (!b || !b.dataset.g) return;
+  GRAD = b.dataset.g; if (ap){ ap.setGradient(GRAD === 'none' ? null : GRAD); } renderGrads();
+};
+function renderInks(){ renderGrads(); var k = ap ? (ap._inkOverride !== undefined ? ap._inkOverride : ap.cfg.ink) : INK; document.querySelectorAll('#inks [data-k]').forEach(function(x){ x.classList.toggle('on', x.dataset.k===k); }); }
 $('inks').onclick = function(e){
   var b = e.target.closest('.chip'); if (!b || !b.dataset.k) return;
   INK = b.dataset.k; renderInks();
