@@ -21,5 +21,6 @@
   "en": "Neither does freedom.",
   "th": "อิสรภาพก็เช่นกัน"
  },
- "note": "Claude 草案：文字与 seed_mojito_001 相同，只把后半句作为副句排版"
+ "note": "文字与 seed_mojito_001 相同。emphasis=second：「风没有形状，」铺垫，「自由也没有。」核心表达。字号比例由各语言 typography.leadRatio 决定。",
+ "emphasis": "second"
 }

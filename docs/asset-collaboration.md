@@ -34,3 +34,11 @@
   `python3 lab/poster/tools/import_copy.py lab/poster/copy-src/copy-library-export.txt` → `lab/poster/copy-library.json`（按 ID 增量合并；标签里的酒名映射到 `drinks`，空则为通用）。
 - 字体：本地 WOFF2 子集在 `lab/poster/fonts/`。新增文案后运行 `python3 lab/poster/tools/check_glyphs.py`；缺字时加 `--fix` 自动补字并重新下载子集。
 - 只有用户验收通过的海报和 `status` 为已确认的文案才进入正式网页；正式网页不从 Drive 或 Google Docs 读取任何内容。
+
+## 文案视觉层级字段（Yip 2026-12-13）
+不再默认“第一句 = 主句、第二句 = 副句”。文案条目（copy.json / 文案总库 JSON）可带：
+- `emphasis`：`"first"`（第一句为焦点，默认）、`"second"`（第二句为焦点）、或 `{"keyword": {"zh": "自由", "en": "freedom", "th": "อิสรภาพ"}}`（指定关键词墨色加深，字号不变）。
+- `visual_weight`：非焦点句相对焦点句的字号比例（如 `0.68`）。不写时用海报 config 里各语言的 `typography.<lang>.leadRatio`，让中英泰按各自字形调整，而不是机械统一字号。
+- 句子的拆分用 `line_breaks.<lang>` 的两行（或 copy.json 的 `sub`）表示；引擎只换样式，不改位置：第一句在上，第二句使用 `subX/subW/subAlign`。
+- 海报 config：`typography` 的 `main*` 一组是焦点样式，`sub*` 一组是铺垫样式；`color.main` / `color.inkGradient`（`applyTo: ["focus"]`）给焦点，`color.secondary` 给铺垫，`color.emphasis` 可指定关键词墨色。
+- 装饰：`ornaments`（目前支持 `line`），与文字共用油墨材质；与文字重叠时自动下移（`avoidGap`）。

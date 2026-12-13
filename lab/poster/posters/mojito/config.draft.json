@@ -1,6 +1,6 @@
 {
  "id": "mojito",
- "version": "claude-draft-1",
+ "version": "claude-draft-2",
  "status": "Claude 草案（主次层级 + 斜线细节），待 Yip/GPT 审美判断",
  "source": "GPT mojito_v1（原始文件见 source/）",
  "poster": "poster.webp",
@@ -59,15 +59,15 @@
   "w": 0.44,
   "h": 0.3,
   "rotate": 0,
-  "subX": 0.6,
-  "subW": 0.3
+  "subX": 0.51,
+  "subW": 0.44
  },
  "typography": {
   "zh": {
    "fontFamily": "Noto Serif SC",
    "mainWeight": 500,
-   "mainSize": 76,
-   "minSize": 54,
+   "mainSize": 80,
+   "minSize": 58,
    "lineHeight": 1.2,
    "letterSpacing": 0.035,
    "mainSkew": 8,
@@ -76,43 +76,47 @@
    "subLineHeight": 1.4,
    "subLetterSpacing": 0.16,
    "subSkew": 8,
-   "subAlign": "center"
+   "subAlign": "right",
+   "leadRatio": 0.66
   },
   "th": {
    "fontFamily": "Noto Serif Thai",
    "mainWeight": 500,
-   "mainSize": 66,
-   "minSize": 46,
+   "mainSize": 70,
+   "minSize": 48,
    "lineHeight": 1.5,
-   "letterSpacing": 0,
+   "letterSpacing": 0.01,
    "mainSkew": 8,
    "subWeight": 400,
    "subSize": 38,
    "subLineHeight": 1.5,
-   "subLetterSpacing": 0.06,
+   "subLetterSpacing": 0.05,
    "subSkew": 8,
-   "subAlign": "center"
+   "subAlign": "right",
+   "leadRatio": 0.64
   },
   "en": {
    "fontFamily": "Cormorant Garamond",
    "mainWeight": 600,
-   "mainSize": 78,
+   "mainSize": 74,
    "minSize": 52,
    "lineHeight": 1.04,
-   "letterSpacing": 0,
+   "letterSpacing": 0.005,
    "mainStyle": "italic",
    "mainSkew": 0,
    "subWeight": 500,
    "subSize": 44,
    "subStyle": "italic",
    "subLineHeight": 1.2,
-   "subLetterSpacing": 0.12,
-   "subAlign": "center"
+   "subLetterSpacing": 0.1,
+   "subAlign": "right",
+   "subSkew": 0,
+   "leadRatio": 0.6
   }
  },
  "layout": {
   "align": "left",
-  "paragraphGap": 34,
+  "paragraphGap": 30,
   "maxMainLines": 3,
   "maxSubLines": 2,
   "protectDrinkNames": true,
@@ -120,15 +124,18 @@
   "allowEllipsis": false
  },
  "color": {
-  "main": "#193B19",
-  "secondary": "#2B4A1E",
+  "main": "#143212",
+  "secondary": "#46692C",
   "gradient": null,
   "inkGradient": {
    "colors": [
-    "#193B19",
-    "#526B28"
+    "#0F2B0D",
+    "#2F4F18"
    ],
-   "angle": 135
+   "angle": 135,
+   "applyTo": [
+    "focus"
+   ]
   }
  },
  "ink": "B",
@@ -188,14 +195,14 @@
   "translateYFrom": 6,
   "easing": "cubic-bezier(0.22,1,0.36,1)"
  },
- "note": "Claude 草案：GPT 原版见 config.json。文字不改，只把同一句拆成主句（大）+ 副句（小、宽字距、居中于副句安全区），并加一条墨绿细斜线呼应 Negroni 的红线。",
+ "note": "Claude 草案 v2（Yip 2026-12-13：第二版方向通过）：第二句为焦点（emphasis=second），第一句为铺垫（leadRatio 中 0.66 / 英 0.60 / 泰 0.64）；焦点墨色更深；保留不对称布局、倾斜、油墨材质与斜线。",
  "ornaments": [
   {
    "type": "line",
-   "x1": 0.94,
-   "y1": 0.695,
-   "x2": 0.865,
-   "y2": 0.835,
+   "x1": 0.935,
+   "y1": 0.775,
+   "x2": 0.875,
+   "y2": 0.88,
    "width": 2.0,
    "color": "#4A7524"
   }

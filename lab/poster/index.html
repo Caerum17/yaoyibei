@@ -81,7 +81,8 @@ function libPool(d){
   var own = LIB.filter(function(e){ return (e.drinks||[]).indexOf(d.id.replace(/_draft$/,'')) >= 0 && e[LANG]; });
   var gen = LIB.filter(function(e){ return !(e.drinks||[]).length && e[LANG]; });
   var shuffle = function(a){ return a.sort(function(){ return Math.random() - 0.5; }); };
-  return shuffle(own).concat(shuffle(gen)).map(function(e){ var lb = e.line_breaks && e.line_breaks[LANG]; return { id: e.id, main: lb ? lb.join('\n') : e[LANG] }; });
+  return shuffle(own).concat(shuffle(gen)).map(function(e){ var lb = e.line_breaks && e.line_breaks[LANG]; var two = (e.emphasis === 'first' || e.emphasis === 'second') && lb && lb.length === 2;
+    return { id: e.id, main: two ? lb[0] : (lb ? lb.join('\n') : e[LANG]), sub: two ? lb[1] : '', emphasis: e.emphasis, visual_weight: e.visual_weight }; });
 }
 
 function fill(line, d){ var nm = d.names[LANG] || d.name; return line.replace('{0}', LANG==='zh' ? '「'+nm+'」' : nm); }
@@ -91,9 +92,14 @@ var skipped = [];
 function textFor(d){
   // 海报自带的固定文案（copy.json：line_breaks 为推荐断行，sub 可选）；原创文案总库另行维护
   var cp = ap && ap.copy;
-  if (fixedRef && cp && cp.line_breaks && cp.line_breaks[LANG]) return { main: cp.line_breaks[LANG].join('\n'), sub: (cp.sub && cp.sub[LANG]) || '', lang: LANG, names:[d.names[LANG]] };
+  if (fixedRef && cp && cp.line_breaks && cp.line_breaks[LANG]) return { main: cp.line_breaks[LANG].join('\n'), sub: (cp.sub && cp.sub[LANG]) || '', lang: LANG, names:[d.names[LANG]], emphasis: cp.emphasis, visual_weight: cp.visual_weight };
   var pool;
-  if (useLib) { pool = libPool(d).map(function(x){ return x.main; }); if (longest) pool.sort(function(a,b){ return b.length - a.length; }); }
+  if (useLib) {
+    var lp = libPool(d); if (longest) lp.sort(function(a,b){ return (b.main+b.sub).length - (a.main+a.sub).length; });
+    skipped = [];
+    for (var j = 0; j < lp.length; j++){ var oo = { main: lp[j].main, sub: lp[j].sub, lang: LANG, names:[d.names[LANG]], emphasis: lp[j].emphasis, visual_weight: lp[j].visual_weight }; if (!ap || ap.fits(oo)) return oo; skipped.push(lp[j].id); }
+    pool = lp.map(function(x){ return x.main; });
+  }
   else {
     pool = window.LAB_MOODS[LANG].map(function(l){ return fill(l, d); });
     if (longest) pool.sort(function(a,b){ return b.length - a.length; });

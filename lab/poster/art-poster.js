@@ -278,6 +278,60 @@
     };
   }
 
+  // ---------- 视觉层级（emphasis / visual_weight） ----------
+  // o.emphasis: 'first'（默认，第一句为焦点）| 'second'（第二句为焦点）| { keyword: '自由' }（关键词加深墨色）
+  // o.visual_weight: 非焦点句相对焦点句的字号比例（如 0.68）；没有就用 typography.leadRatio，再没有就用各自的 subSize/mainSize。
+  // typography 的 main* 一组 = 焦点样式，sub* 一组 = 铺垫样式；位置（第一块在上、第二块用 subX/subW/subAlign）不随焦点变化。
+  function roleTy(ty, o) {
+    var e = {}, k; for (k in ty) e[k] = ty[k];
+    var vw = o.visual_weight || ty.leadRatio;
+    if (o.emphasis === 'second') {
+      var lead = vw ? ty.mainSize * vw : (ty.subSize || ty.mainSize * 0.6);
+      e.mainSize = lead; e.minSize = (ty.minSize || ty.mainSize) * lead / ty.mainSize;
+      e.mainWeight = ty.subWeight || 400; e.mainStyle = ty.subStyle; e.letterSpacing = ty.subLetterSpacing == null ? ty.letterSpacing : ty.subLetterSpacing;
+      e.mainSkew = ty.subSkew; e.lineHeight = ty.subLineHeight || ty.lineHeight;
+      e.subSize = ty.mainSize; e.subWeight = ty.mainWeight || 500; e.subStyle = ty.mainStyle; e.subLetterSpacing = ty.letterSpacing || 0;
+      e.subSkew = ty.mainSkew; e.subLineHeight = ty.lineHeight;
+      e._focus = 'sub';
+    } else {
+      if (vw) e.subSize = ty.mainSize * vw;
+      e._focus = 'main';
+    }
+    return e;
+  }
+  // 两块文字各自的墨色：焦点块用 color.main（或墨色渐变），铺垫块用 color.secondary
+  function blockColor(part, L, col, gf, ig) {
+    var focus = L.ty._focus === part;
+    var role = focus ? 'focus' : 'lead';
+    if (gf && (!ig.applyTo || ig.applyTo.indexOf(part) >= 0 || ig.applyTo.indexOf(role) >= 0)) return gf;
+    return focus ? (col.main || (col.gradient && col.gradient[0]) || '#111') : (col.secondary || '#555');
+  }
+  // 关键词强调：在关键词所在的字形范围内把墨色加深（字号不变），返回海报坐标下的颜色函数
+  function keywordColor(base, L, blk, weightStr, lsEm, skew, bx, top, bw, Wl, s, kws, kwHex) {
+    if (!kws || !kws.length) return base;
+    var px = blk.size, mz = measurer(weightStr + ' ' + px + 'px ' + L.fam, lsEm * px), t = Math.tan((skew || 0) * Math.PI / 180), rects = [];
+    blk.lines.forEach(function (l, i) {
+      kws.forEach(function (kw) {
+        var j = l.indexOf(kw); if (j < 0) return;
+        var w = blk.widths[i], al = blk.align, aw = blk.w != null ? blk.w * Wl : bw, ax = bx + (blk.dx || 0) * Wl;
+        var lx = al === 'right' ? ax + aw - w : al === 'center' ? ax + (aw - w) / 2 : ax;
+        var x0 = lx + (j ? mz(l.slice(0, j)) : 0), x1 = x0 + mz(kw), y0 = top + i * px * blk.lh, y1 = y0 + px * blk.lh;
+        rects.push([(x0 - 2) / s, (x1 + t * px + 2) / s, y0 / s, y1 / s, t, (y0 + px * blk.lh * 0.82) / s]);
+      });
+    });
+    if (!rects.length) return base;
+    var bf = typeof base === 'function' ? base : (function (c) { return function () { return c; }; })(hexRGB(base));
+    var kc = kwHex ? hexRGB(kwHex) : null;
+    return function (x, y) {
+      var c = bf(x, y);
+      for (var q = 0; q < rects.length; q++) {
+        var R = rects[q], xs = x + R[4] * (y - R[5]);       // 去掉斜体偏移后判断
+        if (y >= R[2] && y < R[3] && xs >= R[0] && xs < R[1]) return kc || [c[0] * 0.62, c[1] * 0.62, c[2] * 0.62];
+      }
+      return c;
+    };
+  }
+
   function ArtPoster(el, cfg) {
     injectStyle();
     this.el = el; this.cfg = cfg; this.base = cfg._base || '';
@@ -369,7 +423,7 @@
   // 计算排版：返回 {fits, k, main:{lines,size,lh}, sub:{...}, strategy}
   ArtPoster.prototype.layoutFor = function (o, W, H) {
     W = W || this.el.clientWidth; H = H || this.el.clientHeight;
-    var sp = this._spec(o.lang), ty = sp.ty, ar = sp.area, lay = sp.layout;
+    var sp = this._spec(o.lang), ty = roleTy(sp.ty, o), ar = sp.area, lay = sp.layout;
     var cw = (this.cfg.canvas || { width: 1080 }).width, s = W / cw;
     var maxW = (ar.w || 0.4) * W, maxH = (ar.h || 0.2) * H;
     // 副句可以有自己的安全区（只定 x/w，避开画面元素，例如 Negroni 的红色斜线）；没有就用整个文字区
@@ -400,11 +454,9 @@
         var sl = [], sm = null;
         if (subP) {
           sm = (function (f, px) { return function (l) { return visW(f, l, px, sls, subSkew); }; })(measurer(fw(ty.subStyle, ty.subWeight || 400) + ' ' + sPx + 'px ' + fam, sls * sPx), sPx);
-          sl = wrap(subP, strategies[si] === 'semantic' ? 'semantic' : 'free', sm, maxSW, avoid);
-          if (sl.length > maxSub || sl.some(function (l) { return sm(l) > maxSW + 0.5; })) {
-            sl = wrap(subP, 'free', sm, maxSW, avoid);
-            if (sl.length > maxSub || sl.some(function (l) { return sm(l) > maxSW + 0.5; })) continue;
-          }
+          // 第二块与第一块同一策略：语义阶段只缩字号不另外断行（焦点句优先保持完整一行）
+          sl = wrap(subP, strategies[si], sm, maxSW, avoid);
+          if (sl.length > maxSub || sl.some(function (l) { return sm(l) > maxSW + 0.5; })) continue;
         }
         var total = ml.length * mPx * lh + (sl.length ? gap + sl.length * sPx * slh : 0);
         if (total > maxH + 0.5) continue;
@@ -441,12 +493,12 @@
     if (col.gradient && col.gradient.length > 1) {
       m.className = 'ap-main ap-grad'; m.style.backgroundImage = 'linear-gradient(' + (col.gradientAngle || 90) + 'deg,' + col.gradient.join(',') + ')'; m.style.color = '';
       m.style.display = 'inline-block'; // 渐变只铺在文字实际宽度上
-    } else { m.className = 'ap-main'; m.style.backgroundImage = ''; m.style.color = col.main || (col.gradient && col.gradient[0]) || '#111'; m.style.display = 'block'; }
+    } else { m.className = 'ap-main'; m.style.backgroundImage = ''; m.style.color = ty._focus === 'sub' ? (col.secondary || '#555') : (col.main || (col.gradient && col.gradient[0]) || '#111'); m.style.display = 'block'; }
     var subSkewCss = L.subSkew ? 'transform:skewX(' + (-L.subSkew) + 'deg);transform-origin:0 82%;' : '';
     sb.innerHTML = L.sub.lines.map(function (l, i) { return '<span class="ap-line" style="text-align:left;' + subSkewCss + 'margin-left:' + off(L.sub.align, L.sub.widths[i], L.sub) + 'px">' + esc(l) + '</span>'; }).join('');
     sb.style.display = L.sub.lines.length ? 'block' : 'none';
     sb.style.fontFamily = L.fam; sb.style.fontWeight = ty.subWeight || 400; sb.style.fontStyle = ty.subStyle || 'normal'; sb.style.fontSize = L.sub.size + 'px';
-    sb.style.lineHeight = L.sub.lh; sb.style.letterSpacing = L.sls + 'em'; sb.style.color = col.secondary || '#555';
+    sb.style.lineHeight = L.sub.lh; sb.style.letterSpacing = L.sls + 'em'; sb.style.color = ty._focus === 'sub' ? (col.main || '#111') : (col.secondary || '#555');
     sb.style.marginTop = L.gap + 'px';
     this._applyInk(L, W, H);
     return L;
@@ -465,9 +517,10 @@
     var mainH = L.main.lines.length * L.main.size * L.main.lh;
     var totalH = mainH + (L.sub.lines.length ? L.gap + L.sub.lines.length * L.sub.size * L.sub.lh : 0);
     var ig = this._grad(), gf = ig ? inkGradient(ig, bx / s, by / s, bw / s, totalH / s) : null;
-    var gOn = function (part) { return gf && (!ig.applyTo || ig.applyTo.indexOf(part) >= 0); };
-    var blocks = [[m, L.main, fw(ty.mainStyle, ty.mainWeight || 500), L.ls, L.skew, by, gOn('main') ? gf : col.main || '#111', 0]];
-    if (L.sub.lines.length) blocks.push([sb, L.sub, fw(ty.subStyle, ty.subWeight || 400), L.sls, L.subSkew, by + mainH + L.gap, gOn('sub') ? gf : col.secondary || '#555', 1]);
+    var kws = this.text.keywords, kwHex = col.emphasis;
+    var mW = fw(ty.mainStyle, ty.mainWeight || 500), sW = fw(ty.subStyle, ty.subWeight || 400), sTop = by + mainH + L.gap;
+    var blocks = [[m, L.main, mW, L.ls, L.skew, by, keywordColor(blockColor('main', L, col, gf, ig), L, L.main, mW, L.ls, L.skew, bx, by, bw, W, s, kws, kwHex), 0]];
+    if (L.sub.lines.length) blocks.push([sb, L.sub, sW, L.sls, L.subSkew, sTop, keywordColor(blockColor('sub', L, col, gf, ig), L, L.sub, sW, L.sls, L.subSkew, bx, sTop, bw, W, s, kws, kwHex), 1]);
     blocks.forEach(function (bk) {
       var el = bk[0], blk = bk[1], top = bk[5], pad = blk.size * 0.3;
       // 画布对齐到设备像素网格，避免二次重采样把笔画变灰变虚
@@ -495,9 +548,18 @@
     var x0 = Math.min(o.x1, o.x2) * W - pad, y0 = Math.min(o.y1, o.y2) * H - pad;
     return { x: x0, y: y0, w: Math.abs(o.x2 - o.x1) * W + pad * 2, h: Math.abs(o.y2 - o.y1) * H + pad * 2 };
   }
+  // 装饰若与文字重叠，整体往下推到文字底部 + avoidGap（1080 基准 px）；o.avoidText=false 可关闭
+  function ornShift(o, L, W, H, s) {
+    if (o.avoidText === false || !L || !L.fits) return o;
+    var ar = L.area, bottom = (ar.y || 0) * H + L.main.lines.length * L.main.size * L.main.lh + (L.sub.lines.length ? L.gap + L.sub.lines.length * L.sub.size * L.sub.lh : 0);
+    var top = Math.min(o.y1, o.y2) * H, need = bottom + (o.avoidGap == null ? 18 : o.avoidGap) * s - top;
+    if (need <= 0) return o;
+    var q = {}, k; for (k in o) q[k] = o[k];
+    q.y1 = o.y1 + need / H; q.y2 = o.y2 + need / H; return q;
+  }
   ArtPoster.prototype._renderOrnaments = function (W, H, r, s, ink, paper) {
-    var el = this.ornEl; el.innerHTML = '';
-    (this.cfg.ornaments || []).forEach(function (o) {
+    var el = this.ornEl, L = this.layout; el.innerHTML = '';
+    (this.cfg.ornaments || []).map(function (o) { return ornShift(o, L, W, H, s); }).forEach(function (o) {
       var rc = ornRect(o, W, H, s);
       rc.x = Math.floor(rc.x * r) / r; rc.y = Math.floor(rc.y * r) / r;
       var cv = renderInk(rc, r, s, ink || {}, hexRGB(o.color || '#333'), paper, function (x) { drawOrnament(x, o, W, H, s); });
@@ -507,7 +569,8 @@
   };
 
   ArtPoster.prototype.setText = function (o) {
-    this.text = { main: o.main || '', sub: o.sub || '', lang: o.lang || 'zh', names: o.names || [] };
+    this.text = { main: o.main || '', sub: o.sub || '', lang: o.lang || 'zh', names: o.names || [], emphasis: o.emphasis, visual_weight: o.visual_weight,
+      keywords: o.emphasis && o.emphasis.keyword ? [].concat(typeof o.emphasis.keyword === 'object' && !Array.isArray(o.emphasis.keyword) ? (o.emphasis.keyword[o.lang || 'zh'] || []) : o.emphasis.keyword) : null };
     var self = this;
     var img = this.img.decode ? this.img.decode().catch(function () {}) : Promise.resolve();
     return Promise.all([this._fonts(), img]).then(function () { return self._render(); });
@@ -577,9 +640,11 @@
       } : (col.main || (col.gradient && col.gradient[0]) || '#111');
       var totalH = mainH + (L.sub.lines.length ? L.gap + L.sub.lines.length * L.sub.size * L.sub.lh : 0);
       var ig = self._grad(), gf = ig ? inkGradient(ig, bx, by, bw, totalH) : null;
-      var gOn = function (part) { return gf && (!ig.applyTo || ig.applyTo.indexOf(part) >= 0); };
-      var blocks = [[L.main, fw(ty.mainStyle, ty.mainWeight || 500), L.ls, L.skew, by, mainFill, gOn('main') ? gf : col.main || '#111']];
-      if (L.sub.lines.length) blocks.push([L.sub, fw(ty.subStyle, ty.subWeight || 400), L.sls, L.subSkew, by + mainH + L.gap, col.secondary || '#555', gOn('sub') ? gf : col.secondary || '#555']);
+      var kws = self.text.keywords, kwHex = col.emphasis;
+      var mW = fw(ty.mainStyle, ty.mainWeight || 500), sW = fw(ty.subStyle, ty.subWeight || 400), sTop = by + mainH + L.gap;
+      var c1 = blockColor('main', L, col, gf, ig), c2 = blockColor('sub', L, col, gf, ig);
+      var blocks = [[L.main, mW, L.ls, L.skew, by, typeof c1 === 'function' ? mainFill : c1, keywordColor(c1, L, L.main, mW, L.ls, L.skew, bx, by, bw, CW, 1, kws, kwHex)]];
+      if (L.sub.lines.length) blocks.push([L.sub, sW, L.sls, L.subSkew, sTop, typeof c2 === 'function' ? (col.secondary || '#555') : c2, keywordColor(c2, L, L.sub, sW, L.sls, L.subSkew, bx, sTop, bw, CW, 1, kws, kwHex)]);
       blocks.forEach(function (bk) {
         var blk = bk[0];
         if (!ink) { drawBlock(x, L, blk, bk[1], bk[2], bk[3], bx, bk[4], bw, CW, bk[5]); return; }
@@ -589,7 +654,7 @@
         x.imageSmoothingQuality = 'high';
         x.drawImage(cvs, rect.x, rect.y, rect.w, rect.h);
       });
-      (self.cfg.ornaments || []).forEach(function (o) {
+      (self.cfg.ornaments || []).map(function (o) { return ornShift(o, L, CW, CH, 1); }).forEach(function (o) {
         var rc = ornRect(o, CW, CH, 1);
         if (!ink) { x.save(); x.strokeStyle = o.color || '#333'; x.lineWidth = o.width || 2; x.beginPath(); x.moveTo(o.x1 * CW, o.y1 * CH); x.lineTo(o.x2 * CW, o.y2 * CH); x.stroke(); x.restore(); return; }
         var cvo = renderInk(rc, 2, 1, ink, hexRGB(o.color || '#333'), paper, function (xx) { drawOrnament(xx, o, CW, CH, 1); });
