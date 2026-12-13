@@ -1,0 +1,22 @@
+{
+  "id": "seed_mojito_001",
+  "theme": "自由",
+  "zh": "风没有形状，自由也没有。",
+  "th": "สายลมไม่มีรูปร่าง อิสรภาพก็เช่นกัน",
+  "en": "The wind has no shape. Neither does freedom.",
+  "line_breaks": {
+    "zh": [
+      "风没有形状，",
+      "自由也没有。"
+    ],
+    "th": [
+      "สายลมไม่มีรูปร่าง",
+      "อิสรภาพก็เช่นกัน"
+    ],
+    "en": [
+      "The wind has no shape.",
+      "Neither does freedom."
+    ]
+  },
+  "status": "candidate"
+}

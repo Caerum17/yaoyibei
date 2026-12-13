@@ -15,3 +15,8 @@
 - 规则：酒名（含「」）不拆、中文标点不在行首、开引号不在行尾、英文不截断单词、泰语按 Intl.Segmenter 分词、末行不留孤字。
 - 渲染前加载字体并等待 document.fonts.ready，然后重新测量。
 - 分享图：`exportImage()` 按 1080×1350 重绘海报和文字，输出 PNG。
+
+## 新海报接入（2026-12-13 起）
+- GPT 交付包放在 Google Drive；每款一个文件夹 `posters/<id>/`：`poster.webp`（无文案底图）、`config.json`（映射到本引擎 schema 的参数，原始文件放 `source/`）、`copy.json`（三语文案 + 推荐断行 `line_breaks`，可选 `sub`）。
+- 每款海报的构图、字体、文字区、颜色都从自己的 config.json 读取，不做统一模板。
+- 新增文案后运行 `python3 lab/poster/tools/check_glyphs.py`，缺字就按 `fonts/subset-chars.json` 重新下载子集。

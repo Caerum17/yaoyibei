@@ -1,0 +1,64 @@
+{
+  "version": "2.0",
+  "recipe_id": "mojito",
+  "status": "candidate",
+  "poster": "poster.webp",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "textArea": {
+    "x": 0.51,
+    "y": 0.61,
+    "w": 0.43,
+    "h": 0.26,
+    "align": "left"
+  },
+  "typography": {
+    "zh": {
+      "fontFamily": "Noto Serif SC",
+      "mainWeight": 500,
+      "mainSize": 57,
+      "minSize": 42,
+      "lineHeight": 1.3,
+      "letterSpacing": 0.025
+    },
+    "th": {
+      "fontFamily": "Noto Serif Thai",
+      "mainWeight": 500,
+      "mainSize": 50,
+      "minSize": 40,
+      "lineHeight": 1.55,
+      "letterSpacing": 0
+    },
+    "en": {
+      "fontFamily": "Cormorant Garamond",
+      "mainWeight": 600,
+      "mainSize": 60,
+      "minSize": 42,
+      "lineHeight": 1.15,
+      "letterSpacing": 0
+    }
+  },
+  "color": {
+    "gradient": [
+      "#193B19",
+      "#526B28"
+    ],
+    "gradientAngle": 135
+  },
+  "material": "ink_print",
+  "animation": {
+    "posterDuration": 600,
+    "textDelay": 250,
+    "textDuration": 900,
+    "blurFrom": 4,
+    "translateYFrom": 6
+  },
+  "layout": {
+    "maxMainLines": 3,
+    "avoidOrphanLine": true,
+    "protectDrinkNames": true,
+    "allowEllipsis": false
+  }
+}

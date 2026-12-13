@@ -1,0 +1,24 @@
+{
+ "id": "seed_negroni_001",
+ "zh": "不必讨好所有人的口味。生活也是。",
+ "line_breaks": {
+  "zh": [
+   "不必讨好",
+   "所有人的口味。"
+  ],
+  "en": [
+   "Not made to please",
+   "every palate."
+  ],
+  "th": [
+   "ไม่จำเป็นต้อง",
+   "ถูกปากทุกคน"
+  ]
+ },
+ "sub": {
+  "zh": "生活也是。",
+  "en": "Neither is life.",
+  "th": "ชีวิตก็เช่นกัน"
+ },
+ "status": "accepted (zh); en/th draft by Claude"
+}

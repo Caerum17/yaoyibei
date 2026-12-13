@@ -37,7 +37,7 @@
   <h1>艺术海报 V2 · TEST</h1>
   <p class="note">独立测试页，不影响正式网站。摇出酒品后：海报由模糊到清晰淡入 → 文案渐变浮现。</p>
   <div class="chips" id="drinks"></div>
-  <div class="chips" id="langs"><button class="chip on" data-l="zh">中文</button><button class="chip" data-l="en">English</button><button class="chip" data-l="th">ไทย</button><button class="chip on" id="fixed">固定对照文案</button><button class="chip" id="longest">最长文案</button></div>
+  <div class="chips" id="langs"><button class="chip on" data-l="zh">中文</button><button class="chip" data-l="en">English</button><button class="chip" data-l="th">ไทย</button><button class="chip on" id="fixed">海报自带文案</button><button class="chip" id="longest">最长文案</button></div>
   <div class="chips" id="inks"><span style="font-size:12px;opacity:.7;align-self:center">油墨材质</span><button class="chip" data-k="A">A 原版</button><button class="chip" data-k="B">B 轻度</button><button class="chip" data-k="C">C 中度</button><button class="chip" data-k="D">D 纸张融合</button></div>
   <div class="chips" id="grads"><span style="font-size:12px;opacity:.7;align-self:center">墨色渐变</span><button class="chip" data-g="none">无</button><button class="chip" data-g="G1">G1 轻</button><button class="chip" data-g="G2">G2 酒红</button><button class="chip" data-g="G3">G3 上墨下红</button></div>
   <div class="stage" id="stage">
@@ -63,9 +63,10 @@
 <script src="moods.js"></script>
 <script>
 // 哪些酒有海报：id → 海报目录（正式接入时由 recipes 的 id 对应）
-var POSTERS = { negroni: 'posters/negroni/' };
+var POSTERS = { negroni: 'posters/negroni/', mojito: 'posters/mojito/' };
 var DRINKS = [
   { id:'negroni', name:'尼格罗尼', names:{zh:'尼格罗尼',en:'Negroni',th:'เนโกรนี'}, sub:'金酒 30ml · 金巴利 30ml · 甜味美思 30ml · 橙皮', steps:['杯中放一大块冰','三种酒等量倒入，搅拌 20 秒','挤橙皮油，橙皮放进杯里'] },
+  { id:'mojito', name:'莫吉托', names:{zh:'莫吉托',en:'Mojito',th:'โมจิโต้'}, sub:'白朗姆 45ml · 青柠汁 20ml · 糖浆 20ml · 薄荷 8-10 片 · 苏打水 60ml', steps:['薄荷、青柠汁、糖浆在杯中轻压','加白朗姆和碎冰','补苏打水，搅拌'] },
   { id:'screwdriver', name:'螺丝起子（无海报）', names:{zh:'螺丝起子',en:'Screwdriver',th:'สกรูไดรเวอร์'}, sub:'伏特加 45ml · 橙汁 120ml', steps:['杯中加冰','倒入伏特加','补满橙汁'] }
 ];
 var $ = function(id){ return document.getElementById(id); };
@@ -78,7 +79,9 @@ function mood(d){ var pool = window.LAB_MOODS[LANG]; return fill(pool[Math.floor
 var skipped = [];
 // 规范第 7 条：放不下时换一条更短的文案（不使用省略号）
 function textFor(d){
-  if (fixedRef && ap && ap.cfg.copy && ap.cfg.copy[LANG]) return { main: ap.cfg.copy[LANG].main, sub: ap.cfg.copy[LANG].sub || '', lang: LANG, names:[d.names[LANG]] };
+  // 海报自带的固定文案（copy.json：line_breaks 为推荐断行，sub 可选）；原创文案总库另行维护
+  var cp = ap && ap.copy;
+  if (fixedRef && cp && cp.line_breaks && cp.line_breaks[LANG]) return { main: cp.line_breaks[LANG].join('\n'), sub: (cp.sub && cp.sub[LANG]) || '', lang: LANG, names:[d.names[LANG]] };
   var pool = window.LAB_MOODS[LANG].map(function(l){ return fill(l, d); });
   if (longest) pool.sort(function(a,b){ return b.length - a.length; });
   else pool.sort(function(){ return Math.random() - 0.5; });
@@ -115,8 +118,11 @@ function show(d){
   }
   $('meta').textContent = '加载海报…';
   ArtPoster.load(POSTERS[d.id]).then(function(cfg){
+    return fetch(POSTERS[d.id] + 'copy.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(cp){ cfg._copy = cp; return cfg; });
+  }).then(function(cfg){
     if (cur !== d) return;
     ap = new ArtPoster($('poster'), cfg);
+    ap.copy = cfg._copy || null;
     window.__ap = ap;
     if (INK) ap._inkOverride = INK;
     if (GRAD) ap._gradOverride = GRAD === 'none' ? null : GRAD;
@@ -154,7 +160,7 @@ $('langs').onclick = function(e){
   if (b.id==='longest'){ longest = !longest; b.classList.toggle('on', longest); }
   if (ap && cur) ap.show(textFor(cur)).then(metaDone); else if (cur) show(cur);
 };
-function renderGrads(){ var g = ap ? (ap._gradOverride !== undefined ? (ap._gradOverride || 'none') : (ap.cfg.color.inkGradient || 'none')) : (GRAD || 'none'); document.querySelectorAll('#grads [data-g]').forEach(function(x){ x.classList.toggle('on', x.dataset.g===g); }); }
+function renderGrads(){ $('grads').style.display = ap && !ap.cfg.inkGradientPresets ? 'none' : ''; var g = ap ? (ap._gradOverride !== undefined ? (ap._gradOverride || 'none') : (ap.cfg.color.inkGradient || 'none')) : (GRAD || 'none'); document.querySelectorAll('#grads [data-g]').forEach(function(x){ x.classList.toggle('on', x.dataset.g===g); }); }
 $('grads').onclick = function(e){
   var b = e.target.closest('.chip'); if (!b || !b.dataset.g) return;
   GRAD = b.dataset.g; if (ap){ ap.setGradient(GRAD === 'none' ? null : GRAD); } renderGrads();

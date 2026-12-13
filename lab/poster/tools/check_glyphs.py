@@ -16,9 +16,11 @@ need = {'zh': chars('zh') | set(''.join(r['name'] for r in recipes)) | set('「�
         'en': chars('en') | set(''.join(r.get('nameEn', '') for r in recipes)),
         'th': chars('th')}
 import glob
-for cf in glob.glob('lab/poster/posters/*/config.json'):   # 每款海报 config.json 里的固定文案
-    for lang, c in (json.load(open(cf, encoding='utf8')).get('copy') or {}).items():
-        need.setdefault(lang, set()).update(set((c.get('main') or '') + (c.get('sub') or '')) - set('\n'))
+for cf in glob.glob('lab/poster/posters/*/copy.json'):   # 每款海报 copy.json 里的固定文案（推荐断行 + 副句）
+    cj = json.load(open(cf, encoding='utf8'))
+    for lang in ('zh', 'en', 'th'):
+        t = ''.join((cj.get('line_breaks') or {}).get(lang) or []) + (cj.get(lang) or '') + ((cj.get('sub') or {}).get(lang) or '')
+        need.setdefault(lang, set()).update(set(t) - set('\n'))
 fonts = {'zh': ['noto-serif-sc-500', 'noto-serif-sc-400'], 'th': ['noto-serif-thai-500', 'noto-serif-thai-400'], 'en': ['cormorant-garamond-600', 'cormorant-garamond-500', 'cormorant-garamond-600-italic', 'cormorant-garamond-500-italic']}
 bad = 0
 for lang, files in fonts.items():

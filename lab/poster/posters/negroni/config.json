@@ -215,20 +215,6 @@
    "angle": 160
   }
  },
- "copy": {
-  "zh": {
-   "main": "不必讨好\n所有人的口味。",
-   "sub": "生活也是。"
-  },
-  "en": {
-   "main": "Not made to please\nevery palate.",
-   "sub": "Neither is life."
-  },
-  "th": {
-   "main": "ไม่จำเป็นต้อง\nถูกปากทุกคน",
-   "sub": "ชีวิตก็เช่นกัน"
-  }
- },
  "textAreaByLang": {
   "en": {
    "w": 0.42
