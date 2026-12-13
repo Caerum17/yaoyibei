@@ -101,6 +101,9 @@
     return toks;
   }
 
+  // 字体样式 + 字重（如 'italic 600'），用于 canvas font 字符串
+  function fw(style, weight) { return (style && style !== 'normal' ? style + ' ' : '') + weight; }
+
   // 测量器（canvas，带字距）
   var _mctx;
   function measurer(font, lsPx) {
@@ -139,7 +142,7 @@
       } else groups = toks.map(function (t) { return [t]; });
       for (var i = 0; i < groups.length; i++) {
         var test = cur.concat(groups[i]);
-        if (cur.length && measure(text(test)) > maxW) { lines.push(cur); cur = groups[i].slice(); }
+        if (cur.length && measure(text(test)) > (typeof maxW === 'function' ? maxW(lines.length) : maxW)) { lines.push(cur); cur = groups[i].slice(); }
         else cur = test;
       }
       if (cur.length) lines.push(cur);
@@ -299,9 +302,9 @@
     var cfg = this.cfg, base = this.base;
     ArtPoster._loaded = ArtPoster._loaded || {};
     var ps = (cfg.fonts || []).map(function (f) {
-      var key = f.family + '|' + f.weight + '|' + base + f.src;
+      var key = f.family + '|' + f.weight + '|' + (f.style || '') + '|' + base + f.src;
       if (!ArtPoster._loaded[key] && global.FontFace) {
-        var ff = new FontFace(f.family, 'url(' + base + f.src + ')', { weight: String(f.weight || 400), style: 'normal', display: 'block' });
+        var ff = new FontFace(f.family, 'url(' + base + f.src + ')', { weight: String(f.weight || 400), style: f.style || 'normal', display: 'block' });
         ArtPoster._loaded[key] = ff.load().then(function (x) { document.fonts.add(x); return true; }).catch(function () { return false; });
       }
       return ArtPoster._loaded[key];
@@ -371,20 +374,26 @@
       for (var k = 1; k >= minK - 1e-6; k -= 0.02) {
         var kk = Math.max(k, minK);
         var mPx = ty.mainSize * s * kk, sPx = (ty.subSize || ty.mainSize * 0.6) * s * kk;
-        var mm0 = measurer((ty.mainWeight || 500) + ' ' + mPx + 'px ' + fam, ls * mPx);
+        var mm0 = measurer(fw(ty.mainStyle, ty.mainWeight || 500) + ' ' + mPx + 'px ' + fam, ls * mPx);
         var mm = (function (f, px) { return function (l) { return visW(f, l, px, ls, skew); }; })(mm0, mPx);
-        var ml = wrap(mainP, strategies[si], mm, maxW, avoid);
-        if (ml.length > maxMain || ml.some(function (l) { return mm(l) > maxW + 0.5; })) continue;
+        var lh = ty.lineHeight || 1.3, slh = ty.subLineHeight || 1.4;
+        // 避让区（textArea.exclude，海报比例坐标）：与避让区同高度的行，右边界收到避让区左侧
+        var lineMax = (function (px, lh0) { return function (i) {
+          var t = (ar.y || 0) * H + i * px * lh0, b2 = t + px * lh0, m = maxW;
+          (ar.exclude || []).forEach(function (ex) { if (b2 > ex.y * H && t < (ex.y + ex.h) * H) m = Math.min(m, (ex.x - (ar.x || 0)) * W - 0.012 * W); });
+          return m;
+        }; })(mPx, lh);
+        var ml = wrap(mainP, strategies[si], mm, lineMax, avoid);
+        if (ml.length > maxMain || ml.some(function (l, i) { return mm(l) > lineMax(i) + 0.5; })) continue;
         var sl = [], sm = null;
         if (subP) {
-          sm = (function (f, px) { return function (l) { return visW(f, l, px, sls, subSkew); }; })(measurer((ty.subWeight || 400) + ' ' + sPx + 'px ' + fam, sls * sPx), sPx);
+          sm = (function (f, px) { return function (l) { return visW(f, l, px, sls, subSkew); }; })(measurer(fw(ty.subStyle, ty.subWeight || 400) + ' ' + sPx + 'px ' + fam, sls * sPx), sPx);
           sl = wrap(subP, strategies[si] === 'semantic' ? 'semantic' : 'free', sm, maxSW, avoid);
           if (sl.length > maxSub || sl.some(function (l) { return sm(l) > maxSW + 0.5; })) {
             sl = wrap(subP, 'free', sm, maxSW, avoid);
             if (sl.length > maxSub || sl.some(function (l) { return sm(l) > maxSW + 0.5; })) continue;
           }
         }
-        var lh = ty.lineHeight || 1.3, slh = ty.subLineHeight || 1.4;
         var total = ml.length * mPx * lh + (sl.length ? gap + sl.length * sPx * slh : 0);
         if (total > maxH + 0.5) continue;
         return { fits: true, k: kk, strategy: strategies[si], gap: gap, ty: ty, area: ar, fam: fam, ls: ls, sls: sls, skew: skew, subSkew: subSkew,
@@ -415,7 +424,7 @@
     var off = function (al, w, blk) { var aw = blk && blk.w != null ? blk.w * W : bw, d = blk && blk.dx ? blk.dx * W : 0; return d + (al === 'right' ? aw - w : al === 'center' ? (aw - w) / 2 : 0); };
     var skewCss = L.skew ? 'transform:skewX(' + (-L.skew) + 'deg);transform-origin:0 82%;' : '';
     m.innerHTML = L.main.lines.map(function (l, i) { return '<span class="ap-line" style="text-align:left;' + skewCss + 'margin-left:' + off(L.main.align, L.main.widths[i]) + 'px">' + esc(l) + '</span>'; }).join('');
-    m.style.fontFamily = L.fam; m.style.fontWeight = ty.mainWeight || 500; m.style.fontSize = L.main.size + 'px';
+    m.style.fontFamily = L.fam; m.style.fontWeight = ty.mainWeight || 500; m.style.fontStyle = ty.mainStyle || 'normal'; m.style.fontSize = L.main.size + 'px';
     m.style.lineHeight = L.main.lh; m.style.letterSpacing = L.ls + 'em';
     if (col.gradient && col.gradient.length > 1) {
       m.className = 'ap-main ap-grad'; m.style.backgroundImage = 'linear-gradient(' + (col.gradientAngle || 90) + 'deg,' + col.gradient.join(',') + ')'; m.style.color = '';
@@ -424,7 +433,7 @@
     var subSkewCss = L.subSkew ? 'transform:skewX(' + (-L.subSkew) + 'deg);transform-origin:0 82%;' : '';
     sb.innerHTML = L.sub.lines.map(function (l, i) { return '<span class="ap-line" style="text-align:left;' + subSkewCss + 'margin-left:' + off(L.sub.align, L.sub.widths[i], L.sub) + 'px">' + esc(l) + '</span>'; }).join('');
     sb.style.display = L.sub.lines.length ? 'block' : 'none';
-    sb.style.fontFamily = L.fam; sb.style.fontWeight = ty.subWeight || 400; sb.style.fontSize = L.sub.size + 'px';
+    sb.style.fontFamily = L.fam; sb.style.fontWeight = ty.subWeight || 400; sb.style.fontStyle = ty.subStyle || 'normal'; sb.style.fontSize = L.sub.size + 'px';
     sb.style.lineHeight = L.sub.lh; sb.style.letterSpacing = L.sls + 'em'; sb.style.color = col.secondary || '#555';
     sb.style.marginTop = L.gap + 'px';
     this._applyInk(L, W, H);
@@ -445,8 +454,8 @@
     var totalH = mainH + (L.sub.lines.length ? L.gap + L.sub.lines.length * L.sub.size * L.sub.lh : 0);
     var ig = this._grad(), gf = ig ? inkGradient(ig, bx / s, by / s, bw / s, totalH / s) : null;
     var gOn = function (part) { return gf && (!ig.applyTo || ig.applyTo.indexOf(part) >= 0); };
-    var blocks = [[m, L.main, ty.mainWeight || 500, L.ls, L.skew, by, gOn('main') ? gf : col.main || '#111', 0]];
-    if (L.sub.lines.length) blocks.push([sb, L.sub, ty.subWeight || 400, L.sls, L.subSkew, by + mainH + L.gap, gOn('sub') ? gf : col.secondary || '#555', 1]);
+    var blocks = [[m, L.main, fw(ty.mainStyle, ty.mainWeight || 500), L.ls, L.skew, by, gOn('main') ? gf : col.main || '#111', 0]];
+    if (L.sub.lines.length) blocks.push([sb, L.sub, fw(ty.subStyle, ty.subWeight || 400), L.sls, L.subSkew, by + mainH + L.gap, gOn('sub') ? gf : col.secondary || '#555', 1]);
     blocks.forEach(function (bk) {
       var el = bk[0], blk = bk[1], top = bk[5], pad = blk.size * 0.3;
       // 画布对齐到设备像素网格，避免二次重采样把笔画变灰变虚
@@ -530,8 +539,8 @@
       var totalH = mainH + (L.sub.lines.length ? L.gap + L.sub.lines.length * L.sub.size * L.sub.lh : 0);
       var ig = self._grad(), gf = ig ? inkGradient(ig, bx, by, bw, totalH) : null;
       var gOn = function (part) { return gf && (!ig.applyTo || ig.applyTo.indexOf(part) >= 0); };
-      var blocks = [[L.main, ty.mainWeight || 500, L.ls, L.skew, by, mainFill, gOn('main') ? gf : col.main || '#111']];
-      if (L.sub.lines.length) blocks.push([L.sub, ty.subWeight || 400, L.sls, L.subSkew, by + mainH + L.gap, col.secondary || '#555', gOn('sub') ? gf : col.secondary || '#555']);
+      var blocks = [[L.main, fw(ty.mainStyle, ty.mainWeight || 500), L.ls, L.skew, by, mainFill, gOn('main') ? gf : col.main || '#111']];
+      if (L.sub.lines.length) blocks.push([L.sub, fw(ty.subStyle, ty.subWeight || 400), L.sls, L.subSkew, by + mainH + L.gap, col.secondary || '#555', gOn('sub') ? gf : col.secondary || '#555']);
       blocks.forEach(function (bk) {
         var blk = bk[0];
         if (!ink) { drawBlock(x, L, blk, bk[1], bk[2], bk[3], bx, bk[4], bw, CW, bk[5]); return; }

@@ -1,6 +1,6 @@
 {
  "id": "negroni",
- "version": "v2-type-1.3",
+ "version": "v2-type-1.4",
  "note": "v1.1（Yip 视觉验收反馈）：主句 8° 右倾（编辑式斜体宋），字重 500，行高 1.22，字距 0.035em，暖墨色 #22170F；副句约主句 57%，字距 0.16em，在文字安全区内居中，深暖棕 #2E211A。行末全角标点按半字宽悬挂。基准：final_reference.webp。 副句安全区 subX 0.555 / subW 0.30：到红色斜线左侧为止，副句在这个范围内居中。 v1.3：Yip 选定油墨材质 B；墨色渐变取自海报酒红；Yip 选定 G3（上墨下红，160°，主句+副句连续）。",
  "poster": "poster.webp",
  "canvas": {
@@ -38,6 +38,18 @@
    "family": "Cormorant Garamond",
    "src": "../../fonts/cormorant-garamond-500.woff2",
    "weight": 500
+  },
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-600-italic.woff2",
+   "weight": 600,
+   "style": "italic"
+  },
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-500-italic.woff2",
+   "weight": 500,
+   "style": "italic"
   }
  ],
  "textArea": {
@@ -47,15 +59,16 @@
   "h": 0.2,
   "rotate": 0,
   "subX": 0.555,
-  "subW": 0.3
- },
- "textAreaByLang": {
-  "en": {
-   "w": 0.31
-  },
-  "th": {
-   "w": 0.31
-  }
+  "subW": 0.3,
+  "exclude": [
+   {
+    "x": 0.855,
+    "y": 0.575,
+    "w": 0.1,
+    "h": 0.115,
+    "note": "红色斜线"
+   }
+  ]
  },
  "typography": {
   "zh": {
@@ -77,23 +90,33 @@
    "fontFamily": "Noto Serif Thai",
    "mainWeight": 500,
    "subWeight": 400,
-   "mainSize": 64,
-   "minSize": 44,
-   "subSize": 44,
-   "lineHeight": 1.55,
-   "subLineHeight": 1.55,
-   "letterSpacing": 0
+   "mainSize": 66,
+   "minSize": 46,
+   "subSize": 38,
+   "lineHeight": 1.5,
+   "subLineHeight": 1.5,
+   "letterSpacing": 0.01,
+   "subLetterSpacing": 0.06,
+   "mainSkew": 8,
+   "subSkew": 8,
+   "subAlign": "center"
   },
   "en": {
    "fontFamily": "Cormorant Garamond",
    "mainWeight": 600,
    "subWeight": 500,
-   "mainSize": 76,
-   "minSize": 50,
-   "subSize": 48,
-   "lineHeight": 1.12,
+   "mainSize": 84,
+   "minSize": 56,
+   "subSize": 46,
+   "lineHeight": 1.04,
    "subLineHeight": 1.2,
-   "letterSpacing": -0.015
+   "letterSpacing": 0.005,
+   "mainStyle": "italic",
+   "subStyle": "italic",
+   "subLetterSpacing": 0.12,
+   "mainSkew": 0,
+   "subSkew": 0,
+   "subAlign": "center"
   }
  },
  "layout": {
@@ -190,6 +213,25 @@
     "#6E1E13"
    ],
    "angle": 160
+  }
+ },
+ "copy": {
+  "zh": {
+   "main": "不必讨好\n所有人的口味。",
+   "sub": "生活也是。"
+  },
+  "en": {
+   "main": "Not made to please\nevery palate.",
+   "sub": "Neither is life."
+  },
+  "th": {
+   "main": "ไม่จำเป็นต้อง\nถูกปากทุกคน",
+   "sub": "ชีวิตก็เช่นกัน"
+  }
+ },
+ "textAreaByLang": {
+  "en": {
+   "w": 0.42
   }
  }
 }

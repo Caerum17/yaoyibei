@@ -78,7 +78,7 @@ function mood(d){ var pool = window.LAB_MOODS[LANG]; return fill(pool[Math.floor
 var skipped = [];
 // 规范第 7 条：放不下时换一条更短的文案（不使用省略号）
 function textFor(d){
-  if (d.id==='negroni' && fixedRef) return { main:'不必讨好\n所有人的口味。', sub:'生活也是。', lang:'zh', names:[d.names.zh] };
+  if (fixedRef && ap && ap.cfg.copy && ap.cfg.copy[LANG]) return { main: ap.cfg.copy[LANG].main, sub: ap.cfg.copy[LANG].sub || '', lang: LANG, names:[d.names[LANG]] };
   var pool = window.LAB_MOODS[LANG].map(function(l){ return fill(l, d); });
   if (longest) pool.sort(function(a,b){ return b.length - a.length; });
   else pool.sort(function(){ return Math.random() - 0.5; });
