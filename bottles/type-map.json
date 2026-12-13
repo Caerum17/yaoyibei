@@ -1,0 +1,19 @@
+{
+ "_note": "GPT 酒瓶包里的类名 → App 酒种 ID。一个类可以对应多个酒种。没写进来的 App 酒种显示原 SVG。locked 里列出已验收上线的（套名/酒种: 版本），新包不会覆盖它们。",
+ "map": {
+  "gin": ["gin"],
+  "vodka": ["vodka"],
+  "whisky": ["bourbon", "scotch"],
+  "rum": ["dark_rum"],
+  "white_rum": ["white_rum"],
+  "tequila": ["tequila"],
+  "brandy": ["brandy"],
+  "vermouth": ["sweet_vermouth"],
+  "campari": ["campari"],
+  "liqueur": ["triple_sec", "amaretto"],
+  "beer": ["beer"],
+  "sparkling_wine": ["sparkling_wine"]
+ },
+ "skins": ["collector", "kawaii"],
+ "locked": {}
+}

@@ -1,0 +1,71 @@
+{
+ "canvas": {
+  "width": 400,
+  "height": 640,
+  "baseline_y": 580
+ },
+ "skins": {
+  "collector": {
+   "gin": "v1/collector/gin.webp",
+   "vodka": "v1/collector/vodka.webp",
+   "bourbon": "v1/collector/whisky.webp",
+   "scotch": "v1/collector/whisky.webp",
+   "dark_rum": "v1/collector/rum.webp",
+   "tequila": "v1/collector/tequila.webp",
+   "brandy": "v1/collector/brandy.webp",
+   "white_rum": "v2/collector/white_rum.webp",
+   "sweet_vermouth": "v2/collector/vermouth.webp",
+   "campari": "v2/collector/campari.webp",
+   "triple_sec": "v2/collector/liqueur.webp",
+   "amaretto": "v2/collector/liqueur.webp",
+   "beer": "v2/collector/beer.webp",
+   "sparkling_wine": "v2/collector/sparkling_wine.webp"
+  },
+  "kawaii": {
+   "gin": "v1/kawaii/gin.webp",
+   "vodka": "v1/kawaii/vodka.webp",
+   "bourbon": "v1/kawaii/whisky.webp",
+   "scotch": "v1/kawaii/whisky.webp",
+   "dark_rum": "v1/kawaii/rum.webp",
+   "tequila": "v1/kawaii/tequila.webp",
+   "brandy": "v1/kawaii/brandy.webp",
+   "white_rum": "v2/kawaii/white_rum.webp",
+   "sweet_vermouth": "v2/kawaii/vermouth.webp",
+   "campari": "v2/kawaii/campari.webp",
+   "triple_sec": "v2/kawaii/liqueur.webp",
+   "amaretto": "v2/kawaii/liqueur.webp",
+   "beer": "v2/kawaii/beer.webp",
+   "sparkling_wine": "v2/kawaii/sparkling_wine.webp"
+  }
+ },
+ "from": {
+  "collector/gin": "v1",
+  "collector/vodka": "v1",
+  "collector/bourbon": "v1",
+  "collector/scotch": "v1",
+  "collector/dark_rum": "v1",
+  "collector/tequila": "v1",
+  "collector/brandy": "v1",
+  "kawaii/gin": "v1",
+  "kawaii/vodka": "v1",
+  "kawaii/bourbon": "v1",
+  "kawaii/scotch": "v1",
+  "kawaii/dark_rum": "v1",
+  "kawaii/tequila": "v1",
+  "kawaii/brandy": "v1",
+  "collector/white_rum": "v2",
+  "collector/sweet_vermouth": "v2",
+  "collector/campari": "v2",
+  "collector/triple_sec": "v2",
+  "collector/amaretto": "v2",
+  "collector/beer": "v2",
+  "collector/sparkling_wine": "v2",
+  "kawaii/white_rum": "v2",
+  "kawaii/sweet_vermouth": "v2",
+  "kawaii/campari": "v2",
+  "kawaii/triple_sec": "v2",
+  "kawaii/amaretto": "v2",
+  "kawaii/beer": "v2",
+  "kawaii/sparkling_wine": "v2"
+ }
+}
