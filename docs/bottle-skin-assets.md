@@ -1,31 +1,37 @@
 # 酒瓶美术皮肤 · 接入说明
 
-依据：《摇一杯｜酒柜皮肤设计规范 V1.0》（Yip，2026-12-13）+ GPT 交付包 `yaoyibei_bottles_v1.zip`。
+依据：《摇一杯｜酒柜皮肤设计规范 V1.0》《持续开发与资产接入任务 V2.0》第四部分（Yip，2026-12-13）。
 
-## 原则
-- 皮肤只换酒瓶美术。全站背景、配色、导航、卡片、文字、进度条统一，不随皮肤变化。
-- 切换皮肤不改库存数据；用户自拍照片优先显示；点击酒瓶照常打开编辑/记录/删除面板；无角色动画。
-- 酒瓶资产（`bottles/`）与鸡尾酒海报（`art/`）是两套独立资产。
+## 规则
+- 只有两套皮肤：收藏家 collector（默认）和可爱 cute（资产套名 kawaii）。霓虹/扁平/复古/写实已删除（Yip 2026-12-13）。
+- 皮肤只换酒瓶美术；全站背景、配色、字体、导航、卡片布局统一。不做眨眼、弹跳、表情等动画。
+- 点酒瓶照常打开编辑/记录/删除；自拍照片优先显示；库存数字和进度条保留；切换皮肤不改库存数据。
+- 静态素材里的液面不代表剩余量。收到 GPT 的空瓶/液体遮罩/前景层后再做动态液面合成。
+- 资产规范：400×640 透明 WebP，baseline_y=580。没有图的酒种暂用原 SVG（收藏家→写实 SVG，可爱→可爱 SVG），不阻塞测试。
+- 酒瓶资产（bottles/）与海报（art/）独立。Drive 只是交付渠道，网页只用仓库里的本地文件（PWA 离线）。
+- 新资产先进测试页 lab/cabinet/；未经 Yip 确认不替换正式页。
 
-## 资产包
-`bottles/v1/` = GPT 原包（manifest.json、README.md、collector/*.webp、kawaii/*.webp），400×640 透明 WebP，底部基准线 y=580。
-页面直接读取 GPT 的 manifest 格式（`canvas.width/height/baseline_y` + `skins.<套>.<类>`）。
+## 目录
+```
+bottles/
+  v1/, v2/ ...        GPT 原包（manifest.json、README.md、<套>/<类>.webp），preview.jpg 不导入
+  type-map.json       GPT 类名 → App 酒种 ID；locked = 已验收上线、不许新包覆盖的条目（"<套>/<酒种>": "vN"）
+  sources.json        已导入包登记（zip 名、sha256、版本、时间）
+  index.json          合并结果，页面只读这个：skins.<套>.<App 酒种 ID> = 路径
+```
 
-| 页面皮肤 | 资产套 | 缺图时回退 |
-|---|---|---|
-| 收藏家 collector（默认） | collector | 写实 SVG |
-| 可爱 cute | kawaii | 原可爱 SVG |
+## 增量同步流程（每次有新包）
+1. 在 Drive 资产库找 `yaoyibei_bottles_v*.zip`，用 Drive 连接器下载到本地。
+2. `python3 tools/bottle_sync.py <zip...>`：sha256 去重 → 解压到 bottles/vN/ → 校验（manifest、尺寸、透明、四角、瓶底基准线、真实酒种 ID）→ 合并 index.json → 报告写到 lab/cabinet/bottle-report.md。有错误的图不接入。
+3. 新类名没映射时报告会提醒，在 type-map.json 补上再跑一次。
+4. `python3 src/build.py` 生成正式页和测试页；`python3 -m http.server 8765` 后 `node tests/cabinet_test.js` 自动测试（4 种屏宽 × 中英泰 × 两套皮肤、图片加载、出界、对齐、切换皮肤不改库存、编辑面板、断网重开）。
+5. 只把 lab/cabinet/ 和 bottles/ 发布到 main 当测试页；正式 index.html 等 Yip 验收后再合并。
 
-酒种映射（App ID → GPT 类）：gin→gin, vodka→vodka, bourbon→whisky, scotch→whisky, dark_rum→rum, tequila→tequila, brandy→brandy。
-白朗姆（图里是深色朗姆）、利口酒、味美思、金巴利、啤酒、起泡酒等暂用原 SVG。
+## 当前映射
+gin→gin；vodka→vodka；whisky→bourbon, scotch；rum→dark_rum；white_rum→white_rum；tequila→tequila；brandy→brandy；vermouth→sweet_vermouth；campari→campari；liqueur→triple_sec, amaretto；beer→beer；sparkling_wine→sparkling_wine。
+还没有图：aperol、coffee_liqueur、dry_vermouth（图是红色甜味美思，不适合）、irish_cream。
 
-Yip 2026-12-13 决定只保留这两套皮肤，霓虹/扁平/复古/写实已删除（写实 SVG 只作收藏家缺图时的回退）。
-
-## 液面
-本批是静态插画，瓶里的液面不代表库存，库存以数字和进度条为准。正式动态液面需要 GPT 另出空瓶 + 液体遮罩 + 前景层，到时再扩展 manifest。
-
-## 显示
-瓶底对齐 SVG 皮肤的基准线（150 高画布的 y=142），各瓶保持原图相对大小。
-
-## 测试页
-`lab/cabinet/`（由 `python3 src/build.py` 同时生成）：和正式页同一份代码，读你手机上真实的酒柜数据，但皮肤选择单独保存，不影响正式页。
+## 给 GPT 的美术问题记录
+- v2/collector/liqueur.webp：实心瓶底在 y=575，比基准线高 5px（半透明阴影贴底）。屏幕上约 1px，已接入。
+- v1 与 v2 收藏家瓶子大小不一致：v1 瓶身宽约 200–350px（如 brandy 350、gin 260），v2 只有 150–240px，同一酒柜里 v2 的瓶子明显偏小。建议 GPT 统一同类瓶型的比例。
+- v2/collector/campari.webp、kawaii/campari.webp 写有 CAMPARI 字样（GPT 已注明），公开上线前需要换成通用红色苦味酒标。

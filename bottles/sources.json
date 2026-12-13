@@ -1,0 +1,18 @@
+[
+ {
+  "zip": "yaoyibei_bottles_v1.zip",
+  "sha256": "e5ee3f34a035da6ccb358c8b5ac6f95aad65b0559e8a077e6271297ba7dcc8d3",
+  "dir": "v1",
+  "version": "1.0-preview",
+  "status": "visual-test-only",
+  "imported": "2026-12-13T09:43:17+00:00"
+ },
+ {
+  "zip": "yaoyibei_bottles_v2.zip",
+  "sha256": "8c5d9a627e8a2a0612d8847738d60084aa12c37f7d5b91cfb7347f5186b90d12",
+  "dir": "v2",
+  "version": "2.0-preview",
+  "status": "visual-test-only",
+  "imported": "2026-12-13T09:43:17+00:00"
+ }
+]

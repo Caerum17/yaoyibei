@@ -269,18 +269,17 @@ function S_cute(type,pct){
  <ellipse cx="36" cy="${cy+6}" rx="4" ry="2.4" fill="#ff7a8a" opacity=".7"/><ellipse cx="64" cy="${cy+6}" rx="4" ry="2.4" fill="#ff7a8a" opacity=".7"/>
  <path d="M${s.l[0]+6} ${s.top+8} v20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>`;
 }
-/* ---------- 酒瓶美术皮肤（GPT 图片资产包） ----------
- 资产包：bottles/v1/manifest.json（GPT 交付格式：canvas{width,height,baseline_y} + skins.<套>.<类> = 图片路径）。
- 图片透明背景、同尺寸、同底部基准线；本批是静态插画，不表示液面，库存只看数字和进度条。
- 没有图的酒种回退到该皮肤原来的 SVG。规范见 docs/bottle-skin-assets.md。 */
-const PACK_DIR="bottles/v1/";
-const PACK_OF={collector:["collector",S_now],cute:["kawaii",S_cute]}; // 皮肤 → [资产包里的套名, 缺图回退]
-const PACK_TYPES={gin:"gin",vodka:"vodka",bourbon:"whisky",scotch:"whisky",dark_rum:"rum",tequila:"tequila",brandy:"brandy"}; // App 酒种 → GPT 类名
+/* ---------- 酒瓶美术皮肤（GPT 图片资产） ----------
+ bottles/index.json 由 tools/bottle_sync.py 从各版 GPT 酒瓶包合并生成：skins.<套>.<App 酒种 ID> = 图片路径。
+ 400×640 透明 WebP，底部基准线 y=580；静态插画，不表示液面，库存只看数字和进度条。
+ 没有图的酒种回退到原 SVG。说明见 docs/bottle-skin-assets.md。 */
+const PACK_DIR="bottles/";
+const PACK_OF={collector:["collector",S_now],cute:["kawaii",S_cute]}; // 皮肤 → [资产套名, 缺图回退]
 let PACK=undefined;
 function loadPack(){if(PACK!==undefined)return;PACK=null;
- fetch(PACK_DIR+"manifest.json").then(r=>r.ok?r.json():null).then(m=>{if(m&&m.skins){PACK=m;renderShelf()}}).catch(()=>{})}
+ fetch(PACK_DIR+"index.json").then(r=>r.ok?r.json():null).then(m=>{if(m&&m.skins){PACK=m;renderShelf()}}).catch(()=>{})}
 function S_pack(skin,type,pct){
- const [set,fb]=PACK_OF[skin],f=PACK&&PACK.skins[set]&&PACK.skins[set][PACK_TYPES[type]];
+ const [set,fb]=PACK_OF[skin],f=PACK&&PACK.skins[set]&&PACK.skins[set][type];
  if(!f)return fb(type,pct);
  const W=PACK.canvas.width,H=PACK.canvas.height,base=PACK.canvas.baseline_y,top=20;
  const viewH=(base-top)/(142/150), s=130/viewH; // 瓶底对齐 SVG 皮肤的基准线（150 高画布里的 142）
