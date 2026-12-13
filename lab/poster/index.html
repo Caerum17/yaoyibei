@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>艺术海报 V2 · 摇一杯 TEST</title>
+<style>
+  /* 测试页外壳保持中性，不代表正式页面设计 */
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#151311;color:#eee8dd;font-family:-apple-system,"PingFang SC","Noto Sans Thai",system-ui,sans-serif;overflow-x:hidden}
+  .wrap{max-width:460px;margin:0 auto;padding:14px 16px 110px}
+  h1{font-size:15px;font-weight:600;letter-spacing:.08em;margin:4px 0 2px}
+  .note{font-size:12px;color:#9d968a;margin:0 0 10px;line-height:1.5}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .chip{border:1px solid #4a453e;background:none;color:#d9d2c6;padding:6px 10px;font-size:13px;border-radius:2px}
+  .chip.on{background:#eee8dd;color:#151311;border-color:#eee8dd}
+  .stage{position:relative;margin:8px 0 12px;min-height:200px}
+  .idle{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;border:1px dashed #4a453e;color:#8b8478;font-size:14px}
+  #refImg{position:absolute;left:0;top:0;width:100%;display:none;opacity:.5;pointer-events:none;z-index:3}
+  /* 无海报的酒：沿用原有结果展示（渐变文字） */
+  .fallback{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/5;border:1px solid #3a362f;padding:24px}
+  .fallback .m1{font-size:24px;font-weight:800;background:linear-gradient(90deg,#f2b84b,#ff7a8a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.2s ease forwards;opacity:0}
+  .fallback .m2{margin-top:10px;font-size:14px;color:#a99fb8;animation:rise 1.2s .25s ease forwards;opacity:0}
+  @keyframes rise{from{opacity:0;filter:blur(8px);transform:translateY(14px)}to{opacity:1;filter:none;transform:none}}
+  .bar{display:flex;gap:8px}
+  .btn{flex:1;padding:12px 10px;border:1px solid #eee8dd;background:#eee8dd;color:#151311;font-size:15px;font-weight:600;border-radius:2px}
+  .btn.ghost{background:none;color:#eee8dd;border-color:#4a453e;font-weight:500}
+  .recipe{margin-top:16px;border-top:1px solid #34302a;padding-top:12px;font-size:14px;line-height:1.6}
+  .recipe h2{font-size:18px;margin:0 0 2px}.recipe .sub{color:#9d968a;font-size:13px}
+  .meta{font-size:12px;color:#8b8478;margin-top:8px;min-height:1.4em}
+  label.dbg{font-size:12px;color:#9d968a;display:flex;gap:6px;align-items:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>艺术海报 V2 · TEST</h1>
+  <p class="note">独立测试页，不影响正式网站。摇出酒品后：海报由模糊到清晰淡入 → 文案渐变浮现。</p>
+  <div class="chips" id="drinks"></div>
+  <div class="chips" id="langs"><button class="chip on" data-l="zh">中文</button><button class="chip" data-l="en">English</button><button class="chip" data-l="th">ไทย</button><button class="chip on" id="fixed">固定对照文案</button><button class="chip" id="longest">最长文案</button></div>
+  <div class="stage" id="stage">
+    <div class="idle" id="idle">点「摇一杯」或摇动手机</div>
+    <div id="poster"></div>
+    <img id="refImg" alt="">
+    <div class="fallback" id="fallback"><div class="m1"></div><div class="m2"></div></div>
+  </div>
+  <div class="bar">
+    <button class="btn" id="shake">摇一杯</button>
+    <button class="btn ghost" id="replay">重播揭晓</button>
+  </div>
+  <label class="dbg"><input type="checkbox" id="ref"> 半透明叠加 final_reference（对照文字位置）</label>
+  <div class="meta" id="meta"></div>
+  <div class="recipe" id="recipe"></div>
+</div>
+<script src="art-poster.js"></script>
+<script src="moods.js"></script>
+<script>
+// 哪些酒有海报：id → 海报目录（正式接入时由 recipes 的 id 对应）
+var POSTERS = { negroni: 'posters/negroni/' };
+var DRINKS = [
+  { id:'negroni', name:'尼格罗尼', names:{zh:'尼格罗尼',en:'Negroni',th:'เนโกรนี'}, sub:'金酒 30ml · 金巴利 30ml · 甜味美思 30ml · 橙皮', steps:['杯中放一大块冰','三种酒等量倒入，搅拌 20 秒','挤橙皮油，橙皮放进杯里'] },
+  { id:'screwdriver', name:'螺丝起子（无海报）', names:{zh:'螺丝起子',en:'Screwdriver',th:'สกรูไดรเวอร์'}, sub:'伏特加 45ml · 橙汁 120ml', steps:['杯中加冰','倒入伏特加','补满橙汁'] }
+];
+var $ = function(id){ return document.getElementById(id); };
+var cur = null, ap = null, LANG = 'zh', fixedRef = true, longest = false;
+
+function mood(d){
+  var pool = window.LAB_MOODS[LANG], line = longest ? pool.slice().sort(function(a,b){return b.length-a.length;})[0] : pool[Math.floor(Math.random()*pool.length)];
+  var nm = d.names[LANG] || d.name;
+  return line.replace('{0}', LANG==='zh' ? '「'+nm+'」' : nm);
+}
+// 视觉验收阶段：Negroni 固定使用效果图上的文案（含断句）；关掉后恢复三语随机 MOODS
+function textFor(d){
+  if (d.id==='negroni' && fixedRef) return { l1:'不必讨好\n所有人的口味。', l2:'生活也是。', lang:'zh' };
+  return { l1: mood(d), l2: '', lang: LANG };
+}
+function renderDrinks(){
+  $('drinks').innerHTML = DRINKS.map(function(d){ return '<button class="chip'+(cur===d?' on':'')+'" data-id="'+d.id+'">'+d.name+'</button>'; }).join('');
+}
+function renderRecipe(d){
+  $('recipe').innerHTML = '<h2>'+d.name+'</h2><div class="sub">'+d.sub+'</div><ol>'+d.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol>';
+}
+function show(d){
+  cur = d; renderDrinks(); renderRecipe(d);
+  $('idle').style.display = 'none';
+  var fb = $('fallback'); fb.style.display = 'none';
+  if (ap){ ap.destroy(); ap = null; }
+  $('refImg').src = POSTERS[d.id] ? POSTERS[d.id] + 'final_reference.webp' : '';
+  if (!POSTERS[d.id]){
+    // 没有海报：原有展示方式
+    fb.querySelector('.m1').textContent = mood(d); fb.querySelector('.m2').textContent = '再摇一次，换一杯';
+    void fb.offsetWidth; fb.style.display = 'flex';
+    $('meta').textContent = '这款酒还没有海报 → 沿用原有结果展示';
+    return;
+  }
+  $('meta').textContent = '加载海报…';
+  ArtPoster.load(POSTERS[d.id]).then(function(cfg){
+    if (cur !== d) return;
+    ap = new ArtPoster($('poster'), cfg);
+    window.__ap = ap;
+    return ap.show(textFor(d)).then(function(){ $('meta').textContent = '揭晓完成 · 字号 '+(ap.fitted*100).toFixed(1)+'%W'; });
+  }).catch(function(e){ $('meta').textContent = '海报加载失败：'+e.message; });
+}
+function shake(){
+  var pool = DRINKS.length > 1 ? DRINKS.filter(function(d){ return d !== cur; }) : DRINKS;
+  show(pool[Math.floor(Math.random()*pool.length)]);
+  if (navigator.vibrate) navigator.vibrate(30);
+}
+$('drinks').onclick = function(e){ var b=e.target.closest('.chip'); if(b) show(DRINKS.find(function(d){return d.id===b.dataset.id;})); };
+$('shake').onclick = shake;
+$('replay').onclick = function(){ if (ap) ap.show(textFor(cur)); else if (cur) show(cur); };
+$('langs').onclick = function(e){
+  var b = e.target.closest('.chip'); if (!b) return;
+  if (b.dataset.l){ LANG = b.dataset.l; document.querySelectorAll('#langs [data-l]').forEach(function(x){ x.classList.toggle('on', x===b); }); }
+  if (b.id==='fixed'){ fixedRef = !fixedRef; b.classList.toggle('on', fixedRef); }
+  if (b.id==='longest'){ longest = !longest; b.classList.toggle('on', longest); }
+  if (ap && cur) ap.show(textFor(cur)); else if (cur) show(cur);
+};
+$('ref').onchange = function(){ $('refImg').style.display = this.checked ? 'block' : 'none'; };
+// 摇动手机（iOS 需要先点一次授权）
+var lastShake = 0, motionOn = false;
+function onMotion(e){ var a=e.accelerationIncludingGravity; if(!a) return; var m=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0); if(m>32 && Date.now()-lastShake>1500){ lastShake=Date.now(); shake(); } }
+document.addEventListener('click', function(){
+  if (motionOn) return; motionOn = true;
+  if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().then(function(r){ if(r==='granted') addEventListener('devicemotion', onMotion); }).catch(function(){});
+  else addEventListener('devicemotion', onMotion);
+});
+renderDrinks();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{
+  "id": "negroni",
+  "version": "v2-test-1",
+  "note": "poster.webp 由 final_reference.webp 去掉固定文案得到（临时），正式版请 GPT 提供无字海报。坐标均为海报相对值（0~1，左上为原点），字号/缩进/间距为海报宽度比例。 英文/泰文文字区收窄到 0.31，避免长句压到右侧红色细线（可由 GPT 调整）。",
+  "poster": "poster.webp",
+  "size": [
+    1080,
+    1350
+  ],
+  "background": "#1a100c",
+  "fonts": [
+    {
+      "family": "YYB Serif SC",
+      "src": "../../fonts/serif-sc-600.woff2",
+      "weight": 600
+    },
+    {
+      "family": "YYB Serif SC Light",
+      "src": "../../fonts/serif-sc-400.woff2",
+      "weight": 400
+    },
+    {
+      "family": "YYB Serif Thai",
+      "src": "../../fonts/serif-thai-600.woff2",
+      "weight": 600
+    },
+    {
+      "family": "YYB Serif Latin",
+      "src": "../../fonts/serif-latin-600.woff2",
+      "weight": 600
+    }
+  ],
+  "animation": {
+    "posterDuration": 1200,
+    "posterBlur": 18,
+    "posterScale": 1.03,
+    "textDelay": 650,
+    "textDuration": 1100,
+    "textBlur": 8,
+    "textRise": 14,
+    "l2Delay": 350
+  },
+  "text": {
+    "x": 0.56,
+    "y": 0.465,
+    "w": 0.42,
+    "h": 0.2,
+    "align": "left",
+    "rotate": 0,
+    "l1": {
+      "font": {
+        "zh": "\"YYB Serif SC\", \"Noto Serif SC\", \"Songti SC\", serif",
+        "th": "\"YYB Serif Thai\", \"Noto Serif Thai\", serif",
+        "en": "\"YYB Serif Latin\", Georgia, serif"
+      },
+      "weight": 600,
+      "size": 0.058,
+      "minSize": 0.034,
+      "lineHeight": {
+        "zh": 1.2,
+        "th": 1.55,
+        "en": 1.25
+      },
+      "letterSpacing": 0,
+      "gradient": [
+        "#1d1714",
+        "#2B211D",
+        "#4a2a20"
+      ],
+      "gradientAngle": 90
+    },
+    "l2": {
+      "font": {
+        "zh": "\"YYB Serif SC Light\", \"YYB Serif SC\", serif",
+        "th": "\"YYB Serif Thai\", serif",
+        "en": "\"YYB Serif Latin\", Georgia, serif"
+      },
+      "weight": 400,
+      "size": 0.029,
+      "lineHeight": 1.5,
+      "letterSpacing": {
+        "zh": 0.33,
+        "en": 0.06,
+        "th": 0
+      },
+      "indent": 0.065,
+      "marginTop": 0.045,
+      "color": "#1d1714"
+    }
+  },
+  "lang": {
+    "th": {
+      "w": 0.31,
+      "l1": {
+        "size": 0.05
+      }
+    },
+    "en": {
+      "w": 0.31,
+      "l1": {
+        "size": 0.052
+      }
+    }
+  }
+}
