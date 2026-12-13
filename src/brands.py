@@ -14,6 +14,7 @@ Gilbey's 金酒 Gilbey's Special Dry Gin|gilbeys gilbey special dry กิลบ
 绝对 Absolut|absolut 绝对 瑞典|vodka|700
 灰雁 Grey Goose|grey goose 灰雁|vodka|700
 斯米诺 Smirnoff|smirnoff 斯米诺 皇冠|vodka|700
+Gilbey's 伏特加 Gilbey's Vodka|gilbeys gilbey vodka กิลบีย์ 吉尔贝|vodka|1000
 雪树 Belvedere|belvedere 雪树|vodka|700
 苏连红 Stolichnaya|stolichnaya stoli 苏连红|vodka|700
 诗珞珂 Cîroc|ciroc 诗珞珂|vodka|700
