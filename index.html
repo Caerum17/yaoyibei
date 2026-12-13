@@ -57,7 +57,7 @@ ol{padding-left:20px;margin:8px 0}
 .tags span{display:inline-block;background:var(--card2);border-radius:20px;padding:1px 9px;font-size:12px;margin:0 4px 4px 0;color:var(--mute)}
 /* cabinet */
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.bottle{min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3a2d52 0%,var(--card) 70%);border-radius:14px;padding:10px 6px 8px;text-align:center;position:relative}
+.bottle{min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3a2d52 0%,var(--card) 70%);border-radius:14px;padding:10px 6px 8px;text-align:center;position:relative;display:flex;flex-direction:column}
 .bottle>svg,.bottle>img{display:block;width:100%;height:130px;object-fit:contain}
 /* 酒瓶美术皮肤：皮肤只换瓶子，卡片背景/文字全站统一（规范 V1.0） */
 .bottle>img{border-radius:8px}
@@ -69,7 +69,9 @@ ol{padding-left:20px;margin:8px 0}
 .bottle .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottle .ml{font-size:12px;color:var(--mute)}
 .bottle.low .ml{color:var(--pink)}
-.bar{height:4px;background:var(--line);border-radius:3px;margin:4px 6px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.bar{height:4px;background:var(--line);border-radius:3px;margin:4px 6px 0;overflow:hidden;flex:none}
+.bottle .bar{margin-top:auto;position:relative;top:4px}
+.bottle .ml{margin-bottom:8px}.bar i{display:block;height:100%;background:var(--gold)}
 .low .bar i{background:var(--pink)}
 .add{border:2px dashed var(--line);background:none;color:var(--mute);border-radius:14px;min-height:170px;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -302,7 +304,7 @@ function S_pack(skin,type,pct){
    return `<i class="hl" style="top:${((y-top)*s).toFixed(1)}px;width:${(W*s).toFixed(1)}px;height:${Math.max(hp,1).toFixed(1)}px;background:${h.color||"#fff"};opacity:${h.opacity??.6}${mk}"></i>`})():"";
   liq=im(dy.empty)+(pct>0?im(dy.liquid,clip(y))+hs:"")+im(dy.front);
  }else if(fr){ // 过渡做法：底层灰化 = 空的部分，上层原图按比例露出
-  liq=im(f,"","dim")+im(f,clip(fr[1]-(fr[1]-fr[0])*pct));
+  liq=pct>=.995?im(f):im(f,"","dim")+im(f,clip(fr[1]-(fr[1]-fr[0])*pct)); // 满瓶直接显示原图（瓶颈不灰）
  }else liq=im(f);
  return `<div class="cbw"><div class="cb" style="width:${(W*s).toFixed(1)}px;height:130px">${liq}</div></div>`;
 }
