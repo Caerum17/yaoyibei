@@ -284,10 +284,16 @@ function S_pack(skin,type,pct){
  if(!f)return fb(type,pct);
  const W=PACK.canvas.width,H=PACK.canvas.height,base=PACK.canvas.baseline_y,top=20;
  const viewH=(base-top)/(142/150), s=130/viewH; // 瓶底对齐 SVG 皮肤的基准线（150 高画布里的 142）
- const sz=`top:${(-top*s).toFixed(1)}px;width:${(W*s).toFixed(1)}px;height:${(H*s).toFixed(1)}px`, fr=PACK.fill&&PACK.fill[f];
+ const sz=`top:${(-top*s).toFixed(1)}px;width:${(W*s).toFixed(1)}px;height:${(H*s).toFixed(1)}px`, fr=PACK.fill&&PACK.fill[f], dy=PACK.dynamic&&PACK.dynamic[set+"/"+type];
  pct=Math.max(0,Math.min(1,pct));
- // 液面（过渡做法）：底层是压暗的同一张图 = 空的部分，上层原图按剩余比例从瓶底往上露出来
- const liq=fr?`<img src="${PACK_DIR+f}" alt="" class="dim" style="${sz}"><img src="${PACK_DIR+f}" alt="" style="${sz};clip-path:inset(${((fr[1]-(fr[1]-fr[0])*pct)/H*100).toFixed(2)}% 0 0 0)">`:`<img src="${PACK_DIR+f}" alt="" style="${sz}">`;
+ const im=(src,st,cl)=>`<img src="${PACK_DIR+src}" alt=""${cl?` class="${cl}"`:""} style="${sz}${st||""}">`, clip=y=>`;clip-path:inset(${(y/H*100).toFixed(2)}% 0 0 0);-webkit-clip-path:inset(${(y/H*100).toFixed(2)}% 0 0 0)`;
+ let liq;
+ if(dy){ // GPT 分层动态液面：空瓶 → 酒液（按 volume_to_y 插值裁切）→ 前景（酒标/高光）
+  const L=dy.lut;let y=L[L.length-1][1];for(let i=1;i<L.length;i++)if(pct<=L[i][0]){const[a,ya]=L[i-1],[b,yb]=L[i];y=ya+(yb-ya)*(pct-a)/((b-a)||1);break}
+  liq=im(dy.empty)+(pct>0?im(dy.liquid,clip(y)):"")+im(dy.front);
+ }else if(fr){ // 过渡做法：底层灰化 = 空的部分，上层原图按比例露出
+  liq=im(f,"","dim")+im(f,clip(fr[1]-(fr[1]-fr[0])*pct));
+ }else liq=im(f);
  return `<div class="cbw"><div class="cb" style="width:${(W*s).toFixed(1)}px;height:130px">${liq}</div></div>`;
 }
 const SKINS=["collector","cute"];
