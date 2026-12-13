@@ -1,0 +1,41 @@
+{
+  "version": "1.0-preview",
+  "status": "visual-test-only",
+  "canvas": {
+    "width": 400,
+    "height": 640,
+    "baseline_y": 580
+  },
+  "background": "transparent",
+  "page_theme": "inherit existing site theme",
+  "bottle_types": [
+    "gin",
+    "vodka",
+    "whisky",
+    "rum",
+    "tequila",
+    "brandy"
+  ],
+  "skins": {
+    "collector": {
+      "gin": "collector/gin.webp",
+      "vodka": "collector/vodka.webp",
+      "whisky": "collector/whisky.webp",
+      "rum": "collector/rum.webp",
+      "tequila": "collector/tequila.webp",
+      "brandy": "collector/brandy.webp"
+    },
+    "kawaii": {
+      "gin": "kawaii/gin.webp",
+      "vodka": "kawaii/vodka.webp",
+      "whisky": "kawaii/whisky.webp",
+      "rum": "kawaii/rum.webp",
+      "tequila": "kawaii/tequila.webp",
+      "brandy": "kawaii/brandy.webp"
+    }
+  },
+  "liquid_level": "static illustration only; do not infer inventory from artwork",
+  "interactions": "unchanged; existing card opens edit/delete inventory; no character animation",
+  "fallback": "existing bottleSVG for unsupported types and if accurate dynamic liquid is required",
+  "type_mapping": "confirm actual app type IDs before integration"
+}
