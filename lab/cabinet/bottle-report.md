@@ -1,9 +1,9 @@
 # 酒瓶资产同步报告
-时间：2026-12-13T12:00:32+00:00
+时间：2026-12-13T12:12:53+00:00
 
 ## 结果
-- 导入 yaoyibei_bottles_v3_brandy_test.zip → bottles/v3/
-- 动态液面：collector/brandy ← v3（empty → liquid → front）
+- 动态液面：collector/brandy ← v4（empty → liquid → front）
+- 动态液面：kawaii/brandy ← v4（empty → liquid → front）
 - collector：14/18 个酒种有图；缺 aperol, coffee_liqueur, dry_vermouth, irish_cream
 - kawaii：14/18 个酒种有图；缺 aperol, coffee_liqueur, dry_vermouth, irish_cream
 

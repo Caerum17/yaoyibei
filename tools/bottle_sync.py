@@ -126,7 +126,7 @@ def main(zips):
                 for app in tm["map"].get(cat, []):
                     lock = tm.get("locked", {}).get(f"{skin}/{app}")
                     if lock and lock != s["dir"]: continue
-                    index["dynamic"][f"{skin}/{app}"] = {k: f"{s['dir']}/{dy[k]}" for k in ("empty", "liquid", "front")} | {"lut": [[f, y] for f, y in lut]}
+                    index["dynamic"][f"{skin}/{app}"] = {k: f"{s['dir']}/{dy[k]}" for k in ("empty", "liquid", "front")} | {"lut": [[f, y] for f, y in lut]} | ({"hl": dy["surface_highlight"]} if isinstance(dy.get("surface_highlight"), dict) else {})
                     report.append(f"- 动态液面：{skin}/{app} ← {s['dir']}（empty → liquid → front）")
     (B / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     for skin, m in index["skins"].items():
