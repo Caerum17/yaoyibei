@@ -34,8 +34,43 @@
    "checked": "2026-12-13T09:45:31+00:00",
    "kind": "bottles",
    "result": "routed"
+  },
+  "1Bjw7YE3n_G3s8-ikVVpyTiqan2cU-xqt": {
+   "title": "yaoyibei_bottles_v3_brandy_test.zip",
+   "modifiedTime": "2026-12-13T11:58:43.532Z",
+   "sha256": "507d65f63df128ed237b750c99b798e5ae84198ac6860bc29e4ec572ff56d6b2",
+   "checked": "2026-12-13T13:51:08+00:00",
+   "kind": "bottles",
+   "result": "routed"
+  },
+  "1Nw73bWyiO_1LbYcWFg_v3dgTMjM7_7Mh": {
+   "title": "yaoyibei_bottles_v4_brandy_test.zip",
+   "modifiedTime": "2026-12-13T12:11:52.923Z",
+   "sha256": "3f29808e6ac2f082bab3f5a6395a6de4f6c6b4b0a2c64fb489f7d80d5d0b0385",
+   "checked": "2026-12-13T13:51:08+00:00",
+   "kind": "bottles",
+   "result": "routed"
+  },
+  "1AJhHEp1_iBG5USsFPktH4QjdO63gKjRp": {
+   "title": "gin_tonic_v1.zip",
+   "modifiedTime": "2026-12-13T11:27:03.662Z",
+   "sha256": "055c79f6980d9da9b54189926ccfe30e725c77cf9d637cd0f4dfcf6cc9573ad6",
+   "checked": "2026-12-13T13:51:44+00:00",
+   "kind": "poster",
+   "drink": "gin_tonic",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 275594
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/gin_tonic/",
+   "version": "v1"
   }
  },
  "accepted": {},
- "updated": "2026-12-13T09:52:04+00:00"
+ "updated": "2026-12-13T13:51:44+00:00"
 }

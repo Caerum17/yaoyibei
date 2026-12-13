@@ -99,9 +99,44 @@ FONTS = [
     {'family': 'Cormorant Garamond', 'src': '../../fonts/cormorant-garamond-500-italic.woff2', 'weight': 500, 'style': 'italic'}]
 ENGINE_KEYS = ('fonts', 'inkPresets', 'ink', 'typography', 'textArea', 'color', 'layout', 'animation')
 
+# GPT 有时用另一种写法（safe_area、font_family/font_size/line_height、颜色写在每种语言里）。先机械地转成统一写法。
+AVAILABLE = {'Noto Serif SC': (400, 500), 'Noto Serif Thai': (400, 500), 'Cormorant Garamond': (500, 600)}
+NOTES = []
+def normalize_gpt(g):
+    g = dict(g)
+    if 'safe_area' in g and 'textArea' not in g:
+        sa = g['safe_area']; g['textArea'] = {k: sa[k] for k in ('x', 'y', 'w', 'h') if k in sa}
+    ty = g.get('typography') or {}
+    cols = []
+    for l, t in list(ty.items()):
+        if 'font_size' not in t and 'font_family' not in t: continue
+        n = {'fontFamily': t.get('font_family'), 'mainWeight': t.get('font_weight', 500), 'mainSize': t.get('font_size', 60),
+             'minSize': round(t.get('font_size', 60) * 0.8), 'lineHeight': t.get('line_height', 1.3), 'letterSpacing': t.get('letter_spacing', 0)}
+        if t.get('rotation_deg'): n['mainSkew'] = 0; g.setdefault('textArea', {})['rotate'] = t['rotation_deg']
+        if t.get('align'): n['mainAlign'] = t['align']; n['subAlign'] = t['align']
+        if t.get('color'): cols.append(t['color'])
+        ty[l] = n
+    # 只能用项目里已打包的字体（离线 + 各平台一致）；GPT 指定的字体/字重没有时取最接近的，并记入报告
+    for l, n in ty.items():
+        fam = n.get('fontFamily')
+        if fam not in AVAILABLE:
+            alt = {'zh': 'Noto Serif SC', 'th': 'Noto Serif Thai'}.get(l, 'Cormorant Garamond')
+            NOTES.append('%s 字体 %s 未打包，暂用 %s' % (l, fam, alt)); n['fontFamily'] = fam = alt
+            if alt == 'Cormorant Garamond': n.setdefault('mainStyle', 'normal'); n.setdefault('subStyle', 'normal')
+        ws = AVAILABLE[fam]; w = n.get('mainWeight', 500)
+        if w not in ws:
+            nw = min(ws, key=lambda x: abs(x - w)); NOTES.append('%s 字重 %s 未打包，暂用 %s' % (l, w, nw)); n['mainWeight'] = nw
+    if cols and 'color' not in g: g['color'] = {'main': cols[0], 'secondary': cols[0]}
+    an = g.get('animation') or {}
+    if 'duration_ms' in an and 'textDuration' not in an:
+        g['animation'] = {'posterDuration': 600, 'textDelay': an.get('segment_delay_ms', 250), 'textDuration': an['duration_ms'], 'blurFrom': 4, 'translateYFrom': 6}
+    if 'recipe_id' in g: g.setdefault('id', g['recipe_id'])
+    return g
+
 def map_config(g, pid, ver):
     """GPT 给的是“建议参数”。已经是引擎格式（含 fonts/inkPresets）的直接用；否则只做机械映射，
     不改构图：文字区、字号、字重、行高、字距、颜色全部照搬，只补引擎需要的默认项（字体文件、油墨材质 B、副句样式）。"""
+    g = normalize_gpt(g)
     if 'fonts' in g and 'typography' in g and 'inkPresets' in g:
         c = dict(g)
     else:
@@ -114,7 +149,9 @@ def map_config(g, pid, ver):
             t = dict(t)
             t.setdefault('subWeight', 400); t.setdefault('subSize', round(t.get('mainSize', 60) * 0.68))
             t.setdefault('subLineHeight', t.get('lineHeight', 1.3)); t.setdefault('subLetterSpacing', t.get('letterSpacing', 0))
-            if l == 'en' and 'Cormorant' in t.get('fontFamily', ''): t.setdefault('mainStyle', 'italic'); t.setdefault('subStyle', 'italic')
+            if l == 'en' and 'Cormorant' in t.get('fontFamily', ''): t.setdefault('mainStyle', 'italic'); t.setdefault('subStyle', t['mainStyle'])
+            ws = AVAILABLE.get(t.get('fontFamily'))
+            if ws and t['subWeight'] not in ws: t['subWeight'] = min(ws)
             ty[l] = t
         c['typography'] = ty
         col = dict(g.get('color') or {})
@@ -189,6 +226,7 @@ def import_poster(zpath, zipname, entry, idx, log):
     dump(os.path.join(d, 'copy.json'), cp)
     shutil.rmtree(tmp)
     entry.update({'result': 'imported', 'lab_dir': 'lab/poster/posters/%s/' % target_id, 'version': ver})
+    probs += NOTES; NOTES.clear()
     log.append(('导入', zipname, '→ 测试页 %s（%s）' % (target_id, ver) + ('；注意：' + '；'.join(probs + cprobs) if probs + cprobs else '')))
 
 # ---------- 海报列表（测试页读取） ----------

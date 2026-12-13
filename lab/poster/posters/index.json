@@ -1,6 +1,14 @@
 {
  "posters": [
   {
+   "dir": "gin_tonic",
+   "drink": "gin_tonic",
+   "version": "v1",
+   "name": "金汤力",
+   "nameEn": "Gin & Tonic",
+   "state": "candidate"
+  },
+  {
    "dir": "mojito",
    "drink": "mojito",
    "version": "v2-emphasis-1.0",

@@ -1,0 +1,63 @@
+{
+  "recipe_id": "gin_tonic",
+  "recipe_id_verified": false,
+  "schema_status": "proposed",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "safe_area": {
+    "x": 0.055,
+    "y": 0.24,
+    "w": 0.43,
+    "h": 0.29,
+    "unit": "normalized"
+  },
+  "typography": {
+    "zh": {
+      "font_family": "Noto Serif SC",
+      "font_weight": 600,
+      "font_size": 46,
+      "font_size_unit": "canvas_px",
+      "line_height": 1.35,
+      "letter_spacing": 0,
+      "letter_spacing_unit": "em",
+      "rotation_deg": 0,
+      "align": "left",
+      "color": "#25372c",
+      "material": "subtle_print_grain"
+    },
+    "th": {
+      "font_family": "Noto Serif Thai",
+      "font_weight": 600,
+      "font_size": 36,
+      "font_size_unit": "canvas_px",
+      "line_height": 1.35,
+      "letter_spacing": 0,
+      "letter_spacing_unit": "em",
+      "rotation_deg": 0,
+      "align": "left",
+      "color": "#25372c",
+      "material": "subtle_print_grain"
+    },
+    "en": {
+      "font_family": "Georgia",
+      "font_weight": 400,
+      "font_size": 43,
+      "font_size_unit": "canvas_px",
+      "line_height": 1.35,
+      "letter_spacing": 0,
+      "letter_spacing_unit": "em",
+      "rotation_deg": 0,
+      "align": "left",
+      "color": "#25372c",
+      "material": "subtle_print_grain"
+    }
+  },
+  "animation": {
+    "type": "fade_in",
+    "duration_ms": 650,
+    "segment_delay_ms": 220
+  },
+  "copy_id": "shake_20261213_am_06"
+}
