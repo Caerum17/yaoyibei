@@ -15,10 +15,11 @@
 |---|---|---|
 | 收藏家 collector（默认） | collector | 写实 SVG |
 | 可爱 cute | kawaii | 原可爱 SVG |
-| 写实/霓虹/扁平/复古 | — | 原 SVG |
 
 酒种映射（App ID → GPT 类）：gin→gin, vodka→vodka, bourbon→whisky, scotch→whisky, dark_rum→rum, tequila→tequila, brandy→brandy。
 白朗姆（图里是深色朗姆）、利口酒、味美思、金巴利、啤酒、起泡酒等暂用原 SVG。
+
+Yip 2026-12-13 决定只保留这两套皮肤，霓虹/扁平/复古/写实已删除（写实 SVG 只作收藏家缺图时的回退）。
 
 ## 液面
 本批是静态插画，瓶里的液面不代表库存，库存以数字和进度条为准。正式动态液面需要 GPT 另出空瓶 + 液体遮罩 + 前景层，到时再扩展 manifest。
