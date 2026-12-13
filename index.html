@@ -58,12 +58,14 @@ ol{padding-left:20px;margin:8px 0}
 /* cabinet */
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .bottle{min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3a2d52 0%,var(--card) 70%);border-radius:14px;padding:10px 6px 8px;text-align:center;position:relative}
-.bottle svg,.bottle img{width:100%;height:130px;object-fit:contain}
-.bottle img{border-radius:8px}
-#shelf.sk-neon .bottle{background:#120c1c}
-#shelf.sk-cute .bottle{background:#ffe9d6}#shelf.sk-cute .bottle .nm{color:#2b1d3a}#shelf.sk-cute .bottle .ml{color:#8a6f80}
-#shelf.sk-vintage .bottle{background:#efe2c6}#shelf.sk-vintage .bottle .nm{color:#3a2414;font-family:Georgia,serif}#shelf.sk-vintage .bottle .ml{color:#7a5a3a}
-#shelf.sk-cute .add,#shelf.sk-vintage .add{background:none}
+.bottle>svg,.bottle>img{display:block;width:100%;height:130px;object-fit:contain}
+/* 酒瓶美术皮肤：皮肤只换瓶子，卡片背景/文字全站统一（规范 V1.0） */
+.bottle>img{border-radius:8px}
+.bottle .cbw{height:130px;display:flex;justify-content:center}
+.bottle .cb{position:relative;overflow:hidden;flex:none}
+.bottle .cb img{position:absolute;left:0;max-width:none;border-radius:0}
+.bottle .cb .hl{position:absolute;left:0;display:block}
+.bottle .cb img.dim{filter:grayscale(1) brightness(1.1) contrast(.7);opacity:.28}
 .bottle .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottle .ml{font-size:12px;color:var(--mute)}
 .bottle.low .ml{color:var(--pink)}
@@ -152,7 +154,7 @@ const I = DATA.ingredients, R = DATA.recipes;
 const ALWAYS = ["ice","hot_water","salt","sugar"];
 const $ = s=>document.querySelector(s);
 const U={
-zh:{skin:"皮肤",skin_neon:"霓虹",skin_cute:"可爱",skin_flat:"扁平",skin_vintage:"复古",skin_now:"写实",tapAgain:"再摇一次，换一杯",shakeNear:"也摇「差一样」的",seeNear:"看看买什么能解锁更多",nearTitle:"差一样就能做的 {0} 款",nearIntro:"按缺的材料分组，买一样能解锁最多的排在前面。",buyUnlock:"缺{0} · 解锁 {1} 款",addIt:"添加这瓶",haveIt:"我家有",homeTitle:"☁️ 家庭共享酒柜",homeIntro:"和室友、对象共用一个酒柜，换手机也不丢。",homeCreate:"创建家庭酒柜",homeJoinPh:"输入邀请码",homeJoin:"加入",homeDefault:"我家酒柜",homeCode:"邀请码（发给要共享的人）",homeCopy:"复制",homeCopied:"已复制邀请码",homeLeave:"退出共享",homeLeaveQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",homeJoinQ:"加入后，这台手机上现有的酒柜会被家庭酒柜替换。确定吗？",synced:"已同步",syncing:"同步中…",syncFail:"同步失败，稍后自动重试",badCode:"邀请码不对，请检查一下",cloudFail:"连接云端失败：",members:"{0} 人共享",appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
+zh:{skin:"酒瓶皮肤",skin_collector:"收藏家",skin_cute:"可爱",tapAgain:"再摇一次，换一杯",shakeNear:"也摇「差一样」的",seeNear:"看看买什么能解锁更多",nearTitle:"差一样就能做的 {0} 款",nearIntro:"按缺的材料分组，买一样能解锁最多的排在前面。",buyUnlock:"缺{0} · 解锁 {1} 款",addIt:"添加这瓶",haveIt:"我家有",homeTitle:"☁️ 家庭共享酒柜",homeIntro:"和室友、对象共用一个酒柜，换手机也不丢。",homeCreate:"创建家庭酒柜",homeJoinPh:"输入邀请码",homeJoin:"加入",homeDefault:"我家酒柜",homeCode:"邀请码（发给要共享的人）",homeCopy:"复制",homeCopied:"已复制邀请码",homeLeave:"退出共享",homeLeaveQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",homeJoinQ:"加入后，这台手机上现有的酒柜会被家庭酒柜替换。确定吗？",synced:"已同步",syncing:"同步中…",syncFail:"同步失败，稍后自动重试",badCode:"邀请码不对，请检查一下",cloudFail:"连接云端失败：",members:"{0} 人共享",appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
 cab:"我的酒柜",mixers:"家里有的辅料",mixersHint:"点亮你手边有的，摇一摇只会推荐材料齐全的酒",allRecipes:"全部酒谱",navShake:"摇一摇",navCab:"酒柜",navRec:"酒谱",
 scanAim:"把酒瓶背面的条形码对准黄框",scanManualPh:"扫不出来？手动输入条码数字",query:"查询",cancel:"取消",subCount:"酒柜里有 {0} 瓶酒",subEmpty:"先去酒柜添加你家的酒吧 →",
 addBottle:"添加一瓶酒",all:"全部",stOk:"能做",miss1:"缺{0}",missN:"缺{0}样",noneYet:"还没有，去酒柜添加更多酒和辅料吧",optional:"可选",
@@ -162,7 +164,7 @@ scanBtn:"📷 扫条形码自动填写",type:"种类",brand:"品牌 / 名字（�
 photo:"照片（可选，用你自己那瓶的照片）",noPhoto:"去掉照片，用插画",save:"保存",del:"这瓶喝完了 / 删除",saved:"已放进酒柜",recognized:"✓ 认出来了：{0}",querying:"条码 {0}，正在查询…",
 found:"已找到",typeUnknown:"（种类没认出来，请手动选）",sizeConfirm:"（容量请确认）",netFail:"网络查询失败，请手动填写",notFound:"条码 {0} 没查到。",thaiHint:"泰国和东南亚产的酒在公开库里很少，",
 notFoundHint:"在下面「品牌」框里输入名字搜一下（比如 regency），保存后下次再扫这瓶就会秒认。也可以直接点种类：",camFail:"打不开相机：",camDenied:"请在浏览器设置里允许使用相机",camManual:"可以在下方手动输入条码",mine:"我的"},
-en:{skin:"Skin",skin_neon:"Neon",skin_cute:"Cute",skin_flat:"Flat",skin_vintage:"Vintage",skin_now:"Realistic",tapAgain:"Shake again for another",shakeNear:"Also shake drinks missing 1 item",seeNear:"What to buy to unlock more",nearTitle:"{0} drinks just 1 item away",nearIntro:"Grouped by the missing item. Items that unlock the most drinks come first.",buyUnlock:"Need {0} · unlocks {1}",addIt:"Add bottle",haveIt:"I have it",homeTitle:"☁️ Shared home bar",homeIntro:"Share one bar with roommates or your partner, and keep it when you change phones.",homeCreate:"Create a shared bar",homeJoinPh:"Invite code",homeJoin:"Join",homeDefault:"Our bar",homeCode:"Invite code (send it to people you share with)",homeCopy:"Copy",homeCopied:"Invite code copied",homeLeave:"Stop sharing",homeLeaveQ:"This phone keeps a copy of the bar but stops syncing. Continue?",homeJoinQ:"Joining replaces the bar on this phone with the shared one. Continue?",synced:"Synced",syncing:"Syncing…",syncFail:"Sync failed, will retry",badCode:"That invite code is not valid",cloudFail:"Cloud connection failed: ",members:"{0} people sharing",appName:"Shake One",sub:"Home cocktails for busy people",can:"Can make",one:"1 missing",made:"Made",shakeBtn:"Shake! What's tonight's drink?",motion:"Or just shake your phone",motionIOS:"On iPhone, tap the button once to allow shake detection",
+en:{skin:"Bottle skin",skin_collector:"Collector",skin_cute:"Cute",tapAgain:"Shake again for another",shakeNear:"Also shake drinks missing 1 item",seeNear:"What to buy to unlock more",nearTitle:"{0} drinks just 1 item away",nearIntro:"Grouped by the missing item. Items that unlock the most drinks come first.",buyUnlock:"Need {0} · unlocks {1}",addIt:"Add bottle",haveIt:"I have it",homeTitle:"☁️ Shared home bar",homeIntro:"Share one bar with roommates or your partner, and keep it when you change phones.",homeCreate:"Create a shared bar",homeJoinPh:"Invite code",homeJoin:"Join",homeDefault:"Our bar",homeCode:"Invite code (send it to people you share with)",homeCopy:"Copy",homeCopied:"Invite code copied",homeLeave:"Stop sharing",homeLeaveQ:"This phone keeps a copy of the bar but stops syncing. Continue?",homeJoinQ:"Joining replaces the bar on this phone with the shared one. Continue?",synced:"Synced",syncing:"Syncing…",syncFail:"Sync failed, will retry",badCode:"That invite code is not valid",cloudFail:"Cloud connection failed: ",members:"{0} people sharing",appName:"Shake One",sub:"Home cocktails for busy people",can:"Can make",one:"1 missing",made:"Made",shakeBtn:"Shake! What's tonight's drink?",motion:"Or just shake your phone",motionIOS:"On iPhone, tap the button once to allow shake detection",
 cab:"My bar",mixers:"Mixers at home",mixersHint:"Light up what you have. Shake only picks drinks you can fully make.",allRecipes:"All recipes",navShake:"Shake",navCab:"My bar",navRec:"Recipes",
 scanAim:"Line up the barcode on the back of the bottle inside the frame",scanManualPh:"Can't scan? Type the barcode number",query:"Look up",cancel:"Cancel",subCount:"{0} bottles in your bar",subEmpty:"Add your bottles in My bar first →",
 addBottle:"Add a bottle",all:"All",stOk:"Ready",miss1:"Need {0}",missN:"Need {0}",noneYet:"Nothing yet. Add more bottles and mixers in My bar.",optional:"optional",
@@ -172,7 +174,7 @@ scanBtn:"📷 Scan barcode to fill in",type:"Type",brand:"Brand / name (type to 
 photo:"Photo (optional, your own bottle)",noPhoto:"Remove photo, use illustration",save:"Save",del:"Finished / delete",saved:"Added to your bar",recognized:"✓ Recognized: {0}",querying:"Barcode {0}, looking up…",
 found:"Found",typeUnknown:" (type not recognized, please pick)",sizeConfirm:" (please check size)",netFail:"Lookup failed, please fill in manually",notFound:"Barcode {0} not found. ",thaiHint:"Thai / Southeast Asian products are rarely in public databases. ",
 notFoundHint:"Search the name in the Brand box below (e.g. regency). After saving, this bottle will be recognized instantly next time. Or pick a type:",camFail:"Can't open camera: ",camDenied:"please allow camera access in browser settings",camManual:"you can type the barcode below",mine:"mine"},
-th:{skin:"สกิน",skin_neon:"นีออน",skin_cute:"น่ารัก",skin_flat:"เรียบง่าย",skin_vintage:"วินเทจ",skin_now:"สมจริง",tapAgain:"เขย่าอีกครั้งเพื่อสุ่มใหม่",shakeNear:"สุ่มเมนูที่ขาด 1 อย่างด้วย",seeNear:"ดูว่าควรซื้ออะไรเพิ่ม",nearTitle:"ขาดอีกแค่ 1 อย่าง {0} เมนู",nearIntro:"จัดกลุ่มตามสิ่งที่ขาด สิ่งที่ปลดล็อกได้มากที่สุดอยู่บนสุด",buyUnlock:"ขาด{0} · ปลดล็อก {1} เมนู",addIt:"เพิ่มขวด",haveIt:"มีแล้ว",homeTitle:"☁️ บาร์แชร์ในบ้าน",homeIntro:"ใช้บาร์เดียวกันกับรูมเมทหรือแฟน และข้อมูลไม่หายเมื่อเปลี่ยนโทรศัพท์",homeCreate:"สร้างบาร์แชร์",homeJoinPh:"รหัสเชิญ",homeJoin:"เข้าร่วม",homeDefault:"บาร์ของเรา",homeCode:"รหัสเชิญ (ส่งให้คนที่จะแชร์ด้วย)",homeCopy:"คัดลอก",homeCopied:"คัดลอกรหัสเชิญแล้ว",homeLeave:"เลิกแชร์",homeLeaveQ:"โทรศัพท์นี้จะเก็บสำเนาบาร์ไว้ แต่จะไม่ซิงก์อีก ตกลงไหม?",homeJoinQ:"เมื่อเข้าร่วม บาร์ในโทรศัพท์นี้จะถูกแทนที่ด้วยบาร์ที่แชร์ ตกลงไหม?",synced:"ซิงก์แล้ว",syncing:"กำลังซิงก์…",syncFail:"ซิงก์ไม่สำเร็จ จะลองใหม่",badCode:"รหัสเชิญไม่ถูกต้อง",cloudFail:"เชื่อมต่อคลาวด์ไม่ได้: ",members:"แชร์กัน {0} คน",appName:"เขย่าสักแก้ว",sub:"คู่มือค็อกเทลทำเองที่บ้านสำหรับคนทำงาน",can:"ทำได้เลย",one:"ขาด 1 อย่าง",made:"ทำไปแล้ว",shakeBtn:"เขย่าเลย! คืนนี้ดื่มอะไรดี",motion:"หรือเขย่าโทรศัพท์ได้เลย",motionIOS:"บน iPhone แตะปุ่มครั้งแรกเพื่ออนุญาตการเขย่า",
+th:{skin:"สกินขวด",skin_collector:"นักสะสม",skin_cute:"น่ารัก",tapAgain:"เขย่าอีกครั้งเพื่อสุ่มใหม่",shakeNear:"สุ่มเมนูที่ขาด 1 อย่างด้วย",seeNear:"ดูว่าควรซื้ออะไรเพิ่ม",nearTitle:"ขาดอีกแค่ 1 อย่าง {0} เมนู",nearIntro:"จัดกลุ่มตามสิ่งที่ขาด สิ่งที่ปลดล็อกได้มากที่สุดอยู่บนสุด",buyUnlock:"ขาด{0} · ปลดล็อก {1} เมนู",addIt:"เพิ่มขวด",haveIt:"มีแล้ว",homeTitle:"☁️ บาร์แชร์ในบ้าน",homeIntro:"ใช้บาร์เดียวกันกับรูมเมทหรือแฟน และข้อมูลไม่หายเมื่อเปลี่ยนโทรศัพท์",homeCreate:"สร้างบาร์แชร์",homeJoinPh:"รหัสเชิญ",homeJoin:"เข้าร่วม",homeDefault:"บาร์ของเรา",homeCode:"รหัสเชิญ (ส่งให้คนที่จะแชร์ด้วย)",homeCopy:"คัดลอก",homeCopied:"คัดลอกรหัสเชิญแล้ว",homeLeave:"เลิกแชร์",homeLeaveQ:"โทรศัพท์นี้จะเก็บสำเนาบาร์ไว้ แต่จะไม่ซิงก์อีก ตกลงไหม?",homeJoinQ:"เมื่อเข้าร่วม บาร์ในโทรศัพท์นี้จะถูกแทนที่ด้วยบาร์ที่แชร์ ตกลงไหม?",synced:"ซิงก์แล้ว",syncing:"กำลังซิงก์…",syncFail:"ซิงก์ไม่สำเร็จ จะลองใหม่",badCode:"รหัสเชิญไม่ถูกต้อง",cloudFail:"เชื่อมต่อคลาวด์ไม่ได้: ",members:"แชร์กัน {0} คน",appName:"เขย่าสักแก้ว",sub:"คู่มือค็อกเทลทำเองที่บ้านสำหรับคนทำงาน",can:"ทำได้เลย",one:"ขาด 1 อย่าง",made:"ทำไปแล้ว",shakeBtn:"เขย่าเลย! คืนนี้ดื่มอะไรดี",motion:"หรือเขย่าโทรศัพท์ได้เลย",motionIOS:"บน iPhone แตะปุ่มครั้งแรกเพื่ออนุญาตการเขย่า",
 cab:"บาร์ของฉัน",mixers:"มิกเซอร์ที่มีที่บ้าน",mixersHint:"เลือกสิ่งที่คุณมี การเขย่าจะสุ่มเฉพาะเมนูที่ทำได้ครบ",allRecipes:"สูตรทั้งหมด",navShake:"เขย่า",navCab:"บาร์",navRec:"สูตร",
 scanAim:"เล็งบาร์โค้ดด้านหลังขวดให้อยู่ในกรอบ",scanManualPh:"สแกนไม่ได้? พิมพ์เลขบาร์โค้ด",query:"ค้นหา",cancel:"ยกเลิก",subCount:"มี {0} ขวดในบาร์",subEmpty:"เพิ่มขวดเหล้าในบาร์ของคุณก่อน →",
 addBottle:"เพิ่มขวด",all:"ทั้งหมด",stOk:"ทำได้",miss1:"ขาด{0}",missN:"ขาด {0} อย่าง",noneYet:"ยังไม่มี เพิ่มเหล้าและมิกเซอร์ในบาร์ก่อนนะ",optional:"ไม่ใส่ก็ได้",
@@ -256,23 +258,6 @@ function S_now(type,pct){
  <path d="${s.p}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
  ${cap}</svg>`;
 }
-function S_flat(type,pct){
- const d=BOT[type]||BOT.vodka,s=SHP[d[0]],id="b"+Math.random().toString(36).slice(2,8);
- pct=Math.max(0,Math.min(1,pct));const bot=142,y=bot-(bot-s.top)*pct;
- const [lx,ly,lw,lh]=s.lab, fs=d[6].length>9?5.6:d[6].length>6?6.6:8.4, fit=d[6].length*fs*.66>s.l[1]-s.l[0]-8?`textLength="${s.l[1]-s.l[0]-8}" lengthAdjust="spacingAndGlyphs"`:"";
- const ny=+s.p.match(/M\d+ (\d+)/)[1];
- const cap=type==="sparkling_wine"?`<path d="M44 6H56V42Q50 46 44 42Z" fill="${d[3]}"/>`:`<rect x="42" y="${ny-9}" width="16" height="13" rx="3" fill="${d[3]}"/>`;
- return `<svg viewBox="0 0 100 150"><defs><clipPath id="${id}"><path d="${s.p}"/></clipPath></defs>
- 
- <g clip-path="url(#${id})">
-  <rect width="100" height="150" fill="#ffffff" opacity=".14"/>
-  ${pct>0?`<rect x="0" y="${y}" width="100" height="150" fill="${d[2]}"/><rect x="0" y="${y}" width="100" height="3" fill="#fff" opacity=".25"/>`:""}
-  <rect x="0" y="${ly}" width="100" height="${lh}" fill="${d[4]}"/>
-  <text x="50" y="${ly+lh/2+fs*.36}" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-weight="800" font-size="${fs}" fill="${d[5]}" letter-spacing=".6" ${fit}>${d[6]}</text>
-  <rect x="${s.l[0]+5}" y="${s.top+6}" width="3.5" height="${ly-s.top-10}" rx="1.75" fill="#fff" opacity=".55"/>
- </g>
- ${cap}</svg>`;
-}
 function S_cute(type,pct){
  const d=BOT[type]||BOT.vodka,s=SHP[d[0]],id="k"+Math.random().toString(36).slice(2,8);
  pct=Math.max(0,Math.min(1,pct));const y=142-(142-s.top)*pct, ny=+s.p.match(/M\d+ (\d+)/)[1], cy=s.lab[1]+4;
@@ -287,36 +272,37 @@ function S_cute(type,pct){
  <ellipse cx="36" cy="${cy+6}" rx="4" ry="2.4" fill="#ff7a8a" opacity=".7"/><ellipse cx="64" cy="${cy+6}" rx="4" ry="2.4" fill="#ff7a8a" opacity=".7"/>
  <path d="M${s.l[0]+6} ${s.top+8} v20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>`;
 }
-function S_neon(type,pct){
- const d=BOT[type]||BOT.vodka,s=SHP[d[0]],id="n"+Math.random().toString(36).slice(2,8);
- pct=Math.max(0,Math.min(1,pct));const y=142-(142-s.top)*pct, ny=+s.p.match(/M\d+ (\d+)/)[1];
- const c=["#5ff2ff","#ff5fd2","#ffd25f","#7dff8a","#ff8a5f"][Object.keys(BOT).indexOf(type)%5];
- return `<svg viewBox="0 0 100 150"><defs><clipPath id="${id}"><path d="${s.p}"/></clipPath>
- <filter id="${id}f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
- <g clip-path="url(#${id})"><rect x="0" y="${y}" width="100" height="150" fill="${c}" opacity=".22"/></g>
- <g filter="url(#${id}f)" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round">
- <path d="${s.p}"/><path d="M${s.l[0]+2} ${y} H${s.l[1]-2}" stroke-dasharray="3 3"/>
- <rect x="42" y="${ny-9}" width="16" height="10" rx="2"/></g>
- <text x="50" y="${s.lab[1]+s.lab[3]/2+3}" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="${d[6].length>8?5.5:7.5}" fill="${c}" filter="url(#${id}f)" letter-spacing="1">${d[6]}</text></svg>`;
+/* ---------- 酒瓶美术皮肤（GPT 图片资产） ----------
+ bottles/index.json 由 tools/bottle_sync.py 从各版 GPT 酒瓶包合并生成：skins.<套>.<App 酒种 ID> = 图片路径。
+ 400×640 透明 WebP，底部基准线 y=580；静态插画，不表示液面，库存只看数字和进度条。
+ 没有图的酒种回退到原 SVG。说明见 docs/bottle-skin-assets.md。 */
+const PACK_DIR="bottles/";
+const PACK_OF={collector:["collector",S_now],cute:["kawaii",S_cute]}; // 皮肤 → [资产套名, 缺图回退]
+let PACK=undefined;
+function loadPack(){if(PACK!==undefined)return;PACK=null;
+ fetch(PACK_DIR+"index.json").then(r=>r.ok?r.json():null).then(m=>{if(m&&m.skins){PACK=m;renderShelf()}}).catch(()=>{})}
+function S_pack(skin,type,pct){
+ const [set,fb]=PACK_OF[skin],f=PACK&&PACK.skins[set]&&PACK.skins[set][type];
+ if(!f)return fb(type,pct);
+ const W=PACK.canvas.width,H=PACK.canvas.height,base=PACK.canvas.baseline_y,top=20;
+ const viewH=(base-top)/(142/150), s=130/viewH; // 瓶底对齐 SVG 皮肤的基准线（150 高画布里的 142）
+ const sz=`top:${(-top*s).toFixed(1)}px;width:${(W*s).toFixed(1)}px;height:${(H*s).toFixed(1)}px`, fr=PACK.fill&&PACK.fill[f], dy=PACK.dynamic&&PACK.dynamic[set+"/"+type];
+ pct=Math.max(0,Math.min(1,pct));
+ const im=(src,st,cl)=>`<img src="${PACK_DIR+src}" alt=""${cl?` class="${cl}"`:""} style="${sz}${st||""}">`, clip=y=>`;clip-path:inset(${(y/H*100).toFixed(2)}% 0 0 0);-webkit-clip-path:inset(${(y/H*100).toFixed(2)}% 0 0 0)`;
+ let liq;
+ if(dy){ // GPT 分层动态液面：空瓶 → 酒液（按 volume_to_y 插值裁切）→ 前景（酒标/高光）
+  const L=dy.lut;let y=L[L.length-1][1];for(let i=1;i<L.length;i++)if(pct<=L[i][0]){const[a,ya]=L[i-1],[b,yb]=L[i];y=ya+(yb-ya)*(pct-a)/((b-a)||1);break}
+  const h=dy.hl, hs=h&&pct>0?(()=>{const hp=(h.height_px||2)*s, m=`url(${PACK_DIR+dy.liquid})`, mk=h.clip_to_liquid===false?"":`;-webkit-mask-image:${m};mask-image:${m};-webkit-mask-size:${(W*s).toFixed(1)}px ${(H*s).toFixed(1)}px;mask-size:${(W*s).toFixed(1)}px ${(H*s).toFixed(1)}px;-webkit-mask-position:0 ${(-y*s).toFixed(1)}px;mask-position:0 ${(-y*s).toFixed(1)}px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat`;
+   return `<i class="hl" style="top:${((y-top)*s).toFixed(1)}px;width:${(W*s).toFixed(1)}px;height:${Math.max(hp,1).toFixed(1)}px;background:${h.color||"#fff"};opacity:${h.opacity??.6}${mk}"></i>`})():"";
+  liq=im(dy.empty)+(pct>0?im(dy.liquid,clip(y))+hs:"")+im(dy.front);
+ }else if(fr){ // 过渡做法：底层灰化 = 空的部分，上层原图按比例露出
+  liq=im(f,"","dim")+im(f,clip(fr[1]-(fr[1]-fr[0])*pct));
+ }else liq=im(f);
+ return `<div class="cbw"><div class="cb" style="width:${(W*s).toFixed(1)}px;height:130px">${liq}</div></div>`;
 }
-function S_vintage(type,pct){
- const d=BOT[type]||BOT.vodka,s=SHP[d[0]],id="v"+Math.random().toString(36).slice(2,8);
- pct=Math.max(0,Math.min(1,pct));const y=142-(142-s.top)*pct, ny=+s.p.match(/M\d+ (\d+)/)[1];const [lx,ly,lw,lh]=s.lab;
- const ink="#3a2414";
- return `<svg viewBox="0 0 100 150"><defs><clipPath id="${id}"><path d="${s.p}"/></clipPath>
- <pattern id="${id}h" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="${ink}" stroke-width="1" opacity=".35"/></pattern></defs>
- <g clip-path="url(#${id})"><rect width="100" height="150" fill="#f6ecd6"/>
- <rect x="0" y="${y}" width="100" height="150" fill="${d[2]}" opacity=".55"/><rect x="0" y="${y}" width="100" height="150" fill="url(#${id}h)"/>
- <rect x="${lx-2}" y="${ly-2}" width="${lw+4}" height="${lh+4}" rx="${lw/2.4}" fill="#fbf4e4" stroke="${ink}" stroke-width="1.2"/>
- <rect x="${lx+1}" y="${ly+1}" width="${lw-2}" height="${lh-2}" rx="${lw/2.8}" fill="none" stroke="${ink}" stroke-width=".5"/>
- <text x="50" y="${ly+lh/2+2.5}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="${d[6].length>8?5.2:7.2}" fill="${ink}">${d[6].charAt(0)+d[6].slice(1).toLowerCase()}</text>
- <text x="50" y="${ly+lh-4}" text-anchor="middle" font-family="Georgia,serif" font-size="3.4" fill="${ink}" letter-spacing="1">EST · 1890</text></g>
- <path d="${s.p}" fill="none" stroke="${ink}" stroke-width="1.6"/>
- <rect x="42.5" y="${ny-9}" width="15" height="11" fill="${d[3]}" stroke="${ink}" stroke-width="1.2"/></svg>`;
-}
-const SKINS=["neon","cute","flat","vintage","now"];
-let SKIN=localStorage.getItem("yaoyibei_skin")||"neon";
-function bottleSVG(type,pct){return ({neon:S_neon,cute:S_cute,flat:S_flat,vintage:S_vintage,now:S_now}[SKIN]||S_neon)(type,pct)}
+const SKINS=["collector","cute"];
+let SKIN=localStorage.getItem("yaoyibei_skin")||"collector";if(!SKINS.includes(SKIN))SKIN="collector";
+function bottleSVG(type,pct){if(PACK_OF[SKIN]){loadPack();return S_pack(SKIN,type,pct)}return S_now(type,pct)}
 window.setSkin=k=>{SKIN=k;localStorage.setItem("yaoyibei_skin",k);renderShelf()};
 /* ---------- render ---------- */
 function renderStats(){
@@ -325,7 +311,7 @@ function renderStats(){
   $("#sub").textContent=S.bottles.length?t("subCount",S.bottles.length):t("subEmpty");
 }
 function renderShelf(){
-  $("#shelf").className="shelf sk-"+SKIN;
+  $("#shelf").className="shelf";
   $("#skins").innerHTML=`<span class="mute" style="align-self:center">${t("skin")}</span>`+SKINS.map(k=>`<button class="chip ${k===SKIN?"on":""}" onclick="setSkin('${k}')">${t("skin_"+k)}</button>`).join("");
   $("#shelf").innerHTML=S.bottles.map((b,i)=>{const pct=b.left/b.size, low=pct<.15;
    return `<div class="bottle ${low?"low":""}" onclick="editBottle(${i})">${b.photo?`<img src="${b.photo}">`:bottleSVG(b.type,pct)}
