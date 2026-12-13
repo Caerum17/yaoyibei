@@ -1,0 +1,41 @@
+{
+ "drive": {
+  "1hq0imTwpIq1MU2s69OtbfC1LQZ9jYDYI": {
+   "title": "mojito_v1.zip",
+   "modifiedTime": "2026-12-13T07:42:04.251Z",
+   "sha256": "80c8e3a887f2ed6cafa9b97946c60d8e42b9b9e29024f589476c27431b34f838",
+   "checked": "2026-12-13T09:45:31+00:00",
+   "kind": "poster",
+   "drink": "mojito",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 228404
+   },
+   "problems": [
+    "（提示）没有 segments / emphasis / visual_weight，按旧格式 line_breaks 排版"
+   ],
+   "result": "duplicate"
+  },
+  "1lGOXJrJ3sBR5uC7Pez3ASA_nCf4GBlt_": {
+   "title": "yaoyibei_bottles_v2.zip",
+   "modifiedTime": "2026-12-13T09:38:09.795Z",
+   "sha256": "8c5d9a627e8a2a0612d8847738d60084aa12c37f7d5b91cfb7347f5186b90d12",
+   "checked": "2026-12-13T09:45:31+00:00",
+   "kind": "bottles",
+   "result": "routed"
+  },
+  "1m9bHMNj833Z-vgF42hU0FQfZcrSMVT06": {
+   "title": "yaoyibei_bottles_v1.zip",
+   "modifiedTime": "2026-12-13T09:26:17.287Z",
+   "sha256": "e5ee3f34a035da6ccb358c8b5ac6f95aad65b0559e8a077e6271297ba7dcc8d3",
+   "checked": "2026-12-13T09:45:31+00:00",
+   "kind": "bottles",
+   "result": "routed"
+  }
+ },
+ "accepted": {},
+ "updated": "2026-12-13T09:52:04+00:00"
+}

@@ -43,3 +43,26 @@
 - 海报 config：`typography` 的 `main*` 一组是焦点样式，`sub*` 一组是铺垫样式；`color.main` / `color.inkGradient`（`applyTo: ["focus"]`）给焦点，`color.secondary` 给铺垫，`color.emphasis` 可指定关键词墨色。
 - 装饰：`ornaments`（目前支持 `line`），与文字共用油墨材质；与文字重叠时自动下移（`avoidGap`）。
 - 装饰细节（斜线等）按每张海报的构图单独设计：类型、位置、角度、颜色写在各自 config 的 `ornaments` 里，可以没有，也不要默认放在右下角（Yip 2026-12-13）。
+
+## V2 语义层级字段（GPT 永久设计规范 2026-12-13，取代上面的旧写法，旧写法仍兼容）
+先判断语义重点，再定字号、字重、墨色、字距、材质。铺垫＋升华前小后大；观点＋补充前大后小；转折突出核心；并列可等权。不得默认首句大、末句小。
+新文案和 copy.json 必须带：
+- `segments.<lang>`：语义分段数组，拼起来必须等于原文（空白除外）。引擎只用它决定分块，不改字。
+- `emphasis.<lang>`：焦点段的零基索引数组，如 `[1]`。三语应一致。
+- `visual_weight.<lang>`：与 segments 一一对应，最大值 1，如 `[0.68, 1]`。非焦点段字号 = 自身权重 / 焦点权重 × 焦点字号；焦点段用 config 的 `main*` 样式和 `color.main`/墨色渐变（墨色更深），铺垫段用 `sub*` 样式和 `color.secondary`。
+- 断行：每段在自己的块里独立断行；`line_breaks.<lang>` 能拼回某一段时作为该段的推荐断行。
+- 三段以上：焦点段单独成块（焦点在首段 → [焦点][其余]；否则 [焦点前的铺垫][焦点及其后]）。
+- 旧条目的修订用 ID 匹配的增量补丁（文档里单独的 `{ "id": ... }` 对象），只合并排版字段，不改文案和审核状态。
+- 引擎入口：`ArtPoster.textFromCopy(copy, lang, names)`。
+
+## 增量同步与自动测试（V2.0 第五、六条）
+1. 下载（Claude 用 Google Drive 连接器）：美术资产库里每个 zip 存为 `assets-inbox/<Drive文件ID>__<文件名>`，列表存 `assets-inbox/drive-listing.json`；文案库 Doc 导出纯文本覆盖 `lab/poster/copy-src/copy-library-export.txt`。`assets-inbox/` 不进仓库。
+2. `python3 -I tools/asset_sync.py`：
+   - 去重：同一 Drive 文件且 sha256 未变 → 跳过；内容与其他包相同 → 记为重复。
+   - 海报包（含 poster.webp + config.json）：解压到临时目录，校验四个文件齐全、JSON 可解析、`recipe_id` 是真实酒品 ID、底图是 WebP 且比例与 canvas 一致、体积、三语文案、segments/emphasis/visual_weight。
+   - 接入：新酒 → `lab/poster/posters/<id>/`；已有同款（含已验收）→ 新版本放 `<id>-v<N>/`，从不覆盖已验收版本。GPT 原始文件放 `source/`，config 只做机械映射（字体文件、油墨 B、副句默认样式），不改构图。
+   - 酒瓶包（含 manifest.json）：只登记，由酒柜流程 `tools/bottle_sync.py` 接入 `lab/cabinet/`。
+   - 文案库按 ID 增量导入 + 补丁合并，并把补丁同步到同 ID 的海报 copy.json；缺字自动补字体子集。
+   - 输出：`lab/assets-index.json`（资产索引）、`lab/poster/posters/index.json`（测试页列表，候选海报自动出现）、`lab/sync-report.md`（成功/失败报告，失败时退出码 1）。
+3. `node tools/test_posters.cjs <截图目录>`（先在仓库根目录 `python3 -m http.server 8766`）：每张海报 × 中英泰 × 320/375/390/430 宽度，检查放得下、字体真正加载无缺字、层级比例等于 visual_weight、分享图导出、控制台错误；再回归正式页（酒谱加载、已上线海报显示、sw.js 离线清单）。
+4. 美术本身的问题（构图、颜色、文字区被画面挡住等）记录资产名、版本、截图交给 GPT 修订，不自行改艺术方向。

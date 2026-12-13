@@ -589,9 +589,9 @@ const ART_POSTERS=["negroni","mojito"];
 let artAP=null,artFor=null;
 const artCache={};
 function artText(r,cp){
-  const lb=cp.line_breaks&&cp.line_breaks[LANG];if(!lb)return null;
-  const two=(cp.emphasis==="first"||cp.emphasis==="second")&&lb.length===2&&!(cp.sub&&cp.sub[LANG]);
-  return {main:two?lb[0]:lb.join("\n"),sub:two?lb[1]:((cp.sub&&cp.sub[LANG])||""),lang:LANG,names:[rname(r)],emphasis:cp.emphasis,visual_weight:cp.visual_weight};
+  // V2：segments/emphasis/visual_weight 决定语义层级；旧格式 line_breaks + sub 也兼容
+  if(!((cp.segments&&cp.segments[LANG])||(cp.line_breaks&&cp.line_breaks[LANG])))return null;
+  return ArtPoster.textFromCopy(cp,LANG,[rname(r)]);
 }
 function loadArt(id){
   if(!artCache[id]){const dir="art/posters/"+id+"/";

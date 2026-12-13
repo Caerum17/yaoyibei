@@ -20,3 +20,4 @@
 - GPT 交付包放在 Google Drive；每款一个文件夹 `posters/<id>/`：`poster.webp`（无文案底图）、`config.json`（映射到本引擎 schema 的参数，原始文件放 `source/`）、`copy.json`（三语文案 + 推荐断行 `line_breaks`，可选 `sub`）。
 - 每款海报的构图、字体、文字区、颜色都从自己的 config.json 读取，不做统一模板。
 - 新增文案后运行 `python3 lab/poster/tools/check_glyphs.py`，缺字就按 `fonts/subset-chars.json` 重新下载子集。
+- 增量同步：`python3 -I tools/asset_sync.py`（见 docs/asset-collaboration.md「增量同步与自动测试」）；自动测试：`node tools/test_posters.cjs`。新候选海报会自动出现在本页的酒品按钮里（标「候选」），也可用 `?drink=<目录名>` 直达。

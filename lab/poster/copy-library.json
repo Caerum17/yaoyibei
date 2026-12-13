@@ -27,7 +27,46 @@
    "en": "The wind has no shape. Neither does freedom.",
    "drinks": [
     "mojito"
-   ]
+   ],
+   "segments": {
+    "zh": [
+     "风没有形状，",
+     "自由也没有。"
+    ],
+    "th": [
+     "สายลมไม่มีรูปร่าง ",
+     "อิสรภาพก็เช่นกัน"
+    ],
+    "en": [
+     "The wind has no shape. ",
+     "Neither does freedom."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     1
+    ],
+    "th": [
+     1
+    ],
+    "en": [
+     1
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     0.68,
+     1
+    ],
+    "th": [
+     0.68,
+     1
+    ],
+    "en": [
+     0.68,
+     1
+    ]
+   }
   },
   {
    "id": "shake_20261213_am_01",
