@@ -61,10 +61,9 @@ ol{padding-left:20px;margin:8px 0}
 .bottle>svg,.bottle>img{display:block;width:100%;height:130px;object-fit:contain}
 /* 酒瓶美术皮肤：皮肤只换瓶子，卡片背景/文字全站统一（规范 V1.0） */
 .bottle>img{border-radius:8px}
-.bottle .cbw{height:130px;display:flex;align-items:flex-end;justify-content:center}
-.bottle .cb{position:relative}
-.bottle .cb img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;border-radius:0}
-.bottle .cb .dim{filter:grayscale(.6) brightness(.55);opacity:.55}
+.bottle .cbw{height:130px;display:flex;justify-content:center}
+.bottle .cb{position:relative;overflow:hidden;flex:none}
+.bottle .cb img{position:absolute;left:0;max-width:none;border-radius:0}
 .bottle .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottle .ml{font-size:12px;color:var(--mute)}
 .bottle.low .ml{color:var(--pink)}
@@ -313,26 +312,26 @@ function S_vintage(type,pct){
  <path d="${s.p}" fill="none" stroke="${ink}" stroke-width="1.6"/>
  <rect x="42.5" y="${ny-9}" width="15" height="11" fill="${d[3]}" stroke="${ink}" stroke-width="1.2"/></svg>`;
 }
-/* ---------- 酒瓶美术皮肤（图片资产包） ----------
- 每个图片皮肤是一个资产包：<dir>/manifest.json + 透明背景图片。所有图同一画布尺寸、同一底部基准线。
- manifest 格式见 docs/bottle-skin-assets.md。某个酒种没有图时回退到写实 SVG，库存数据完全不受皮肤影响。 */
-const PACKS={collector:"bottles/collector/"};
-(()=>{const q=new URLSearchParams(location.search).get("bottlepack");if(q&&/^[\w\/.-]+\/$/.test(q)&&!q.includes(".."))PACKS.collector=q})();
-const PACK={};
-function loadPack(k){if(PACK[k]!==undefined)return;PACK[k]=null;
- fetch(PACKS[k]+"manifest.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(m=>{if(m&&m.bottles){m.dir=PACKS[k];PACK[k]=m;if(SKIN===k)renderShelf()}}).catch(()=>{})}
-function S_pack(k,type,pct){
- const m=PACK[k],a=m&&m.bottles[type];if(!a||!a.full)return S_now(type,pct);
- const W=m.canvas.w,H=m.canvas.h,src=f=>m.dir+encodeURI(f);pct=Math.max(0,Math.min(1,pct));
- let liq="";
- if(a.liquid){const top=a.liquid.top,bot=a.liquid.bottom,y=bot-(bot-top)*pct, cut=(y/H*100).toFixed(2);
-  liq=`<img src="${src(a.empty||a.full)}" class="${a.empty?"":"dim"}" alt=""><img src="${src(a.full)}" alt="" style="clip-path:inset(${cut}% 0 0 0);-webkit-clip-path:inset(${cut}% 0 0 0)">`;
- }else liq=`<img src="${src(a.full)}" alt="">`;
- return `<div class="cbw"><div class="cb" style="aspect-ratio:${W}/${H};width:min(100%,${(130*W/H).toFixed(1)}px)">${liq}</div></div>`;
+/* ---------- 酒瓶美术皮肤（GPT 图片资产包） ----------
+ 资产包：bottles/v1/manifest.json（GPT 交付格式：canvas{width,height,baseline_y} + skins.<套>.<类> = 图片路径）。
+ 图片透明背景、同尺寸、同底部基准线；本批是静态插画，不表示液面，库存只看数字和进度条。
+ 没有图的酒种回退到该皮肤原来的 SVG。规范见 docs/bottle-skin-assets.md。 */
+const PACK_DIR="bottles/v1/";
+const PACK_OF={collector:["collector",S_now],cute:["kawaii",S_cute]}; // 皮肤 → [资产包里的套名, 缺图回退]
+const PACK_TYPES={gin:"gin",vodka:"vodka",bourbon:"whisky",scotch:"whisky",dark_rum:"rum",tequila:"tequila",brandy:"brandy"}; // App 酒种 → GPT 类名
+let PACK=undefined;
+function loadPack(){if(PACK!==undefined)return;PACK=null;
+ fetch(PACK_DIR+"manifest.json").then(r=>r.ok?r.json():null).then(m=>{if(m&&m.skins){PACK=m;renderShelf()}}).catch(()=>{})}
+function S_pack(skin,type,pct){
+ const [set,fb]=PACK_OF[skin],f=PACK&&PACK.skins[set]&&PACK.skins[set][PACK_TYPES[type]];
+ if(!f)return fb(type,pct);
+ const W=PACK.canvas.width,H=PACK.canvas.height,base=PACK.canvas.baseline_y,top=20;
+ const viewH=(base-top)/(142/150), s=130/viewH; // 瓶底对齐 SVG 皮肤的基准线（150 高画布里的 142）
+ return `<div class="cbw"><div class="cb" style="width:${(W*s).toFixed(1)}px;height:130px"><img src="${PACK_DIR+f}" alt="" loading="lazy" style="top:${(-top*s).toFixed(1)}px;width:${(W*s).toFixed(1)}px;height:${(H*s).toFixed(1)}px"></div></div>`;
 }
-const SKINS=["collector","now","neon","cute","flat","vintage"];
+const SKINS=["collector","cute","now","neon","flat","vintage"];
 let SKIN=localStorage.getItem("yaoyibei_skin")||"collector";if(!SKINS.includes(SKIN))SKIN="collector";
-function bottleSVG(type,pct){if(PACKS[SKIN]){loadPack(SKIN);return S_pack(SKIN,type,pct)}return ({neon:S_neon,cute:S_cute,flat:S_flat,vintage:S_vintage,now:S_now}[SKIN]||S_now)(type,pct)}
+function bottleSVG(type,pct){if(PACK_OF[SKIN]){loadPack();return S_pack(SKIN,type,pct)}return ({neon:S_neon,cute:S_cute,flat:S_flat,vintage:S_vintage,now:S_now}[SKIN]||S_now)(type,pct)}
 window.setSkin=k=>{SKIN=k;localStorage.setItem("yaoyibei_skin",k);renderShelf()};
 /* ---------- render ---------- */
 function renderStats(){

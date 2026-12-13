@@ -1,8 +1,0 @@
-{
- "skin": "collector",
- "version": 0,
- "note": "等 GPT 交付收藏家系列酒瓶图后填入；某个酒种没有图时自动显示写实 SVG。格式见 docs/bottle-skin-assets.md",
- "canvas": {"w": 400, "h": 600},
- "baseline": 568,
- "bottles": {}
-}
