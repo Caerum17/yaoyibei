@@ -12,7 +12,7 @@
    "scotch": "v1/collector/whisky.webp",
    "dark_rum": "v1/collector/rum.webp",
    "tequila": "v1/collector/tequila.webp",
-   "brandy": "v3/collector/brandy.webp",
+   "brandy": "v4/collector/brandy.webp",
    "white_rum": "v2/collector/white_rum.webp",
    "sweet_vermouth": "v2/collector/vermouth.webp",
    "campari": "v2/collector/campari.webp",
@@ -28,7 +28,7 @@
    "scotch": "v1/kawaii/whisky.webp",
    "dark_rum": "v1/kawaii/rum.webp",
    "tequila": "v1/kawaii/tequila.webp",
-   "brandy": "v1/kawaii/brandy.webp",
+   "brandy": "v4/kawaii/brandy.webp",
    "white_rum": "v2/kawaii/white_rum.webp",
    "sweet_vermouth": "v2/kawaii/vermouth.webp",
    "campari": "v2/kawaii/campari.webp",
@@ -45,14 +45,14 @@
   "collector/scotch": "v1",
   "collector/dark_rum": "v1",
   "collector/tequila": "v1",
-  "collector/brandy": "v3",
+  "collector/brandy": "v4",
   "kawaii/gin": "v1",
   "kawaii/vodka": "v1",
   "kawaii/bourbon": "v1",
   "kawaii/scotch": "v1",
   "kawaii/dark_rum": "v1",
   "kawaii/tequila": "v1",
-  "kawaii/brandy": "v1",
+  "kawaii/brandy": "v4",
   "collector/white_rum": "v2",
   "collector/sweet_vermouth": "v2",
   "collector/campari": "v2",
@@ -165,16 +165,20 @@
    369,
    571
   ],
-  "v3/collector/brandy.webp": [
+  "v4/collector/brandy.webp": [
    350,
    571
+  ],
+  "v4/kawaii/brandy.webp": [
+   332,
+   569
   ]
  },
  "dynamic": {
   "collector/brandy": {
-   "empty": "v3/collector/brandy_empty.webp",
-   "liquid": "v3/collector/brandy_liquid.webp",
-   "front": "v3/collector/brandy_front.webp",
+   "empty": "v4/collector/brandy_empty.webp",
+   "liquid": "v4/collector/brandy_liquid.webp",
+   "front": "v4/collector/brandy_front.webp",
    "lut": [
     [
      0.0,
@@ -580,7 +584,430 @@
      1.0,
      170.0
     ]
-   ]
+   ],
+   "hl": {
+    "color": "#dc9a46",
+    "height_px": 2,
+    "opacity": 0.65,
+    "clip_to_liquid": true
+   }
+  },
+  "kawaii/brandy": {
+   "empty": "v4/kawaii/brandy_empty.webp",
+   "liquid": "v4/kawaii/brandy_liquid.webp",
+   "front": "v4/kawaii/brandy_front.webp",
+   "lut": [
+    [
+     0.0,
+     528.0
+    ],
+    [
+     0.01,
+     520.0
+    ],
+    [
+     0.02,
+     515.0
+    ],
+    [
+     0.03,
+     511.0
+    ],
+    [
+     0.04,
+     507.0
+    ],
+    [
+     0.05,
+     504.0
+    ],
+    [
+     0.06,
+     501.0
+    ],
+    [
+     0.07,
+     498.0
+    ],
+    [
+     0.08,
+     495.0
+    ],
+    [
+     0.09,
+     492.0
+    ],
+    [
+     0.1,
+     489.0
+    ],
+    [
+     0.11,
+     486.0
+    ],
+    [
+     0.12,
+     484.0
+    ],
+    [
+     0.13,
+     481.0
+    ],
+    [
+     0.14,
+     479.0
+    ],
+    [
+     0.15,
+     476.0
+    ],
+    [
+     0.16,
+     474.0
+    ],
+    [
+     0.17,
+     471.0
+    ],
+    [
+     0.18,
+     469.0
+    ],
+    [
+     0.19,
+     467.0
+    ],
+    [
+     0.2,
+     465.0
+    ],
+    [
+     0.21,
+     462.0
+    ],
+    [
+     0.22,
+     460.0
+    ],
+    [
+     0.23,
+     458.0
+    ],
+    [
+     0.24,
+     456.0
+    ],
+    [
+     0.25,
+     454.0
+    ],
+    [
+     0.26,
+     452.0
+    ],
+    [
+     0.27,
+     449.0
+    ],
+    [
+     0.28,
+     447.0
+    ],
+    [
+     0.29,
+     445.0
+    ],
+    [
+     0.3,
+     443.0
+    ],
+    [
+     0.31,
+     441.0
+    ],
+    [
+     0.32,
+     439.0
+    ],
+    [
+     0.33,
+     437.0
+    ],
+    [
+     0.34,
+     435.0
+    ],
+    [
+     0.35,
+     433.0
+    ],
+    [
+     0.36,
+     431.0
+    ],
+    [
+     0.37,
+     429.0
+    ],
+    [
+     0.38,
+     427.0
+    ],
+    [
+     0.39,
+     425.0
+    ],
+    [
+     0.4,
+     423.0
+    ],
+    [
+     0.41,
+     421.0
+    ],
+    [
+     0.42,
+     419.0
+    ],
+    [
+     0.43,
+     417.0
+    ],
+    [
+     0.44,
+     416.0
+    ],
+    [
+     0.45,
+     414.0
+    ],
+    [
+     0.46,
+     412.0
+    ],
+    [
+     0.47,
+     410.0
+    ],
+    [
+     0.48,
+     408.0
+    ],
+    [
+     0.49,
+     406.0
+    ],
+    [
+     0.5,
+     404.0
+    ],
+    [
+     0.51,
+     402.0
+    ],
+    [
+     0.52,
+     400.0
+    ],
+    [
+     0.53,
+     398.0
+    ],
+    [
+     0.54,
+     396.0
+    ],
+    [
+     0.55,
+     394.0
+    ],
+    [
+     0.56,
+     392.0
+    ],
+    [
+     0.57,
+     390.0
+    ],
+    [
+     0.58,
+     388.0
+    ],
+    [
+     0.59,
+     386.0
+    ],
+    [
+     0.6,
+     384.0
+    ],
+    [
+     0.61,
+     382.0
+    ],
+    [
+     0.62,
+     380.0
+    ],
+    [
+     0.63,
+     378.0
+    ],
+    [
+     0.64,
+     376.0
+    ],
+    [
+     0.65,
+     374.0
+    ],
+    [
+     0.66,
+     372.0
+    ],
+    [
+     0.67,
+     370.0
+    ],
+    [
+     0.68,
+     368.0
+    ],
+    [
+     0.69,
+     366.0
+    ],
+    [
+     0.7,
+     363.0
+    ],
+    [
+     0.71,
+     361.0
+    ],
+    [
+     0.72,
+     359.0
+    ],
+    [
+     0.73,
+     357.0
+    ],
+    [
+     0.74,
+     355.0
+    ],
+    [
+     0.75,
+     352.0
+    ],
+    [
+     0.76,
+     350.0
+    ],
+    [
+     0.77,
+     348.0
+    ],
+    [
+     0.78,
+     345.0
+    ],
+    [
+     0.79,
+     343.0
+    ],
+    [
+     0.8,
+     340.0
+    ],
+    [
+     0.81,
+     338.0
+    ],
+    [
+     0.82,
+     335.0
+    ],
+    [
+     0.83,
+     332.0
+    ],
+    [
+     0.84,
+     329.0
+    ],
+    [
+     0.85,
+     327.0
+    ],
+    [
+     0.86,
+     324.0
+    ],
+    [
+     0.87,
+     321.0
+    ],
+    [
+     0.88,
+     317.0
+    ],
+    [
+     0.89,
+     314.0
+    ],
+    [
+     0.9,
+     310.0
+    ],
+    [
+     0.91,
+     307.0
+    ],
+    [
+     0.92,
+     302.0
+    ],
+    [
+     0.93,
+     298.0
+    ],
+    [
+     0.94,
+     293.0
+    ],
+    [
+     0.95,
+     287.0
+    ],
+    [
+     0.96,
+     280.0
+    ],
+    [
+     0.97,
+     271.0
+    ],
+    [
+     0.98,
+     258.0
+    ],
+    [
+     0.99,
+     231.0
+    ],
+    [
+     1.0,
+     187.0
+    ]
+   ],
+   "hl": {
+    "color": "#dc9a46",
+    "height_px": 2,
+    "opacity": 0.65,
+    "clip_to_liquid": true
+   }
   }
  }
 }

@@ -65,6 +65,7 @@ ol{padding-left:20px;margin:8px 0}
 .bottle .cbw{height:130px;display:flex;justify-content:center}
 .bottle .cb{position:relative;overflow:hidden;flex:none}
 .bottle .cb img{position:absolute;left:0;max-width:none;border-radius:0}
+.bottle .cb .hl{position:absolute;left:0;display:block}
 .bottle .cb img.dim{filter:grayscale(1) brightness(1.1) contrast(.7);opacity:.28}
 .bottle .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottle .ml{font-size:12px;color:var(--mute)}
@@ -290,7 +291,9 @@ function S_pack(skin,type,pct){
  let liq;
  if(dy){ // GPT 分层动态液面：空瓶 → 酒液（按 volume_to_y 插值裁切）→ 前景（酒标/高光）
   const L=dy.lut;let y=L[L.length-1][1];for(let i=1;i<L.length;i++)if(pct<=L[i][0]){const[a,ya]=L[i-1],[b,yb]=L[i];y=ya+(yb-ya)*(pct-a)/((b-a)||1);break}
-  liq=im(dy.empty)+(pct>0?im(dy.liquid,clip(y)):"")+im(dy.front);
+  const h=dy.hl, hs=h&&pct>0?(()=>{const hp=(h.height_px||2)*s, m=`url(${PACK_DIR+dy.liquid})`, mk=h.clip_to_liquid===false?"":`;-webkit-mask-image:${m};mask-image:${m};-webkit-mask-size:${(W*s).toFixed(1)}px ${(H*s).toFixed(1)}px;mask-size:${(W*s).toFixed(1)}px ${(H*s).toFixed(1)}px;-webkit-mask-position:0 ${(-y*s).toFixed(1)}px;mask-position:0 ${(-y*s).toFixed(1)}px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat`;
+   return `<i class="hl" style="top:${((y-top)*s).toFixed(1)}px;width:${(W*s).toFixed(1)}px;height:${Math.max(hp,1).toFixed(1)}px;background:${h.color||"#fff"};opacity:${h.opacity??.6}${mk}"></i>`})():"";
+  liq=im(dy.empty)+(pct>0?im(dy.liquid,clip(y))+hs:"")+im(dy.front);
  }else if(fr){ // 过渡做法：底层灰化 = 空的部分，上层原图按比例露出
   liq=im(f,"","dim")+im(f,clip(fr[1]-(fr[1]-fr[0])*pct));
  }else liq=im(f);
