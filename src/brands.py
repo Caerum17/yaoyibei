@@ -10,6 +10,7 @@ B = """
 猴王47 Monkey 47|monkey 47 猴王|gin|500
 希普史密斯 Sipsmith|sipsmith|gin|700
 Iron Balls Gin|iron balls ไอรอนบอลส์|gin|700
+Gilbey's 金酒 Gilbey's Special Dry Gin|gilbeys gilbey special dry กิลบีย์ 吉尔贝|gin|700
 绝对 Absolut|absolut 绝对 瑞典|vodka|700
 灰雁 Grey Goose|grey goose 灰雁|vodka|700
 斯米诺 Smirnoff|smirnoff 斯米诺 皇冠|vodka|700
