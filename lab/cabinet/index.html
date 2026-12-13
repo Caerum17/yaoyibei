@@ -65,6 +65,7 @@ ol{padding-left:20px;margin:8px 0}
 .bottle .cbw{height:130px;display:flex;justify-content:center}
 .bottle .cb{position:relative;overflow:hidden;flex:none}
 .bottle .cb img{position:absolute;left:0;max-width:none;border-radius:0}
+.bottle .cb img.dim{filter:grayscale(1) brightness(1.1) contrast(.7);opacity:.28}
 .bottle .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottle .ml{font-size:12px;color:var(--mute)}
 .bottle.low .ml{color:var(--pink)}
@@ -283,7 +284,11 @@ function S_pack(skin,type,pct){
  if(!f)return fb(type,pct);
  const W=PACK.canvas.width,H=PACK.canvas.height,base=PACK.canvas.baseline_y,top=20;
  const viewH=(base-top)/(142/150), s=130/viewH; // 瓶底对齐 SVG 皮肤的基准线（150 高画布里的 142）
- return `<div class="cbw"><div class="cb" style="width:${(W*s).toFixed(1)}px;height:130px"><img src="${PACK_DIR+f}" alt="" loading="lazy" style="top:${(-top*s).toFixed(1)}px;width:${(W*s).toFixed(1)}px;height:${(H*s).toFixed(1)}px"></div></div>`;
+ const sz=`top:${(-top*s).toFixed(1)}px;width:${(W*s).toFixed(1)}px;height:${(H*s).toFixed(1)}px`, fr=PACK.fill&&PACK.fill[f];
+ pct=Math.max(0,Math.min(1,pct));
+ // 液面（过渡做法）：底层是压暗的同一张图 = 空的部分，上层原图按剩余比例从瓶底往上露出来
+ const liq=fr?`<img src="${PACK_DIR+f}" alt="" class="dim" style="${sz}"><img src="${PACK_DIR+f}" alt="" style="${sz};clip-path:inset(${((fr[1]-(fr[1]-fr[0])*pct)/H*100).toFixed(2)}% 0 0 0)">`:`<img src="${PACK_DIR+f}" alt="" style="${sz}">`;
+ return `<div class="cbw"><div class="cb" style="width:${(W*s).toFixed(1)}px;height:130px">${liq}</div></div>`;
 }
 const SKINS=["collector","cute"];
 let SKIN=localStorage.getItem("yaoyibei_skin_lab")||"collector";if(!SKINS.includes(SKIN))SKIN="collector";

@@ -67,5 +67,103 @@
   "kawaii/amaretto": "v2",
   "kawaii/beer": "v2",
   "kawaii/sparkling_wine": "v2"
+ },
+ "fill": {
+  "v1/collector/gin.webp": [
+   231,
+   564
+  ],
+  "v1/collector/vodka.webp": [
+   208,
+   563
+  ],
+  "v1/collector/whisky.webp": [
+   213,
+   563
+  ],
+  "v1/collector/rum.webp": [
+   215,
+   563
+  ],
+  "v1/collector/tequila.webp": [
+   248,
+   565
+  ],
+  "v1/collector/brandy.webp": [
+   329,
+   568
+  ],
+  "v1/kawaii/gin.webp": [
+   345,
+   570
+  ],
+  "v1/kawaii/vodka.webp": [
+   329,
+   569
+  ],
+  "v1/kawaii/whisky.webp": [
+   366,
+   569
+  ],
+  "v1/kawaii/rum.webp": [
+   360,
+   570
+  ],
+  "v1/kawaii/tequila.webp": [
+   356,
+   570
+  ],
+  "v1/kawaii/brandy.webp": [
+   346,
+   570
+  ],
+  "v2/collector/white_rum.webp": [
+   280,
+   565
+  ],
+  "v2/collector/vermouth.webp": [
+   285,
+   565
+  ],
+  "v2/collector/campari.webp": [
+   273,
+   565
+  ],
+  "v2/collector/liqueur.webp": [
+   339,
+   565
+  ],
+  "v2/collector/beer.webp": [
+   322,
+   567
+  ],
+  "v2/collector/sparkling_wine.webp": [
+   334,
+   567
+  ],
+  "v2/kawaii/white_rum.webp": [
+   320,
+   568
+  ],
+  "v2/kawaii/vermouth.webp": [
+   323,
+   569
+  ],
+  "v2/kawaii/campari.webp": [
+   323,
+   569
+  ],
+  "v2/kawaii/liqueur.webp": [
+   387,
+   571
+  ],
+  "v2/kawaii/beer.webp": [
+   342,
+   570
+  ],
+  "v2/kawaii/sparkling_wine.webp": [
+   369,
+   571
+  ]
  }
 }

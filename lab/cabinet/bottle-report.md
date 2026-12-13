@@ -1,5 +1,5 @@
 # 酒瓶资产同步报告
-时间：2026-12-13T09:43:24+00:00
+时间：2026-12-13T11:30:57+00:00
 
 ## 结果
 - collector：14/18 个酒种有图；缺 aperol, coffee_liqueur, dry_vermouth, irish_cream
