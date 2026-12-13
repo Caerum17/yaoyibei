@@ -195,7 +195,7 @@
   "translateYFrom": 6,
   "easing": "cubic-bezier(0.22,1,0.36,1)"
  },
- "note": "Yip 2026-12-13 验收通过：第二句为焦点（emphasis=second），中/英/泰 leadRatio 0.66/0.60/0.64；不对称布局、倾斜、油墨材质 B、墨绿细斜线。GPT 原始参数见 source/。",
+ "note": "Yip 2026-12-13 验收通过：不对称布局、倾斜、油墨材质 B、墨绿细斜线。层级由 copy.json 的 segments/emphasis/visual_weight 决定（V2.0：第二句为核心，铺垫 0.68）；typography.leadRatio 只是没有 visual_weight 时的后备。GPT 原始参数见 source/。",
  "ornaments": [
   {
    "type": "line",

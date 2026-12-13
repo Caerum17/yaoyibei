@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh">
 <head>
+<link rel="icon" href="../../icon.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -63,6 +64,7 @@
 <script src="moods.js"></script>
 <script>
 // 哪些酒有海报：id → 海报目录（正式接入时由 recipes 的 id 对应）
+var HAS_REF = { negroni: 1 };   // 只有 Negroni 有 GPT 的 final_reference 对照图
 var POSTERS = { negroni: 'posters/negroni/', mojito: 'posters/mojito/' };
 var VARIANT = {};  // 同一套美术的排版草案：读 config.<v>.json / copy.<v>.json
 var DRINKS = [
@@ -77,11 +79,10 @@ var cur = null, ap = null, LANG = 'zh', fixedRef = true, longest = false, useLib
 // 原创文案总库（tools/import_copy.py 从 Google Doc 导入）：酒品专属优先，通用文案进随机池
 var LIB = []; fetch('copy-library.json').then(function(r){ return r.json(); }).then(function(j){ LIB = j.entries || []; }).catch(function(){});
 function libPool(d){
-  var own = LIB.filter(function(e){ return (e.drinks||[]).indexOf(d.id.replace(/_draft$/,'')) >= 0 && e[LANG]; });
+  var own = LIB.filter(function(e){ return (e.drinks||[]).indexOf(d.drink || d.id.replace(/_draft$/,'')) >= 0 && e[LANG]; });
   var gen = LIB.filter(function(e){ return !(e.drinks||[]).length && e[LANG]; });
   var shuffle = function(a){ return a.sort(function(){ return Math.random() - 0.5; }); };
-  return shuffle(own).concat(shuffle(gen)).map(function(e){ var lb = e.line_breaks && e.line_breaks[LANG]; var two = (e.emphasis === 'first' || e.emphasis === 'second') && lb && lb.length === 2;
-    return { id: e.id, main: two ? lb[0] : (lb ? lb.join('\n') : e[LANG]), sub: two ? lb[1] : '', emphasis: e.emphasis, visual_weight: e.visual_weight }; });
+  return shuffle(own).concat(shuffle(gen)).map(function(e){ var o = ArtPoster.textFromCopy(e, LANG, []); o.id = e.id; return o; });
 }
 
 function fill(line, d){ var nm = d.names[LANG] || d.name; return line.replace('{0}', LANG==='zh' ? '「'+nm+'」' : nm); }
@@ -91,12 +92,13 @@ var skipped = [];
 function textFor(d){
   // 海报自带的固定文案（copy.json：line_breaks 为推荐断行，sub 可选）；原创文案总库另行维护
   var cp = ap && ap.copy;
-  if (fixedRef && cp && cp.line_breaks && cp.line_breaks[LANG]) return { main: cp.line_breaks[LANG].join('\n'), sub: (cp.sub && cp.sub[LANG]) || '', lang: LANG, names:[d.names[LANG]], emphasis: cp.emphasis, visual_weight: cp.visual_weight };
+  // V2：优先读 segments / emphasis / visual_weight（语义决定层级），旧格式 line_breaks + sub 也兼容
+  if (fixedRef && cp && ((cp.segments && cp.segments[LANG]) || (cp.line_breaks && cp.line_breaks[LANG]))) return ArtPoster.textFromCopy(cp, LANG, [d.names[LANG]]);
   var pool;
   if (useLib) {
     var lp = libPool(d); if (longest) lp.sort(function(a,b){ return (b.main+b.sub).length - (a.main+a.sub).length; });
     skipped = [];
-    for (var j = 0; j < lp.length; j++){ var oo = { main: lp[j].main, sub: lp[j].sub, lang: LANG, names:[d.names[LANG]], emphasis: lp[j].emphasis, visual_weight: lp[j].visual_weight }; if (!ap || ap.fits(oo)) return oo; skipped.push(lp[j].id); }
+    for (var j = 0; j < lp.length; j++){ var oo = lp[j]; oo.names = [d.names[LANG]]; if (!ap || ap.fits(oo)) return oo; skipped.push(lp[j].id); }
     pool = lp.map(function(x){ return x.main; });
   }
   else {
@@ -116,8 +118,9 @@ function metaDone(){
   var L = ap && ap.layout; if (!L) return;
   $('meta').textContent = L.fits ? ('断行方式：'+({semantic:'语义断行',phrase:'短语边界',free:'按词'}[L.strategy])+' · 主句 '+L.main.lines.length+' 行 · 字号 '+(L.k*100).toFixed(0)+'%'+(skipped.length?' · 跳过 '+skipped.length+' 条放不下的文案':'')+(ap._inkMs?' · 材质渲染 '+ap._inkMs.toFixed(0)+'ms':'')) : '放不下';
 }
+var STATE_LABEL = { candidate: '（候选）' };
 function renderDrinks(){
-  $('drinks').innerHTML = DRINKS.map(function(d){ return '<button class="chip'+(cur===d?' on':'')+'" data-id="'+d.id+'">'+d.name+'</button>'; }).join('');
+  $('drinks').innerHTML = DRINKS.map(function(d){ return '<button class="chip'+(cur===d?' on':'')+'" data-id="'+d.id+'">'+d.name+(STATE_LABEL[d.state]||'')+'</button>'; }).join('');
 }
 function renderRecipe(d){
   $('recipe').innerHTML = '<h2>'+d.name+'</h2><div class="sub">'+d.sub+'</div><ol>'+d.steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol>';
@@ -127,7 +130,7 @@ function show(d){
   $('idle').style.display = 'none';
   var fb = $('fallback'); fb.style.display = 'none';
   if (ap){ ap.destroy(); ap = null; }
-  $('refImg').src = POSTERS[d.id] ? POSTERS[d.id] + 'final_reference.webp' : '';
+  $('refImg').src = HAS_REF[d.id] ? POSTERS[d.id] + 'final_reference.webp' : '';
   if (!POSTERS[d.id]){
     // 没有海报：原有展示方式
     fb.querySelector('.m1').textContent = mood(d); fb.querySelector('.m2').textContent = '再摇一次，换一杯';
@@ -202,6 +205,21 @@ document.addEventListener('click', function(){
   else addEventListener('devicemotion', onMotion);
 });
 renderDrinks();
+// 资产同步脚本（tools/asset_sync.py）生成的海报列表：新接入的候选海报自动出现在这里
+Promise.all([fetch('posters/index.json').then(function(r){ return r.json(); }), fetch('../../src/recipes.json').then(function(r){ return r.json(); })]).then(function(a){
+  var R = {}; a[1].recipes.forEach(function(r){ R[r.id] = r; });
+  a[0].posters.forEach(function(p){
+    var have = DRINKS.find(function(d){ return d.id === p.dir; });
+    if (have){ have.state = p.state; return; }
+    var r = R[p.drink] || {}, nm = r.name || p.drink;
+    DRINKS.splice(DRINKS.length - 1, 0, { id: p.dir, drink: p.drink, state: p.state, name: nm + (p.dir !== p.drink ? ' ' + (p.version||'') : ''), names: { zh: nm, en: r.nameEn || nm, th: r.nameEn || nm },
+      sub: (r.ingredients||[]).map(function(i){ return i.item + (i.ml ? ' ' + i.ml + 'ml' : ''); }).join(' · '), steps: r.steps || [] });
+    POSTERS[p.dir] = 'posters/' + p.dir + '/';
+  });
+  renderDrinks();
+  var q = (location.search.match(/[?&]drink=([\w-]+)/) || [])[1];
+  if (q){ var d = DRINKS.find(function(x){ return x.id === q; }); if (d) show(d); }
+}).catch(function(){});
 // 离线验证：注册正式站同一个 service worker（network-first，访问过的文件含字体都会缓存）
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('../../sw.js', { scope: '../../' }).catch(function(){});
 </script>

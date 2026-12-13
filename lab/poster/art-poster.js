@@ -285,7 +285,7 @@
   function roleTy(ty, o) {
     var e = {}, k; for (k in ty) e[k] = ty[k];
     var vw = o.visual_weight || ty.leadRatio;
-    if (o.emphasis === 'second') {
+    if (o.emphasis === 'second' || (o.emphasis && o.emphasis._focus === 'second')) {
       var lead = vw ? ty.mainSize * vw : (ty.subSize || ty.mainSize * 0.6);
       e.mainSize = lead; e.minSize = (ty.minSize || ty.mainSize) * lead / ty.mainSize;
       e.mainWeight = ty.subWeight || 400; e.mainStyle = ty.subStyle; e.letterSpacing = ty.subLetterSpacing == null ? ty.letterSpacing : ty.subLetterSpacing;
@@ -667,6 +667,59 @@
 
   ArtPoster.prototype.replay = function () { return this.show(); };
   ArtPoster.prototype.destroy = function () { this._ro.disconnect(); this.el.innerHTML = ''; this.el.classList.remove('ap'); this.el.style.aspectRatio = ''; this.el.style.background = ''; };
+
+
+  // ---------- 文案条目 → 排版输入（V2 语义层级） ----------
+  // 支持 GPT 的 segments / emphasis（零基索引）/ visual_weight（与 segments 一一对应，最大值 1），按语言取值：
+  //   segments: {zh:['风没有形状，','自由也没有。']}, emphasis: {zh:[1]}, visual_weight: {zh:[0.68,1]}
+  // 焦点段 = emphasis 第一个索引（没有就取 visual_weight 最大的段）；非焦点段相对字号 = 其权重 / 焦点权重。
+  // 文字只按 segments 原样拼接，不改写；line_breaks 若能拼回某一段，就用作该段的推荐断行。
+  // 旧格式（line_breaks + sub + emphasis:'first'|'second'|{keyword}）照旧可用。
+  function pick(v, lang) { return v && typeof v === 'object' && !Array.isArray(v) ? v[lang] : v; }
+  function textFromCopy(cp, lang, names) {
+    lang = lang || 'zh';
+    var segs = pick(cp.segments, lang), lb = pick(cp.line_breaks, lang) || null;
+    var base = { lang: lang, names: names || [] };
+    function withBreaks(t) {
+      if (!lb) return t;
+      var want = t.replace(/\s+/g, '');
+      for (var i = 0; i < lb.length; i++) for (var j = i; j < lb.length; j++) {
+        if (lb.slice(i, j + 1).join('').replace(/\s+/g, '') === want) return lb.slice(i, j + 1).map(function (x) { return x.trim(); }).join('\n');
+      }
+      return t;
+    }
+    if (Array.isArray(segs) && segs.length) {
+      segs = segs.map(function (x) { return String(x).trim(); }).filter(Boolean);
+      var em = pick(cp.emphasis, lang), vw = pick(cp.visual_weight, lang), f = 0;
+      if (Array.isArray(em) && em.length) f = em[0];
+      else if (typeof em === 'number') f = em;
+      else if (em === 'second') f = 1;
+      else if (Array.isArray(vw)) vw.forEach(function (w, i) { if (w > vw[f]) f = i; });
+      f = Math.max(0, Math.min(segs.length - 1, f | 0));
+      if (segs.length === 1) return Object.assign(base, { main: withBreaks(segs[0]), sub: '', emphasis: 'first' });
+      // 两块排版：焦点段单独成块；焦点是第一段 → [焦点][其余]，否则 → [焦点前的铺垫][焦点及其后]
+      var cut = f === 0 ? 1 : f, A = segs.slice(0, cut), B = segs.slice(cut);
+      var ratio = null;
+      if (Array.isArray(vw) && vw.length === segs.length) {
+        var fw = vw[f] || 1, others = vw.filter(function (w, i) { return f === 0 ? i >= 1 : i < cut; });
+        ratio = Math.min.apply(null, others.map(function (w) { return w / fw; }));
+        if (!(ratio > 0)) ratio = null; else ratio = Math.min(1, ratio);
+      }
+      var out = Object.assign(base, { main: A.map(withBreaks).join('\n'), sub: B.map(withBreaks).join('\n'), emphasis: f === 0 ? 'first' : 'second' });
+      if (ratio != null) out.visual_weight = ratio;
+      if (cp.emphasis && cp.emphasis.keyword) out.emphasis = { keyword: cp.emphasis.keyword, _focus: out.emphasis };
+      return out;
+    }
+    // 旧格式
+    var sub = pick(cp.sub, lang) || '';
+    var two = (cp.emphasis === 'first' || cp.emphasis === 'second') && lb && lb.length === 2 && !sub;
+    var full = pick(cp, lang);
+    var main = lb ? (two ? lb[0] : lb.join('\n')) : (typeof full === 'string' ? full : '');
+    var o = Object.assign(base, { main: main, sub: two ? lb[1] : sub, emphasis: cp.emphasis });
+    if (typeof cp.visual_weight === 'number') o.visual_weight = cp.visual_weight;
+    return o;
+  }
+  ArtPoster.textFromCopy = textFromCopy;
 
   ArtPoster._tokenize = tokenize; // 测试用
   global.ArtPoster = ArtPoster;

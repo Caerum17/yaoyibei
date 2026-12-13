@@ -36,6 +36,16 @@ for m in re.finditer(r'^ID:\s*(\S+)\s*\|(.*?)$\n(.*?)(?=^ID:|^本批 JSON|\Z)', 
 for jm in re.finditer(r'本批 JSON\s*\n(\[.*?\n\])', src, re.S):
     for j in json.loads(jm.group(1)):
         e = entries.get(j['id'], {}); e.update(j); entries[j['id']] = e
+# 2b) ID 匹配的增量补丁（如“Mojito 配置补丁”）：文档里单独的 { "id": ... } 对象。
+#     只合并排版/层级字段（segments / emphasis / visual_weight / line_breaks 等），不改文案正文与审核状态。
+PROTECTED = {'zh', 'th', 'en', 'status', 'id'}
+patches = {}
+dec = json.JSONDecoder()
+for pm in re.finditer(r'^\{', src, re.M):
+    try: obj, _ = dec.raw_decode(src, pm.start())
+    except ValueError: continue
+    if isinstance(obj, dict) and obj.get('id'):
+        patches.setdefault(obj['id'], {}).update({k: v for k, v in obj.items() if k not in PROTECTED})
 # 3) 酒品匹配
 for e in entries.values():
     ds = set()
@@ -53,7 +63,26 @@ old = json.load(open(out_path, encoding='utf8')) if os.path.exists(out_path) els
 merged = {e['id']: e for e in old['entries']}
 added = [k for k in entries if k not in merged]
 for k, e in entries.items(): merged[k] = {**merged.get(k, {}), **e}
+patched = []
+for k, pt in patches.items():
+    if k in merged: merged[k].update(pt); patched.append(k)
+    else: print('  ! 补丁找不到文案 ID：', k)
+# 5) 校验：segments 拼接必须等于原文（忽略空白）；emphasis 为零基索引；visual_weight 与 segments 一一对应、最大值 1
+problems = []
+norm = lambda t: re.sub(r'\s+', '', t or '')
+for e in merged.values():
+    for lang in ('zh', 'th', 'en'):
+        if not e.get(lang): problems.append(f"{e['id']}: 缺 {lang} 文案")
+    segs = e.get('segments')
+    if not isinstance(segs, dict): continue
+    for lang, sg in segs.items():
+        if norm(''.join(sg)) != norm(e.get(lang)): problems.append(f"{e['id']}/{lang}: segments 拼接与原文不一致")
+        em = (e.get('emphasis') or {}).get(lang) if isinstance(e.get('emphasis'), dict) else None
+        if em is not None and any(not isinstance(i, int) or i < 0 or i >= len(sg) for i in em): problems.append(f"{e['id']}/{lang}: emphasis 索引越界")
+        vw = (e.get('visual_weight') or {}).get(lang) if isinstance(e.get('visual_weight'), dict) else None
+        if vw is not None and (len(vw) != len(sg) or max(vw) != 1): problems.append(f"{e['id']}/{lang}: visual_weight 数量或最大值不对")
 json.dump({'source': '摇一杯｜原创文案总库 (Google Doc 1mCZtM7TUVw150BRXgYoAJU3tYYd3edV0JbwGV8pi-V0)', 'entries': list(merged.values())},
           open(out_path, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-print(f'{len(entries)} parsed, {len(added)} new, total {len(merged)}')
+print(f'{len(entries)} parsed, {len(added)} new, {len(patched)} patched {patched}, total {len(merged)}')
+for p_ in problems: print('  ! ' + p_)
 for e in merged.values(): print(' ', e['id'], e['status'], e['drinks'] or '通用', e.get('zh'))

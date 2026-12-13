@@ -1,0 +1,20 @@
+{
+ "posters": [
+  {
+   "dir": "mojito",
+   "drink": "mojito",
+   "version": "v2-emphasis-1.0",
+   "name": "莫吉托",
+   "nameEn": "Mojito",
+   "state": "production"
+  },
+  {
+   "dir": "negroni",
+   "drink": "negroni",
+   "version": "v2-type-1.4",
+   "name": "尼格罗尼",
+   "nameEn": "Negroni",
+   "state": "production"
+  }
+ ]
+}
