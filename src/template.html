@@ -42,6 +42,11 @@ h2{font-size:17px;margin:18px 0 10px}
 #mood .m1{font-size:21px;font-weight:700;line-height:1.45;background:linear-gradient(90deg,#f2b84b,#ff7a8a,#c9a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 #mood .m2{font-size:13px;color:var(--mute);margin-top:6px}
 #shaker.go{animation:shake .12s linear 8}
+#artBox{display:none;max-width:440px;margin:0 auto 6px;border-radius:2px;overflow:hidden}
+#shakeZone.art #stage{display:none}
+#shakeZone.art #artBox{display:block}
+#artHint{display:none;font-size:13px;color:var(--mute);margin:6px 0 2px}
+#shakeZone.art #artHint{display:block}
 @keyframes shake{0%{transform:rotate(-18deg) translateY(-6px)}50%{transform:rotate(18deg) translateY(6px)}100%{transform:rotate(-18deg)}}
 .stat{display:flex;justify-content:center;gap:22px;margin:10px 0 16px}
 .stat div{text-align:center}.stat b{display:block;font-size:24px;color:var(--gold)}
@@ -101,6 +106,7 @@ input[type=range]{padding:0;accent-color:var(--gold)}
  <section class="tab on" id="t-shake">
   <div id="shakeZone">
    <div id="stage"><div id="shaker">🍸</div><div id="mood"><div class="m1"></div><div class="m2"></div></div></div>
+   <div id="artBox"></div><div id="artHint"></div>
    <div class="stat"><div><b id="sCan">0</b><span class="mute" data-i18n="can"></span></div><div onclick="openNear()" style="cursor:pointer"><b id="sOne" style="text-decoration:underline dotted">0</b><span class="mute" data-i18n="one"></span></div><div><b id="sMade">0</b><span class="mute" data-i18n="made"></span></div></div>
    <button class="btn" id="shakeBtn" data-i18n="shakeBtn"></button>
    <label style="display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px;color:var(--ink)"><input type="checkbox" id="nearChk" style="width:auto" onchange="S.shakeNear=this.checked;localStorage.setItem('yaoyibei',JSON.stringify(S))"><span data-i18n="shakeNear"></span></label>
@@ -134,6 +140,7 @@ input[type=range]{padding:0;accent-color:var(--gold)}
  <div class="row"><input id="scanManual" inputmode="numeric" data-i18n-ph="scanManualPh"><button class="btn small" onclick="manualCode()" data-i18n="query"></button></div>
  <div style="height:8px"></div><button class="btn ghost" onclick="stopScan()" data-i18n="cancel"></button></div></div>
 <div class="toast" id="toast"></div>
+<script src="art/art-poster.js"></script>
 <script>
 const DATA = __DATA__;
 const BRANDS = __BRANDS__;
@@ -185,7 +192,7 @@ function applyStatic(){document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
  $("#langSel").value=LANG;$("#nearChk").checked=!!S.shakeNear;}
 window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();renderAll();
- if(last&&$("#result").innerHTML){const r=R.find(x=>x.id===last);$("#result").innerHTML=recipeHTML(r,true);if($("#stage").classList.contains("mood"))showMood(r)}};
+ if(last&&$("#result").innerHTML){const r=R.find(x=>x.id===last);$("#result").innerHTML=recipeHTML(r,true);if($("#shakeZone").classList.contains("art"))showArt(r);else if($("#stage").classList.contains("mood"))showMood(r)}};
 
 let S = JSON.parse(localStorage.getItem("yaoyibei")||"null") || {bottles:[],mixers:ALWAYS.slice(),made:0,log:[]};
 const save=()=>{localStorage.setItem("yaoyibei",JSON.stringify(S));if(S.home&&!window._applying)schedulePush()};
@@ -351,14 +358,14 @@ window.doShake=function(){
   if(busy)return;busy=true;
   const okR=r=>{const n=check(r).length;return n===0||(S.shakeNear&&n===1)};
   let pool=R.filter(r=>okR(r)&&r.id!==last);if(!pool.length)pool=R.filter(okR);
-  $("#stage").classList.remove("mood");const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
+  hideArt();$("#stage").classList.remove("mood");const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
   if(navigator.vibrate)navigator.vibrate([60,40,60]);
   setTimeout(()=>{busy=false;
     if(!pool.length){
       const near=R.map(r=>({r,m:check(r)})).filter(x=>x.m.length===1);
       $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.length?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p>${near.length?`<button class="btn ghost" onclick="openNear()">${t("seeNear")}</button>`:""}</div>`;return}
     const r=pool[Math.floor(Math.random()*pool.length)];
-    last=r.id;showMood(r);$("#result").innerHTML=recipeHTML(r,true);scrollTo({top:0,behavior:"smooth"});
+    last=r.id;if(!showArt(r))showMood(r);$("#result").innerHTML=recipeHTML(r,true);scrollTo({top:0,behavior:"smooth"});
   },1000);
 };
 $("#shakeBtn").onclick=()=>{askMotion();doShake()};
@@ -598,6 +605,36 @@ function moodLine(r){
   if(h>=23||h<4)pool.push(...M.late,...M.late);
   r.tags.forEach(x=>{if(M.tag[x])pool.push(M.tag[x],M.tag[x],M.tag[x])});
   return pool[Math.floor(Math.random()*pool.length)].replace("{0}",LANG==="en"?rname(r):"「"+rname(r)+"」").replace(/「(.+?)」/g,LANG==="th"?"$1":"「$1」");
+}
+/* ---------- 艺术海报（只给验收通过的酒；其余沿用 showMood） ---------- */
+const ART_POSTERS=["negroni","mojito"];
+let artAP=null,artFor=null;
+const artCache={};
+function artText(r,cp){
+  const lb=cp.line_breaks&&cp.line_breaks[LANG];if(!lb)return null;
+  const two=(cp.emphasis==="first"||cp.emphasis==="second")&&lb.length===2&&!(cp.sub&&cp.sub[LANG]);
+  return {main:two?lb[0]:lb.join("\n"),sub:two?lb[1]:((cp.sub&&cp.sub[LANG])||""),lang:LANG,names:[rname(r)],emphasis:cp.emphasis,visual_weight:cp.visual_weight};
+}
+function loadArt(id){
+  if(!artCache[id]){const dir="art/posters/"+id+"/";
+    artCache[id]=window.ArtPoster?ArtPoster.load(dir).then(cfg=>fetch(dir+"copy.json").then(x=>x.json()).then(cp=>({cfg,cp}))):Promise.reject(new Error("no engine"));
+    artCache[id].catch(()=>{delete artCache[id]});}
+  return artCache[id];
+}
+function hideArt(){$("#shakeZone").classList.remove("art");artFor=null}
+function showArt(r){
+  if(!ART_POSTERS.includes(r.id)||!window.ArtPoster)return false;
+  artFor=r.id;
+  loadArt(r.id).then(({cfg,cp})=>{
+    if(artFor!==r.id)return;
+    const o=artText(r,cp);if(!o){hideArt();showMood(r);return}
+    if(artAP)artAP.destroy();
+    artAP=new ArtPoster($("#artBox"),cfg);
+    $("#artHint").textContent=t("tapAgain");
+    $("#shakeZone").classList.add("art");
+    return artAP.show(o);
+  }).catch(()=>{if(artFor===r.id){hideArt();showMood(r)}});
+  return true;
 }
 function showMood(r){
   const m=$("#mood");m.querySelector(".m1").textContent=moodLine(r);

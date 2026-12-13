@@ -1,0 +1,26 @@
+{
+ "id": "seed_mojito_001",
+ "theme": "自由",
+ "zh": "风没有形状，自由也没有。",
+ "th": "สายลมไม่มีรูปร่าง อิสรภาพก็เช่นกัน",
+ "en": "The wind has no shape. Neither does freedom.",
+ "line_breaks": {
+  "zh": [
+   "风没有形状，"
+  ],
+  "en": [
+   "The wind has no shape."
+  ],
+  "th": [
+   "สายลมไม่มีรูปร่าง"
+  ]
+ },
+ "status": "candidate",
+ "sub": {
+  "zh": "自由也没有。",
+  "en": "Neither does freedom.",
+  "th": "อิสรภาพก็เช่นกัน"
+ },
+ "note": "文字与 seed_mojito_001 相同。emphasis=second：「风没有形状，」铺垫，「自由也没有。」核心表达。字号比例由各语言 typography.leadRatio 决定。",
+ "emphasis": "second"
+}
