@@ -42,3 +42,4 @@
 - 句子的拆分用 `line_breaks.<lang>` 的两行（或 copy.json 的 `sub`）表示；引擎只换样式，不改位置：第一句在上，第二句使用 `subX/subW/subAlign`。
 - 海报 config：`typography` 的 `main*` 一组是焦点样式，`sub*` 一组是铺垫样式；`color.main` / `color.inkGradient`（`applyTo: ["focus"]`）给焦点，`color.secondary` 给铺垫，`color.emphasis` 可指定关键词墨色。
 - 装饰：`ornaments`（目前支持 `line`），与文字共用油墨材质；与文字重叠时自动下移（`avoidGap`）。
+- 装饰细节（斜线等）按每张海报的构图单独设计：类型、位置、角度、颜色写在各自 config 的 `ornaments` 里，可以没有，也不要默认放在右下角（Yip 2026-12-13）。
