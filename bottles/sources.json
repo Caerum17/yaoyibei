@@ -14,5 +14,13 @@
   "version": "2.0-preview",
   "status": "visual-test-only",
   "imported": "2026-12-13T09:43:17+00:00"
+ },
+ {
+  "zip": "yaoyibei_bottles_v3_brandy_test.zip",
+  "sha256": "507d65f63df128ed237b750c99b798e5ae84198ac6860bc29e4ec572ff56d6b2",
+  "dir": "v3",
+  "version": "3.0-brandy-dynamic-test",
+  "status": "test-only",
+  "imported": "2026-12-13T12:00:32+00:00"
  }
 ]

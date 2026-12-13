@@ -17,6 +17,10 @@
 这是 GPT 给出分层素材前的过渡方案；可爱皮肤的脸和装饰也会被一起变灰。
 **需要 GPT 补的分层素材**（每张 400×640、baseline 580、与现图完全对位）：`<类>_empty.webp` 空瓶（玻璃+酒标+装饰，不含酒液）、`<类>_liquid.webp` 只有酒液（满瓶状态）、可选 `<类>_front.webp` 前景（酒标、高光、脸、装饰等要盖在酒液上面的部分）；manifest 里给出液体可见区域的 top/bottom y。有了这些就改成真正的动态液面。
 
+### 分层动态液面（已支持，2026-12-13 V3 白兰地测试）
+GPT 包 manifest 的 `dynamic.<套>.<类>` = {empty, liquid, front, volume_to_y[{fraction,y}]}。同步脚本校验图层和映射表（覆盖 0–1、单调），写进 index.json 的 `dynamic["<套>/<App 酒种>"]`。
+页面按 empty → liquid（按剩余比例在映射表里线性插值得到 y，y 以上裁掉；0% 不显示酒液）→ front 叠加。有分层的酒不再用灰化过渡方案；其他酒暂时仍用过渡方案。
+
 ## 目录
 ```
 bottles/

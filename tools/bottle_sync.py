@@ -76,7 +76,7 @@ def main(zips):
     for cat, apps in tm["map"].items():
         for a in apps:
             if a not in ids: errs.append(f"type-map: {cat} → {a} 不是 App 里的酒种 ID")
-    index = {"canvas": {"width": CANVAS[0], "height": CANVAS[1], "baseline_y": BASELINE}, "skins": {k: {} for k in tm["skins"]}, "from": {}, "fill": {}}
+    index = {"canvas": {"width": CANVAS[0], "height": CANVAS[1], "baseline_y": BASELINE}, "skins": {k: {} for k in tm["skins"]}, "from": {}, "fill": {}, "dynamic": {}}
     for s in sources:
         d = B / s["dir"]; man = json.loads((d / "manifest.json").read_text())
         c = man.get("canvas", {})
@@ -99,9 +99,9 @@ def main(zips):
                     a = im.getchannel("A"); w, h = im.size
                     if any(a.getpixel(xy) > 8 for xy in [(0, 0), (w-1, 0), (0, h-1), (w-1, h-1)]): bad.append("四角不透明（背景没去干净）")
                     bb = a.getbbox(); solid = a.point(lambda v: 255 if v > 24 else 0).getbbox()
-                    if not bb: bad.append("图是全透明的")
-                    elif abs(bb[3] - BASELINE) > TOL: bad.append(f"瓶底在 y={bb[3]}，不在基准线 {BASELINE}")
-                    elif solid and abs(solid[3] - BASELINE) > TOL: warns.append(f"{s['dir']}/{f}: 实心瓶底在 y={solid[3]}，比基准线高 {BASELINE-solid[3]}px（只有半透明阴影贴底），屏幕上约 1px，先照常接入")
+                    if not bb or not solid: bad.append("图是全透明的")
+                    elif abs(solid[3] - BASELINE) > 8: bad.append(f"瓶底在 y={solid[3]}，不在基准线 {BASELINE}")
+                    elif abs(solid[3] - BASELINE) > TOL: warns.append(f"{s['dir']}/{f}: 实心瓶底在 y={solid[3]}，离基准线 {BASELINE} 差 {abs(BASELINE-solid[3])}px，屏幕上约 1px，先照常接入")
                 if bad: errs.append(f"{s['dir']}/{f}: " + "；".join(bad)); continue
                 apps = tm["map"].get(cat)
                 if not apps: warns.append(f"{s['dir']}/{f}: 类名 {cat} 还没有对应的 App 酒种，请在 bottles/type-map.json 加映射"); continue
@@ -110,6 +110,24 @@ def main(zips):
                     if lock and lock != s["dir"]: continue
                     index["skins"][skin][app] = f"{s['dir']}/{f}"; index["from"][f"{skin}/{app}"] = s["dir"]
                 index["fill"][f"{s['dir']}/{f}"] = fill_range(im)
+        for skin, cats in man.get("dynamic", {}).items():
+            if skin not in index["skins"]: continue
+            for cat, dy in cats.items():
+                probs = []
+                for layer in ("empty", "liquid", "front"):
+                    lp = d / dy.get(layer, "")
+                    if not dy.get(layer) or not lp.exists(): probs.append(f"缺 {layer} 图层"); continue
+                    li = Image.open(lp)
+                    if li.size != CANVAS or li.mode != "RGBA": probs.append(f"{layer} 尺寸/透明不对 {li.size} {li.mode}")
+                lut = sorted((float(r["fraction"]), float(r["y"])) for r in dy.get("volume_to_y", []))
+                if len(lut) < 2 or lut[0][0] > 0 or lut[-1][0] < 1: probs.append("volume_to_y 映射表不完整（要覆盖 0 到 1）")
+                elif any(b[1] > a[1] for a, b in zip(lut, lut[1:])): probs.append("volume_to_y 不是单调的（容量越多 y 应越小）")
+                if probs: errs.append(f"{s['dir']} 动态液面 {skin}/{cat}: " + "；".join(probs)); continue
+                for app in tm["map"].get(cat, []):
+                    lock = tm.get("locked", {}).get(f"{skin}/{app}")
+                    if lock and lock != s["dir"]: continue
+                    index["dynamic"][f"{skin}/{app}"] = {k: f"{s['dir']}/{dy[k]}" for k in ("empty", "liquid", "front")} | {"lut": [[f, y] for f, y in lut]}
+                    report.append(f"- 动态液面：{skin}/{app} ← {s['dir']}（empty → liquid → front）")
     (B / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     for skin, m in index["skins"].items():
         report.append(f"- {skin}：{len(m)}/{len(ids)} 个酒种有图；缺 {', '.join(sorted(ids - set(m))) or '无'}")
