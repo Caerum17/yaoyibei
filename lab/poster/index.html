@@ -47,10 +47,15 @@
   <div class="bar">
     <button class="btn" id="shake">摇一杯</button>
     <button class="btn ghost" id="replay">重播揭晓</button>
+    <button class="btn ghost" id="export">导出分享图</button>
   </div>
   <label class="dbg"><input type="checkbox" id="ref"> 半透明叠加 final_reference（对照文字位置）</label>
   <div class="meta" id="meta"></div>
   <div class="recipe" id="recipe"></div>
+</div>
+<div id="share" style="position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:9;padding:20px">
+  <img id="shareImg" alt="" style="max-width:100%;max-height:70vh">
+  <div class="bar" style="width:100%;max-width:420px"><a class="btn" id="shareDl" style="text-align:center;text-decoration:none">保存图片</a><button class="btn" id="shareBtn">分享</button><button class="btn ghost" id="shareClose">关闭</button></div>
 </div>
 <script src="art-poster.js"></script>
 <script src="moods.js"></script>
@@ -64,15 +69,26 @@ var DRINKS = [
 var $ = function(id){ return document.getElementById(id); };
 var cur = null, ap = null, LANG = 'zh', fixedRef = true, longest = false;
 
-function mood(d){
-  var pool = window.LAB_MOODS[LANG], line = longest ? pool.slice().sort(function(a,b){return b.length-a.length;})[0] : pool[Math.floor(Math.random()*pool.length)];
-  var nm = d.names[LANG] || d.name;
-  return line.replace('{0}', LANG==='zh' ? '「'+nm+'」' : nm);
-}
-// 视觉验收阶段：Negroni 固定使用效果图上的文案（含断句）；关掉后恢复三语随机 MOODS
+function fill(line, d){ var nm = d.names[LANG] || d.name; return line.replace('{0}', LANG==='zh' ? '「'+nm+'」' : nm); }
+function mood(d){ var pool = window.LAB_MOODS[LANG]; return fill(pool[Math.floor(Math.random()*pool.length)], d); }
+var skipped = [];
+// 规范第 7 条：放不下时换一条更短的文案（不使用省略号）
 function textFor(d){
-  if (d.id==='negroni' && fixedRef) return { l1:'不必讨好\n所有人的口味。', l2:'生活也是。', lang:'zh' };
-  return { l1: mood(d), l2: '', lang: LANG };
+  if (d.id==='negroni' && fixedRef) return { main:'不必讨好\n所有人的口味。', sub:'生活也是。', lang:'zh', names:[d.names.zh] };
+  var pool = window.LAB_MOODS[LANG].map(function(l){ return fill(l, d); });
+  if (longest) pool.sort(function(a,b){ return b.length - a.length; });
+  else pool.sort(function(){ return Math.random() - 0.5; });
+  skipped = [];
+  for (var i = 0; i < pool.length; i++){
+    var o = { main: pool[i], sub: '', lang: LANG, names: [d.names[LANG]] };
+    if (!ap || ap.fits(o)) return o;
+    skipped.push(pool[i]);
+  }
+  return { main: pool[pool.length-1], sub:'', lang: LANG, names:[d.names[LANG]] };
+}
+function metaDone(){
+  var L = ap && ap.layout; if (!L) return;
+  $('meta').textContent = L.fits ? ('断行方式：'+({semantic:'语义断行',phrase:'短语边界',free:'按词'}[L.strategy])+' · 主句 '+L.main.lines.length+' 行 · 字号 '+(L.k*100).toFixed(0)+'%'+(skipped.length?' · 跳过 '+skipped.length+' 条放不下的文案':'')) : '放不下';
 }
 function renderDrinks(){
   $('drinks').innerHTML = DRINKS.map(function(d){ return '<button class="chip'+(cur===d?' on':'')+'" data-id="'+d.id+'">'+d.name+'</button>'; }).join('');
@@ -98,7 +114,7 @@ function show(d){
     if (cur !== d) return;
     ap = new ArtPoster($('poster'), cfg);
     window.__ap = ap;
-    return ap.show(textFor(d)).then(function(){ $('meta').textContent = '揭晓完成 · 字号 '+(ap.fitted*100).toFixed(1)+'%W'; });
+    return ap._fonts().then(function(){ return ap.show(textFor(d)); }).then(metaDone);
   }).catch(function(e){ $('meta').textContent = '海报加载失败：'+e.message; });
 }
 function shake(){
@@ -108,13 +124,28 @@ function shake(){
 }
 $('drinks').onclick = function(e){ var b=e.target.closest('.chip'); if(b) show(DRINKS.find(function(d){return d.id===b.dataset.id;})); };
 $('shake').onclick = shake;
-$('replay').onclick = function(){ if (ap) ap.show(textFor(cur)); else if (cur) show(cur); };
+$('replay').onclick = function(){ if (ap) ap.show(textFor(cur)).then(metaDone); else if (cur) show(cur); };
+// 分享图片导出（海报原尺寸 PNG）
+$('export').onclick = function(){
+  if (!ap) return;
+  $('meta').textContent = '正在生成分享图…';
+  ap.exportImage().then(function(blob){
+    var url = URL.createObjectURL(blob);
+    $('shareImg').src = url; $('shareDl').href = url; $('shareDl').download = 'yaoyibei-'+cur.id+'.png';
+    $('share').style.display = 'flex';
+    var file = window.File ? new File([blob], 'yaoyibei-'+cur.id+'.png', {type:'image/png'}) : null;
+    $('shareBtn').style.display = file && navigator.canShare && navigator.canShare({files:[file]}) ? '' : 'none';
+    $('shareBtn').onclick = function(){ navigator.share({files:[file]}).catch(function(){}); };
+    metaDone();
+  });
+};
+$('shareClose').onclick = function(){ $('share').style.display = 'none'; };
 $('langs').onclick = function(e){
   var b = e.target.closest('.chip'); if (!b) return;
   if (b.dataset.l){ LANG = b.dataset.l; document.querySelectorAll('#langs [data-l]').forEach(function(x){ x.classList.toggle('on', x===b); }); }
   if (b.id==='fixed'){ fixedRef = !fixedRef; b.classList.toggle('on', fixedRef); }
   if (b.id==='longest'){ longest = !longest; b.classList.toggle('on', longest); }
-  if (ap && cur) ap.show(textFor(cur)); else if (cur) show(cur);
+  if (ap && cur) ap.show(textFor(cur)).then(metaDone); else if (cur) show(cur);
 };
 $('ref').onchange = function(){ $('refImg').style.display = this.checked ? 'block' : 'none'; };
 // 摇动手机（iOS 需要先点一次授权）
@@ -126,6 +157,8 @@ document.addEventListener('click', function(){
   else addEventListener('devicemotion', onMotion);
 });
 renderDrinks();
+// 离线验证：注册正式站同一个 service worker（network-first，访问过的文件含字体都会缓存）
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('../../sw.js', { scope: '../../' }).catch(function(){});
 </script>
 </body>
 </html>

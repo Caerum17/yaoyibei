@@ -7,3 +7,11 @@
 - Negroni 的 `poster.webp` 是从 final_reference 去掉固定文案得到的临时图，正式版请 GPT 提供无字海报。
 - 没有海报的酒沿用原有结果展示。
 - 旧的撕纸实验保留在 lab/tear/（V2 已取消实时撕纸）。
+
+## 文字规范 V1.0（GPT）实现说明
+- 字体：Noto Serif SC 500/400、Noto Serif Thai 500/400、Cormorant Garamond 600/500，本地 WOFF2 子集（fonts/，共约 200KB），OFL 许可文件同目录保留。子集字符见 fonts/subset-chars.json。
+- 文案库更新后运行 `python3 lab/poster/tools/check_glyphs.py` 检查缺字；缺字时用 fonts.googleapis.com/css2?family=<字体>:wght@<字重>&text=<字符> 重新下载子集。
+- 断行顺序：语义断行（\n）→ 短语边界 → 按词；每种都从默认字号缩到最小字号；都放不下则 `fits()` 为 false，调用方换更短文案，不用省略号。
+- 规则：酒名（含「」）不拆、中文标点不在行首、开引号不在行尾、英文不截断单词、泰语按 Intl.Segmenter 分词、末行不留孤字。
+- 渲染前加载字体并等待 document.fonts.ready，然后重新测量。
+- 分享图：`exportImage()` 按 1080×1350 重绘海报和文字，输出 PNG。
