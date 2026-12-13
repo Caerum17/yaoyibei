@@ -1,0 +1,25 @@
+{
+ "id": "seed_mojito_001",
+ "theme": "自由",
+ "zh": "风没有形状，自由也没有。",
+ "th": "สายลมไม่มีรูปร่าง อิสรภาพก็เช่นกัน",
+ "en": "The wind has no shape. Neither does freedom.",
+ "line_breaks": {
+  "zh": [
+   "风没有形状，"
+  ],
+  "en": [
+   "The wind has no shape."
+  ],
+  "th": [
+   "สายลมไม่มีรูปร่าง"
+  ]
+ },
+ "status": "candidate",
+ "sub": {
+  "zh": "自由也没有。",
+  "en": "Neither does freedom.",
+  "th": "อิสรภาพก็เช่นกัน"
+ },
+ "note": "Claude 草案：文字与 seed_mojito_001 相同，只把后半句作为副句排版"
+}

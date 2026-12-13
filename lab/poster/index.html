@@ -63,10 +63,12 @@
 <script src="moods.js"></script>
 <script>
 // 哪些酒有海报：id → 海报目录（正式接入时由 recipes 的 id 对应）
-var POSTERS = { negroni: 'posters/negroni/', mojito: 'posters/mojito/' };
+var POSTERS = { negroni: 'posters/negroni/', mojito: 'posters/mojito/', mojito_draft: 'posters/mojito/' };
+var VARIANT = { mojito_draft: 'draft' };  // 同一套美术的排版草案：读 config.<v>.json / copy.<v>.json
 var DRINKS = [
   { id:'negroni', name:'尼格罗尼', names:{zh:'尼格罗尼',en:'Negroni',th:'เนโกรนี'}, sub:'金酒 30ml · 金巴利 30ml · 甜味美思 30ml · 橙皮', steps:['杯中放一大块冰','三种酒等量倒入，搅拌 20 秒','挤橙皮油，橙皮放进杯里'] },
   { id:'mojito', name:'莫吉托', names:{zh:'莫吉托',en:'Mojito',th:'โมจิโต้'}, sub:'白朗姆 45ml · 青柠汁 20ml · 糖浆 20ml · 薄荷 8-10 片 · 苏打水 60ml', steps:['薄荷、青柠汁、糖浆在杯中轻压','加白朗姆和碎冰','补苏打水，搅拌'] },
+  { id:'mojito_draft', name:'莫吉托 · 主次草案', names:{zh:'莫吉托',en:'Mojito',th:'โมจิโต้'}, sub:'白朗姆 45ml · 青柠汁 20ml · 糖浆 20ml · 薄荷 8-10 片 · 苏打水 60ml', steps:['薄荷、青柠汁、糖浆在杯中轻压','加白朗姆和碎冰','补苏打水，搅拌'] },
   { id:'screwdriver', name:'螺丝起子（无海报）', names:{zh:'螺丝起子',en:'Screwdriver',th:'สกรูไดรเวอร์'}, sub:'伏特加 45ml · 橙汁 120ml', steps:['杯中加冰','倒入伏特加','补满橙汁'] }
 ];
 var $ = function(id){ return document.getElementById(id); };
@@ -76,7 +78,7 @@ var cur = null, ap = null, LANG = 'zh', fixedRef = true, longest = false, useLib
 // 原创文案总库（tools/import_copy.py 从 Google Doc 导入）：酒品专属优先，通用文案进随机池
 var LIB = []; fetch('copy-library.json').then(function(r){ return r.json(); }).then(function(j){ LIB = j.entries || []; }).catch(function(){});
 function libPool(d){
-  var own = LIB.filter(function(e){ return (e.drinks||[]).indexOf(d.id) >= 0 && e[LANG]; });
+  var own = LIB.filter(function(e){ return (e.drinks||[]).indexOf(d.id.replace(/_draft$/,'')) >= 0 && e[LANG]; });
   var gen = LIB.filter(function(e){ return !(e.drinks||[]).length && e[LANG]; });
   var shuffle = function(a){ return a.sort(function(){ return Math.random() - 0.5; }); };
   return shuffle(own).concat(shuffle(gen)).map(function(e){ var lb = e.line_breaks && e.line_breaks[LANG]; return { id: e.id, main: lb ? lb.join('\n') : e[LANG] }; });
@@ -129,8 +131,9 @@ function show(d){
     return;
   }
   $('meta').textContent = '加载海报…';
-  ArtPoster.load(POSTERS[d.id]).then(function(cfg){
-    return fetch(POSTERS[d.id] + 'copy.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(cp){ cfg._copy = cp; return cfg; });
+  var vv = VARIANT[d.id] ? '.' + VARIANT[d.id] : '';
+  ArtPoster.load(POSTERS[d.id], 'config' + vv + '.json').then(function(cfg){
+    return fetch(POSTERS[d.id] + 'copy' + vv + '.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(cp){ cfg._copy = cp; return cfg; });
   }).then(function(cfg){
     if (cur !== d) return;
     ap = new ArtPoster($('poster'), cfg);

@@ -293,15 +293,19 @@
     this.subEl = document.createElement('div'); this.subEl.className = 'ap-sub';
     this.box.appendChild(this.mainEl); this.box.appendChild(this.subEl);
     el.appendChild(this.box);
+    // 装饰层（config.ornaments：细线等辅助艺术细节，与文字共用油墨材质，随副句之后渐显）
+    this.ornEl = document.createElement('div'); this.ornEl.className = 'ap-orn';
+    this.ornEl.style.cssText = 'position:absolute;inset:0;pointer-events:none;opacity:0';
+    el.appendChild(this.ornEl);
     this.text = { main: '', sub: '', lang: 'zh', names: [] };
     var self = this;
     this._ro = new ResizeObserver(function () { if (self.text.main) self._render(); });
     this._ro.observe(el);
   }
 
-  ArtPoster.load = function (dir) {
+  ArtPoster.load = function (dir, file) {
     if (dir && dir.slice(-1) !== '/') dir += '/';
-    return fetch(dir + 'config.json').then(function (r) { if (!r.ok) throw new Error('config ' + r.status); return r.json(); })
+    return fetch(dir + (file || 'config.json')).then(function (r) { if (!r.ok) throw new Error('config ' + r.status); return r.json(); })
       .then(function (cfg) { cfg._base = dir; return cfg; });
   };
 
@@ -453,7 +457,7 @@
     var self = this, ink = this._ink(), m = this.mainEl, sb = this.subEl;
     [m, sb].forEach(function (e) { var old = e.querySelector('canvas.ap-ink'); if (old) old.remove(); e.style.position = 'relative'; });
     this._inkMs = 0;
-    if (!ink) return;
+    if (!ink) { this._renderOrnaments(W, H, Math.min(3, global.devicePixelRatio || 1), W / ((this.cfg.canvas || {}).width || 1080), null, null); return; }
     var t0 = performance.now();
     var col = this._spec(this.text.lang).color, ty = L.ty, ar = L.area;
     var bx = (ar.x || 0) * W, by = (ar.y || 0) * H, bw = (ar.w || 0.4) * W, s = W / ((this.cfg.canvas || {}).width || 1080);
@@ -475,7 +479,31 @@
       el.style.color = 'transparent';
       el.appendChild(cv);
     });
+    this._renderOrnaments(W, H, r, s, ink, paper);
     this._inkMs = performance.now() - t0;
+  };
+
+  // 画一个装饰（版面坐标 W×H 下）。目前支持 line：x1,y1,x2,y2 为海报比例坐标，width 为 1080 宽基准的线宽
+  function drawOrnament(x, o, W, H, s) {
+    if (o.type === 'line') {
+      x.lineWidth = (o.width || 2) * s; x.lineCap = 'butt'; x.strokeStyle = '#000';
+      x.beginPath(); x.moveTo(o.x1 * W, o.y1 * H); x.lineTo(o.x2 * W, o.y2 * H); x.stroke();
+    }
+  }
+  function ornRect(o, W, H, s) {
+    var pad = ((o.width || 2) + 6) * s;
+    var x0 = Math.min(o.x1, o.x2) * W - pad, y0 = Math.min(o.y1, o.y2) * H - pad;
+    return { x: x0, y: y0, w: Math.abs(o.x2 - o.x1) * W + pad * 2, h: Math.abs(o.y2 - o.y1) * H + pad * 2 };
+  }
+  ArtPoster.prototype._renderOrnaments = function (W, H, r, s, ink, paper) {
+    var el = this.ornEl; el.innerHTML = '';
+    (this.cfg.ornaments || []).forEach(function (o) {
+      var rc = ornRect(o, W, H, s);
+      rc.x = Math.floor(rc.x * r) / r; rc.y = Math.floor(rc.y * r) / r;
+      var cv = renderInk(rc, r, s, ink || {}, hexRGB(o.color || '#333'), paper, function (x) { drawOrnament(x, o, W, H, s); });
+      cv.style.cssText = 'position:absolute;left:' + rc.x + 'px;top:' + rc.y + 'px;width:' + (cv.width / r) + 'px;height:' + (cv.height / r) + 'px';
+      el.appendChild(cv);
+    });
   };
 
   ArtPoster.prototype.setText = function (o) {
@@ -502,6 +530,7 @@
   ArtPoster.prototype.show = function (o) {
     var self = this, an = this.cfg.animation || {}, rm = reduced();
     var ease = an.easing || 'cubic-bezier(0.22,1,0.36,1)';
+    setAnim(this.ornEl, false, 0, 0, 0, 0, 1, ease, rm);
     [this.img, this.mainEl, this.subEl].forEach(function (e, i) {
       setAnim(e, false, 0, 0, i === 0 ? (an.posterBlurFrom == null ? (an.blurFrom == null ? 4 : an.blurFrom) : an.posterBlurFrom) : (an.blurFrom == null ? 4 : an.blurFrom), i === 0 ? 0 : (an.translateYFrom == null ? 6 : an.translateYFrom), i === 0 ? (an.posterScaleFrom || 1) : 1, ease, rm);
     });
@@ -515,7 +544,9 @@
       setAnim(self.img, true, pms, 0, 0, 0, 0, ease, rm);
       setAnim(self.mainEl, true, tms, td, 0, 0, 0, ease, rm);
       setAnim(self.subEl, true, tms, td + (rm ? 0 : (an.subDelay || 0)), 0, 0, 0, ease, rm);
-      return new Promise(function (res) { setTimeout(function () { res(L); }, Math.max(pms, td + tms + (an.subDelay || 0)) + 30); });
+      var od = td + (rm ? 0 : (an.ornamentDelay == null ? (an.subDelay || 0) + 200 : an.ornamentDelay));
+      setAnim(self.ornEl, true, tms, od, 0, 0, 0, ease, rm);
+      return new Promise(function (res) { setTimeout(function () { res(L); }, Math.max(pms, td + tms + (an.subDelay || 0), od + tms) + 30); });
     });
   };
 
@@ -557,6 +588,12 @@
         var cvs = renderInk(rect, rr, 1, ink, typeof bk[6] === 'function' ? bk[6] : hexRGB(bk[6]), paper, function (xx) { drawBlock(xx, L, blk, bk[1], bk[2], bk[3], bx, bk[4], bw, CW, '#000'); });
         x.imageSmoothingQuality = 'high';
         x.drawImage(cvs, rect.x, rect.y, rect.w, rect.h);
+      });
+      (self.cfg.ornaments || []).forEach(function (o) {
+        var rc = ornRect(o, CW, CH, 1);
+        if (!ink) { x.save(); x.strokeStyle = o.color || '#333'; x.lineWidth = o.width || 2; x.beginPath(); x.moveTo(o.x1 * CW, o.y1 * CH); x.lineTo(o.x2 * CW, o.y2 * CH); x.stroke(); x.restore(); return; }
+        var cvo = renderInk(rc, 2, 1, ink, hexRGB(o.color || '#333'), paper, function (xx) { drawOrnament(xx, o, CW, CH, 1); });
+        x.drawImage(cvo, rc.x, rc.y, rc.w, rc.h);
       });
       x.restore();
       return new Promise(function (r) { c.toBlob(r, 'image/png'); });
