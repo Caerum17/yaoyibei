@@ -66,3 +66,6 @@
    - 输出：`lab/assets-index.json`（资产索引）、`lab/poster/posters/index.json`（测试页列表，候选海报自动出现）、`lab/sync-report.md`（成功/失败报告，失败时退出码 1）。
 3. `node tools/test_posters.cjs <截图目录>`（先在仓库根目录 `python3 -m http.server 8766`）：每张海报 × 中英泰 × 320/375/390/430 宽度，检查放得下、字体真正加载无缺字、层级比例等于 visual_weight、分享图导出、控制台错误；再回归正式页（酒谱加载、已上线海报显示、sw.js 离线清单）。
 4. 美术本身的问题（构图、颜色、文字区被画面挡住等）记录资产名、版本、截图交给 GPT 修订，不自行改艺术方向。
+
+## 直接上线（Yip 2026-12-14，取代“先测试页、验收后上线”）
+同步 → 自动测试通过 → `python3 -I tools/ship_posters.py` 发布到 art/ 并更新 ART_POSTERS 与 sw.js → 推送。同一款酒的新版本也直接替换正式版（旧版本留在 lab/ 和 git 历史里）。

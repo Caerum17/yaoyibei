@@ -39,3 +39,6 @@ Drive 只是开发交付渠道，不做正式网页的运行时图片服务器�
 
 ## 最终目标
 尽快形成可交给真实泰国和中国成年用户测试的完整 MVP，不等所有美术资产完成。
+
+## 2026-12-14 更新（Yip）
+新资产不再进测试页等验收，接入并通过自动测试后直接上线正式网站：`python3 -I tools/asset_sync.py` → `node tools/test_posters.cjs` → `python3 -I tools/ship_posters.py`（每款酒取最新版本，更新 ART_POSTERS、sw.js 缓存）→ 推送 main。自动测试不通过的不上线，修好再上。美术本身的问题照旧记入 lab/poster/gpt-feedback.md 交 GPT。
