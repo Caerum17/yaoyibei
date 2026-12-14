@@ -821,3 +821,849 @@ EN: The recipe is precise to the millilitre. The kitchen is abstract art.
     "source": "原创；电影式场景、编辑设计中的视觉隐喻及日常观察；无外部引文"
   }
 ]
+
+
+
+
+2026-12-14 B批（补录）
+均为候选，泰语未经母语者审核。
+ID: shake_20261214_b_01 | 主题: 酒品专属 | 标签: Gin & Tonic、气泡、清爽 | 状态: 候选
+ZH: 气泡是透明的烟花。
+TH: ฟองซ่าคือดอกไม้ไฟที่โปร่งใส
+EN: Bubbles are transparent fireworks.
+建议断行: 气泡是 / 透明的烟花。
+自审: 8/8/9/10/8 = 43/50
+来源: 原创；气泡与烟花的视觉联想
+
+
+ID: shake_20261214_b_02 | 主题: 怀旧 | 标签: Old Fashioned、复古、音乐 | 状态: 候选
+ZH: 有些歌，前奏就够了。
+TH: เพลงบางเพลง แค่ท่อนอินโทรก็พอแล้ว
+EN: Some songs need only an intro.
+建议断行: 有些歌， / 前奏就够了。
+自审: 8/10/8/9/9 = 44/50
+来源: 原创；音乐与记忆的日常观察
+
+
+ID: shake_20261214_b_03 | 主题: 爱情与关系 | 标签: 通用、浪漫、陪伴 | 状态: 候选
+ZH: 「明天见」是很日常的情话。
+TH: “พรุ่งนี้เจอกัน” เป็นคำหวานในชีวิตประจำวัน
+EN: “See you tomorrow” is an everyday love note.
+建议断行: 「明天见」 / 是很日常的情话。
+自审: 8/10/8/9/9 = 44/50
+来源: 原创；日常对白中的亲密关系
+
+
+ID: shake_20261214_b_04 | 主题: 曼谷生活 | 标签: 通用、热带、幽默 | 状态: 候选
+ZH: 曼谷的冬天，是空调遥控器上的一个数字。
+TH: ฤดูหนาวของกรุงเทพฯ คือตัวเลขบนรีโมตแอร์
+EN: Bangkok's winter is a number on the AC remote.
+建议断行: 曼谷的冬天， / 是空调遥控器上的 / 一个数字。
+自审: 9/10/8/9/9 = 45/50
+来源: 原创；热带城市居家生活观察
+
+
+ID: shake_20261214_b_05 | 主题: 生活观察 | 标签: 通用、摄影、快乐 | 状态: 候选
+ZH: 照片有边框，那天的快乐没有。
+TH: รูปถ่ายมีกรอบ แต่ความสุขในวันนั้นไม่มี
+EN: The photo has edges. That day's happiness didn't.
+建议断行: 照片有边框， / 那天的快乐没有。
+自审: 8/9/8/9/8 = 42/50
+来源: 原创；摄影构图与个人记忆
+
+
+本批 JSON
+[
+  {
+    "id": "shake_20261214_b_01",
+    "theme": "酒品专属",
+    "tags": [
+      "Gin & Tonic",
+      "气泡",
+      "清爽"
+    ],
+    "zh": "气泡是透明的烟花。",
+    "th": "ฟองซ่าคือดอกไม้ไฟที่โปร่งใส",
+    "en": "Bubbles are transparent fireworks.",
+    "segments": {
+      "zh": [
+        "气泡是",
+        "透明的烟花。"
+      ],
+      "th": [
+        "ฟองซ่าคือ",
+        "ดอกไม้ไฟที่โปร่งใส"
+      ],
+      "en": [
+        "Bubbles are ",
+        "transparent fireworks."
+      ]
+    },
+    "emphasis": {
+      "zh": [
+        1
+      ],
+      "th": [
+        1
+      ],
+      "en": [
+        1
+      ]
+    },
+    "visual_weight": {
+      "zh": [
+        0.7,
+        1
+      ],
+      "th": [
+        0.7,
+        1
+      ],
+      "en": [
+        0.7,
+        1
+      ]
+    },
+    "line_breaks": {
+      "zh": [
+        "气泡是",
+        "透明的烟花。"
+      ],
+      "th": [
+        "ฟองซ่าคือ",
+        "ดอกไม้ไฟที่โปร่งใส"
+      ],
+      "en": [
+        "Bubbles are",
+        "transparent fireworks."
+      ]
+    },
+    "score": 43,
+    "score_detail": [
+      8,
+      8,
+      9,
+      10,
+      8
+    ],
+    "status": "candidate",
+    "source": "原创；气泡与烟花的视觉联想"
+  },
+  {
+    "id": "shake_20261214_b_02",
+    "theme": "怀旧",
+    "tags": [
+      "Old Fashioned",
+      "复古",
+      "音乐"
+    ],
+    "zh": "有些歌，前奏就够了。",
+    "th": "เพลงบางเพลง แค่ท่อนอินโทรก็พอแล้ว",
+    "en": "Some songs need only an intro.",
+    "segments": {
+      "zh": [
+        "有些歌，",
+        "前奏就够了。"
+      ],
+      "th": [
+        "เพลงบางเพลง ",
+        "แค่ท่อนอินโทรก็พอแล้ว"
+      ],
+      "en": [
+        "Some songs ",
+        "need only an intro."
+      ]
+    },
+    "emphasis": {
+      "zh": [
+        1
+      ],
+      "th": [
+        1
+      ],
+      "en": [
+        1
+      ]
+    },
+    "visual_weight": {
+      "zh": [
+        0.68,
+        1
+      ],
+      "th": [
+        0.68,
+        1
+      ],
+      "en": [
+        0.68,
+        1
+      ]
+    },
+    "line_breaks": {
+      "zh": [
+        "有些歌，",
+        "前奏就够了。"
+      ],
+      "th": [
+        "เพลงบางเพลง",
+        "แค่ท่อนอินโทรก็พอแล้ว"
+      ],
+      "en": [
+        "Some songs",
+        "need only an intro."
+      ]
+    },
+    "score": 44,
+    "score_detail": [
+      8,
+      10,
+      8,
+      9,
+      9
+    ],
+    "status": "candidate",
+    "source": "原创；音乐与记忆的日常观察"
+  },
+  {
+    "id": "shake_20261214_b_03",
+    "theme": "爱情与关系",
+    "tags": [
+      "通用",
+      "浪漫",
+      "陪伴"
+    ],
+    "zh": "「明天见」是很日常的情话。",
+    "th": "“พรุ่งนี้เจอกัน” เป็นคำหวานในชีวิตประจำวัน",
+    "en": "“See you tomorrow” is an everyday love note.",
+    "segments": {
+      "zh": [
+        "「明天见」",
+        "是很日常的情话。"
+      ],
+      "th": [
+        "“พรุ่งนี้เจอกัน” ",
+        "เป็นคำหวานในชีวิตประจำวัน"
+      ],
+      "en": [
+        "“See you tomorrow” ",
+        "is an everyday love note."
+      ]
+    },
+    "emphasis": {
+      "zh": [
+        0
+      ],
+      "th": [
+        0
+      ],
+      "en": [
+        0
+      ]
+    },
+    "visual_weight": {
+      "zh": [
+        1,
+        0.7
+      ],
+      "th": [
+        1,
+        0.7
+      ],
+      "en": [
+        1,
+        0.7
+      ]
+    },
+    "line_breaks": {
+      "zh": [
+        "「明天见」",
+        "是很日常的情话。"
+      ],
+      "th": [
+        "“พรุ่งนี้เจอกัน”",
+        "เป็นคำหวานในชีวิตประจำวัน"
+      ],
+      "en": [
+        "“See you tomorrow”",
+        "is an everyday love note."
+      ]
+    },
+    "score": 44,
+    "score_detail": [
+      8,
+      10,
+      8,
+      9,
+      9
+    ],
+    "status": "candidate",
+    "source": "原创；日常对白中的亲密关系"
+  },
+  {
+    "id": "shake_20261214_b_04",
+    "theme": "曼谷生活",
+    "tags": [
+      "通用",
+      "热带",
+      "幽默"
+    ],
+    "zh": "曼谷的冬天，是空调遥控器上的一个数字。",
+    "th": "ฤดูหนาวของกรุงเทพฯ คือตัวเลขบนรีโมตแอร์",
+    "en": "Bangkok's winter is a number on the AC remote.",
+    "segments": {
+      "zh": [
+        "曼谷的冬天，",
+        "是空调遥控器上的一个数字。"
+      ],
+      "th": [
+        "ฤดูหนาวของกรุงเทพฯ ",
+        "คือตัวเลขบนรีโมตแอร์"
+      ],
+      "en": [
+        "Bangkok's winter ",
+        "is a number on the AC remote."
+      ]
+    },
+    "emphasis": {
+      "zh": [
+        1
+      ],
+      "th": [
+        1
+      ],
+      "en": [
+        1
+      ]
+    },
+    "visual_weight": {
+      "zh": [
+        0.68,
+        1
+      ],
+      "th": [
+        0.68,
+        1
+      ],
+      "en": [
+        0.68,
+        1
+      ]
+    },
+    "line_breaks": {
+      "zh": [
+        "曼谷的冬天，",
+        "是空调遥控器上的",
+        "一个数字。"
+      ],
+      "th": [
+        "ฤดูหนาวของกรุงเทพฯ",
+        "คือตัวเลขบนรีโมตแอร์"
+      ],
+      "en": [
+        "Bangkok's winter",
+        "is a number",
+        "on the AC remote."
+      ]
+    },
+    "score": 45,
+    "score_detail": [
+      9,
+      10,
+      8,
+      9,
+      9
+    ],
+    "status": "candidate",
+    "source": "原创；热带城市居家生活观察"
+  },
+  {
+    "id": "shake_20261214_b_05",
+    "theme": "生活观察",
+    "tags": [
+      "通用",
+      "摄影",
+      "快乐"
+    ],
+    "zh": "照片有边框，那天的快乐没有。",
+    "th": "รูปถ่ายมีกรอบ แต่ความสุขในวันนั้นไม่มี",
+    "en": "The photo has edges. That day's happiness didn't.",
+    "segments": {
+      "zh": [
+        "照片有边框，",
+        "那天的快乐没有。"
+      ],
+      "th": [
+        "รูปถ่ายมีกรอบ ",
+        "แต่ความสุขในวันนั้นไม่มี"
+      ],
+      "en": [
+        "The photo has edges. ",
+        "That day's happiness didn't."
+      ]
+    },
+    "emphasis": {
+      "zh": [
+        1
+      ],
+      "th": [
+        1
+      ],
+      "en": [
+        1
+      ]
+    },
+    "visual_weight": {
+      "zh": [
+        0.68,
+        1
+      ],
+      "th": [
+        0.68,
+        1
+      ],
+      "en": [
+        0.68,
+        1
+      ]
+    },
+    "line_breaks": {
+      "zh": [
+        "照片有边框，",
+        "那天的快乐没有。"
+      ],
+      "th": [
+        "รูปถ่ายมีกรอบ",
+        "แต่ความสุขในวันนั้นไม่มี"
+      ],
+      "en": [
+        "The photo has edges.",
+        "That day's happiness didn't."
+      ]
+    },
+    "score": 42,
+    "score_detail": [
+      8,
+      9,
+      8,
+      9,
+      8
+    ],
+    "status": "candidate",
+    "source": "原创；摄影构图与个人记忆"
+  }
+]
+
+
+
+
+2026-12-15 A批（补录）
+均为候选，泰语未经母语者审核。
+ID: shake_20261215_a_01 | 主题: 酒品专属 | 标签: Whisky Sour、酸味、幽默 | 状态: 候选
+ZH: 酸得很有礼貌。
+TH: เปรี้ยวอย่างมีมารยาท
+EN: Tart, but terribly polite.
+建议断行: 酸得很有礼貌。
+自审: 9/8/8/9/8 = 42/50
+来源: 原创；风味拟人
+
+
+ID: shake_20261215_a_02 | 主题: 爱情与关系 | 标签: 通用、浪漫、日常 | 状态: 候选
+ZH: 顺路买了你爱吃的。其实不顺路。
+TH: แวะซื้อของโปรดมาฝาก จริง ๆ ก็ไม่ได้ผ่านทางนั้นหรอก
+EN: Picked up your favourite on the way. It wasn't really on the way.
+建议断行: 顺路买了你爱吃的。 / 其实不顺路。
+自审: 9/10/8/9/9 = 45/50
+来源: 原创；生活对白与情感转折
+
+
+ID: shake_20261215_a_03 | 主题: 曼谷生活 | 标签: 都市、晚风、清爽 | 状态: 候选
+ZH: 摩托车穿过小巷，晚风有了声音。
+TH: มอเตอร์ไซค์แล่นผ่านซอย สายลมยามเย็นก็มีเสียงขึ้นมา
+EN: A motorbike passes through the alley. The evening breeze finds its voice.
+建议断行: 摩托车穿过小巷， / 晚风有了声音。
+自审: 9/8/9/9/8 = 43/50
+来源: 原创；热带城市街巷与声音联想
+
+
+ID: shake_20261215_a_04 | 主题: 自由与自我 | 标签: 通用、极简、生活 | 状态: 候选
+ZH: 今天不必有主题。
+TH: วันนี้ไม่ต้องมีธีมก็ได้
+EN: Today doesn't need a theme.
+建议断行: 今天不必有主题。
+自审: 8/9/7/9/9 = 42/50
+来源: 原创；编辑设计与日常生活的反差
+
+
+ID: shake_20261215_a_05 | 主题: 轻松幽默 | 标签: 通用、宅家调酒、摄影 | 状态: 候选
+ZH: 杯子选了十分钟。拍照用了半小时。
+TH: เลือกแก้วสิบนาที ถ่ายรูปครึ่งชั่วโมง
+EN: Ten minutes choosing the glass. Half an hour taking photos.
+建议断行: 杯子选了十分钟。 / 拍照用了半小时。
+自审: 8/10/7/9/9 = 43/50
+来源: 原创；居家摄影行为观察
+
+
+本批 JSON
+[
+  {
+    "id": "shake_20261215_a_01",
+    "theme": "酒品专属",
+    "tags": [
+      "Whisky Sour",
+      "酸味",
+      "幽默"
+    ],
+    "zh": "酸得很有礼貌。",
+    "th": "เปรี้ยวอย่างมีมารยาท",
+    "en": "Tart, but terribly polite.",
+    "segments": {
+      "zh": [
+        "酸得很有礼貌。"
+      ],
+      "th": [
+        "เปรี้ยวอย่างมีมารยาท"
+      ],
+      "en": [
+        "Tart, but terribly polite."
+      ]
+    },
+    "emphasis": {
+      "zh": [
+        0
+      ],
+      "th": [
+        0
+      ],
+      "en": [
+        0
+      ]
+    },
+    "visual_weight": {
+      "zh": [
+        1
+      ],
+      "th": [
+        1
+      ],
+      "en": [
+        1
+      ]
+    },
+    "line_breaks": {
+      "zh": [
+        "酸得很有礼貌。"
+      ],
+      "th": [
+        "เปรี้ยวอย่างมีมารยาท"
+      ],
+      "en": [
+        "Tart, but",
+        "terribly polite."
+      ]
+    },
+    "score": 42,
+    "score_detail": [
+      9,
+      8,
+      8,
+      9,
+      8
+    ],
+    "status": "candidate",
+    "source": "原创；风味拟人"
+  },
+  {
+    "id": "shake_20261215_a_02",
+    "theme": "爱情与关系",
+    "tags": [
+      "通用",
+      "浪漫",
+      "日常"
+    ],
+    "zh": "顺路买了你爱吃的。其实不顺路。",
+    "th": "แวะซื้อของโปรดมาฝาก จริง ๆ ก็ไม่ได้ผ่านทางนั้นหรอก",
+    "en": "Picked up your favourite on the way. It wasn't really on the way.",
+    "segments": {
+      "zh": [
+        "顺路买了你爱吃的。",
+        "其实不顺路。"
+      ],
+      "th": [
+        "แวะซื้อของโปรดมาฝาก ",
+        "จริง ๆ ก็ไม่ได้ผ่านทางนั้นหรอก"
+      ],
+      "en": [
+        "Picked up your favourite on the way. ",
+        "It wasn't really on the way."
+      ]
+    },
+    "emphasis": {
+      "zh": [
+        1
+      ],
+      "th": [
+        1
+      ],
+      "en": [
+        1
+      ]
+    },
+    "visual_weight": {
+      "zh": [
+        0.68,
+        1
+      ],
+      "th": [
+        0.68,
+        1
+      ],
+      "en": [
+        0.68,
+        1
+      ]
+    },
+    "line_breaks": {
+      "zh": [
+        "顺路买了你爱吃的。",
+        "其实不顺路。"
+      ],
+      "th": [
+        "แวะซื้อของโปรดมาฝาก",
+        "จริง ๆ ก็ไม่ได้ผ่านทางนั้นหรอก"
+      ],
+      "en": [
+        "Picked up your favourite",
+        "on the way.",
+        "It wasn't really on the way."
+      ]
+    },
+    "score": 45,
+    "score_detail": [
+      9,
+      10,
+      8,
+      9,
+      9
+    ],
+    "status": "candidate",
+    "source": "原创；生活对白与情感转折"
+  },
+  {
+    "id": "shake_20261215_a_03",
+    "theme": "曼谷生活",
+    "tags": [
+      "都市",
+      "晚风",
+      "清爽"
+    ],
+    "zh": "摩托车穿过小巷，晚风有了声音。",
+    "th": "มอเตอร์ไซค์แล่นผ่านซอย สายลมยามเย็นก็มีเสียงขึ้นมา",
+    "en": "A motorbike passes through the alley. The evening breeze finds its voice.",
+    "segments": {
+      "zh": [
+        "摩托车穿过小巷，",
+        "晚风有了声音。"
+      ],
+      "th": [
+        "มอเตอร์ไซค์แล่นผ่านซอย ",
+        "สายลมยามเย็นก็มีเสียงขึ้นมา"
+      ],
+      "en": [
+        "A motorbike passes through the alley. ",
+        "The evening breeze finds its voice."
+      ]
+    },
+    "emphasis": {
+      "zh": [
+        1
+      ],
+      "th": [
+        1
+      ],
+      "en": [
+        1
+      ]
+    },
+    "visual_weight": {
+      "zh": [
+        0.7,
+        1
+      ],
+      "th": [
+        0.7,
+        1
+      ],
+      "en": [
+        0.7,
+        1
+      ]
+    },
+    "line_breaks": {
+      "zh": [
+        "摩托车穿过小巷，",
+        "晚风有了声音。"
+      ],
+      "th": [
+        "มอเตอร์ไซค์แล่นผ่านซอย",
+        "สายลมยามเย็นก็มีเสียงขึ้นมา"
+      ],
+      "en": [
+        "A motorbike passes through the alley.",
+        "The evening breeze",
+        "finds its voice."
+      ]
+    },
+    "score": 43,
+    "score_detail": [
+      9,
+      8,
+      9,
+      9,
+      8
+    ],
+    "status": "candidate",
+    "source": "原创；热带城市街巷与声音联想"
+  },
+  {
+    "id": "shake_20261215_a_04",
+    "theme": "自由与自我",
+    "tags": [
+      "通用",
+      "极简",
+      "生活"
+    ],
+    "zh": "今天不必有主题。",
+    "th": "วันนี้ไม่ต้องมีธีมก็ได้",
+    "en": "Today doesn't need a theme.",
+    "segments": {
+      "zh": [
+        "今天不必有主题。"
+      ],
+      "th": [
+        "วันนี้ไม่ต้องมีธีมก็ได้"
+      ],
+      "en": [
+        "Today doesn't need a theme."
+      ]
+    },
+    "emphasis": {
+      "zh": [
+        0
+      ],
+      "th": [
+        0
+      ],
+      "en": [
+        0
+      ]
+    },
+    "visual_weight": {
+      "zh": [
+        1
+      ],
+      "th": [
+        1
+      ],
+      "en": [
+        1
+      ]
+    },
+    "line_breaks": {
+      "zh": [
+        "今天不必有主题。"
+      ],
+      "th": [
+        "วันนี้ไม่ต้องมีธีมก็ได้"
+      ],
+      "en": [
+        "Today doesn't",
+        "need a theme."
+      ]
+    },
+    "score": 42,
+    "score_detail": [
+      8,
+      9,
+      7,
+      9,
+      9
+    ],
+    "status": "candidate",
+    "source": "原创；编辑设计与日常生活的反差"
+  },
+  {
+    "id": "shake_20261215_a_05",
+    "theme": "轻松幽默",
+    "tags": [
+      "通用",
+      "宅家调酒",
+      "摄影"
+    ],
+    "zh": "杯子选了十分钟。拍照用了半小时。",
+    "th": "เลือกแก้วสิบนาที ถ่ายรูปครึ่งชั่วโมง",
+    "en": "Ten minutes choosing the glass. Half an hour taking photos.",
+    "segments": {
+      "zh": [
+        "杯子选了十分钟。",
+        "拍照用了半小时。"
+      ],
+      "th": [
+        "เลือกแก้วสิบนาที ",
+        "ถ่ายรูปครึ่งชั่วโมง"
+      ],
+      "en": [
+        "Ten minutes choosing the glass. ",
+        "Half an hour taking photos."
+      ]
+    },
+    "emphasis": {
+      "zh": [
+        1
+      ],
+      "th": [
+        1
+      ],
+      "en": [
+        1
+      ]
+    },
+    "visual_weight": {
+      "zh": [
+        0.7,
+        1
+      ],
+      "th": [
+        0.7,
+        1
+      ],
+      "en": [
+        0.7,
+        1
+      ]
+    },
+    "line_breaks": {
+      "zh": [
+        "杯子选了十分钟。",
+        "拍照用了半小时。"
+      ],
+      "th": [
+        "เลือกแก้วสิบนาที",
+        "ถ่ายรูปครึ่งชั่วโมง"
+      ],
+      "en": [
+        "Ten minutes choosing the glass.",
+        "Half an hour taking photos."
+      ]
+    },
+    "score": 43,
+    "score_detail": [
+      8,
+      10,
+      7,
+      9,
+      9
+    ],
+    "status": "candidate",
+    "source": "原创；居家摄影行为观察"
+  }
+]

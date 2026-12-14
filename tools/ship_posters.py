@@ -25,6 +25,12 @@ for rid, (n, d) in sorted(best.items()):
 for f in glob.glob('lab/poster/fonts/*.woff2') + ['lab/poster/art-poster.js']:
     dst = 'art/fonts/' + os.path.basename(f) if f.endswith('.woff2') else 'art/art-poster.js'
     if not filecmp.cmp(f, dst, shallow=False): shutil.copy(f, dst); changed.append(dst)
+# 原创文案总库（Yip 2026-12-14：直接上线）：只保留运行需要的字段
+lib = json.load(open('lab/poster/copy-library.json', encoding='utf8'))['entries']
+keep = ('id', 'zh', 'en', 'th', 'drinks', 'segments', 'emphasis', 'visual_weight', 'line_breaks', 'sub')
+slim = json.dumps({'entries': [{k: e[k] for k in keep if k in e} for e in lib]}, ensure_ascii=False, separators=(',', ':'))
+if not os.path.exists('art/copy-library.json') or open('art/copy-library.json', encoding='utf8').read() != slim:
+    open('art/copy-library.json', 'w', encoding='utf8').write(slim); changed.append('copy-library.json（%d 条）' % len(lib))
 t = open('src/template.html', encoding='utf8').read()
 cur = re.findall(r'"([a-z0-9_]+)"', re.search(r'const ART_POSTERS=\[(.*?)\];', t).group(1))
 ids = cur + [r for r in sorted(best) if r not in cur]
@@ -34,6 +40,7 @@ if ids != cur:
 if not changed:
     print('正式网页已是最新，没有要上线的海报'); sys.exit(0)
 sw = open('sw.js', encoding='utf8').read()
+if '"art/copy-library.json"' not in sw: sw = sw.replace('"art/art-poster.js"', '"art/art-poster.js","art/copy-library.json"', 1)
 for i in ids:
     for f in ('poster.webp', 'config.json', 'copy.json'):
         p = '"art/posters/%s/%s"' % (i, f)

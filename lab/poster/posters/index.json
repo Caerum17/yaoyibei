@@ -6,7 +6,7 @@
    "version": "v1",
    "name": "金汤力",
    "nameEn": "Gin & Tonic",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "margarita",
@@ -14,7 +14,7 @@
    "version": "v1",
    "name": "玛格丽特",
    "nameEn": "Margarita",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "mojito",

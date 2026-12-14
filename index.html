@@ -623,17 +623,25 @@ function loadArt(id){
   return artCache[id];
 }
 function hideArt(){$("#shakeZone").classList.remove("art");artFor=null}
+// 原创文案总库（GPT）：海报自带文案 + 这款酒的专属文案 + 通用文案一起随机，放得下的才用（不改字，放不下就换一条）
+let artLib=null;
+function loadLib(){return artLib||(artLib=fetch("art/copy-library.json").then(x=>x.json()).then(j=>j.entries||[]).catch(()=>[]))}
 function showArt(r){
   if(!ART_POSTERS.includes(r.id)||!window.ArtPoster)return false;
   artFor=r.id;
-  loadArt(r.id).then(({cfg,cp})=>{
+  Promise.all([loadArt(r.id),loadLib()]).then(([{cfg,cp},lib])=>{
     if(artFor!==r.id)return;
-    const o=artText(r,cp);if(!o){hideArt();showMood(r);return}
+    if(!artText(r,cp)){hideArt();showMood(r);return}
     if(artAP)artAP.destroy();
     artAP=new ArtPoster($("#artBox"),cfg);
     $("#artHint").textContent=t("tapAgain");
     $("#shakeZone").classList.add("art");
-    return artAP.show(o);
+    const pool=[cp].concat(lib.filter(e=>e.id!==cp.id&&e[LANG]&&(!(e.drinks||[]).length||e.drinks.includes(r.id))));
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+    return artAP._fonts().then(()=>{
+      let o=null;for(const e of pool){const x=artText(r,e);if(x&&artAP.fits(x)){o=x;break}}
+      return artAP.show(o||artText(r,cp));
+    });
   }).catch(()=>{if(artFor===r.id){hideArt();showMood(r)}});
   return true;
 }
