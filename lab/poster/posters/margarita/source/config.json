@@ -1,0 +1,51 @@
+{
+  "recipe_id": "margarita",
+  "schema_status": "suggested_not_verified",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "safe_area": {
+    "x": 0.06,
+    "y": 0.2,
+    "w": 0.31,
+    "h": 0.49,
+    "unit": "normalized"
+  },
+  "typography": {
+    "zh": {
+      "font_family": "Noto Serif SC",
+      "font_weight": 600,
+      "font_size_px": 45,
+      "line_height_ratio": 1.25,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    },
+    "th": {
+      "font_family": "Noto Sans Thai",
+      "font_weight": 600,
+      "font_size_px": 37,
+      "line_height_ratio": 1.25,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    },
+    "en": {
+      "font_family": "Georgia",
+      "font_weight": 600,
+      "font_size_px": 40,
+      "line_height_ratio": 1.25,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    }
+  },
+  "ink": "#174b48",
+  "material": "matte ink",
+  "animation": {
+    "type": "fade",
+    "duration_ms": 700,
+    "stagger_ms": 220
+  }
+}

@@ -1,0 +1,1 @@
+Margarita v1 — candidate. Coastal salt-rim macro. Suggested config, not verified against app schema. Recipe ID provisional. Render each language separately; validate wrapping and contrast within safe area. No fixed emotional copy. User and Claude acceptance pending.

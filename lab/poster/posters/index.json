@@ -9,6 +9,14 @@
    "state": "candidate"
   },
   {
+   "dir": "margarita",
+   "drink": "margarita",
+   "version": "v1",
+   "name": "玛格丽特",
+   "nameEn": "Margarita",
+   "state": "candidate"
+  },
+  {
    "dir": "mojito",
    "drink": "mojito",
    "version": "v2-emphasis-1.0",

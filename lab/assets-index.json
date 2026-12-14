@@ -69,8 +69,27 @@
    "result": "imported",
    "lab_dir": "lab/poster/posters/gin_tonic/",
    "version": "v1"
+  },
+  "16VqcMLwyIvso0SX7OAkMPQqdWp7MRbVp": {
+   "title": "margarita_v1.zip",
+   "modifiedTime": "2026-12-14T07:31:32.749Z",
+   "sha256": "6687f689b6ec56ed42aa03437527d3e27848d14ba28858658d367705a31055f5",
+   "checked": "2026-12-14T07:45:59+00:00",
+   "kind": "poster",
+   "drink": "margarita",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 208060
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/margarita/",
+   "version": "v1"
   }
  },
  "accepted": {},
- "updated": "2026-12-14T04:19:11+00:00"
+ "updated": "2026-12-14T07:45:59+00:00"
 }

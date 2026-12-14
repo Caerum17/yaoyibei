@@ -109,9 +109,10 @@ def normalize_gpt(g):
     ty = g.get('typography') or {}
     cols = []
     for l, t in list(ty.items()):
-        if 'font_size' not in t and 'font_family' not in t: continue
-        n = {'fontFamily': t.get('font_family'), 'mainWeight': t.get('font_weight', 500), 'mainSize': t.get('font_size', 60),
-             'minSize': round(t.get('font_size', 60) * 0.8), 'lineHeight': t.get('line_height', 1.3), 'letterSpacing': t.get('letter_spacing', 0)}
+        if not any(k in t for k in ('font_size', 'font_size_px', 'font_family')): continue
+        fs = t.get('font_size', t.get('font_size_px', 60))
+        n = {'fontFamily': t.get('font_family'), 'mainWeight': t.get('font_weight', 500), 'mainSize': fs, 'minSize': round(fs * 0.8),
+             'lineHeight': t.get('line_height', t.get('line_height_ratio', 1.3)), 'letterSpacing': t.get('letter_spacing', t.get('letter_spacing_em', 0))}
         if t.get('rotation_deg'): n['mainSkew'] = 0; g.setdefault('textArea', {})['rotate'] = t['rotation_deg']
         if t.get('align'): n['mainAlign'] = t['align']; n['subAlign'] = t['align']
         if t.get('color'): cols.append(t['color'])
@@ -126,10 +127,12 @@ def normalize_gpt(g):
         ws = AVAILABLE[fam]; w = n.get('mainWeight', 500)
         if w not in ws:
             nw = min(ws, key=lambda x: abs(x - w)); NOTES.append('%s 字重 %s 未打包，暂用 %s' % (l, w, nw)); n['mainWeight'] = nw
+    if isinstance(g.get('ink'), str) and g['ink'].startswith('#'):   # 有的包把墨色写在 ink 里
+        cols.insert(0, g.pop('ink'))
     if cols and 'color' not in g: g['color'] = {'main': cols[0], 'secondary': cols[0]}
     an = g.get('animation') or {}
     if 'duration_ms' in an and 'textDuration' not in an:
-        g['animation'] = {'posterDuration': 600, 'textDelay': an.get('segment_delay_ms', 250), 'textDuration': an['duration_ms'], 'blurFrom': 4, 'translateYFrom': 6}
+        g['animation'] = {'posterDuration': 600, 'textDelay': an.get('segment_delay_ms', an.get('stagger_ms', 250)), 'textDuration': an['duration_ms'], 'blurFrom': 4, 'translateYFrom': 6}
     if 'recipe_id' in g: g.setdefault('id', g['recipe_id'])
     return g
 
