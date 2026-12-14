@@ -269,6 +269,449 @@
    ],
    "source": "原创；以感官意象、物件特写与电影式留白为方法，未引用外部作品",
    "drinks": []
+  },
+  {
+   "id": "shake_20261214_a_01",
+   "theme": "酒品专属",
+   "tags": [
+    "Tequila Sunrise",
+    "色彩"
+   ],
+   "status": "candidate",
+   "zh": "太阳有很多种升起的方式。",
+   "th": "พระอาทิตย์ขึ้นได้หลายแบบ",
+   "en": "There is more than one way for the sun to rise.",
+   "segments": {
+    "zh": [
+     "太阳有很多种升起的方式。"
+    ],
+    "th": [
+     "พระอาทิตย์ขึ้นได้หลายแบบ"
+    ],
+    "en": [
+     "There is more than one way for the sun to rise."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     0
+    ],
+    "th": [
+     0
+    ],
+    "en": [
+     0
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     1
+    ],
+    "th": [
+     1
+    ],
+    "en": [
+     1
+    ]
+   },
+   "line_breaks": {
+    "zh": [
+     "太阳有很多种升起的方式。"
+    ],
+    "th": [
+     "พระอาทิตย์ขึ้นได้หลายแบบ"
+    ],
+    "en": [
+     "There is more than one way for the sun to rise."
+    ]
+   },
+   "score": 42,
+   "score_detail": [
+    8,
+    8,
+    8,
+    9,
+    9
+   ],
+   "source": "原创；电影式场景、编辑设计中的视觉隐喻及日常观察；无外部引文",
+   "drinks": [
+    "tequila_sunrise"
+   ]
+  },
+  {
+   "id": "shake_20261214_a_02",
+   "theme": "酒品专属",
+   "tags": [
+    "Blue Lagoon",
+    "蓝色"
+   ],
+   "status": "candidate",
+   "zh": "把海平面折进一只玻璃杯。",
+   "th": "พับเส้นขอบฟ้ากลางทะเล ใส่ลงในแก้วใบหนึ่ง",
+   "en": "Fold the sea's horizon into a glass.",
+   "segments": {
+    "zh": [
+     "把海平面",
+     "折进一只玻璃杯。"
+    ],
+    "th": [
+     "พับเส้นขอบฟ้ากลางทะเล ",
+     "ใส่ลงในแก้วใบหนึ่ง"
+    ],
+    "en": [
+     "Fold the sea's horizon ",
+     "into a glass."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     1
+    ],
+    "th": [
+     1
+    ],
+    "en": [
+     1
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     0.85,
+     1
+    ],
+    "th": [
+     0.85,
+     1
+    ],
+    "en": [
+     0.85,
+     1
+    ]
+   },
+   "line_breaks": {
+    "zh": [
+     "把海平面",
+     "折进一只玻璃杯。"
+    ],
+    "th": [
+     "พับเส้นขอบฟ้ากลางทะเล",
+     "ใส่ลงในแก้วใบหนึ่ง"
+    ],
+    "en": [
+     "Fold the sea's horizon",
+     "into a glass."
+    ]
+   },
+   "score": 43,
+   "score_detail": [
+    9,
+    8,
+    9,
+    9,
+    8
+   ],
+   "source": "原创；电影式场景、编辑设计中的视觉隐喻及日常观察；无外部引文",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261214_a_03",
+   "theme": "爱情与关系",
+   "tags": [
+    "通用",
+    "浪漫"
+   ],
+   "status": "candidate",
+   "zh": "你说「我们」那么自然。",
+   "th": "เธอพูดคำว่าเราได้เป็นธรรมชาติจัง",
+   "en": "You say “we” so naturally.",
+   "segments": {
+    "zh": [
+     "你说「我们」",
+     "那么自然。"
+    ],
+    "th": [
+     "เธอพูดคำว่าเรา",
+     "ได้เป็นธรรมชาติจัง"
+    ],
+    "en": [
+     "You say “we” ",
+     "so naturally."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     0
+    ],
+    "th": [
+     0
+    ],
+    "en": [
+     0
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     1,
+     0.8
+    ],
+    "th": [
+     1,
+     0.8
+    ],
+    "en": [
+     1,
+     0.8
+    ]
+   },
+   "line_breaks": {
+    "zh": [
+     "你说「我们」",
+     "那么自然。"
+    ],
+    "th": [
+     "เธอพูดคำว่าเรา",
+     "ได้เป็นธรรมชาติจัง"
+    ],
+    "en": [
+     "You say “we”",
+     "so naturally."
+    ]
+   },
+   "score": 44,
+   "score_detail": [
+    9,
+    9,
+    8,
+    9,
+    9
+   ],
+   "source": "原创；电影式场景、编辑设计中的视觉隐喻及日常观察；无外部引文",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261214_a_04",
+   "theme": "生活观察",
+   "tags": [
+    "通用",
+    "日常"
+   ],
+   "status": "candidate",
+   "zh": "今天最奢侈的东西：没有安排的下午。",
+   "th": "ความหรูหราที่สุดของวันนี้: บ่ายที่ไม่มีนัดหมาย",
+   "en": "Today's greatest luxury: an afternoon with no plans.",
+   "segments": {
+    "zh": [
+     "今天最奢侈的东西：",
+     "没有安排的下午。"
+    ],
+    "th": [
+     "ความหรูหราที่สุดของวันนี้: ",
+     "บ่ายที่ไม่มีนัดหมาย"
+    ],
+    "en": [
+     "Today's greatest luxury: ",
+     "an afternoon with no plans."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     1
+    ],
+    "th": [
+     1
+    ],
+    "en": [
+     1
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     0.68,
+     1
+    ],
+    "th": [
+     0.68,
+     1
+    ],
+    "en": [
+     0.68,
+     1
+    ]
+   },
+   "line_breaks": {
+    "zh": [
+     "今天最奢侈的东西：",
+     "没有安排的下午。"
+    ],
+    "th": [
+     "ความหรูหราที่สุดของวันนี้:",
+     "บ่ายที่ไม่มีนัดหมาย"
+    ],
+    "en": [
+     "Today's greatest luxury:",
+     "an afternoon with no plans."
+    ]
+   },
+   "score": 43,
+   "score_detail": [
+    8,
+    9,
+    8,
+    9,
+    9
+   ],
+   "source": "原创；电影式场景、编辑设计中的视觉隐喻及日常观察；无外部引文",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261214_a_05",
+   "theme": "曼谷生活",
+   "tags": [
+    "都市",
+    "暖色"
+   ],
+   "status": "candidate",
+   "zh": "夕阳落在高架桥上，堵车也有了金边。",
+   "th": "แสงเย็นตกกระทบทางด่วน รถติดก็มีขอบสีทอง",
+   "en": "Sunset falls across the expressway. Even the traffic has a golden edge.",
+   "segments": {
+    "zh": [
+     "夕阳落在高架桥上，",
+     "堵车也有了金边。"
+    ],
+    "th": [
+     "แสงเย็นตกกระทบทางด่วน ",
+     "รถติดก็มีขอบสีทอง"
+    ],
+    "en": [
+     "Sunset falls across the expressway. ",
+     "Even the traffic has a golden edge."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     1
+    ],
+    "th": [
+     1
+    ],
+    "en": [
+     1
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     0.68,
+     1
+    ],
+    "th": [
+     0.68,
+     1
+    ],
+    "en": [
+     0.68,
+     1
+    ]
+   },
+   "line_breaks": {
+    "zh": [
+     "夕阳落在高架桥上，",
+     "堵车也有了金边。"
+    ],
+    "th": [
+     "แสงเย็นตกกระทบทางด่วน",
+     "รถติดก็มีขอบสีทอง"
+    ],
+    "en": [
+     "Sunset falls across the expressway.",
+     "Even the traffic has a golden edge."
+    ]
+   },
+   "score": 44,
+   "score_detail": [
+    9,
+    9,
+    9,
+    9,
+    8
+   ],
+   "source": "原创；电影式场景、编辑设计中的视觉隐喻及日常观察；无外部引文",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261214_a_06",
+   "theme": "轻松幽默",
+   "tags": [
+    "通用",
+    "居家"
+   ],
+   "status": "candidate",
+   "zh": "配方精确到毫升。厨房乱得很抽象。",
+   "th": "สูตรเป๊ะทุกมิลลิลิตร แต่ครัวรกเหมือนงานศิลปะนามธรรม",
+   "en": "The recipe is precise to the millilitre. The kitchen is abstract art.",
+   "segments": {
+    "zh": [
+     "配方精确到毫升。",
+     "厨房乱得很抽象。"
+    ],
+    "th": [
+     "สูตรเป๊ะทุกมิลลิลิตร ",
+     "แต่ครัวรกเหมือนงานศิลปะนามธรรม"
+    ],
+    "en": [
+     "The recipe is precise to the millilitre. ",
+     "The kitchen is abstract art."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     1
+    ],
+    "th": [
+     1
+    ],
+    "en": [
+     1
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     0.68,
+     1
+    ],
+    "th": [
+     0.68,
+     1
+    ],
+    "en": [
+     0.68,
+     1
+    ]
+   },
+   "line_breaks": {
+    "zh": [
+     "配方精确到毫升。",
+     "厨房乱得很抽象。"
+    ],
+    "th": [
+     "สูตรเป๊ะทุกมิลลิลิตร",
+     "แต่ครัวรกเหมือนงานศิลปะนามธรรม"
+    ],
+    "en": [
+     "The recipe is precise to the millilitre.",
+     "The kitchen is abstract art."
+    ]
+   },
+   "score": 44,
+   "score_detail": [
+    9,
+    9,
+    8,
+    9,
+    9
+   ],
+   "source": "原创；电影式场景、编辑设计中的视觉隐喻及日常观察；无外部引文",
+   "drinks": []
   }
  ]
 }
