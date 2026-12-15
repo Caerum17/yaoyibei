@@ -102,6 +102,9 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 .sugg{background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-top:4px;overflow:hidden}
 .sugg div{padding:9px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
 .sugg div:last-child{border:0}.sugg small{color:var(--mute);white-space:nowrap}
+.shImg{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#1a100c;margin:12px 0;-webkit-touch-callout:default;user-select:auto}
+.shWait{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;background:#1a100c;color:#cdbfae;margin:12px 0;font-size:14px}
+.shRow{display:flex;gap:8px;margin-bottom:8px}.shRow .btn{flex:1}
 </style>
 </head>
 <body>
@@ -145,6 +148,8 @@ input[type=range]{padding:0;accent-color:var(--gold)}
  <div style="height:8px"></div><button class="btn ghost" onclick="stopScan()" data-i18n="cancel"></button></div></div>
 <div class="toast" id="toast"></div>
 <script src="art/art-poster.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="art/share-card.js"></script>
 <script>
 const DATA = __DATA__;
 const BRANDS = __BRANDS__;
@@ -160,7 +165,7 @@ zh:{skin:"酒瓶皮肤",skin_collector:"收藏家",skin_cute:"可爱",tapAgain:"
 cab:"我的酒柜",mixers:"家里有的辅料",mixersHint:"点亮你手边有的，摇一摇只会推荐材料齐全的酒",allRecipes:"全部酒谱",navShake:"摇一摇",navCab:"酒柜",navRec:"酒谱",
 scanAim:"把酒瓶背面的条形码对准黄框",scanManualPh:"扫不出来？手动输入条码数字",query:"查询",cancel:"取消",subCount:"酒柜里有 {0} 瓶酒",subEmpty:"先去酒柜添加你家的酒吧 →",
 addBottle:"添加一瓶酒",all:"全部",stOk:"能做",miss1:"缺{0}",missN:"缺{0}样",noneYet:"还没有，去酒柜添加更多酒和辅料吧",optional:"可选",
-makeIt:"我做了这杯 🥂（自动扣减酒量）",another:"换一杯",stillMiss:"还缺：{0}",sep:"、",cantMake:"现在的材料还凑不齐一杯 🥲",near:"差一样就能做的有：",nearItem:"{0}（缺{1}）",
+makeIt:"我做了这杯 🥂（自动扣减酒量）",shTitle:"分享这一杯",shMaking:"正在生成分享图…",shAddPhoto:"＋ 加一张我的实拍",shChangePhoto:"换一张照片",shNoPhoto:"去掉照片",shShare:"分享到 LINE / 微信 / 存到相册",shSave:"保存图片",shHint:"也可以长按图片保存。微信朋友圈需要先存到相册再发。",shPrivacy:"照片只在你的手机里合成，不会上传。",shBtn:"生成分享图",shFail:"生成失败，请再试一次",another:"换一杯",stillMiss:"还缺：{0}",sep:"、",cantMake:"现在的材料还凑不齐一杯 🥲",near:"差一样就能做的有：",nearItem:"{0}（缺{1}）",
 none:"暂无",emptyHint:"先去「酒柜」添加家里的酒，再点亮手边的辅料。",cheers:"干杯！已从酒柜扣减",cheersLow:"干杯！{0} 快喝完了",editTitle:"编辑一瓶酒",addTitle:"添加一瓶酒",
 scanBtn:"📷 扫条形码自动填写",type:"种类",brand:"品牌 / 名字（输入可搜索）",brandPh:"输入品牌搜索，比如：孟买、sangsom、芝华士",size:"瓶子容量",left:"还剩",
 photo:"照片（可选，用你自己那瓶的照片）",noPhoto:"去掉照片，用插画",save:"保存",del:"这瓶喝完了 / 删除",saved:"已放进酒柜",recognized:"✓ 认出来了：{0}",querying:"条码 {0}，正在查询…",
@@ -170,7 +175,7 @@ en:{skin:"Bottle skin",skin_collector:"Collector",skin_cute:"Cute",tapAgain:"Sha
 cab:"My bar",mixers:"Mixers at home",mixersHint:"Light up what you have. Shake only picks drinks you can fully make.",allRecipes:"All recipes",navShake:"Shake",navCab:"My bar",navRec:"Recipes",
 scanAim:"Line up the barcode on the back of the bottle inside the frame",scanManualPh:"Can't scan? Type the barcode number",query:"Look up",cancel:"Cancel",subCount:"{0} bottles in your bar",subEmpty:"Add your bottles in My bar first →",
 addBottle:"Add a bottle",all:"All",stOk:"Ready",miss1:"Need {0}",missN:"Need {0}",noneYet:"Nothing yet. Add more bottles and mixers in My bar.",optional:"optional",
-makeIt:"I made this 🥂 (deduct from my bar)",another:"Shake again",stillMiss:"Still missing: {0}",sep:", ",cantMake:"Not enough ingredients for a drink yet 🥲",near:"One ingredient away: ",nearItem:"{0} (need {1})",
+makeIt:"I made this 🥂 (deduct from my bar)",shTitle:"Share this drink",shMaking:"Making your share image…",shAddPhoto:"＋ Add my own photo",shChangePhoto:"Change photo",shNoPhoto:"Remove photo",shShare:"Share to LINE / WeChat / Save to Photos",shSave:"Save image",shHint:"You can also long-press the image to save it.",shPrivacy:"Your photo is combined on this phone only and never uploaded.",shBtn:"Make a share image",shFail:"Could not make the image, please try again",another:"Shake again",stillMiss:"Still missing: {0}",sep:", ",cantMake:"Not enough ingredients for a drink yet 🥲",near:"One ingredient away: ",nearItem:"{0} (need {1})",
 none:"none",emptyHint:"Add your bottles in My bar, then light up the mixers you have.",cheers:"Cheers! Deducted from your bar",cheersLow:"Cheers! {0} is almost empty",editTitle:"Edit bottle",addTitle:"Add a bottle",
 scanBtn:"📷 Scan barcode to fill in",type:"Type",brand:"Brand / name (type to search)",brandPh:"Search brands, e.g. Bombay, SangSom, Chivas",size:"Bottle size",left:"Left:",
 photo:"Photo (optional, your own bottle)",noPhoto:"Remove photo, use illustration",save:"Save",del:"Finished / delete",saved:"Added to your bar",recognized:"✓ Recognized: {0}",querying:"Barcode {0}, looking up…",
@@ -180,7 +185,7 @@ th:{skin:"สกินขวด",skin_collector:"นักสะสม",skin_cut
 cab:"บาร์ของฉัน",mixers:"มิกเซอร์ที่มีที่บ้าน",mixersHint:"เลือกสิ่งที่คุณมี การเขย่าจะสุ่มเฉพาะเมนูที่ทำได้ครบ",allRecipes:"สูตรทั้งหมด",navShake:"เขย่า",navCab:"บาร์",navRec:"สูตร",
 scanAim:"เล็งบาร์โค้ดด้านหลังขวดให้อยู่ในกรอบ",scanManualPh:"สแกนไม่ได้? พิมพ์เลขบาร์โค้ด",query:"ค้นหา",cancel:"ยกเลิก",subCount:"มี {0} ขวดในบาร์",subEmpty:"เพิ่มขวดเหล้าในบาร์ของคุณก่อน →",
 addBottle:"เพิ่มขวด",all:"ทั้งหมด",stOk:"ทำได้",miss1:"ขาด{0}",missN:"ขาด {0} อย่าง",noneYet:"ยังไม่มี เพิ่มเหล้าและมิกเซอร์ในบาร์ก่อนนะ",optional:"ไม่ใส่ก็ได้",
-makeIt:"ทำแก้วนี้แล้ว 🥂 (หักปริมาณจากบาร์)",another:"สุ่มใหม่",stillMiss:"ยังขาด: {0}",sep:", ",cantMake:"ส่วนผสมยังไม่พอทำสักแก้ว 🥲",near:"ขาดอีกแค่อย่างเดียว: ",nearItem:"{0} (ขาด{1})",
+makeIt:"ทำแก้วนี้แล้ว 🥂 (หักปริมาณจากบาร์)",shTitle:"แชร์แก้วนี้",shMaking:"กำลังสร้างรูปสำหรับแชร์…",shAddPhoto:"＋ เพิ่มรูปที่ถ่ายเอง",shChangePhoto:"เปลี่ยนรูป",shNoPhoto:"เอารูปออก",shShare:"แชร์ไป LINE / WeChat / บันทึกลงรูปภาพ",shSave:"บันทึกรูป",shHint:"กดค้างที่รูปเพื่อบันทึกได้เช่นกัน",shPrivacy:"รูปของคุณถูกรวมในโทรศัพท์เครื่องนี้เท่านั้น ไม่มีการอัปโหลด",shBtn:"สร้างรูปสำหรับแชร์",shFail:"สร้างรูปไม่สำเร็จ ลองอีกครั้ง",another:"สุ่มใหม่",stillMiss:"ยังขาด: {0}",sep:", ",cantMake:"ส่วนผสมยังไม่พอทำสักแก้ว 🥲",near:"ขาดอีกแค่อย่างเดียว: ",nearItem:"{0} (ขาด{1})",
 none:"ไม่มี",emptyHint:"เพิ่มขวดเหล้าในบาร์ของฉัน แล้วเลือกมิกเซอร์ที่มี",cheers:"ชนแก้ว! หักปริมาณจากบาร์แล้ว",cheersLow:"ชนแก้ว! {0} ใกล้หมดแล้ว",editTitle:"แก้ไขขวด",addTitle:"เพิ่มขวด",
 scanBtn:"📷 สแกนบาร์โค้ดเพื่อกรอกอัตโนมัติ",type:"ประเภท",brand:"ยี่ห้อ / ชื่อ (พิมพ์เพื่อค้นหา)",brandPh:"ค้นหายี่ห้อ เช่น แสงโสม, Regency, Chivas",size:"ขนาดขวด",left:"เหลือ",
 photo:"รูปภาพ (ไม่บังคับ ใช้รูปขวดของคุณเอง)",noPhoto:"ลบรูป ใช้ภาพวาดแทน",save:"บันทึก",del:"หมดขวดแล้ว / ลบ",saved:"เพิ่มเข้าบาร์แล้ว",recognized:"✓ จำได้แล้ว: {0}",querying:"บาร์โค้ด {0} กำลังค้นหา…",
@@ -381,6 +386,7 @@ window.makeIt=function(id){
   const low=S.bottles.filter(b=>b.left/b.size<.15).map(b=>b.brand||nm(b.type));
   toast(low.length?t("cheersLow",low[0]):t("cheers"));
   closeSheet();renderAll();$("#result").innerHTML="";
+  if(ART_POSTERS.includes(id)&&window.ShareCard)openShare(id);
 };
 /* ---------- cabinet editing ---------- */
 window.toggleMix=k=>{S.mixers.includes(k)?S.mixers=S.mixers.filter(x=>x!==k):S.mixers.push(k);save();renderAll()};
@@ -645,6 +651,65 @@ function showArt(r){
   }).catch(()=>{if(artFor===r.id){hideArt();showMood(r)}});
   return true;
 }
+/* ---------- 社交分享图（GPT 版式 A 纯海报 / B 海报+实拍） ---------- */
+const SHARE_URL="https://caerum17.github.io/yaoyibei/";
+let shareState=null;
+// GPT 的「社交版底图」放在 art/posters/<id>/share/（同一套 config.json 格式）；没有就用正式海报
+const SHARE_EDITIONS=[];
+function shareAP(id){
+  const r=R.find(x=>x.id===id),useLive=artAP&&artFor===id&&artAP.text.main&&artAP.text.lang===LANG;
+  const dir="art/posters/"+id+"/"+(SHARE_EDITIONS.includes(id)?"share/":"");
+  const cfgP=SHARE_EDITIONS.includes(id)?ArtPoster.load(dir):loadArt(id).then(a=>a.cfg);
+  return Promise.all([cfgP,loadArt(id),loadLib()]).then(([cfg,{cp},lib])=>{
+    const ap=new ArtPoster(document.createElement("div"),cfg);
+    const W=(cfg.canvas||{width:1080}).width,H=(cfg.canvas||{height:1350}).height;
+    return ap._fonts().then(()=>{
+      const pool=[];if(useLive)pool.push(artAP.text);
+      const rest=[cp].concat(lib.filter(e=>e.id!==cp.id&&e[LANG]&&(!(e.drinks||[]).length||e.drinks.includes(id)))).map(e=>artText(r,e)).filter(Boolean);
+      for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
+      const o=pool.concat(rest).find(x=>ap.layoutFor(x,W,H).fits)||artText(r,cp);
+      return ap.setText(o).then(()=>ap);
+    });
+  });
+}
+function shareDate(){const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"."+p(d.getMonth()+1)+"."+p(d.getDate())}
+window.openShare=function(id){
+  const st=shareState={id,photo:null,blob:null,url:null,ap:null};
+  openSheet(`<h3 style="margin:0">${t("shTitle")}</h3>
+  <div id="shBox"><div class="shWait">${t("shMaking")}</div></div>
+  <input type="file" id="shFile" accept="image/*" style="display:none" onchange="sharePhoto(this)">
+  <div class="shRow" id="shPhotoRow"><button class="btn ghost" onclick="$('#shFile').click()" id="shPhotoBtn">${t("shAddPhoto")}</button></div>
+  <button class="btn" id="shGo" onclick="shareGo()" disabled>${t("shShare")}</button>
+  <p class="mute" style="font-size:13px;margin:10px 0 0">${t("shHint")}<br>${t("shPrivacy")}</p>`);
+  shareAP(id).then(ap=>{if(shareState!==st)return;st.ap=ap;return shareDraw(st)}).catch(()=>{if(shareState===st)$("#shBox").innerHTML=`<div class="shWait">${t("shFail")}</div>`});
+};
+function shareDraw(st){
+  $("#shGo").disabled=true;
+  return ShareCard.render(st.ap,{photo:st.photo,url:SHARE_URL,date:shareDate()}).then(b=>{
+    if(shareState!==st)return;
+    if(st.url)URL.revokeObjectURL(st.url);
+    st.blob=b;st.url=URL.createObjectURL(b);
+    $("#shBox").innerHTML=`<img class="shImg" src="${st.url}" alt="">`;
+    $("#shGo").disabled=false;
+    const f=shareFile(st),canFile=navigator.canShare&&navigator.canShare({files:[f]});
+    $("#shGo").textContent=canFile?t("shShare"):t("shSave");
+    $("#shPhotoRow").innerHTML=st.photo?`<button class="btn ghost" onclick="$('#shFile').click()">${t("shChangePhoto")}</button><button class="btn ghost" onclick="shareNoPhoto()">${t("shNoPhoto")}</button>`:`<button class="btn ghost" onclick="$('#shFile').click()">${t("shAddPhoto")}</button>`;
+  });
+}
+function shareFile(st){return new File([st.blob],"yaoyibei-"+st.id+".jpg",{type:st.blob.type||"image/jpeg"})}
+window.sharePhoto=function(inp){
+  const st=shareState,f=inp.files&&inp.files[0];inp.value="";
+  if(!st||!f||!st.ap)return;
+  $("#shBox").innerHTML=`<div class="shWait">${t("shMaking")}</div>`;
+  ShareCard.readPhoto(f).then(img=>{st.photo=img;return shareDraw(st)}).catch(()=>{toast(t("shFail"));if(st.url)$("#shBox").innerHTML=`<img class="shImg" src="${st.url}" alt="">`});
+};
+window.shareNoPhoto=function(){const st=shareState;if(!st)return;st.photo=null;$("#shBox").innerHTML=`<div class="shWait">${t("shMaking")}</div>`;shareDraw(st)};
+window.shareGo=function(){
+  const st=shareState;if(!st||!st.blob)return;
+  const f=shareFile(st);
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}
+  const a=document.createElement("a");a.href=st.url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+};
 function showMood(r){
   const m=$("#mood");m.querySelector(".m1").textContent=moodLine(r);
   m.querySelector(".m2").textContent=t("tapAgain");
