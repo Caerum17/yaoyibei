@@ -175,6 +175,20 @@ def map_config(g, pid, ver):
     c['source'] = 'GPT 交付包原始文件见 source/'
     return c
 
+# ---------- 酒谱 ID 匹配 ----------
+def _key(x): return re.sub(r'[^a-z0-9\u4e00-\u9fff]+', '', str(x or '').lower().replace('&', 'and'))
+NAMEMAP = {}
+for _r in RECIPES.values():
+    for _n in (_r['id'], _r.get('name'), _r.get('nameEn')): 
+        if _n: NAMEMAP.setdefault(_key(_n), _r['id'])
+def match_recipe(cands):
+    for c in cands:
+        if not c: continue
+        if c in RECIPES: return c
+        k = _key(c)
+        if k in NAMEMAP: return NAMEMAP[k]
+    return None
+
 # ---------- 识别交付包 ----------
 def classify(names):
     base = {os.path.basename(n) for n in names}
@@ -200,13 +214,18 @@ def import_poster(zpath, zipname, entry, idx, log):
     except Exception as e: g = {}; probs.append('config.json 无法解析：%s' % e)
     try: cp = load(os.path.join(tmp, 'copy.json'), {})
     except Exception as e: cp = {}; probs.append('copy.json 无法解析：%s' % e)
-    rid = g.get('recipe_id') or g.get('id') or re.sub(r'_v\d+.*$', '', os.path.splitext(zipname)[0])
-    if rid not in RECIPES: probs.append('酒品 ID「%s」不在 recipes.json 里' % rid)
+    # 草稿包（<酒名>_draft_vN.zip）允许不带或带错 recipe_id：保存美术不需要真实 ID，接入网站前由这里统一匹配
+    stem = re.sub(r'(_draft)?_v\d+.*$', '', os.path.splitext(zipname)[0])
+    rid = match_recipe([g.get('recipe_id'), g.get('id'), cp.get('recipe_id'), g.get('drink'), g.get('name'), g.get('name_en'), stem])
+    if not rid:
+        entry.update({'kind': 'poster', 'result': 'pending_id', 'problems': probs})
+        log.append(('待匹配', zipname, '找不到对应的真实酒谱 ID（recipe_id=%s），先登记，等 GPT 补 ID 或加新酒谱后再接入' % g.get('recipe_id')))
+        shutil.rmtree(tmp); return
     cv = g.get('canvas') or {}
     info, ip = check_image(os.path.join(tmp, 'poster.webp'), (cv.get('width', 1080), cv.get('height', 1350))) if os.path.exists(os.path.join(tmp, 'poster.webp')) else (None, [])
     probs += ip
     cprobs = check_copy(cp)
-    fatal = [p for p in probs if p.startswith('缺 ') or '无法' in p or '不在 recipes' in p]
+    fatal = [p for p in probs if p.startswith('缺 ') or '无法' in p]
     entry.update({'kind': 'poster', 'drink': rid, 'image': info, 'problems': probs + cprobs})
     if fatal:
         entry['result'] = 'failed'; log.append(('失败', zipname, '；'.join(fatal))); shutil.rmtree(tmp); return

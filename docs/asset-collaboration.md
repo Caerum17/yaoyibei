@@ -69,3 +69,9 @@
 
 ## 直接上线（Yip 2026-12-14，取代“先测试页、验收后上线”）
 同步 → 自动测试通过 → `python3 -I tools/ship_posters.py` 发布到 art/ 并更新 ART_POSTERS 与 sw.js → 推送。同一款酒的新版本也直接替换正式版（旧版本留在 lab/ 和 git 历史里）。
+
+## Drive 分区与草稿（Yip 2026-12-15）
+- Drive 美术资产目录分区：`00_recipes 酒谱数据`（folder 1vnJVa4IPPh8gH6V_hI51W1tek-oDi7Bl：recipes.json、recipe-index.json）、`01_待接入资产`（1sC55DycQZgWG-BXlRnMa5UHjQUBxTR0-）、`02_正式接入资产`（1tNbsmlJMZTkR_m6Vphusd_IDWCMINRg3）、`03_历史版本`（1W7KI6pUTXY111lujW98F7RNU4kryA4-W，不读取）。说明见 docs/drive-asset-folders.md（Drive 根目录同名 README）。
+- 酒谱同步：`python3 tools/recipes_for_drive.py <目录>` 生成 recipes.json + recipe-index.json，打印「sha+上线海报列表」；与 Drive 上 recipe-index.json 的 source_sha256 / posters_live 不同时，删掉旧文件重新上传（Drive 连接器不能改文件内容，只能删旧传新）。
+- 草稿包 `<酒名>_draft_vN.zip`：真实酒谱 ID 不是保存条件。asset_sync 按 recipe_id → id → 酒名 → 文件名匹配真实 ID；匹配不上记为「待匹配」（pending_id），每次运行重试，不会丢。
+- GPT 上传的文件 Drive 连接器不能移动，根目录旧包原地保留；接入后的归档由 Claude 只对自己创建的文件操作。

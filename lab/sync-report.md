@@ -1,4 +1,4 @@
-# 资产同步报告 2026-12-15 02:56（曼谷时间）
+# 资产同步报告 2026-12-15 12:28（曼谷时间）
 
 | 结果 | 资产 | 说明 |
 |---|---|---|
@@ -9,8 +9,8 @@
 | 跳过 | mojito_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | yaoyibei_bottles_v2.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | yaoyibei_bottles_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
-| 文案 | 原创文案总库 | 25 parsed, 10 new, 1 patched ['seed_mojito_001'], total 25 |
-| 字体 | 子集 | 发现缺字，已补全 |
+| 文案 | 原创文案总库 | 25 parsed, 0 new, 1 patched ['seed_mojito_001'], total 25 |
+| 字体 | 子集 | 无缺字 |
 
 ## 测试页海报
 
