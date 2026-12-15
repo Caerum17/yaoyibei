@@ -1466,6 +1466,388 @@
    ],
    "source": "原创；居家摄影行为观察",
    "drinks": []
+  },
+  {
+   "id": "shake_20261215_b_01",
+   "theme": "酒品专属",
+   "tags": [
+    "Espresso Martini",
+    "咖啡",
+    "深色"
+   ],
+   "status": "candidate",
+   "zh": "夜色上面，浮着一层咖啡色的云。",
+   "th": "เหนือสีของราตรี มีเมฆสีกาแฟลอยอยู่",
+   "en": "Above the darkness, a coffee-coloured cloud floats.",
+   "line_breaks": {
+    "zh": [
+     "夜色上面，",
+     "浮着一层咖啡色的云。"
+    ],
+    "th": [
+     "เหนือสีของราตรี",
+     "มีเมฆสีกาแฟลอยอยู่"
+    ],
+    "en": [
+     "Above the darkness,",
+     "a coffee-coloured cloud floats."
+    ]
+   },
+   "segments": {
+    "zh": [
+     "夜色上面，",
+     "浮着一层咖啡色的云。"
+    ],
+    "th": [
+     "เหนือสีของราตรี ",
+     "มีเมฆสีกาแฟลอยอยู่"
+    ],
+    "en": [
+     "Above the darkness, ",
+     "a coffee-coloured cloud floats."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     1
+    ],
+    "th": [
+     1
+    ],
+    "en": [
+     1
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     0.68,
+     1
+    ],
+    "th": [
+     0.68,
+     1
+    ],
+    "en": [
+     0.68,
+     1
+    ]
+   },
+   "score": 43,
+   "score_detail": [
+    9,
+    8,
+    9,
+    9,
+    8
+   ],
+   "source": "原创；咖啡泡沫的物件特写",
+   "drinks": [
+    "espresso_martini"
+   ]
+  },
+  {
+   "id": "shake_20261215_b_02",
+   "theme": "爱情与关系",
+   "tags": [
+    "通用",
+    "亲密",
+    "日常"
+   ],
+   "status": "candidate",
+   "zh": "你那边的枕头比我的更早认识我。",
+   "th": "หมอนฝั่งเธอ รู้จักฉันก่อนหมอนฝั่งฉันเสียอีก",
+   "en": "Your pillow got to know me before mine did.",
+   "line_breaks": {
+    "zh": [
+     "你那边的枕头",
+     "比我的更早认识我。"
+    ],
+    "th": [
+     "หมอนฝั่งเธอ",
+     "รู้จักฉันก่อนหมอนฝั่งฉันเสียอีก"
+    ],
+    "en": [
+     "Your pillow",
+     "got to know me before mine did."
+    ]
+   },
+   "segments": {
+    "zh": [
+     "你那边的枕头",
+     "比我的更早认识我。"
+    ],
+    "th": [
+     "หมอนฝั่งเธอ",
+     " รู้จักฉันก่อนหมอนฝั่งฉันเสียอีก"
+    ],
+    "en": [
+     "Your pillow ",
+     "got to know me before mine did."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     1
+    ],
+    "th": [
+     1
+    ],
+    "en": [
+     1
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     0.68,
+     1
+    ],
+    "th": [
+     0.68,
+     1
+    ],
+    "en": [
+     0.68,
+     1
+    ]
+   },
+   "score": 42,
+   "score_detail": [
+    9,
+    8,
+    8,
+    9,
+    8
+   ],
+   "source": "原创；卧室物件叙事",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261215_b_03",
+   "theme": "曼谷生活",
+   "tags": [
+    "通用",
+    "街头",
+    "清晨"
+   ],
+   "status": "candidate",
+   "zh": "天还没亮，烤猪肉的香气已经上班了。",
+   "th": "ฟ้ายังไม่สว่าง แต่กลิ่นหมูปิ้งเริ่มงานแล้ว",
+   "en": "Before dawn, the smell of grilled pork is already at work.",
+   "line_breaks": {
+    "zh": [
+     "天还没亮，",
+     "烤猪肉的香气已经上班了。"
+    ],
+    "th": [
+     "ฟ้ายังไม่สว่าง",
+     "แต่กลิ่นหมูปิ้งเริ่มงานแล้ว"
+    ],
+    "en": [
+     "Before dawn,",
+     "the smell of grilled pork is already at work."
+    ]
+   },
+   "segments": {
+    "zh": [
+     "天还没亮，",
+     "烤猪肉的香气已经上班了。"
+    ],
+    "th": [
+     "ฟ้ายังไม่สว่าง ",
+     "แต่กลิ่นหมูปิ้งเริ่มงานแล้ว"
+    ],
+    "en": [
+     "Before dawn, ",
+     "the smell of grilled pork is already at work."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     1
+    ],
+    "th": [
+     1
+    ],
+    "en": [
+     1
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     0.68,
+     1
+    ],
+    "th": [
+     0.68,
+     1
+    ],
+    "en": [
+     0.68,
+     1
+    ]
+   },
+   "score": 44,
+   "score_detail": [
+    9,
+    9,
+    8,
+    9,
+    9
+   ],
+   "source": "原创；街头早餐的感官观察",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261215_b_04",
+   "theme": "轻松幽默",
+   "tags": [
+    "通用",
+    "居家",
+    "极简"
+   ],
+   "status": "candidate",
+   "zh": "本人出镜：一只手。",
+   "th": "เจ้าของภาพออกกล้อง: หนึ่งมือ",
+   "en": "Featuring me: one hand.",
+   "line_breaks": {
+    "zh": [
+     "本人出镜：",
+     "一只手。"
+    ],
+    "th": [
+     "เจ้าของภาพออกกล้อง:",
+     "หนึ่งมือ"
+    ],
+    "en": [
+     "Featuring me:",
+     "one hand."
+    ]
+   },
+   "segments": {
+    "zh": [
+     "本人出镜：",
+     "一只手。"
+    ],
+    "th": [
+     "เจ้าของภาพออกกล้อง: ",
+     "หนึ่งมือ"
+    ],
+    "en": [
+     "Featuring me: ",
+     "one hand."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     1
+    ],
+    "th": [
+     1
+    ],
+    "en": [
+     1
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     0.68,
+     1
+    ],
+    "th": [
+     0.68,
+     1
+    ],
+    "en": [
+     0.68,
+     1
+    ]
+   },
+   "score": 45,
+   "score_detail": [
+    9,
+    9,
+    8,
+    10,
+    9
+   ],
+   "source": "原创；社交摄影的画外人物",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261215_b_05",
+   "theme": "自由与自我",
+   "tags": [
+    "通用",
+    "生活",
+    "留白"
+   ],
+   "status": "candidate",
+   "zh": "日历上的空格，也是我的时间。",
+   "th": "ช่องว่างในปฏิทิน ก็เป็นเวลาของฉันเหมือนกัน",
+   "en": "Blank spaces on the calendar are my time, too.",
+   "line_breaks": {
+    "zh": [
+     "日历上的空格，",
+     "也是我的时间。"
+    ],
+    "th": [
+     "ช่องว่างในปฏิทิน",
+     "ก็เป็นเวลาของฉันเหมือนกัน"
+    ],
+    "en": [
+     "Blank spaces on the calendar",
+     "are my time, too."
+    ]
+   },
+   "segments": {
+    "zh": [
+     "日历上的空格，",
+     "也是我的时间。"
+    ],
+    "th": [
+     "ช่องว่างในปฏิทิน ",
+     "ก็เป็นเวลาของฉันเหมือนกัน"
+    ],
+    "en": [
+     "Blank spaces on the calendar ",
+     "are my time, too."
+    ]
+   },
+   "emphasis": {
+    "zh": [
+     1
+    ],
+    "th": [
+     1
+    ],
+    "en": [
+     1
+    ]
+   },
+   "visual_weight": {
+    "zh": [
+     0.68,
+     1
+    ],
+    "th": [
+     0.68,
+     1
+    ],
+    "en": [
+     0.68,
+     1
+    ]
+   },
+   "score": 43,
+   "score_detail": [
+    8,
+    9,
+    8,
+    9,
+    9
+   ],
+   "source": "原创；日历留白与时间自主",
+   "drinks": []
   }
  ]
 }

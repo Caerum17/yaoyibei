@@ -88,8 +88,46 @@
    "result": "imported",
    "lab_dir": "lab/poster/posters/margarita/",
    "version": "v1"
+  },
+  "1KyUiky7Kvq-QB0e8P910UGQkug0YjSCg": {
+   "title": "tequila_sunrise_draft_v2.zip",
+   "modifiedTime": "2026-12-15T05:31:53.902Z",
+   "sha256": "747363dcccd52ec800899ac75970c83cb68ce7424697b6477f921bc82f9ed251",
+   "checked": "2026-12-15T13:51:19+00:00",
+   "kind": "poster",
+   "drink": "tequila_sunrise",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 144690
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/tequila_sunrise/",
+   "version": "v2"
+  },
+  "1c8M2JjcLaTytHhU3ML-pgmOIJPXefsmD": {
+   "title": "old_fashioned_draft_v2.zip",
+   "modifiedTime": "2026-12-15T05:31:48.737Z",
+   "sha256": "2b16673e29eb2ebfcf6cfba05f291177afdd71d7386b461e6c40e38f01f5c281",
+   "checked": "2026-12-15T13:51:19+00:00",
+   "kind": "poster",
+   "drink": "old_fashioned",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 252588
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/old_fashioned/",
+   "version": "v2"
   }
  },
  "accepted": {},
- "updated": "2026-12-15T05:28:25+00:00"
+ "updated": "2026-12-15T13:51:19+00:00"
 }

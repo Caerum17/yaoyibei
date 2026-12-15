@@ -104,8 +104,8 @@ AVAILABLE = {'Noto Serif SC': (400, 500), 'Noto Serif Thai': (400, 500), 'Cormor
 NOTES = []
 def normalize_gpt(g):
     g = dict(g)
-    if 'safe_area' in g and 'textArea' not in g:
-        sa = g['safe_area']; g['textArea'] = {k: sa[k] for k in ('x', 'y', 'w', 'h') if k in sa}
+    sa = g.get('safe_area') or g.get('safe_zone')
+    if sa and 'textArea' not in g: g['textArea'] = {k: sa[k] for k in ('x', 'y', 'w', 'h') if k in sa}
     ty = g.get('typography') or {}
     cols = []
     for l, t in list(ty.items()):
@@ -113,6 +113,7 @@ def normalize_gpt(g):
         fs = t.get('font_size', t.get('font_size_px', 60))
         n = {'fontFamily': t.get('font_family'), 'mainWeight': t.get('font_weight', 500), 'mainSize': fs, 'minSize': round(fs * 0.8),
              'lineHeight': t.get('line_height', t.get('line_height_ratio', 1.3)), 'letterSpacing': t.get('letter_spacing', t.get('letter_spacing_em', 0))}
+        st = t.get('font_style', 'normal'); n['mainStyle'] = st; n['subStyle'] = st
         if t.get('rotation_deg'): n['mainSkew'] = 0; g.setdefault('textArea', {})['rotate'] = t['rotation_deg']
         if t.get('align'): n['mainAlign'] = t['align']; n['subAlign'] = t['align']
         if t.get('color'): cols.append(t['color'])
@@ -130,9 +131,9 @@ def normalize_gpt(g):
     if isinstance(g.get('ink'), str) and g['ink'].startswith('#'):   # 有的包把墨色写在 ink 里
         cols.insert(0, g.pop('ink'))
     if cols and 'color' not in g: g['color'] = {'main': cols[0], 'secondary': cols[0]}
-    an = g.get('animation') or {}
+    an = g.get('animation') or g.get('fade') or {}
     if 'duration_ms' in an and 'textDuration' not in an:
-        g['animation'] = {'posterDuration': 600, 'textDelay': an.get('segment_delay_ms', an.get('stagger_ms', 250)), 'textDuration': an['duration_ms'], 'blurFrom': 4, 'translateYFrom': 6}
+        g['animation'] = {'posterDuration': 600, 'textDelay': an.get('segment_delay_ms', an.get('stagger_ms', an.get('delay_ms', 250))), 'textDuration': an['duration_ms'], 'blurFrom': 4, 'translateYFrom': 6}
     if 'recipe_id' in g: g.setdefault('id', g['recipe_id'])
     return g
 

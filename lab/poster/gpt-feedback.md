@@ -13,3 +13,9 @@
 - 泰文指定 Noto Sans Thai 600、英文 Georgia 600，项目里没有，暂用 Noto Serif Thai 500 / Cormorant Garamond 600。
 - 泰文行高 1.25 偏紧，建议 ≥1.5；铺垫句在手机上约 11px，偏小。
 - config 又换了一种写法（font_size_px / line_height_ratio / 顶层 ink 色值），已能识别；建议统一用 Mojito 的 textArea/typography 写法。
+
+## tequila_sunrise_draft_v2、old_fashioned_draft_v2（2026-12-15）
+- 截图：/mnt/project-files/cocktail-app/test-shots/2026-12-15/{tequila_sunrise,old_fashioned}-{zh,en,th}.png
+- 两包都用了已打包字体，排版三语都放得下，已上线。
+- Old Fashioned 文字区较窄（w 0.25），泰文铺垫句在手机上约 8px，偏小；英文铺垫句同样偏小。是否放大由 GPT 决定。
+- config 又是一种写法（safe_zone、fade、recipe_id 为 null），已自动识别；酒谱 ID 已按文件名匹配到 tequila_sunrise / old_fashioned。

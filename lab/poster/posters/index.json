@@ -31,6 +31,22 @@
    "name": "尼格罗尼",
    "nameEn": "Negroni",
    "state": "production"
+  },
+  {
+   "dir": "old_fashioned",
+   "drink": "old_fashioned",
+   "version": "v2",
+   "name": "古典鸡尾酒",
+   "nameEn": "Old Fashioned",
+   "state": "candidate"
+  },
+  {
+   "dir": "tequila_sunrise",
+   "drink": "tequila_sunrise",
+   "version": "v2",
+   "name": "龙舌兰日出",
+   "nameEn": "Tequila Sunrise",
+   "state": "candidate"
   }
  ]
 }

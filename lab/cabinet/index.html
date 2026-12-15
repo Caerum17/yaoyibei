@@ -679,7 +679,7 @@ function moodLine(r){
   return pool[Math.floor(Math.random()*pool.length)].replace("{0}",LANG==="en"?rname(r):"「"+rname(r)+"」").replace(/「(.+?)」/g,LANG==="th"?"$1":"「$1」");
 }
 /* ---------- 艺术海报（只给验收通过的酒；其余沿用 showMood） ---------- */
-const ART_POSTERS=["negroni","mojito","gin_tonic","margarita"];
+const ART_POSTERS=["negroni","mojito","gin_tonic","margarita","old_fashioned","tequila_sunrise"];
 let artAP=null,artFor=null;
 const artCache={};
 function artText(r,cp){

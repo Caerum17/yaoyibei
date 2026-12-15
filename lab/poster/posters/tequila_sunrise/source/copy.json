@@ -1,0 +1,53 @@
+{
+  "id": "shake_20261214_a_01",
+  "status": "candidate",
+  "source": "Google Docs original copy library, 2026-12-15",
+  "thai_native_review": false,
+  "zh": "太阳有很多种升起的方式。",
+  "th": "พระอาทิตย์ขึ้นได้หลายแบบ",
+  "en": "There is more than one way for the sun to rise.",
+  "segments": {
+    "zh": [
+      "太阳有很多种升起的方式。"
+    ],
+    "th": [
+      "พระอาทิตย์ขึ้นได้หลายแบบ"
+    ],
+    "en": [
+      "There is more than one way for the sun to rise."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      0
+    ],
+    "th": [
+      0
+    ],
+    "en": [
+      0
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "line_breaks": {
+    "zh": [
+      "太阳有很多种升起的方式。"
+    ],
+    "th": [
+      "พระอาทิตย์ขึ้นได้หลายแบบ"
+    ],
+    "en": [
+      "There is more than one way for the sun to rise."
+    ]
+  }
+}

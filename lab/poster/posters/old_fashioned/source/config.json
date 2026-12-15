@@ -1,0 +1,50 @@
+{
+  "asset_id": "draft-old-fashioned-v1",
+  "recipe_id": null,
+  "status": "draft",
+  "schema": "suggested",
+  "safe_zone": {
+    "x": 0.045,
+    "y": 0.16,
+    "w": 0.25,
+    "h": 0.48
+  },
+  "typography": {
+    "zh": {
+      "font_family": "Noto Serif SC",
+      "font_weight": 500,
+      "font_size": 42,
+      "font_size_unit": "px at 1080px canvas",
+      "line_height": 1.35,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    },
+    "th": {
+      "font_family": "Noto Serif Thai",
+      "font_weight": 500,
+      "font_size": 34,
+      "font_size_unit": "px at 1080px canvas",
+      "line_height": 1.35,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    },
+    "en": {
+      "font_family": "Cormorant Garamond",
+      "font_weight": 600,
+      "font_size": 37,
+      "font_size_unit": "px at 1080px canvas",
+      "line_height": 1.35,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    }
+  },
+  "ink": "#38271e",
+  "material": "matte ink",
+  "fade": {
+    "duration_ms": 650,
+    "type": "opacity"
+  }
+}
