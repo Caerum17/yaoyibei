@@ -4,7 +4,10 @@ GitHub Pages（https://caerum17.github.io/yaoyibei/）保持不变。配好之�
 GitHub 会自动把同一份网站同步到服务器，两边内容一样。
 
 - 服务器：阿里云泰国「轻量应用服务器」Ubuntu-oweo，Ubuntu 26.04，公网 IP `47.87.82.130`
-- 网站目录：`/var/www/drink`（nginx 托管，Let's Encrypt 免费 HTTPS，自动续期）
+- 网站目录：`/var/www/drink`
+- 网页服务器：服务器上已经在跑 **Caddy**（op.caerum.top 用的），脚本在它的 Caddyfile 末尾加一段
+  `drink.caerum.top`（前后有 `# >>> yaoyibei` 标记，原文件自动备份成 `Caddyfile.bak-日期`），
+  HTTPS 由 Caddy 自动申请和续期。若 80/443 空着，脚本改用 nginx + Let's Encrypt。
 - 同步方式：GitHub Actions（`.github/workflows/deploy-server.yml`）用 rsync over SSH，
   登录用户 `deploy`，它的钥匙被限制成只能往 `/var/www/drink` 写文件（rrsync），不能登录 shell。
 
@@ -48,13 +51,12 @@ curl -fsSL https://raw.githubusercontent.com/Caerum17/yaoyibei/main/deploy/setup
 
 把这一整段（包括 BEGIN 和 END 两行）复制下来，下一步要用。**不要发到聊天里。**
 
-如果它提示「80/443 端口已经被别的程序占用了」，说明服务器上已经有别的网站（比如 op.caerum.top），
-脚本会自动停下、什么都不改，把那几行截图发给 Claude 就行。
+如果它提示「80/443 端口被……占用」或「什么都没改」，脚本会自动停下、不动任何东西，把截图发给 Claude 就行。
 
 最后一行如果写「HTTPS：已开启 ✅」就成功了；如果是 ❌，多半是第 1 步还没生效，
 等 10 分钟后把它提示的那一行命令再运行一次即可。
 
-（这个脚本会替你同意 Let's Encrypt 的服务条款，不留邮箱。可以重复运行；
+（可以重复运行；
 每运行一次会换一把新钥匙，记得把新的再贴进 GitHub。）
 
 ### 第 5 步：把钥匙放进 GitHub
