@@ -1,0 +1,56 @@
+# 每次 main 更新后，把网站同步到自己的服务器（drink.caerum.top）。GitHub Pages 照常由 GitHub 自己发布，互不影响。
+# 需要在仓库 Settings → Secrets and variables → Actions 里加一个 Secret：DEPLOY_SSH_KEY（服务器上 deploy/setup-server.sh 打印的私钥）。
+# 没设置这个 Secret 时，这个任务只会提示一下然后跳过，不会报错。
+name: 部署到 drink.caerum.top
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-server
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST || '47.87.82.130' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://drink.caerum.top/' }}
+      HAS_KEY: ${{ secrets.DEPLOY_SSH_KEY != '' }}
+    steps:
+      - name: 还没设置部署钥匙
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::仓库里还没有 DEPLOY_SSH_KEY，这次不同步到服务器。"
+
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+
+      - name: 同步网站文件到服务器
+        if: env.HAS_KEY == 'true'
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 15 -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -rlcz --delete --chmod=D755,F644 \
+            --exclude='.git/' --exclude='.github/' --exclude='src/' --exclude='tools/' \
+            --exclude='tests/' --exclude='docs/' --exclude='supabase/' --exclude='deploy/' \
+            --exclude='assets-inbox/' --exclude='__pycache__/' --exclude='README.md' \
+            -e "ssh -i ~/.ssh/deploy_key -o BatchMode=yes" \
+            ./ "deploy@${DEPLOY_HOST}:./"
+
+      - name: 检查网站能打开
+        if: env.HAS_KEY == 'true'
+        run: |
+          want=$(sha256sum sw.js | cut -c1-16)
+          for i in 1 2 3; do
+            got=$(curl -fsS --max-time 20 "${SITE_URL}sw.js" | sha256sum | cut -c1-16) || got=""
+            if [ "$got" = "$want" ]; then echo "✅ ${SITE_URL} 已是最新版本"; exit 0; fi
+            sleep 5
+          done
+          echo "::warning::文件已同步，但 ${SITE_URL} 还打不开或不是最新（HTTPS/域名可能还没配好）。"
