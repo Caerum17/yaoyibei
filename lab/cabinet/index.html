@@ -717,7 +717,8 @@ function showArt(r){
   return true;
 }
 /* ---------- 社交分享图（GPT 版式 A 纯海报 / B 海报+实拍） ---------- */
-const SHARE_URL="https://caerum17.github.io/yaoyibei/";
+// 分享二维码指向当前访问的网站（drink.caerum.top 或 GitHub Pages）；本地文件打开时退回 GitHub Pages
+const SHARE_URL=location.protocol.startsWith("http")?new URL("./",document.baseURI).href:"https://caerum17.github.io/yaoyibei/";
 let shareState=null;
 // GPT 的「社交版底图」放在 art/posters/<id>/share/（同一套 config.json 格式）；没有就用正式海报
 const SHARE_EDITIONS=[];
