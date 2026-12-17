@@ -1,0 +1,1 @@
+Suggested integration configuration; candidate copy from library, not approved. Preview all three languages on actual canvas before publication. Safe zone and contrast require runtime validation. No text baked into artwork.

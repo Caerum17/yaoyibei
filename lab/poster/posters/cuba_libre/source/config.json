@@ -1,0 +1,51 @@
+{
+  "asset_id": "cuba_libre-v1",
+  "recipe_id": "cuba_libre",
+  "status": "draft",
+  "schema": "suggested",
+  "safe_zone": {
+    "x": 0.055,
+    "y": 0.09,
+    "w": 0.36,
+    "h": 0.32
+  },
+  "typography": {
+    "zh": {
+      "font_family": "Noto Serif SC",
+      "font_weight": 500,
+      "font_size": 48,
+      "font_size_unit": "px at 1080px canvas",
+      "line_height": 1.35,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    },
+    "th": {
+      "font_family": "Noto Serif Thai",
+      "font_weight": 500,
+      "font_size": 38,
+      "font_size_unit": "px at 1080px canvas",
+      "line_height": 1.35,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    },
+    "en": {
+      "font_family": "Cormorant Garamond",
+      "font_weight": 600,
+      "font_size": 46,
+      "font_size_unit": "px at 1080px canvas",
+      "line_height": 1.35,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    }
+  },
+  "ink": "#173849",
+  "material": "matte letterpress ink",
+  "fade": {
+    "duration_ms": 650,
+    "type": "opacity"
+  },
+  "contrast_assist": "none; preview required"
+}

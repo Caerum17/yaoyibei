@@ -1,0 +1,61 @@
+{
+ "id": "shake_20261213_am_06",
+ "status": "候选",
+ "source": "https://docs.google.com/document/d/1mCZtM7TUVw150BRXgYoAJU3tYYd3edV0JbwGV8pi-V0/edit",
+ "segments": {
+  "zh": [
+   "冰块正在融化。",
+   "我的待办事项没有。"
+  ],
+  "th": [
+   "น้ำแข็งกำลังละลาย ",
+   "แต่รายการสิ่งที่ต้องทำยังอยู่ครบ"
+  ],
+  "en": [
+   "The ice is melting. ",
+   "My to-do list isn't."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.68,
+   1
+  ],
+  "th": [
+   0.68,
+   1
+  ],
+  "en": [
+   0.68,
+   1
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "冰块正在融化。",
+   "我的待办事项没有。"
+  ],
+  "th": [
+   "น้ำแข็งกำลังละลาย ",
+   "แต่รายการสิ่งที่ต้องทำยังอยู่ครบ"
+  ],
+  "en": [
+   "The ice is melting. ",
+   "My to-do list isn't."
+  ]
+ },
+ "zh": "冰块正在融化。我的待办事项没有。",
+ "th": "น้ำแข็งกำลังละลาย แต่รายการสิ่งที่ต้องทำยังอยู่ครบ",
+ "en": "The ice is melting. My to-do list isn't."
+}

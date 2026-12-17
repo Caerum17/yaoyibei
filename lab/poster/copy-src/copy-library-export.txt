@@ -2096,3 +2096,106 @@ EN: Blank spaces on the calendar are my time, too.
     "source": "原创；日历留白与时间自主"
   }
 ]
+
+
+
+
+2026-12-16 A批｜感官与私人生活
+ID: shake_20261216_a_01 | 主题: 酒品专属 | 标签: Daiquiri、青柠、酸甜 | 状态: 候选
+ZH: 青柠的香气，比颜色先抵达。
+TH: กลิ่นมะนาว มาถึงก่อนสีสัน
+EN: The scent of lime arrives before its colour.
+断行: 青柠的香气， / 比颜色先抵达。
+自审: 8/8/8/9/8 = 41/50
+来源: 原创；感官次序
+
+
+ID: shake_20261216_a_02 | 主题: 爱情与关系 | 标签: 通用、浪漫 | 状态: 候选
+ZH: 两个人的沉默，也可以很合拍。
+TH: ความเงียบของคนสองคน ก็เข้าจังหวะกันได้
+EN: Two people can be silent in perfect rhythm.
+断行: 两个人的沉默， / 也可以很合拍。
+自审: 8/9/8/9/9 = 43/50
+来源: 原创；声音与留白
+
+
+ID: shake_20261216_a_03 | 主题: 曼谷生活 | 标签: 都市、雨季 | 状态: 候选
+ZH: 雨伞收起来了，鞋子还在下雨。
+TH: พับร่มแล้ว แต่รองเท้ายังมีฝนอยู่
+EN: The umbrella is folded. It's still raining in my shoes.
+断行: 雨伞收起来了， / 鞋子还在下雨。
+自审: 9/9/8/9/9 = 44/50
+来源: 原创；雨后街头细节
+
+
+ID: shake_20261216_a_04 | 主题: 轻松幽默 | 标签: 通用、宅家、摄影 | 状态: 候选
+ZH: 冰箱里的柠檬，终于有了正经工作。
+TH: มะนาวในตู้เย็น ในที่สุดก็ได้ทำงานจริงจังสักที
+EN: The lime in the fridge finally has a proper job.
+断行: 冰箱里的柠檬， / 终于有了正经工作。
+自审: 8/9/8/9/8 = 42/50
+来源: 原创；厨房物件拟人
+
+
+ID: shake_20261216_a_05 | 主题: 自由与自我 | 标签: 通用、极简 | 状态: 候选
+ZH: 不公开的快乐，也是快乐。
+TH: ความสุขที่ไม่ได้โพสต์ ก็เป็นความสุขเหมือนกัน
+EN: Joy you don't post is still joy.
+断行: 不公开的快乐， / 也是快乐。
+自审: 8/9/8/9/9 = 43/50
+来源: 原创；私人生活与公开表达
+
+
+本批 JSON
+[{"id":"shake_20261216_a_01","theme":"酒品专属","tags":["Daiquiri","青柠","酸甜"],"zh":"青柠的香气，比颜色先抵达。","th":"กลิ่นมะนาว มาถึงก่อนสีสัน","en":"The scent of lime arrives before its colour.","segments":{"zh":["青柠的香气，","比颜色先抵达。"],"th":["กลิ่นมะนาว ","มาถึงก่อนสีสัน"],"en":["The scent of lime ","arrives before its colour."]},"emphasis":{"zh":[1],"th":[1],"en":[1]},"visual_weight":{"zh":[0.68,1],"th":[0.68,1],"en":[0.68,1]},"line_breaks":{"zh":["青柠的香气，","比颜色先抵达。"],"th":["กลิ่นมะนาว","มาถึงก่อนสีสัน"],"en":["The scent of lime","arrives before its colour."]},"score":41,"score_detail":[8,8,8,9,8],"status":"candidate","source":"原创；感官次序"},{"id":"shake_20261216_a_02","theme":"爱情与关系","tags":["通用","浪漫"],"zh":"两个人的沉默，也可以很合拍。","th":"ความเงียบของคนสองคน ก็เข้าจังหวะกันได้","en":"Two people can be silent in perfect rhythm.","segments":{"zh":["两个人的沉默，","也可以很合拍。"],"th":["ความเงียบของคนสองคน ","ก็เข้าจังหวะกันได้"],"en":["Two people can be silent ","in perfect rhythm."]},"emphasis":{"zh":[1],"th":[1],"en":[1]},"visual_weight":{"zh":[0.68,1],"th":[0.68,1],"en":[0.68,1]},"line_breaks":{"zh":["两个人的沉默，","也可以很合拍。"],"th":["ความเงียบของคนสองคน","ก็เข้าจังหวะกันได้"],"en":["Two people can be silent","in perfect rhythm."]},"score":43,"score_detail":[8,9,8,9,9],"status":"candidate","source":"原创；声音与留白"},{"id":"shake_20261216_a_03","theme":"曼谷生活","tags":["都市","雨季"],"zh":"雨伞收起来了，鞋子还在下雨。","th":"พับร่มแล้ว แต่รองเท้ายังมีฝนอยู่","en":"The umbrella is folded. It's still raining in my shoes.","segments":{"zh":["雨伞收起来了，","鞋子还在下雨。"],"th":["พับร่มแล้ว ","แต่รองเท้ายังมีฝนอยู่"],"en":["The umbrella is folded. ","It's still raining in my shoes."]},"emphasis":{"zh":[1],"th":[1],"en":[1]},"visual_weight":{"zh":[0.68,1],"th":[0.68,1],"en":[0.68,1]},"line_breaks":{"zh":["雨伞收起来了，","鞋子还在下雨。"],"th":["พับร่มแล้ว","แต่รองเท้ายังมีฝนอยู่"],"en":["The umbrella is folded.","It's still raining in my shoes."]},"score":44,"score_detail":[9,9,8,9,9],"status":"candidate","source":"原创；雨后街头细节"},{"id":"shake_20261216_a_04","theme":"轻松幽默","tags":["通用","宅家","摄影"],"zh":"冰箱里的柠檬，终于有了正经工作。","th":"มะนาวในตู้เย็น ในที่สุดก็ได้ทำงานจริงจังสักที","en":"The lime in the fridge finally has a proper job.","segments":{"zh":["冰箱里的柠檬，","终于有了正经工作。"],"th":["มะนาวในตู้เย็น ","ในที่สุดก็ได้ทำงานจริงจังสักที"],"en":["The lime in the fridge ","finally has a proper job."]},"emphasis":{"zh":[1],"th":[1],"en":[1]},"visual_weight":{"zh":[0.68,1],"th":[0.68,1],"en":[0.68,1]},"line_breaks":{"zh":["冰箱里的柠檬，","终于有了正经工作。"],"th":["มะนาวในตู้เย็น","ในที่สุดก็ได้ทำงานจริงจังสักที"],"en":["The lime in the fridge","finally has a proper job."]},"score":42,"score_detail":[8,9,8,9,8],"status":"candidate","source":"原创；厨房物件拟人"},{"id":"shake_20261216_a_05","theme":"自由与自我","tags":["通用","极简"],"zh":"不公开的快乐，也是快乐。","th":"ความสุขที่ไม่ได้โพสต์ ก็เป็นความสุขเหมือนกัน","en":"Joy you don't post is still joy.","segments":{"zh":["不公开的快乐，","也是快乐。"],"th":["ความสุขที่ไม่ได้โพสต์ ","ก็เป็นความสุขเหมือนกัน"],"en":["Joy you don't post ","is still joy."]},"emphasis":{"zh":[0],"th":[0],"en":[0]},"visual_weight":{"zh":[1,0.68],"th":[1,0.68],"en":[1,0.68]},"line_breaks":{"zh":["不公开的快乐，","也是快乐。"],"th":["ความสุขที่ไม่ได้โพสต์","ก็เป็นความสุขเหมือนกัน"],"en":["Joy you don't post","is still joy."]},"score":43,"score_detail":[8,9,8,9,9],"status":"candidate","source":"原创；私人生活与公开表达"}]
+
+
+
+
+2026-12-16 B批
+均为候选，泰语未经母语者审核。
+ID: shake_20261216_b_01 | 主题: 酒品专属 | 标签: Manhattan、琥珀色、樱桃 | 状态: 候选
+ZH: 整座曼哈顿，只亮着一颗樱桃。
+TH: แมนฮัตตันทั้งเมือง มีเชอร์รีสว่างอยู่เพียงลูกเดียว
+EN: All of Manhattan, lit by a single cherry.
+断行: 整座曼哈顿， / 只亮着一颗樱桃。
+自审: 9/8/9/9/8 = 43/50
+来源: 原创；城市夜景与杯中樱桃的尺度反差
+
+
+ID: shake_20261216_b_02 | 主题: 爱情与关系 | 标签: 通用、日常、陪伴 | 状态: 候选
+ZH: 合照之外，还有你替我拿包的三百米。
+TH: นอกเหนือจากรูปคู่ ยังมีอีกสามร้อยเมตรที่เธอช่วยถือกระเป๋าให้
+EN: Beyond the photo of us, three hundred metres of you carrying my bag.
+断行: 合照之外， / 还有你替我拿包的三百米。
+自审: 9/9/8/8/8 = 42/50
+来源: 原创；照片之外的照顾
+
+
+ID: shake_20261216_b_03 | 主题: 曼谷生活 | 标签: 通用、街头、交通 | 状态: 候选
+ZH: 红灯九十秒。花环有了九十秒的花店。
+TH: ไฟแดงเก้าสิบวินาที พวงมาลัยมีร้านดอกไม้อยู่เก้าสิบวินาที
+EN: Ninety seconds of red light. A flower shop for ninety seconds.
+断行: 红灯九十秒。 / 花环有了九十秒的花店。
+自审: 9/8/9/9/8 = 43/50
+来源: 原创；路口花环摊的短暂交易场景
+
+
+ID: shake_20261216_b_04 | 主题: 轻松幽默 | 标签: 通用、居家、冰块 | 状态: 候选
+ZH: 冰格：家里唯一满员的部门。
+TH: ถาดน้ำแข็ง: แผนกเดียวในบ้านที่คนครบ
+EN: Ice tray: the only fully staffed department at home.
+断行: 冰格： / 家里唯一满员的部门。
+自审: 9/9/8/9/8 = 43/50
+来源: 原创；办公室语言与厨房物件
+
+
+ID: shake_20261216_b_05 | 主题: 生活观察 | 标签: 通用、怀旧、音乐 | 状态: 候选
+ZH: 旧耳机里，住着几任不同的自己。
+TH: ในหูฟังเก่า ๆ มีตัวเราในหลายช่วงชีวิตอาศัยอยู่
+EN: Inside my old headphones live several former versions of me.
+断行: 旧耳机里， / 住着几任不同的自己。
+自审: 8/9/9/9/8 = 43/50
+来源: 原创；旧物与个人时间
+本批 JSON
+[{"id":"shake_20261216_b_01","theme":"酒品专属","tags":["Manhattan","琥珀色","樱桃"],"zh":"整座曼哈顿，只亮着一颗樱桃。","th":"แมนฮัตตันทั้งเมือง มีเชอร์รีสว่างอยู่เพียงลูกเดียว","en":"All of Manhattan, lit by a single cherry.","segments":{"zh":["整座曼哈顿，","只亮着一颗樱桃。"],"th":["แมนฮัตตันทั้งเมือง ","มีเชอร์รีสว่างอยู่เพียงลูกเดียว"],"en":["All of Manhattan, ","lit by a single cherry."]},"emphasis":{"zh":[1],"th":[1],"en":[1]},"visual_weight":{"zh":[0.68,1],"th":[0.68,1],"en":[0.68,1]},"line_breaks":{"zh":["整座曼哈顿，","只亮着一颗樱桃。"],"th":["แมนฮัตตันทั้งเมือง","มีเชอร์รีสว่างอยู่เพียงลูกเดียว"],"en":["All of Manhattan,","lit by a single cherry."]},"score":43,"score_detail":[9,8,9,9,8],"status":"candidate","source":"原创；城市夜景与杯中樱桃的尺度反差"},{"id":"shake_20261216_b_02","theme":"爱情与关系","tags":["通用","日常","陪伴"],"zh":"合照之外，还有你替我拿包的三百米。","th":"นอกเหนือจากรูปคู่ ยังมีอีกสามร้อยเมตรที่เธอช่วยถือกระเป๋าให้","en":"Beyond the photo of us, three hundred metres of you carrying my bag.","segments":{"zh":["合照之外，","还有你替我拿包的三百米。"],"th":["นอกเหนือจากรูปคู่ ","ยังมีอีกสามร้อยเมตรที่เธอช่วยถือกระเป๋าให้"],"en":["Beyond the photo of us, ","three hundred metres of you carrying my bag."]},"emphasis":{"zh":[1],"th":[1],"en":[1]},"visual_weight":{"zh":[0.68,1],"th":[0.68,1],"en":[0.68,1]},"line_breaks":{"zh":["合照之外，","还有你替我拿包的三百米。"],"th":["นอกเหนือจากรูปคู่","ยังมีอีกสามร้อยเมตรที่เธอช่วยถือกระเป๋าให้"],"en":["Beyond the photo of us,","three hundred metres of you carrying my bag."]},"score":42,"score_detail":[9,9,8,8,8],"status":"candidate","source":"原创；照片之外的照顾"},{"id":"shake_20261216_b_03","theme":"曼谷生活","tags":["通用","街头","交通"],"zh":"红灯九十秒。花环有了九十秒的花店。","th":"ไฟแดงเก้าสิบวินาที พวงมาลัยมีร้านดอกไม้อยู่เก้าสิบวินาที","en":"Ninety seconds of red light. A flower shop for ninety seconds.","segments":{"zh":["红灯九十秒。","花环有了九十秒的花店。"],"th":["ไฟแดงเก้าสิบวินาที ","พวงมาลัยมีร้านดอกไม้อยู่เก้าสิบวินาที"],"en":["Ninety seconds of red light. ","A flower shop for ninety seconds."]},"emphasis":{"zh":[1],"th":[1],"en":[1]},"visual_weight":{"zh":[0.68,1],"th":[0.68,1],"en":[0.68,1]},"line_breaks":{"zh":["红灯九十秒。","花环有了九十秒的花店。"],"th":["ไฟแดงเก้าสิบวินาที","พวงมาลัยมีร้านดอกไม้อยู่เก้าสิบวินาที"],"en":["Ninety seconds of red light.","A flower shop for ninety seconds."]},"score":43,"score_detail":[9,8,9,9,8],"status":"candidate","source":"原创；路口花环摊的短暂交易场景"},{"id":"shake_20261216_b_04","theme":"轻松幽默","tags":["通用","居家","冰块"],"zh":"冰格：家里唯一满员的部门。","th":"ถาดน้ำแข็ง: แผนกเดียวในบ้านที่คนครบ","en":"Ice tray: the only fully staffed department at home.","segments":{"zh":["冰格：","家里唯一满员的部门。"],"th":["ถาดน้ำแข็ง: ","แผนกเดียวในบ้านที่คนครบ"],"en":["Ice tray: ","the only fully staffed department at home."]},"emphasis":{"zh":[1],"th":[1],"en":[1]},"visual_weight":{"zh":[0.68,1],"th":[0.68,1],"en":[0.68,1]},"line_breaks":{"zh":["冰格：","家里唯一满员的部门。"],"th":["ถาดน้ำแข็ง:","แผนกเดียวในบ้านที่คนครบ"],"en":["Ice tray:","the only fully staffed department at home."]},"score":43,"score_detail":[9,9,8,9,8],"status":"candidate","source":"原创；办公室语言与厨房物件"},{"id":"shake_20261216_b_05","theme":"生活观察","tags":["通用","怀旧","音乐"],"zh":"旧耳机里，住着几任不同的自己。","th":"ในหูฟังเก่า ๆ มีตัวเราในหลายช่วงชีวิตอาศัยอยู่","en":"Inside my old headphones live several former versions of me.","segments":{"zh":["旧耳机里，","住着几任不同的自己。"],"th":["ในหูฟังเก่า ๆ ","มีตัวเราในหลายช่วงชีวิตอาศัยอยู่"],"en":["Inside my old headphones ","live several former versions of me."]},"emphasis":{"zh":[1],"th":[1],"en":[1]},"visual_weight":{"zh":[0.68,1],"th":[0.68,1],"en":[0.68,1]},"line_breaks":{"zh":["旧耳机里，","住着几任不同的自己。"],"th":["ในหูฟังเก่า ๆ","มีตัวเราในหลายช่วงชีวิตอาศัยอยู่"],"en":["Inside my old headphones","live several former versions of me."]},"score":43,"score_detail":[8,9,9,9,8],"status":"candidate","source":"原创；旧物与个人时间"}]

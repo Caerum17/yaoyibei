@@ -1,12 +1,36 @@
 {
  "posters": [
   {
+   "dir": "brandy_soda",
+   "drink": "brandy_soda",
+   "version": "v1",
+   "name": "白兰地苏打",
+   "nameEn": "Brandy Soda",
+   "state": "candidate"
+  },
+  {
+   "dir": "cuba_libre",
+   "drink": "cuba_libre",
+   "version": "v1",
+   "name": "自由古巴",
+   "nameEn": "Cuba Libre",
+   "state": "candidate"
+  },
+  {
    "dir": "gin_tonic",
    "drink": "gin_tonic",
    "version": "v1",
    "name": "金汤力",
    "nameEn": "Gin & Tonic",
    "state": "production"
+  },
+  {
+   "dir": "highball",
+   "drink": "highball",
+   "version": "v1",
+   "name": "威士忌嗨棒",
+   "nameEn": "Whisky Highball",
+   "state": "candidate"
   },
   {
    "dir": "margarita",
@@ -38,6 +62,14 @@
    "version": "v2",
    "name": "古典鸡尾酒",
    "nameEn": "Old Fashioned",
+   "state": "production"
+  },
+  {
+   "dir": "screwdriver",
+   "drink": "screwdriver",
+   "version": "v1",
+   "name": "螺丝刀",
+   "nameEn": "Screwdriver",
    "state": "candidate"
   },
   {
@@ -46,6 +78,22 @@
    "version": "v2",
    "name": "龙舌兰日出",
    "nameEn": "Tequila Sunrise",
+   "state": "production"
+  },
+  {
+   "dir": "vodka_sprite",
+   "drink": "vodka_sprite",
+   "version": "v1",
+   "name": "伏特加雪碧",
+   "nameEn": "Vodka & Sprite",
+   "state": "candidate"
+  },
+  {
+   "dir": "whisky_cola",
+   "drink": "whisky_cola",
+   "version": "v1",
+   "name": "威士忌可乐",
+   "nameEn": "Whisky & Cola",
    "state": "candidate"
   }
  ]

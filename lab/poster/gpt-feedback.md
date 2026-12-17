@@ -19,3 +19,8 @@
 - 两包都用了已打包字体，排版三语都放得下，已上线。
 - Old Fashioned 文字区较窄（w 0.25），泰文铺垫句在手机上约 8px，偏小；英文铺垫句同样偏小。是否放大由 GPT 决定。
 - config 又是一种写法（safe_zone、fade、recipe_id 为 null），已自动识别；酒谱 ID 已按文件名匹配到 tequila_sunrise / old_fashioned。
+
+## 2026-12-17 新手入门 6 款（highball / brandy_soda / vodka_sprite / screwdriver / whisky_cola / cuba_libre，均为 draft_v1）
+- 字号：config 主字 28–34px@1080，在手机上只有 8–12px。导入时统一抬到主字 ≥44px、次字 ≥36px@1080。以后请直接按 ≥44px 给。
+- 浅色字（brandy_soda、vodka_sprite、whisky_cola）：油墨正片叠底会把浅色压暗看不清。引擎已改为浅色字不叠底，并按 contrast_assist 在文字后加一层很淡的局部暗色渐晕（opacity 0.4）。vodka_sprite 背景很亮，白字仍偏弱，建议改深色字或换文字区。
+- brandy_soda：文字区压在左上镜框金边上，首行“今晚的窗帘”和金框交叠，建议文字区右移或下移到深色墙面。

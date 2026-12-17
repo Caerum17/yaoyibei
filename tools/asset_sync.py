@@ -97,6 +97,7 @@ FONTS = [
     {'family': 'Cormorant Garamond', 'src': '../../fonts/cormorant-garamond-500.woff2', 'weight': 500},
     {'family': 'Cormorant Garamond', 'src': '../../fonts/cormorant-garamond-600-italic.woff2', 'weight': 600, 'style': 'italic'},
     {'family': 'Cormorant Garamond', 'src': '../../fonts/cormorant-garamond-500-italic.woff2', 'weight': 500, 'style': 'italic'}]
+MIN_MAIN, MIN_MIN = 44, 36
 ENGINE_KEYS = ('fonts', 'inkPresets', 'ink', 'typography', 'textArea', 'color', 'layout', 'animation')
 
 # GPT 有时用另一种写法（safe_area、font_family/font_size/line_height、颜色写在每种语言里）。先机械地转成统一写法。
@@ -171,6 +172,16 @@ def map_config(g, pid, ver):
         an = dict(g.get('animation') or {}); an.setdefault('easing', 'cubic-bezier(0.22,1,0.36,1)'); c['animation'] = an
         for k in ('ornaments', 'textAreaByLang'):
             if k in g: c[k] = g[k]
+    # 可读性下限（手机 390 宽时焦点句约 16px）：GPT 字号是建议值，太小就抬到下限，放不下时引擎会自己缩到 minSize 或换文案
+    for l, t in (c.get('typography') or {}).items():
+        if t.get('mainSize', 99) < MIN_MAIN:
+            r = MIN_MAIN / t['mainSize']; NOTES.append('%s 字号 %s 低于可读下限，抬到 %s' % (l, t['mainSize'], MIN_MAIN))
+            t['mainSize'] = MIN_MAIN; t['subSize'] = round(t.get('subSize', MIN_MAIN * 0.68) * r)
+        t['minSize'] = max(min(t.get('minSize', MIN_MIN), t['mainSize']), MIN_MIN)
+    # 浅色墨压在深色/繁杂底图上：加一层很淡的局部渐变（GPT contrast_assist 建议的 subtle local gradient）
+    mc = (c.get('color') or {}).get('main', '#000')
+    if 'scrim' not in c and re.match(r'^#[0-9a-fA-F]{6}$', mc) and (int(mc[1:3], 16) * .299 + int(mc[3:5], 16) * .587 + int(mc[5:7], 16) * .114) > 150:
+        c['scrim'] = {'color': '#000000', 'opacity': 0.4, 'spread': 1.2}; NOTES.append('浅色字，加了淡局部渐变衬底（contrast_assist）')
     c['id'] = pid; c['version'] = ver
     c['status'] = 'candidate（测试页，待 Yip 验收）'
     c['source'] = 'GPT 交付包原始文件见 source/'

@@ -126,8 +126,122 @@
    "result": "imported",
    "lab_dir": "lab/poster/posters/old_fashioned/",
    "version": "v2"
+  },
+  "1XNRWeICs85iZ6FvCuvdlIb9C8UBNRd5f": {
+   "title": "highball_draft_v1.zip",
+   "modifiedTime": "2026-12-15T16:46:43Z",
+   "sha256": "924d471db5eea05d2627ba35d81129c475a6cfbec0889f33f26054badda75c7e",
+   "checked": "2026-12-17T12:07:54+00:00",
+   "kind": "poster",
+   "drink": "highball",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 263738
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/highball/",
+   "version": "v1"
+  },
+  "1_RN9pP4Cl5BQknkV6NQ9lmzVP-uWzIdf": {
+   "title": "brandy_soda_draft_v1.zip",
+   "modifiedTime": "2026-12-15T16:47:25Z",
+   "sha256": "e4fbeca4f0aaa5195bb8996dd116a4e4b84993442dc6a29b736ca34263747493",
+   "checked": "2026-12-17T12:07:54+00:00",
+   "kind": "poster",
+   "drink": "brandy_soda",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 262360
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/brandy_soda/",
+   "version": "v1"
+  },
+  "1ef0-4FyBgpGAFcJiQD9JP6-ZRChWUYgm": {
+   "title": "vodka_sprite_draft_v1.zip",
+   "modifiedTime": "2026-12-15T16:47:19Z",
+   "sha256": "778e06a9c8b23f3906ab945871ce91f9a9a169ce113718184ad3d3a22d8b56df",
+   "checked": "2026-12-17T12:07:54+00:00",
+   "kind": "poster",
+   "drink": "vodka_sprite",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 288102
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/vodka_sprite/",
+   "version": "v1"
+  },
+  "1jxK2HkgKZoxkkK6awfMKJERA0ly5Fc-8": {
+   "title": "screwdriver_draft_v1.zip",
+   "modifiedTime": "2026-12-15T16:47:14Z",
+   "sha256": "7a65057206eb2afcec64dda77d770a941304b65ec10798f865a8340b0fa5f6c4",
+   "checked": "2026-12-17T12:07:54+00:00",
+   "kind": "poster",
+   "drink": "screwdriver",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 257446
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/screwdriver/",
+   "version": "v1"
+  },
+  "1nheIBw5OzbBZ2xf880YH1-PbReL48ykN": {
+   "title": "whisky_cola_draft_v1.zip",
+   "modifiedTime": "2026-12-15T16:46:57Z",
+   "sha256": "8b7fe4502c8e4ad5694b1448dd597412e4f82b8ce60a74e7f3d4c7a1d1514623",
+   "checked": "2026-12-17T12:07:54+00:00",
+   "kind": "poster",
+   "drink": "whisky_cola",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 267362
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/whisky_cola/",
+   "version": "v1"
+  },
+  "1xl8mzCtX1HU6fYbm7nTbXrmvH9FylmGg": {
+   "title": "cuba_libre_draft_v1.zip",
+   "modifiedTime": "2026-12-15T16:58:03Z",
+   "sha256": "8d1dd40a1dba8203137f49100b8387cfa20ef186c3d069412d03f203b791aa22",
+   "checked": "2026-12-17T12:07:54+00:00",
+   "kind": "poster",
+   "drink": "cuba_libre",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 280430
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/cuba_libre/",
+   "version": "v1"
   }
  },
  "accepted": {},
- "updated": "2026-12-15T13:51:19+00:00"
+ "updated": "2026-12-17T12:07:54+00:00"
 }

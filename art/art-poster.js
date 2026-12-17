@@ -242,6 +242,12 @@
         if (vd) { var vv = vnoise(px / vs, py / vs, seed + 7) * 0.65 + vnoise(px / (vs * 0.4), py / (vs * 0.4), seed + 8) * 0.35; a *= 1 - vd * smooth(vc, vc + 0.07, vv); }
         var R = ir, G = ig, B = ib, P = null;
         if (gradFn) { var gc = gradFn(px, py); R = gc[0]; G = gc[1]; B = gc[2]; }
+        // 浅色墨（深色海报上的白字）：不做 multiply / 纸纹透出，否则会被底色吃掉；深浅变化改为向更亮处轻微浮动
+        var light = R * 0.299 + G * 0.587 + B * 0.114 > 150;
+        if (light) {
+          if (tone) { var tl = Math.max(0, vnoise(px / ts, py / ts, seed + 5) * 1.25 - 0.35) * tone * 0.5; R -= R * tl * 0.15; G -= G * tl * 0.15; B -= B * tl * 0.15; }
+          od[o] = R; od[o + 1] = G; od[o + 2] = B; od[o + 3] = Math.max(0, Math.min(255, a * op * 255)); continue;
+        }
         if (pd) {
           var qx = Math.min(pw - 1, Math.max(0, px | 0)), qy = Math.min(ph - 1, Math.max(0, py | 0)), q = (qy * pw + qx) * 4;
           P = [pd[q], pd[q + 1], pd[q + 2]];
@@ -330,6 +336,21 @@
       }
       return c;
     };
+  }
+
+  // 对比度辅助（config.scrim：{color, opacity, spread}）：文字后面一层很淡的局部椭圆渐变，只在浅色字压深色/繁杂底图时使用（GPT contrast_assist）
+  function scrimRect(L, bx, by, bw, W) {
+    var mainH = L.main.lines.length * L.main.size * L.main.lh;
+    var totalH = mainH + (L.sub.lines.length ? L.gap + L.sub.lines.length * L.sub.size * L.sub.lh : 0);
+    var tw = Math.max.apply(null, L.main.widths.concat(L.sub.widths.map(function (w) { return w + (L.sub.dx || 0) * W; })).concat([1]));
+    return { x: bx, y: by, w: Math.min(bw, tw), h: totalH };
+  }
+  function scrimGradient(ctx, sc, rc, pad) {
+    var cx = rc.x + rc.w / 2, cy = rc.y + rc.h / 2, rx = rc.w / 2 + pad, ry = rc.h / 2 + pad;
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx);
+    var g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx), c = hexRGB(sc.color || '#000'), op = sc.opacity == null ? 0.35 : sc.opacity;
+    g.addColorStop(0, 'rgba(' + c.join(',') + ',' + op + ')'); g.addColorStop(0.55, 'rgba(' + c.join(',') + ',' + op * 0.7 + ')'); g.addColorStop(1, 'rgba(' + c.join(',') + ',0)');
+    ctx.fillStyle = g; ctx.fillRect(-rx, -rx, rx * 2, rx * 2); ctx.restore();
   }
 
   function ArtPoster(el, cfg) {
@@ -500,6 +521,15 @@
     sb.style.fontFamily = L.fam; sb.style.fontWeight = ty.subWeight || 400; sb.style.fontStyle = ty.subStyle || 'normal'; sb.style.fontSize = L.sub.size + 'px';
     sb.style.lineHeight = L.sub.lh; sb.style.letterSpacing = L.sls + 'em'; sb.style.color = ty._focus === 'sub' ? (col.main || '#111') : (col.secondary || '#555');
     sb.style.marginTop = L.gap + 'px';
+    var sc = this.cfg.scrim;
+    if (sc) {
+      var rc = scrimRect(L, 0, 0, bw, W), pad = L.main.size * (sc.spread || 1.2);
+      var cvS = document.createElement('canvas'), rr = 1;
+      cvS.width = Math.ceil(rc.w + pad * 2); cvS.height = Math.ceil(rc.h + pad * 2);
+      scrimGradient(cvS.getContext('2d'), sc, { x: pad, y: pad, w: rc.w, h: rc.h }, pad);
+      cvS.className = 'ap-scrim'; cvS.style.cssText = 'position:absolute;pointer-events:none;z-index:-1;left:' + (-pad) + 'px;top:' + (-pad) + 'px;width:' + cvS.width + 'px;height:' + cvS.height + 'px';
+      m.appendChild(cvS);
+    }
     this._applyInk(L, W, H);
     return L;
   };
@@ -629,6 +659,7 @@
       var bx = (ar.x || 0) * CW, by = (ar.y || 0) * CH, bw = (ar.w || 0.4) * CW;
       x.save();
       if (ar.rotate) { x.translate(bx, by); x.rotate(ar.rotate * Math.PI / 180); x.translate(-bx, -by); }
+      if (self.cfg.scrim) scrimGradient(x, self.cfg.scrim, scrimRect(L, bx, by, bw, CW), L.main.size * (self.cfg.scrim.spread || 1.2));
       var ink = self._ink(), paper = ink ? self._paper() : null, mainH = L.main.lines.length * L.main.size * L.main.lh;
       var mainFill = col.gradient && col.gradient.length > 1 ? function (w, h) {
         // 与 CSS linear-gradient(角度) 一致的渐变线

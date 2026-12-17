@@ -1848,6 +1848,147 @@
    ],
    "source": "原创；日历留白与时间自主",
    "drinks": []
+  },
+  {
+   "id": "shake_20261216_a_01",
+   "theme": "酒品专属",
+   "tags": [
+    "Daiquiri",
+    "青柠",
+    "酸甜"
+   ],
+   "status": "candidate",
+   "zh": "青柠的香气，比颜色先抵达。",
+   "th": "กลิ่นมะนาว มาถึงก่อนสีสัน",
+   "en": "The scent of lime arrives before its colour.",
+   "drinks": [
+    "daiquiri"
+   ]
+  },
+  {
+   "id": "shake_20261216_a_02",
+   "theme": "爱情与关系",
+   "tags": [
+    "通用",
+    "浪漫"
+   ],
+   "status": "candidate",
+   "zh": "两个人的沉默，也可以很合拍。",
+   "th": "ความเงียบของคนสองคน ก็เข้าจังหวะกันได้",
+   "en": "Two people can be silent in perfect rhythm.",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261216_a_03",
+   "theme": "曼谷生活",
+   "tags": [
+    "都市",
+    "雨季"
+   ],
+   "status": "candidate",
+   "zh": "雨伞收起来了，鞋子还在下雨。",
+   "th": "พับร่มแล้ว แต่รองเท้ายังมีฝนอยู่",
+   "en": "The umbrella is folded. It's still raining in my shoes.",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261216_a_04",
+   "theme": "轻松幽默",
+   "tags": [
+    "通用",
+    "宅家",
+    "摄影"
+   ],
+   "status": "candidate",
+   "zh": "冰箱里的柠檬，终于有了正经工作。",
+   "th": "มะนาวในตู้เย็น ในที่สุดก็ได้ทำงานจริงจังสักที",
+   "en": "The lime in the fridge finally has a proper job.",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261216_a_05",
+   "theme": "自由与自我",
+   "tags": [
+    "通用",
+    "极简"
+   ],
+   "status": "candidate",
+   "zh": "不公开的快乐，也是快乐。",
+   "th": "ความสุขที่ไม่ได้โพสต์ ก็เป็นความสุขเหมือนกัน",
+   "en": "Joy you don't post is still joy.",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261216_b_01",
+   "theme": "酒品专属",
+   "tags": [
+    "Manhattan",
+    "琥珀色",
+    "樱桃"
+   ],
+   "status": "candidate",
+   "zh": "整座曼哈顿，只亮着一颗樱桃。",
+   "th": "แมนฮัตตันทั้งเมือง มีเชอร์รีสว่างอยู่เพียงลูกเดียว",
+   "en": "All of Manhattan, lit by a single cherry.",
+   "drinks": [
+    "manhattan"
+   ]
+  },
+  {
+   "id": "shake_20261216_b_02",
+   "theme": "爱情与关系",
+   "tags": [
+    "通用",
+    "日常",
+    "陪伴"
+   ],
+   "status": "candidate",
+   "zh": "合照之外，还有你替我拿包的三百米。",
+   "th": "นอกเหนือจากรูปคู่ ยังมีอีกสามร้อยเมตรที่เธอช่วยถือกระเป๋าให้",
+   "en": "Beyond the photo of us, three hundred metres of you carrying my bag.",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261216_b_03",
+   "theme": "曼谷生活",
+   "tags": [
+    "通用",
+    "街头",
+    "交通"
+   ],
+   "status": "candidate",
+   "zh": "红灯九十秒。花环有了九十秒的花店。",
+   "th": "ไฟแดงเก้าสิบวินาที พวงมาลัยมีร้านดอกไม้อยู่เก้าสิบวินาที",
+   "en": "Ninety seconds of red light. A flower shop for ninety seconds.",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261216_b_04",
+   "theme": "轻松幽默",
+   "tags": [
+    "通用",
+    "居家",
+    "冰块"
+   ],
+   "status": "candidate",
+   "zh": "冰格：家里唯一满员的部门。",
+   "th": "ถาดน้ำแข็ง: แผนกเดียวในบ้านที่คนครบ",
+   "en": "Ice tray: the only fully staffed department at home.",
+   "drinks": []
+  },
+  {
+   "id": "shake_20261216_b_05",
+   "theme": "生活观察",
+   "tags": [
+    "通用",
+    "怀旧",
+    "音乐"
+   ],
+   "status": "candidate",
+   "zh": "旧耳机里，住着几任不同的自己。",
+   "th": "ในหูฟังเก่า ๆ มีตัวเราในหลายช่วงชีวิตอาศัยอยู่",
+   "en": "Inside my old headphones live several former versions of me.",
+   "drinks": []
   }
  ]
 }

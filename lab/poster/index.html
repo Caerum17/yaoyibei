@@ -210,7 +210,7 @@ Promise.all([fetch('posters/index.json').then(function(r){ return r.json(); }), 
   var R = {}; a[1].recipes.forEach(function(r){ R[r.id] = r; });
   a[0].posters.forEach(function(p){
     var have = DRINKS.find(function(d){ return d.id === p.dir; });
-    if (have){ have.state = p.state; return; }
+    if (have){ have.state = p.state; POSTERS[p.dir] = 'posters/' + p.dir + '/'; if (/无海报/.test(have.name)) have.name = have.names.zh; return; }
     var r = R[p.drink] || {}, nm = r.name || p.drink;
     DRINKS.splice(DRINKS.length - 1, 0, { id: p.dir, drink: p.drink, state: p.state, name: nm + (p.dir !== p.drink ? ' ' + (p.version||'') : ''), names: { zh: nm, en: r.nameEn || nm, th: r.nameEn || nm },
       sub: (r.ingredients||[]).map(function(i){ return i.item + (i.ml ? ' ' + i.ml + 'ml' : ''); }).join(' · '), steps: r.steps || [] });

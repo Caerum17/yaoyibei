@@ -1,0 +1,51 @@
+{
+  "asset_id": "whisky_cola-v1",
+  "recipe_id": "whisky_cola",
+  "status": "draft",
+  "schema": "suggested",
+  "safe_zone": {
+    "x": 0.05,
+    "y": 0.72,
+    "w": 0.75,
+    "h": 0.23
+  },
+  "typography": {
+    "zh": {
+      "font_family": "Noto Serif SC",
+      "font_weight": 500,
+      "font_size": 34,
+      "font_size_unit": "px at 1080px canvas",
+      "line_height": 1.35,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    },
+    "th": {
+      "font_family": "Noto Serif Thai",
+      "font_weight": 500,
+      "font_size": 28,
+      "font_size_unit": "px at 1080px canvas",
+      "line_height": 1.35,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    },
+    "en": {
+      "font_family": "Cormorant Garamond",
+      "font_weight": 600,
+      "font_size": 32,
+      "font_size_unit": "px at 1080px canvas",
+      "line_height": 1.35,
+      "letter_spacing_em": 0,
+      "rotation_deg": 0,
+      "align": "left"
+    }
+  },
+  "ink": "#fff0d9",
+  "material": "matte ink",
+  "fade": {
+    "duration_ms": 650,
+    "type": "opacity"
+  },
+  "contrast_assist": "subtle local gradient if needed; preview required"
+}

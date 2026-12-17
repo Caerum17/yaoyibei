@@ -1,0 +1,61 @@
+{
+ "id": "shake_20261215_b_05",
+ "status": "候选",
+ "source": "https://docs.google.com/document/d/1mCZtM7TUVw150BRXgYoAJU3tYYd3edV0JbwGV8pi-V0/edit",
+ "segments": {
+  "zh": [
+   "日历上的空格，",
+   "也是我的时间。"
+  ],
+  "th": [
+   "ช่องว่างในปฏิทิน ",
+   "ก็เป็นเวลาของฉันเหมือนกัน"
+  ],
+  "en": [
+   "Blank spaces on the calendar ",
+   "are my time, too."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.68,
+   1
+  ],
+  "th": [
+   0.68,
+   1
+  ],
+  "en": [
+   0.68,
+   1
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "日历上的空格，",
+   "也是我的时间。"
+  ],
+  "th": [
+   "ช่องว่างในปฏิทิน ",
+   "ก็เป็นเวลาของฉันเหมือนกัน"
+  ],
+  "en": [
+   "Blank spaces on the calendar ",
+   "are my time, too."
+  ]
+ },
+ "zh": "日历上的空格，也是我的时间。",
+ "th": "ช่องว่างในปฏิทิน ก็เป็นเวลาของฉันเหมือนกัน",
+ "en": "Blank spaces on the calendar are my time, too."
+}
