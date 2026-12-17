@@ -13,6 +13,15 @@ KEY_TAG="github-actions-deploy"
 
 if [ "$(id -u)" != 0 ]; then echo "请用 root 运行：sudo bash $0"; exit 1; fi
 
+# 服务器上如果已经有别的网站程序（不是 nginx）占着 80/443 端口，先停下来，免得把它弄坏
+BUSY="$(ss -ltnpH '( sport = :80 or sport = :443 )' 2>/dev/null | grep -v '"nginx"' || true)"
+if [ -n "$BUSY" ]; then
+  echo "⚠️  80/443 端口已经被别的程序占用了（不是 nginx），为了不影响它，这次先不继续："
+  echo "$BUSY"
+  echo "请把上面几行截图发给 Claude，我来改成和它共存的方案。"
+  exit 1
+fi
+
 echo "==> 1/5 安装 nginx、certbot、rsync"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq

@@ -3,7 +3,7 @@
 GitHub Pages（https://caerum17.github.io/yaoyibei/）保持不变。配好之后，每次 main 更新，
 GitHub 会自动把同一份网站同步到服务器，两边内容一样。
 
-- 服务器：阿里云泰国，Ubuntu，公网 IP `47.87.82.130`
+- 服务器：阿里云泰国「轻量应用服务器」Ubuntu-oweo，Ubuntu 26.04，公网 IP `47.87.82.130`
 - 网站目录：`/var/www/drink`（nginx 托管，Let's Encrypt 免费 HTTPS，自动续期）
 - 同步方式：GitHub Actions（`.github/workflows/deploy-server.yml`）用 rsync over SSH，
   登录用户 `deploy`，它的钥匙被限制成只能往 `/var/www/drink` 写文件（rrsync），不能登录 shell。
@@ -19,20 +19,20 @@ GitHub 会自动把同一份网站同步到服务器，两边内容一样。
 
 TTL 默认即可。生效一般几分钟，最长可能要 1 小时。
 
-### 第 2 步：阿里云安全组放行 80 和 443
-阿里云控制台 → 云服务器 ECS → 实例 `Ubuntu-oweo` → 「安全组」→ 配置规则 → 入方向 → 手动添加两条：
+### 第 2 步：防火墙放行 80 和 443
+阿里云控制台 → 轻量应用服务器 → `Ubuntu-oweo` → 「防火墙」标签 → 添加规则，加两条：
 
-- 端口 `80/80`，授权对象 `0.0.0.0/0`，协议 TCP
-- 端口 `443/443`，授权对象 `0.0.0.0/0`，协议 TCP
+- 应用类型 HTTP，端口 `80`，协议 TCP，来源 `0.0.0.0/0`
+- 应用类型 HTTPS，端口 `443`，协议 TCP，来源 `0.0.0.0/0`
 
-（如果你买的是「轻量应用服务器」，就在实例的「防火墙」里加 HTTP 80 和 HTTPS 443。）
+（已经有的就不用重复加。）
 
 ### 第 3 步：合并 GitHub 上的 PR
 打开 PR 页面，点绿色的 **Merge pull request** → **Confirm merge**。
 
 ### 第 4 步：在服务器上运行一键配置
-阿里云控制台 → 实例 → 「远程连接」→ 用 Workbench 登录（root 或 ecs-user 都行）。
-在黑色窗口里粘贴这一行，回车：
+阿里云控制台 → 轻量应用服务器 → `Ubuntu-oweo` → 右上角蓝色「远程连接」→ 立即登录（Workbench）。
+用「远程连接」而不是「命令助手」，因为最后要从窗口里复制一段钥匙。在黑色窗口里粘贴这一行，回车：
 
 ```
 curl -fsSL https://raw.githubusercontent.com/Caerum17/yaoyibei/main/deploy/setup-server.sh | sudo bash
@@ -47,6 +47,9 @@ curl -fsSL https://raw.githubusercontent.com/Caerum17/yaoyibei/main/deploy/setup
 ```
 
 把这一整段（包括 BEGIN 和 END 两行）复制下来，下一步要用。**不要发到聊天里。**
+
+如果它提示「80/443 端口已经被别的程序占用了」，说明服务器上已经有别的网站（比如 op.caerum.top），
+脚本会自动停下、什么都不改，把那几行截图发给 Claude 就行。
 
 最后一行如果写「HTTPS：已开启 ✅」就成功了；如果是 ❌，多半是第 1 步还没生效，
 等 10 分钟后把它提示的那一行命令再运行一次即可。
