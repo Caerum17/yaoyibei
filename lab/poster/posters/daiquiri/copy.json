@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch1_daiquiri_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "只留一声脆响，",
+      "把多余的删掉。"
+    ],
+    "th": [
+      "เก็บไว้แค่เสียงกรุ๊บ ",
+      "ที่เหลือตัดออก"
+    ],
+    "en": [
+      "One clean crack. ",
+      "Cut the rest."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "只留一声脆响，",
+      "把多余的删掉。"
+    ],
+    "th": [
+      "เก็บไว้แค่เสียงกรุ๊บ",
+      "ที่เหลือตัดออก"
+    ],
+    "en": [
+      "One clean crack.",
+      "Cut the rest."
+    ]
+  },
+  "zh": "只留一声脆响，把多余的删掉。",
+  "th": "เก็บไว้แค่เสียงกรุ๊บ ที่เหลือตัดออก",
+  "en": "One clean crack. Cut the rest.",
+  "thai_native_review": false
+}

@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch1_sea_breeze_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "窗没开。",
+      "海风有自己的路。"
+    ],
+    "th": [
+      "หน้าต่างยังปิด ",
+      "ลมทะเลมาทางของมัน"
+    ],
+    "en": [
+      "The window is shut. ",
+      "Sea air finds a way."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "窗没开。",
+      "海风有自己的路。"
+    ],
+    "th": [
+      "หน้าต่างยังปิด",
+      "ลมทะเลมาทางของมัน"
+    ],
+    "en": [
+      "The window is shut.",
+      "Sea air finds a way."
+    ]
+  },
+  "zh": "窗没开。海风有自己的路。",
+  "th": "หน้าต่างยังปิด ลมทะเลมาทางของมัน",
+  "en": "The window is shut. Sea air finds a way.",
+  "thai_native_review": false
+}

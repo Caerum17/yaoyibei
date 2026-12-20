@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch1_tom_collins_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "柠檬在上浮。",
+      "今天不赶路。"
+    ],
+    "th": [
+      "มะนาวลอยขึ้นมา ",
+      "วันนี้ไม่ต้องรีบ"
+    ],
+    "en": [
+      "The lemon floats. ",
+      "No rush today."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "柠檬在上浮。",
+      "今天不赶路。"
+    ],
+    "th": [
+      "มะนาวลอยขึ้นมา",
+      "วันนี้ไม่ต้องรีบ"
+    ],
+    "en": [
+      "The lemon floats.",
+      "No rush today."
+    ]
+  },
+  "zh": "柠檬在上浮。今天不赶路。",
+  "th": "มะนาวลอยขึ้นมา วันนี้ไม่ต้องรีบ",
+  "en": "The lemon floats. No rush today.",
+  "thai_native_review": false
+}
