@@ -310,7 +310,7 @@
     var focus = L.ty._focus === part;
     var role = focus ? 'focus' : 'lead';
     if (gf && (!ig.applyTo || ig.applyTo.indexOf(part) >= 0 || ig.applyTo.indexOf(role) >= 0)) return gf;
-    return focus ? (col.main || (col.gradient && col.gradient[0]) || '#111') : (col.secondary || '#555');
+    return focus ? (col.main || (col.gradient && col.gradient[0]) || '#111') : (col.secondary || col.sub || '#555');
   }
   // 关键词强调：在关键词所在的字形范围内把墨色加深（字号不变），返回海报坐标下的颜色函数
   function keywordColor(base, L, blk, weightStr, lsEm, skew, bx, top, bw, Wl, s, kws, kwHex) {
@@ -514,12 +514,12 @@
     if (col.gradient && col.gradient.length > 1) {
       m.className = 'ap-main ap-grad'; m.style.backgroundImage = 'linear-gradient(' + (col.gradientAngle || 90) + 'deg,' + col.gradient.join(',') + ')'; m.style.color = '';
       m.style.display = 'inline-block'; // 渐变只铺在文字实际宽度上
-    } else { m.className = 'ap-main'; m.style.backgroundImage = ''; m.style.color = ty._focus === 'sub' ? (col.secondary || '#555') : (col.main || (col.gradient && col.gradient[0]) || '#111'); m.style.display = 'block'; }
+    } else { m.className = 'ap-main'; m.style.backgroundImage = ''; m.style.color = ty._focus === 'sub' ? (col.secondary || col.sub || '#555') : (col.main || (col.gradient && col.gradient[0]) || '#111'); m.style.display = 'block'; }
     var subSkewCss = L.subSkew ? 'transform:skewX(' + (-L.subSkew) + 'deg);transform-origin:0 82%;' : '';
     sb.innerHTML = L.sub.lines.map(function (l, i) { return '<span class="ap-line" style="text-align:left;' + subSkewCss + 'margin-left:' + off(L.sub.align, L.sub.widths[i], L.sub) + 'px">' + esc(l) + '</span>'; }).join('');
     sb.style.display = L.sub.lines.length ? 'block' : 'none';
     sb.style.fontFamily = L.fam; sb.style.fontWeight = ty.subWeight || 400; sb.style.fontStyle = ty.subStyle || 'normal'; sb.style.fontSize = L.sub.size + 'px';
-    sb.style.lineHeight = L.sub.lh; sb.style.letterSpacing = L.sls + 'em'; sb.style.color = ty._focus === 'sub' ? (col.main || '#111') : (col.secondary || '#555');
+    sb.style.lineHeight = L.sub.lh; sb.style.letterSpacing = L.sls + 'em'; sb.style.color = ty._focus === 'sub' ? (col.main || '#111') : (col.secondary || col.sub || '#555');
     sb.style.marginTop = L.gap + 'px';
     var sc = this.cfg.scrim;
     if (sc) {
@@ -675,7 +675,7 @@
       var mW = fw(ty.mainStyle, ty.mainWeight || 500), sW = fw(ty.subStyle, ty.subWeight || 400), sTop = by + mainH + L.gap;
       var c1 = blockColor('main', L, col, gf, ig), c2 = blockColor('sub', L, col, gf, ig);
       var blocks = [[L.main, mW, L.ls, L.skew, by, typeof c1 === 'function' ? mainFill : c1, keywordColor(c1, L, L.main, mW, L.ls, L.skew, bx, by, bw, CW, 1, kws, kwHex)]];
-      if (L.sub.lines.length) blocks.push([L.sub, sW, L.sls, L.subSkew, sTop, typeof c2 === 'function' ? (col.secondary || '#555') : c2, keywordColor(c2, L, L.sub, sW, L.sls, L.subSkew, bx, sTop, bw, CW, 1, kws, kwHex)]);
+      if (L.sub.lines.length) blocks.push([L.sub, sW, L.sls, L.subSkew, sTop, typeof c2 === 'function' ? (col.secondary || col.sub || '#555') : c2, keywordColor(c2, L, L.sub, sW, L.sls, L.subSkew, bx, sTop, bw, CW, 1, kws, kwHex)]);
       blocks.forEach(function (bk) {
         var blk = bk[0];
         if (!ink) { drawBlock(x, L, blk, bk[1], bk[2], bk[3], bx, bk[4], bw, CW, bk[5]); return; }
