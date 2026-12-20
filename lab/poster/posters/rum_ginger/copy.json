@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch2_rum_ginger_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "木纹暗下去，",
+   "姜味还亮着。"
+  ],
+  "th": [
+   "ลายไม้ค่อย ๆ มืดลง ",
+   "แต่รสขิงยังสว่างอยู่"
+  ],
+  "en": [
+   "The wood grain darkens. ",
+   "Ginger still glows."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "木纹暗下去，",
+   "姜味还亮着。"
+  ],
+  "th": [
+   "ลายไม้ค่อย ๆ มืดลง",
+   "แต่รสขิงยังสว่างอยู่"
+  ],
+  "en": [
+   "The wood grain darkens.",
+   "Ginger still glows."
+  ]
+ },
+ "zh": "木纹暗下去，姜味还亮着。",
+ "th": "ลายไม้ค่อย ๆ มืดลง แต่รสขิงยังสว่างอยู่",
+ "en": "The wood grain darkens. Ginger still glows.",
+ "thai_native_review": false
+}

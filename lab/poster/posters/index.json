@@ -6,7 +6,7 @@
    "version": "v1",
    "name": "杏仁可乐",
    "nameEn": "Amaretto & Cola",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "amaretto_ginger",
@@ -14,7 +14,7 @@
    "version": "v1",
    "name": "杏仁干姜",
    "nameEn": "Amaretto Ginger",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "amaretto_sour",
@@ -22,7 +22,7 @@
    "version": "v1",
    "name": "杏仁酸",
    "nameEn": "Amaretto Sour",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "americano",
@@ -30,7 +30,7 @@
    "version": "v1",
    "name": "美国佬",
    "nameEn": "Americano",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "aperol_soda",
@@ -38,7 +38,7 @@
    "version": "v1",
    "name": "阿佩罗苏打",
    "nameEn": "Aperol Soda",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "aperol_spritz",
@@ -46,7 +46,7 @@
    "version": "v1",
    "name": "阿佩罗橙光",
    "nameEn": "Aperol Spritz",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "baileys_coffee",
@@ -54,7 +54,7 @@
    "version": "v1",
    "name": "百利甜咖啡",
    "nameEn": "Irish Cream Latte",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "baileys_milk",
@@ -62,7 +62,7 @@
    "version": "v1",
    "name": "百利甜牛奶",
    "nameEn": "Irish Cream Milk",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "beer_cola",
@@ -86,7 +86,7 @@
    "version": "v1",
    "name": "黑俄罗斯",
    "nameEn": "Black Russian",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "bloody_mary",
@@ -94,7 +94,7 @@
    "version": "v1",
    "name": "血腥玛丽",
    "nameEn": "Bloody Mary",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "boulevardier",
@@ -102,7 +102,7 @@
    "version": "v1",
    "name": "花花公子",
    "nameEn": "Boulevardier",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "bourbon_cola",
@@ -126,7 +126,7 @@
    "version": "v1",
    "name": "亚历山大",
    "nameEn": "Brandy Alexander",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "brandy_cola",
@@ -150,7 +150,7 @@
    "version": "v1",
    "name": "绿茶白兰地",
    "nameEn": "Brandy Green Tea",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "brandy_soda-v2",
@@ -174,7 +174,7 @@
    "version": "v1",
    "name": "金巴利苏打",
    "nameEn": "Campari Soda",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "cape_codder",
@@ -190,7 +190,7 @@
    "version": "v1",
    "name": "咖啡利口酒汤力",
    "nameEn": "Coffee Liqueur Tonic",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "cosmopolitan",
@@ -198,7 +198,7 @@
    "version": "v1",
    "name": "大都会",
    "nameEn": "Cosmopolitan",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "cuba_libre",
@@ -230,7 +230,7 @@
    "version": "v1",
    "name": "浓缩咖啡马天尼",
    "nameEn": "Espresso Martini",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "french75",
@@ -238,7 +238,7 @@
    "version": "v1",
    "name": "法式 75",
    "nameEn": "French 75",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "garibaldi",
@@ -246,7 +246,7 @@
    "version": "v1",
    "name": "金巴利橙汁",
    "nameEn": "Garibaldi",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "gimlet",
@@ -270,7 +270,7 @@
    "version": "v1",
    "name": "金菲士",
    "nameEn": "Gin Fizz",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "gin_ginger",
@@ -286,7 +286,7 @@
    "version": "v1",
    "name": "西柚金酒",
    "nameEn": "Gin Grapefruit",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "gin_lychee",
@@ -294,7 +294,7 @@
    "version": "v1",
    "name": "荔枝金酒苏打",
    "nameEn": "Lychee Gin Soda",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "gin_sprite",
@@ -318,7 +318,7 @@
    "version": "v1",
    "name": "教父",
    "nameEn": "Godfather",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "grapefruit_radler",
@@ -326,7 +326,7 @@
    "version": "v1",
    "name": "西柚啤酒",
    "nameEn": "Grapefruit Radler",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "greyhound",
@@ -358,7 +358,7 @@
    "version": "v1",
    "name": "爱尔兰咖啡",
    "nameEn": "Irish Coffee (Easy)",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "kahlua_milk",
@@ -366,7 +366,7 @@
    "version": "v1",
    "name": "咖啡利口酒牛奶",
    "nameEn": "Kahlúa Milk",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "lychee_beer",
@@ -374,7 +374,7 @@
    "version": "v1",
    "name": "荔枝啤酒",
    "nameEn": "Lychee Beer",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "mai_tai",
@@ -382,7 +382,7 @@
    "version": "v1",
    "name": "迈泰",
    "nameEn": "Mai Tai",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "manhattan",
@@ -390,7 +390,7 @@
    "version": "v1",
    "name": "曼哈顿",
    "nameEn": "Manhattan",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "margarita",
@@ -406,7 +406,7 @@
    "version": "v1",
    "name": "干马天尼",
    "nameEn": "Dry Martini",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "michelada",
@@ -422,7 +422,7 @@
    "version": "v1",
    "name": "含羞草",
    "nameEn": "Mimosa",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "mojito",
@@ -446,7 +446,7 @@
    "version": "v1",
    "name": "泥石流",
    "nameEn": "Mudslide",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "negroni",
@@ -470,7 +470,7 @@
    "version": "v1",
    "name": "橙酒苏打",
    "nameEn": "Orange Liqueur Soda",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "paloma",
@@ -486,7 +486,7 @@
    "version": "v1",
    "name": "简易盘尼西林",
    "nameEn": "Penicillin (Easy)",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "pina_colada",
@@ -494,7 +494,7 @@
    "version": "v1",
    "name": "椰林飘香",
    "nameEn": "Piña Colada",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "ranch_water",
@@ -518,6 +518,14 @@
    "version": "v1",
    "name": "椰子水朗姆",
    "nameEn": "Rum & Coconut Water",
+   "state": "production"
+  },
+  {
+   "dir": "rum_ginger",
+   "drink": "rum_ginger",
+   "version": "v1",
+   "name": "朗姆干姜",
+   "nameEn": "Rum Ginger",
    "state": "candidate"
   },
   {
@@ -534,7 +542,7 @@
    "version": "v1",
    "name": "菠萝朗姆",
    "nameEn": "Rum Pineapple",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "rum_soda",
@@ -590,7 +598,7 @@
    "version": "v1",
    "name": "边车",
    "nameEn": "Sidecar",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "tequila_pineapple",
@@ -598,7 +606,7 @@
    "version": "v1",
    "name": "菠萝龙舌兰",
    "nameEn": "Tequila Pineapple",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "tequila_sprite",
@@ -630,7 +638,7 @@
    "version": "v1",
    "name": "泰式红牛可乐朗姆",
    "nameEn": "Thai Rum Energy",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "tom_collins",
@@ -646,7 +654,7 @@
    "version": "v1",
    "name": "味美思汤力",
    "nameEn": "Vermouth Tonic",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "vodka_apple",
@@ -662,7 +670,7 @@
    "version": "v1",
    "name": "伏特加红牛",
    "nameEn": "Vodka & Energy",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "vodka_lemontea",
@@ -670,7 +678,7 @@
    "version": "v1",
    "name": "柠檬茶伏特加",
    "nameEn": "Vodka Lemon Tea",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "vodka_lychee",
@@ -686,7 +694,7 @@
    "version": "v1",
    "name": "菠萝伏特加",
    "nameEn": "Vodka Pineapple",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "vodka_sprite-v2",
@@ -718,7 +726,7 @@
    "version": "v1",
    "name": "养乐多伏特加",
    "nameEn": "Yakult Vodka",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "whisky_apple",
@@ -750,7 +758,7 @@
    "version": "v1",
    "name": "绿茶威士忌",
    "nameEn": "Whisky Green Tea",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "whisky_lemontea",
@@ -758,7 +766,7 @@
    "version": "v1",
    "name": "柠檬茶威士忌",
    "nameEn": "Whisky Lemon Tea",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "whisky_oolong",
@@ -766,7 +774,7 @@
    "version": "v1",
    "name": "乌龙威士忌",
    "nameEn": "Whisky Oolong",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "whisky_soda_lime",
@@ -782,7 +790,7 @@
    "version": "v1",
    "name": "威士忌酸",
    "nameEn": "Whisky Sour",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "whisky_sprite",
@@ -798,7 +806,7 @@
    "version": "v1",
    "name": "白色佳人",
    "nameEn": "White Lady",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "white_russian",
@@ -806,7 +814,7 @@
    "version": "v1",
    "name": "白俄罗斯",
    "nameEn": "White Russian",
-   "state": "candidate"
+   "state": "production"
   }
  ]
 }

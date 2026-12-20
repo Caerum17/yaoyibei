@@ -1933,8 +1933,27 @@
    "result": "imported",
    "lab_dir": "lab/poster/posters/baileys_coffee/",
    "version": "v1"
+  },
+  "1g3QCHUvI-RNddZozW3sXQOV_1-x_qsjH": {
+   "title": "rum_ginger_v1.zip",
+   "modifiedTime": "2026-12-20",
+   "sha256": "d18ce8de9c1fe8259eac9821e8c0d47e8b4d7021f3a3474b5a5d549b3c2161be",
+   "checked": "2026-12-20T20:38:30+00:00",
+   "kind": "poster",
+   "drink": "rum_ginger",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 280568
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/rum_ginger/",
+   "version": "v1"
   }
  },
  "accepted": {},
- "updated": "2026-12-20T20:09:23+00:00"
+ "updated": "2026-12-20T20:38:30+00:00"
 }
