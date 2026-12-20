@@ -57,7 +57,7 @@ const WIDTHS = [320, 375, 390, 430], LANGS = ['zh', 'en', 'th'];
     return out;
   });
   const sw = fs.readFileSync('sw.js', 'utf8'); const miss = [];
-  for (const id of prod.art || []) for (const f of ['poster.webp', 'config.json', 'copy.json']) if (!sw.includes(`art/posters/${id}/${f}`)) miss.push(id + '/' + f);
+  for (const id of prod.art || []) for (const f of ['config.json', 'copy.json']) if (!sw.includes(`art/posters/${id}/${f}`)) miss.push(id + '/' + f);
   if (prod.recipes < 1) fails.push('正式页：酒谱没有加载');
   for (const [id, v] of Object.entries(prod.shown)) if (!v.ok || !v.cls || !v.canvas) fails.push('正式页：' + id + ' 海报没显示');
   if (miss.length) fails.push('sw.js 离线清单缺：' + miss.join(', '));

@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch2_brandy_ginger_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "裂缝没藏住，",
+      "姜香从那里过。"
+    ],
+    "th": [
+      "รอยร้าวยังเห็นอยู่ ",
+      "กลิ่นขิงลอดออกมาตรงนั้น"
+    ],
+    "en": [
+      "The crack stayed visible. ",
+      "Ginger slipped by."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "裂缝没藏住，",
+      "姜香从那里过。"
+    ],
+    "th": [
+      "รอยร้าวยังเห็นอยู่",
+      "กลิ่นขิงลอดออกมาตรงนั้น"
+    ],
+    "en": [
+      "The crack stayed visible.",
+      "Ginger slipped by."
+    ]
+  },
+  "zh": "裂缝没藏住，姜香从那里过。",
+  "th": "รอยร้าวยังเห็นอยู่ กลิ่นขิงลอดออกมาตรงนั้น",
+  "en": "The crack stayed visible. Ginger slipped by.",
+  "thai_native_review": false
+}

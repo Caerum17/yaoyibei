@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch2_beer_cola_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "深浅两层泡沫，",
+   "都没打算让路。"
+  ],
+  "th": [
+   "ฟองสีเข้มกับฟองสีอ่อน ",
+   "ไม่มีฝั่งไหนยอมหลบ"
+  ],
+  "en": [
+   "Two shades of foam. ",
+   "Neither makes way."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "深浅两层泡沫，",
+   "都没打算让路。"
+  ],
+  "th": [
+   "ฟองสีเข้มกับฟองสีอ่อน",
+   "ไม่มีฝั่งไหนยอมหลบ"
+  ],
+  "en": [
+   "Two shades of foam.",
+   "Neither makes way."
+  ]
+ },
+ "zh": "深浅两层泡沫，都没打算让路。",
+ "th": "ฟองสีเข้มกับฟองสีอ่อน ไม่มีฝั่งไหนยอมหลบ",
+ "en": "Two shades of foam. Neither makes way.",
+ "thai_native_review": false
+}

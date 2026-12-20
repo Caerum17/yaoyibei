@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch2_vodka_apple_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "纸上留下的，",
+   "是苹果切开时的静。"
+  ],
+  "th": [
+   "สิ่งที่ติดอยู่บนกระดาษ ",
+   "ความเงียบตอนผ่าแอปเปิล"
+  ],
+  "en": [
+   "The paper holds ",
+   "the hush of a cut apple."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "纸上留下的，",
+   "是苹果切开时的静。"
+  ],
+  "th": [
+   "สิ่งที่ติดอยู่บนกระดาษ",
+   "ความเงียบตอนผ่าแอปเปิล"
+  ],
+  "en": [
+   "The paper holds",
+   "the hush of a cut apple."
+  ]
+ },
+ "zh": "纸上留下的，是苹果切开时的静。",
+ "th": "สิ่งที่ติดอยู่บนกระดาษ ความเงียบตอนผ่าแอปเปิล",
+ "en": "The paper holds the hush of a cut apple.",
+ "thai_native_review": false
+}

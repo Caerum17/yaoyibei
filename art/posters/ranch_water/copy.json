@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch2_ranch_water_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "旷野那么干，",
+   "青柠偏要落进水里。"
+  ],
+  "th": [
+   "ที่ราบแห้งผาก ",
+   "แต่มะนาวยังตกลงในน้ำ"
+  ],
+  "en": [
+   "Out on the dry plain, ",
+   "a lime drops into water."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "旷野那么干，",
+   "青柠偏要落进水里。"
+  ],
+  "th": [
+   "ที่ราบแห้งผาก",
+   "แต่มะนาวยังตกลงในน้ำ"
+  ],
+  "en": [
+   "Out on the dry plain,",
+   "a lime drops into water."
+  ]
+ },
+ "zh": "旷野那么干，青柠偏要落进水里。",
+ "th": "ที่ราบแห้งผาก แต่มะนาวยังตกลงในน้ำ",
+ "en": "Out on the dry plain, a lime drops into water.",
+ "thai_native_review": false
+}

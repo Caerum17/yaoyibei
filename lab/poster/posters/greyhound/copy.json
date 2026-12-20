@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch2_greyhound_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "跑过最后一道弯，",
+   "才尝到西柚的苦。"
+  ],
+  "th": [
+   "พอพ้นโค้งสุดท้าย ",
+   "เกรปฟรุตเผยรสขม"
+  ],
+  "en": [
+   "Past the last bend, ",
+   "grapefruit turns bitter."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "跑过最后一道弯，",
+   "才尝到西柚的苦。"
+  ],
+  "th": [
+   "พอพ้นโค้งสุดท้าย",
+   "เกรปฟรุตเผยรสขม"
+  ],
+  "en": [
+   "Past the last bend,",
+   "grapefruit turns bitter."
+  ]
+ },
+ "zh": "跑过最后一道弯，才尝到西柚的苦。",
+ "th": "พอพ้นโค้งสุดท้าย เกรปฟรุตเผยรสขม",
+ "en": "Past the last bend, grapefruit turns bitter.",
+ "thai_native_review": false
+}

@@ -1,12 +1,76 @@
 {
  "posters": [
   {
+   "dir": "beer_cola",
+   "drink": "beer_cola",
+   "version": "v1",
+   "name": "可乐啤酒",
+   "nameEn": "Beer & Cola",
+   "state": "candidate"
+  },
+  {
+   "dir": "bees_knees",
+   "drink": "bees_knees",
+   "version": "2.0",
+   "name": "蜜蜂之膝",
+   "nameEn": "Bee's Knees",
+   "state": "production"
+  },
+  {
+   "dir": "bourbon_cola",
+   "drink": "bourbon_cola",
+   "version": "2.0",
+   "name": "波本可乐",
+   "nameEn": "Bourbon & Cola",
+   "state": "production"
+  },
+  {
+   "dir": "bourbon_ginger",
+   "drink": "bourbon_ginger",
+   "version": "2.0",
+   "name": "波本干姜",
+   "nameEn": "Bourbon Ginger",
+   "state": "production"
+  },
+  {
+   "dir": "brandy_cola",
+   "drink": "brandy_cola",
+   "version": "2.0",
+   "name": "白兰地可乐",
+   "nameEn": "Brandy & Cola",
+   "state": "production"
+  },
+  {
+   "dir": "brandy_ginger",
+   "drink": "brandy_ginger",
+   "version": "v1",
+   "name": "白兰地干姜",
+   "nameEn": "Brandy Ginger",
+   "state": "candidate"
+  },
+  {
+   "dir": "brandy_soda-v2",
+   "drink": "brandy_soda",
+   "version": "2.0",
+   "name": "白兰地苏打",
+   "nameEn": "Brandy Soda",
+   "state": "candidate"
+  },
+  {
    "dir": "brandy_soda",
    "drink": "brandy_soda",
    "version": "v1",
    "name": "白兰地苏打",
    "nameEn": "Brandy Soda",
-   "state": "candidate"
+   "state": "production"
+  },
+  {
+   "dir": "cape_codder",
+   "drink": "cape_codder",
+   "version": "2.0",
+   "name": "鳕鱼角",
+   "nameEn": "Cape Codder",
+   "state": "production"
   },
   {
    "dir": "cuba_libre",
@@ -14,7 +78,55 @@
    "version": "v1",
    "name": "自由古巴",
    "nameEn": "Cuba Libre",
-   "state": "candidate"
+   "state": "production"
+  },
+  {
+   "dir": "daiquiri",
+   "drink": "daiquiri",
+   "version": "2.0",
+   "name": "代基里",
+   "nameEn": "Daiquiri",
+   "state": "production"
+  },
+  {
+   "dir": "dark_stormy",
+   "drink": "dark_stormy",
+   "version": "2.0",
+   "name": "月黑风高",
+   "nameEn": "Dark 'n' Stormy",
+   "state": "production"
+  },
+  {
+   "dir": "gimlet",
+   "drink": "gimlet",
+   "version": "2.0",
+   "name": "吉姆雷特",
+   "nameEn": "Gimlet",
+   "state": "production"
+  },
+  {
+   "dir": "gin_apple",
+   "drink": "gin_apple",
+   "version": "2.0",
+   "name": "苹果金汤力",
+   "nameEn": "Apple Gin Tonic",
+   "state": "production"
+  },
+  {
+   "dir": "gin_ginger",
+   "drink": "gin_ginger",
+   "version": "2.0",
+   "name": "金酒干姜",
+   "nameEn": "Gin Buck",
+   "state": "production"
+  },
+  {
+   "dir": "gin_sprite",
+   "drink": "gin_sprite",
+   "version": "2.0",
+   "name": "金酒雪碧",
+   "nameEn": "Gin & Sprite",
+   "state": "production"
   },
   {
    "dir": "gin_tonic",
@@ -25,12 +137,28 @@
    "state": "production"
   },
   {
+   "dir": "greyhound",
+   "drink": "greyhound",
+   "version": "v1",
+   "name": "灵缇犬",
+   "nameEn": "Greyhound",
+   "state": "candidate"
+  },
+  {
    "dir": "highball",
    "drink": "highball",
    "version": "v1",
    "name": "威士忌嗨棒",
    "nameEn": "Whisky Highball",
-   "state": "candidate"
+   "state": "production"
+  },
+  {
+   "dir": "hot_toddy",
+   "drink": "hot_toddy",
+   "version": "2.0",
+   "name": "热托蒂",
+   "nameEn": "Hot Toddy",
+   "state": "production"
   },
   {
    "dir": "margarita",
@@ -41,11 +169,27 @@
    "state": "production"
   },
   {
+   "dir": "michelada",
+   "drink": "michelada",
+   "version": "v1",
+   "name": "米切拉达",
+   "nameEn": "Michelada",
+   "state": "candidate"
+  },
+  {
    "dir": "mojito",
    "drink": "mojito",
    "version": "v2-emphasis-1.0",
    "name": "莫吉托",
    "nameEn": "Mojito",
+   "state": "production"
+  },
+  {
+   "dir": "moscow_mule",
+   "drink": "moscow_mule",
+   "version": "2.0",
+   "name": "莫斯科骡子",
+   "nameEn": "Moscow Mule",
    "state": "production"
   },
   {
@@ -65,11 +209,91 @@
    "state": "production"
   },
   {
+   "dir": "paloma",
+   "drink": "paloma",
+   "version": "2.0",
+   "name": "帕洛玛",
+   "nameEn": "Paloma",
+   "state": "production"
+  },
+  {
+   "dir": "ranch_water",
+   "drink": "ranch_water",
+   "version": "v1",
+   "name": "牧场水",
+   "nameEn": "Ranch Water",
+   "state": "candidate"
+  },
+  {
+   "dir": "red_eye",
+   "drink": "red_eye",
+   "version": "v1",
+   "name": "红眼啤酒",
+   "nameEn": "Red Eye",
+   "state": "candidate"
+  },
+  {
+   "dir": "rum_orange",
+   "drink": "rum_orange",
+   "version": "v1",
+   "name": "橙汁朗姆",
+   "nameEn": "Rum & Orange",
+   "state": "candidate"
+  },
+  {
+   "dir": "rum_soda",
+   "drink": "rum_soda",
+   "version": "2.0",
+   "name": "泰式朗姆苏打",
+   "nameEn": "Thai Rum Soda",
+   "state": "production"
+  },
+  {
+   "dir": "rum_sprite",
+   "drink": "rum_sprite",
+   "version": "v1",
+   "name": "朗姆雪碧",
+   "nameEn": "Rum & Sprite",
+   "state": "candidate"
+  },
+  {
    "dir": "screwdriver",
    "drink": "screwdriver",
    "version": "v1",
    "name": "螺丝刀",
    "nameEn": "Screwdriver",
+   "state": "production"
+  },
+  {
+   "dir": "sea_breeze",
+   "drink": "sea_breeze",
+   "version": "2.0",
+   "name": "海风",
+   "nameEn": "Sea Breeze",
+   "state": "production"
+  },
+  {
+   "dir": "shandy",
+   "drink": "shandy",
+   "version": "v1",
+   "name": "柠檬香蒂",
+   "nameEn": "Shandy",
+   "state": "candidate"
+  },
+  {
+   "dir": "shandygaff",
+   "drink": "shandygaff",
+   "version": "v1",
+   "name": "姜汁啤酒混饮",
+   "nameEn": "Shandygaff",
+   "state": "candidate"
+  },
+  {
+   "dir": "tequila_sprite",
+   "drink": "tequila_sprite",
+   "version": "v1",
+   "name": "龙舌兰雪碧",
+   "nameEn": "Tequila & Sprite",
    "state": "candidate"
   },
   {
@@ -81,12 +305,68 @@
    "state": "production"
   },
   {
+   "dir": "thai_beer_ice",
+   "drink": "thai_beer_ice",
+   "version": "2.0",
+   "name": "泰式冰啤",
+   "nameEn": "Thai Beer on Ice",
+   "state": "production"
+  },
+  {
+   "dir": "tom_collins",
+   "drink": "tom_collins",
+   "version": "2.0",
+   "name": "汤姆柯林斯",
+   "nameEn": "Tom Collins",
+   "state": "production"
+  },
+  {
+   "dir": "vodka_apple",
+   "drink": "vodka_apple",
+   "version": "v1",
+   "name": "苹果伏特加",
+   "nameEn": "Vodka Apple",
+   "state": "candidate"
+  },
+  {
+   "dir": "vodka_lychee",
+   "drink": "vodka_lychee",
+   "version": "2.0",
+   "name": "荔枝伏特加",
+   "nameEn": "Lychee Vodka",
+   "state": "production"
+  },
+  {
+   "dir": "vodka_sprite-v2",
+   "drink": "vodka_sprite",
+   "version": "2.0",
+   "name": "伏特加雪碧",
+   "nameEn": "Vodka & Sprite",
+   "state": "candidate"
+  },
+  {
    "dir": "vodka_sprite",
    "drink": "vodka_sprite",
    "version": "v1",
    "name": "伏特加雪碧",
    "nameEn": "Vodka & Sprite",
+   "state": "production"
+  },
+  {
+   "dir": "vodka_tonic",
+   "drink": "vodka_tonic",
+   "version": "v1",
+   "name": "伏特加汤力",
+   "nameEn": "Vodka Tonic",
    "state": "candidate"
+  },
+  {
+   "dir": "whisky_apple",
+   "drink": "whisky_apple",
+   "version": "2.0",
+   "name": "苹果威士忌",
+   "nameEn": "Whisky Apple",
+   "state": "production"
   },
   {
    "dir": "whisky_cola",
@@ -94,207 +374,31 @@
    "version": "v1",
    "name": "威士忌可乐",
    "nameEn": "Whisky & Cola",
-   "state": "candidate"
-  },
-  {
-   "dir": "brandy_soda-v2",
-   "drink": "brandy_soda",
-   "version": "v2",
-   "name": "白兰地苏打",
-   "nameEn": "Brandy Soda",
-   "state": "candidate"
-  },
-  {
-   "dir": "vodka_lychee",
-   "drink": "vodka_lychee",
-   "version": "v1",
-   "name": "荔枝伏特加",
-   "nameEn": "Lychee Vodka",
-   "state": "candidate"
-  },
-  {
-   "dir": "whisky_soda_lime",
-   "drink": "whisky_soda_lime",
-   "version": "v1",
-   "name": "泰式威士忌苏打",
-   "nameEn": "Thai Whisky Soda",
-   "state": "candidate"
-  },
-  {
-   "dir": "rum_soda",
-   "drink": "rum_soda",
-   "version": "v1",
-   "name": "泰式朗姆苏打",
-   "nameEn": "Thai Rum Soda",
-   "state": "candidate"
-  },
-  {
-   "dir": "thai_beer_ice",
-   "drink": "thai_beer_ice",
-   "version": "v1",
-   "name": "泰式冰啤",
-   "nameEn": "Thai Beer on Ice",
-   "state": "candidate"
-  },
-  {
-   "dir": "whisky_sprite",
-   "drink": "whisky_sprite",
-   "version": "v1",
-   "name": "威士忌雪碧",
-   "nameEn": "Whisky & Sprite",
-   "state": "candidate"
-  },
-  {
-   "dir": "vodka_sprite-v2",
-   "drink": "vodka_sprite",
-   "version": "v2",
-   "name": "伏特加雪碧",
-   "nameEn": "Vodka & Sprite",
-   "state": "candidate"
-  },
-  {
-   "dir": "gin_sprite",
-   "drink": "gin_sprite",
-   "version": "v1",
-   "name": "金酒雪碧",
-   "nameEn": "Gin & Sprite",
-   "state": "candidate"
-  },
-  {
-   "dir": "moscow_mule",
-   "drink": "moscow_mule",
-   "version": "v1",
-   "name": "莫斯科骡子",
-   "nameEn": "Moscow Mule",
-   "state": "candidate"
-  },
-  {
-   "dir": "brandy_cola",
-   "drink": "brandy_cola",
-   "version": "v1",
-   "name": "白兰地可乐",
-   "nameEn": "Brandy & Cola",
-   "state": "candidate"
-  },
-  {
-   "dir": "sea_breeze",
-   "drink": "sea_breeze",
-   "version": "v1",
-   "name": "海风",
-   "nameEn": "Sea Breeze",
-   "state": "candidate"
-  },
-  {
-   "dir": "daiquiri",
-   "drink": "daiquiri",
-   "version": "v1",
-   "name": "代基里",
-   "nameEn": "Daiquiri",
-   "state": "candidate"
-  },
-  {
-   "dir": "tom_collins",
-   "drink": "tom_collins",
-   "version": "v1",
-   "name": "汤姆柯林斯",
-   "nameEn": "Tom Collins",
-   "state": "candidate"
-  },
-  {
-   "dir": "paloma",
-   "drink": "paloma",
-   "version": "v1",
-   "name": "帕洛玛",
-   "nameEn": "Paloma",
-   "state": "candidate"
-  },
-  {
-   "dir": "gimlet",
-   "drink": "gimlet",
-   "version": "v1",
-   "name": "吉姆雷特",
-   "nameEn": "Gimlet",
-   "state": "candidate"
-  },
-  {
-   "dir": "bees_knees",
-   "drink": "bees_knees",
-   "version": "v1",
-   "name": "蜜蜂之膝",
-   "nameEn": "Bee's Knees",
-   "state": "candidate"
-  },
-  {
-   "dir": "dark_stormy",
-   "drink": "dark_stormy",
-   "version": "v1",
-   "name": "月黑风高",
-   "nameEn": "Dark 'n' Stormy",
-   "state": "candidate"
-  },
-  {
-   "dir": "bourbon_cola",
-   "drink": "bourbon_cola",
-   "version": "v1",
-   "name": "波本可乐",
-   "nameEn": "Bourbon & Cola",
-   "state": "candidate"
-  },
-  {
-   "dir": "whisky_apple",
-   "drink": "whisky_apple",
-   "version": "v1",
-   "name": "苹果威士忌",
-   "nameEn": "Whisky Apple",
-   "state": "candidate"
-  },
-  {
-   "dir": "gin_ginger",
-   "drink": "gin_ginger",
-   "version": "v1",
-   "name": "金酒干姜",
-   "nameEn": "Gin Buck",
-   "state": "candidate"
-  },
-  {
-   "dir": "bourbon_ginger",
-   "drink": "bourbon_ginger",
-   "version": "v1",
-   "name": "波本干姜",
-   "nameEn": "Bourbon Ginger",
-   "state": "candidate"
-  },
-  {
-   "dir": "gin_apple",
-   "drink": "gin_apple",
-   "version": "v1",
-   "name": "苹果金汤力",
-   "nameEn": "Apple Gin Tonic",
-   "state": "candidate"
-  },
-  {
-   "dir": "cape_codder",
-   "drink": "cape_codder",
-   "version": "v1",
-   "name": "鳕鱼角",
-   "nameEn": "Cape Codder",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "whisky_ginger",
    "drink": "whisky_ginger",
-   "version": "v1",
+   "version": "2.0",
    "name": "威士忌干姜",
    "nameEn": "Whisky Ginger",
-   "state": "candidate"
+   "state": "production"
   },
   {
-   "dir": "hot_toddy",
-   "drink": "hot_toddy",
-   "version": "v1",
-   "name": "热托蒂",
-   "nameEn": "Hot Toddy",
-   "state": "candidate"
+   "dir": "whisky_soda_lime",
+   "drink": "whisky_soda_lime",
+   "version": "2.0",
+   "name": "泰式威士忌苏打",
+   "nameEn": "Thai Whisky Soda",
+   "state": "production"
+  },
+  {
+   "dir": "whisky_sprite",
+   "drink": "whisky_sprite",
+   "version": "2.0",
+   "name": "威士忌雪碧",
+   "nameEn": "Whisky & Sprite",
+   "state": "production"
   }
  ]
 }

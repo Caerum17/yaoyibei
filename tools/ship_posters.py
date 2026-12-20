@@ -42,7 +42,7 @@ if not changed:
 sw = open('sw.js', encoding='utf8').read()
 if '"art/copy-library.json"' not in sw: sw = sw.replace('"art/art-poster.js"', '"art/art-poster.js","art/copy-library.json"', 1)
 for i in ids:
-    for f in ('poster.webp', 'config.json', 'copy.json'):
+    for f in ('config.json', 'copy.json'):  # poster.webp 按需缓存（sw.js 的 yaoyibei-art），不进安装预缓存
         p = '"art/posters/%s/%s"' % (i, f)
         if p not in sw: sw = sw.replace('"bottles/index.json"', p + ',"bottles/index.json"', 1) if '"bottles/index.json"' in sw else sw.replace('"art/art-poster.js"', '"art/art-poster.js",' + p, 1)
 m = re.search(r'const C="yaoyibei-v(\d+)"', sw)

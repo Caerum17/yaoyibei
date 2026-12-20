@@ -746,7 +746,7 @@ function moodLine(r){
   return pool[Math.floor(Math.random()*pool.length)].replace("{0}",LANG==="en"?rname(r):"「"+rname(r)+"」").replace(/「(.+?)」/g,LANG==="th"?"$1":"「$1」");
 }
 /* ---------- 艺术海报（只给验收通过的酒；其余沿用 showMood） ---------- */
-const ART_POSTERS=["negroni","mojito","gin_tonic","margarita","old_fashioned","tequila_sunrise","brandy_soda","cuba_libre","highball","screwdriver","vodka_sprite","whisky_cola","brandy_cola","gin_sprite","moscow_mule","rum_soda","thai_beer_ice","vodka_lychee","whisky_soda_lime","whisky_sprite","bees_knees","bourbon_cola","bourbon_ginger","cape_codder","daiquiri","dark_stormy","gimlet","gin_apple","gin_ginger","hot_toddy","paloma","sea_breeze","tom_collins","whisky_apple","whisky_ginger"];
+const ART_POSTERS=["negroni","mojito","gin_tonic","margarita","old_fashioned","tequila_sunrise","brandy_soda","cuba_libre","highball","screwdriver","vodka_sprite","whisky_cola","brandy_cola","gin_sprite","moscow_mule","rum_soda","thai_beer_ice","vodka_lychee","whisky_soda_lime","whisky_sprite","bees_knees","bourbon_cola","bourbon_ginger","cape_codder","daiquiri","dark_stormy","gimlet","gin_apple","gin_ginger","hot_toddy","paloma","sea_breeze","tom_collins","whisky_apple","whisky_ginger","beer_cola","brandy_ginger","greyhound","michelada","ranch_water","red_eye","rum_orange","rum_sprite","shandy","shandygaff","tequila_sprite","vodka_apple","vodka_tonic"];
 let artAP=null,artFor=null;
 const artCache={};
 function artText(r,cp){
@@ -776,7 +776,9 @@ function showArt(r){
     $("#shakeZone").classList.add("art");
     const pool=[cp].concat(lib.filter(e=>e.id!==cp.id&&e[LANG]&&(!(e.drinks||[]).length||e.drinks.includes(r.id))));
     for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
-    return artAP._fonts().then(()=>{
+    // 底图加载失败（离线且没看过这张）就退回原来的心情文案
+    const ok=artAP.img&&artAP.img.decode?artAP.img.decode():Promise.resolve();
+    return ok.then(()=>artAP._fonts()).then(()=>{
       let o=null;for(const e of pool){const x=artText(r,e);if(x&&artAP.fits(x)){o=x;break}}
       return artAP.show(o||artText(r,cp));
     });

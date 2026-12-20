@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch2_tequila_sprite_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "叶尖很锋利，",
+   "气泡一碰就破。"
+  ],
+  "th": [
+   "ปลายใบคม ",
+   "ฟองซ่าแตะแล้วแตก"
+  ],
+  "en": [
+   "The leaf has a sharp tip. ",
+   "Bubbles pop on touch."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "叶尖很锋利，",
+   "气泡一碰就破。"
+  ],
+  "th": [
+   "ปลายใบคม",
+   "ฟองซ่าแตะแล้วแตก"
+  ],
+  "en": [
+   "The leaf has a sharp tip.",
+   "Bubbles pop on touch."
+  ]
+ },
+ "zh": "叶尖很锋利，气泡一碰就破。",
+ "th": "ปลายใบคม ฟองซ่าแตะแล้วแตก",
+ "en": "The leaf has a sharp tip. Bubbles pop on touch.",
+ "thai_native_review": false
+}

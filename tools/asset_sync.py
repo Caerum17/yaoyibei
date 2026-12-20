@@ -248,6 +248,12 @@ def import_poster(zpath, zipname, entry, idx, log):
         # 同一款酒已在测试页（可能已验收）：新版本放进独立目录 <id>-<ver>，绝不覆盖
         old = load(os.path.join(LAB, rid, 'config.json'), {})
         same = os.path.exists(os.path.join(LAB, rid, 'poster.webp')) and sha(os.path.join(LAB, rid, 'poster.webp')) == sha(os.path.join(tmp, 'poster.webp'))
+        # 底图相同但 config/copy 改了（GPT 只修文字区/字色）也算新版本
+        def _same_file(f):
+            a, b = os.path.join(LAB, rid, 'source', f), os.path.join(tmp, f)
+            return os.path.exists(a) and os.path.exists(b) and sha(a) == sha(b)
+        if same and not (_same_file('config.json') and _same_file('copy.json')):
+            same = False
         if same:
             entry['result'] = 'duplicate'; log.append(('重复', zipname, '底图与 %s 已接入的一致，跳过' % rid)); shutil.rmtree(tmp); return
         target_id = '%s-%s' % (rid, ver)
