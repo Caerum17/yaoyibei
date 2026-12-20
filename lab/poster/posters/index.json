@@ -175,6 +175,126 @@
    "name": "白兰地可乐",
    "nameEn": "Brandy & Cola",
    "state": "candidate"
+  },
+  {
+   "dir": "sea_breeze",
+   "drink": "sea_breeze",
+   "version": "v1",
+   "name": "海风",
+   "nameEn": "Sea Breeze",
+   "state": "candidate"
+  },
+  {
+   "dir": "daiquiri",
+   "drink": "daiquiri",
+   "version": "v1",
+   "name": "代基里",
+   "nameEn": "Daiquiri",
+   "state": "candidate"
+  },
+  {
+   "dir": "tom_collins",
+   "drink": "tom_collins",
+   "version": "v1",
+   "name": "汤姆柯林斯",
+   "nameEn": "Tom Collins",
+   "state": "candidate"
+  },
+  {
+   "dir": "paloma",
+   "drink": "paloma",
+   "version": "v1",
+   "name": "帕洛玛",
+   "nameEn": "Paloma",
+   "state": "candidate"
+  },
+  {
+   "dir": "gimlet",
+   "drink": "gimlet",
+   "version": "v1",
+   "name": "吉姆雷特",
+   "nameEn": "Gimlet",
+   "state": "candidate"
+  },
+  {
+   "dir": "bees_knees",
+   "drink": "bees_knees",
+   "version": "v1",
+   "name": "蜜蜂之膝",
+   "nameEn": "Bee's Knees",
+   "state": "candidate"
+  },
+  {
+   "dir": "dark_stormy",
+   "drink": "dark_stormy",
+   "version": "v1",
+   "name": "月黑风高",
+   "nameEn": "Dark 'n' Stormy",
+   "state": "candidate"
+  },
+  {
+   "dir": "bourbon_cola",
+   "drink": "bourbon_cola",
+   "version": "v1",
+   "name": "波本可乐",
+   "nameEn": "Bourbon & Cola",
+   "state": "candidate"
+  },
+  {
+   "dir": "whisky_apple",
+   "drink": "whisky_apple",
+   "version": "v1",
+   "name": "苹果威士忌",
+   "nameEn": "Whisky Apple",
+   "state": "candidate"
+  },
+  {
+   "dir": "gin_ginger",
+   "drink": "gin_ginger",
+   "version": "v1",
+   "name": "金酒干姜",
+   "nameEn": "Gin Buck",
+   "state": "candidate"
+  },
+  {
+   "dir": "bourbon_ginger",
+   "drink": "bourbon_ginger",
+   "version": "v1",
+   "name": "波本干姜",
+   "nameEn": "Bourbon Ginger",
+   "state": "candidate"
+  },
+  {
+   "dir": "gin_apple",
+   "drink": "gin_apple",
+   "version": "v1",
+   "name": "苹果金汤力",
+   "nameEn": "Apple Gin Tonic",
+   "state": "candidate"
+  },
+  {
+   "dir": "cape_codder",
+   "drink": "cape_codder",
+   "version": "v1",
+   "name": "鳕鱼角",
+   "nameEn": "Cape Codder",
+   "state": "candidate"
+  },
+  {
+   "dir": "whisky_ginger",
+   "drink": "whisky_ginger",
+   "version": "v1",
+   "name": "威士忌干姜",
+   "nameEn": "Whisky Ginger",
+   "state": "candidate"
+  },
+  {
+   "dir": "hot_toddy",
+   "drink": "hot_toddy",
+   "version": "v1",
+   "name": "热托蒂",
+   "nameEn": "Hot Toddy",
+   "state": "candidate"
   }
  ]
 }

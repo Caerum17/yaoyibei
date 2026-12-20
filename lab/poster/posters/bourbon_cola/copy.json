@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch1_bourbon_cola_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "门一开，",
+      "老歌换了拍子。"
+    ],
+    "th": [
+      "พอประตูเปิด ",
+      "เพลงเก่าก็เปลี่ยนจังหวะ"
+    ],
+    "en": [
+      "The door opens. ",
+      "An old song changes tempo."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "门一开，",
+      "老歌换了拍子。"
+    ],
+    "th": [
+      "พอประตูเปิด",
+      "เพลงเก่าก็เปลี่ยนจังหวะ"
+    ],
+    "en": [
+      "The door opens.",
+      "An old song changes tempo."
+    ]
+  },
+  "zh": "门一开，老歌换了拍子。",
+  "th": "พอประตูเปิด เพลงเก่าก็เปลี่ยนจังหวะ",
+  "en": "The door opens. An old song changes tempo.",
+  "thai_native_review": false
+}

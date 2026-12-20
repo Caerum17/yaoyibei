@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch1_bees_knees_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "蜂蜜慢一点。",
+      "柠檬不介意。"
+    ],
+    "th": [
+      "น้ำผึ้งค่อย ๆ ไหล ",
+      "เลมอนไม่ว่าอะไร"
+    ],
+    "en": [
+      "Honey takes its time. ",
+      "Lemon doesn’t mind."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "蜂蜜慢一点。",
+      "柠檬不介意。"
+    ],
+    "th": [
+      "น้ำผึ้งค่อย ๆ ไหล",
+      "เลมอนไม่ว่าอะไร"
+    ],
+    "en": [
+      "Honey takes its time.",
+      "Lemon doesn’t mind."
+    ]
+  },
+  "zh": "蜂蜜慢一点。柠檬不介意。",
+  "th": "น้ำผึ้งค่อย ๆ ไหล เลมอนไม่ว่าอะไร",
+  "en": "Honey takes its time. Lemon doesn’t mind.",
+  "thai_native_review": false
+}
