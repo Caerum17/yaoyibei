@@ -95,6 +95,86 @@
    "name": "威士忌可乐",
    "nameEn": "Whisky & Cola",
    "state": "candidate"
+  },
+  {
+   "dir": "brandy_soda-v2",
+   "drink": "brandy_soda",
+   "version": "v2",
+   "name": "白兰地苏打",
+   "nameEn": "Brandy Soda",
+   "state": "candidate"
+  },
+  {
+   "dir": "vodka_lychee",
+   "drink": "vodka_lychee",
+   "version": "v1",
+   "name": "荔枝伏特加",
+   "nameEn": "Lychee Vodka",
+   "state": "candidate"
+  },
+  {
+   "dir": "whisky_soda_lime",
+   "drink": "whisky_soda_lime",
+   "version": "v1",
+   "name": "泰式威士忌苏打",
+   "nameEn": "Thai Whisky Soda",
+   "state": "candidate"
+  },
+  {
+   "dir": "rum_soda",
+   "drink": "rum_soda",
+   "version": "v1",
+   "name": "泰式朗姆苏打",
+   "nameEn": "Thai Rum Soda",
+   "state": "candidate"
+  },
+  {
+   "dir": "thai_beer_ice",
+   "drink": "thai_beer_ice",
+   "version": "v1",
+   "name": "泰式冰啤",
+   "nameEn": "Thai Beer on Ice",
+   "state": "candidate"
+  },
+  {
+   "dir": "whisky_sprite",
+   "drink": "whisky_sprite",
+   "version": "v1",
+   "name": "威士忌雪碧",
+   "nameEn": "Whisky & Sprite",
+   "state": "candidate"
+  },
+  {
+   "dir": "vodka_sprite-v2",
+   "drink": "vodka_sprite",
+   "version": "v2",
+   "name": "伏特加雪碧",
+   "nameEn": "Vodka & Sprite",
+   "state": "candidate"
+  },
+  {
+   "dir": "gin_sprite",
+   "drink": "gin_sprite",
+   "version": "v1",
+   "name": "金酒雪碧",
+   "nameEn": "Gin & Sprite",
+   "state": "candidate"
+  },
+  {
+   "dir": "moscow_mule",
+   "drink": "moscow_mule",
+   "version": "v1",
+   "name": "莫斯科骡子",
+   "nameEn": "Moscow Mule",
+   "state": "candidate"
+  },
+  {
+   "dir": "brandy_cola",
+   "drink": "brandy_cola",
+   "version": "v1",
+   "name": "白兰地可乐",
+   "nameEn": "Brandy & Cola",
+   "state": "candidate"
   }
  ]
 }
