@@ -51,7 +51,7 @@ const WIDTHS = [320, 375, 390, 430], LANGS = ['zh', 'en', 'th'];
     for (const id of out.art || []) {
       const r = R.find(x => x.id === id); const ok = showArt(r);
       await new Promise(res => setTimeout(res, 2500));
-      out.shown[id] = { ok: !!ok, cls: document.querySelector('#shakeZone').classList.contains('art'), canvas: document.querySelectorAll('#artBox canvas').length };
+      out.shown[id] = { ok: !!ok, cls: document.querySelector('#shakeZone').classList.contains('art'), canvas: document.querySelectorAll('#artBox canvas').length + ((document.querySelector('#artBox .ap-main')||{}).textContent||'').trim().length };  // 没有油墨参数的海报用网页文字渲染，不画画布
     }
     hideArt();
     return out;

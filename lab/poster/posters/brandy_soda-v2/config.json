@@ -1,0 +1,122 @@
+{
+ "version": "2.0",
+ "recipe_id": "brandy_soda",
+ "status": "candidate",
+ "poster": "poster.webp",
+ "canvas": {
+  "width": 1080,
+  "height": 1350
+ },
+ "textArea": {
+  "x": 0.51,
+  "y": 0.032,
+  "w": 0.45,
+  "h": 0.145,
+  "rotate": 0,
+  "align": "left",
+  "subX": 0.51,
+  "subW": 0.45
+ },
+ "typography": {
+  "zh": {
+   "fontFamily": "Noto Serif SC",
+   "mainWeight": 500,
+   "mainSize": 46,
+   "minSize": 44,
+   "lineHeight": 1.25,
+   "letterSpacing": 0.01,
+   "subWeight": 400,
+   "subSize": 36,
+   "subLineHeight": 1.35,
+   "leadRatio": 0.75
+  },
+  "th": {
+   "fontFamily": "Noto Serif Thai",
+   "mainWeight": 500,
+   "mainSize": 44,
+   "minSize": 44,
+   "lineHeight": 1.5,
+   "letterSpacing": 0,
+   "subWeight": 400,
+   "subSize": 36,
+   "subLineHeight": 1.5,
+   "leadRatio": 0.75
+  },
+  "en": {
+   "fontFamily": "Cormorant Garamond",
+   "mainWeight": 500,
+   "mainSize": 48,
+   "minSize": 44,
+   "lineHeight": 1.2,
+   "letterSpacing": 0,
+   "subWeight": 400,
+   "subSize": 36,
+   "subLineHeight": 1.25,
+   "leadRatio": 0.75
+  }
+ },
+ "color": {
+  "main": "#FFF0D9",
+  "sub": "#F3D7B3"
+ },
+ "material": "ink_print",
+ "animation": {
+  "posterDuration": 600,
+  "textDelay": 250,
+  "textDuration": 900,
+  "blurFrom": 4,
+  "translateYFrom": 6
+ },
+ "layout": {
+  "maxMainLines": 3,
+  "avoidOrphanLine": true,
+  "protectDrinkNames": true,
+  "allowEllipsis": false
+ },
+ "id": "brandy_soda",
+ "fonts": [
+  {
+   "family": "Noto Serif SC",
+   "src": "../../fonts/noto-serif-sc-500.woff2",
+   "weight": 500
+  },
+  {
+   "family": "Noto Serif SC",
+   "src": "../../fonts/noto-serif-sc-400.woff2",
+   "weight": 400
+  },
+  {
+   "family": "Noto Serif Thai",
+   "src": "../../fonts/noto-serif-thai-500.woff2",
+   "weight": 500
+  },
+  {
+   "family": "Noto Serif Thai",
+   "src": "../../fonts/noto-serif-thai-400.woff2",
+   "weight": 400
+  },
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-600.woff2",
+   "weight": 600
+  },
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-500.woff2",
+   "weight": 500
+  },
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-600-italic.woff2",
+   "weight": 600,
+   "style": "italic"
+  },
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-500-italic.woff2",
+   "weight": 500,
+   "style": "italic"
+  }
+ ],
+ "background": "#1a1612"
+}
