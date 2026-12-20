@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch4_amaretto_sour_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "一边是果仁，",
+   "一边是酸的切口。"
+  ],
+  "th": [
+   "ฝั่งหนึ่งเป็นอัลมอนด์ ",
+   "อีกฝั่งคือรอยตัดรสเปรี้ยว"
+  ],
+  "en": [
+   "Almond on one side. ",
+   "A sharp cut on the other."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "一边是果仁，",
+   "一边是酸的切口。"
+  ],
+  "th": [
+   "ฝั่งหนึ่งเป็นอัลมอนด์",
+   "อีกฝั่งคือรอยตัดรสเปรี้ยว"
+  ],
+  "en": [
+   "Almond on one side.",
+   "A sharp cut on the other."
+  ]
+ },
+ "zh": "一边是果仁，一边是酸的切口。",
+ "th": "ฝั่งหนึ่งเป็นอัลมอนด์ อีกฝั่งคือรอยตัดรสเปรี้ยว",
+ "en": "Almond on one side. A sharp cut on the other.",
+ "thai_native_review": false
+}

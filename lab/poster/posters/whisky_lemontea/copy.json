@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch3_whisky_lemontea_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "街灯还没开，",
+   "门缝漏出柠檬黄。"
+  ],
+  "th": [
+   "ไฟถนนยังไม่ติด ",
+   "แสงเหลืองลอดช่องประตู"
+  ],
+  "en": [
+   "Streetlights are still off. ",
+   "Lemon light leaks in."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "街灯还没开，",
+   "门缝漏出柠檬黄。"
+  ],
+  "th": [
+   "ไฟถนนยังไม่ติด",
+   "แสงเหลืองลอดช่องประตู"
+  ],
+  "en": [
+   "Streetlights are still off.",
+   "Lemon light leaks in."
+  ]
+ },
+ "zh": "街灯还没开，门缝漏出柠檬黄。",
+ "th": "ไฟถนนยังไม่ติด แสงเหลืองลอดช่องประตู",
+ "en": "Streetlights are still off. Lemon light leaks in.",
+ "thai_native_review": false
+}

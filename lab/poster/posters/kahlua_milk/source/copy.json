@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_kahlua_milk_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "墨迹没有干，",
+      "奶白先把它带走。"
+    ],
+    "th": [
+      "หมึกยังไม่แห้ง ",
+      "สีน้ำนมก็พามันลอยไป"
+    ],
+    "en": [
+      "The ink is still wet. ",
+      "Milky white carries it away."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "墨迹没有干，",
+      "奶白先把它带走。"
+    ],
+    "th": [
+      "หมึกยังไม่แห้ง",
+      "สีน้ำนมก็พามันลอยไป"
+    ],
+    "en": [
+      "The ink is still wet.",
+      "Milky white carries it away."
+    ]
+  },
+  "zh": "墨迹没有干，奶白先把它带走。",
+  "th": "หมึกยังไม่แห้ง สีน้ำนมก็พามันลอยไป",
+  "en": "The ink is still wet. Milky white carries it away.",
+  "thai_native_review": false
+}

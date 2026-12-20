@@ -10,7 +10,7 @@ const WIDTHS = [320, 375, 390, 430], LANGS = ['zh', 'en', 'th'];
 (async () => {
   const exe = fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined;
   const browser = await pw.chromium.launch({ executablePath: exe });
-  const list = JSON.parse(fs.readFileSync('lab/poster/posters/index.json', 'utf8')).posters;
+  const list = JSON.parse(fs.readFileSync('lab/poster/posters/index.json', 'utf8')).posters.filter(p => !process.env.ONLY_NEW || p.state !== 'production');
   const rows = [], fails = [];
   for (const p of list) for (const w of WIDTHS) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 860 }, deviceScaleFactor: w === 390 ? 2 : 1 });

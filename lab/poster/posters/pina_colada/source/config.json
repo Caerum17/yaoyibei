@@ -1,0 +1,77 @@
+{
+  "version": "2.0",
+  "recipe_id": "pina_colada",
+  "status": "candidate",
+  "poster": "poster.webp",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "textArea": {
+    "x": 0.055,
+    "y": 0.7,
+    "w": 0.4,
+    "h": 0.24,
+    "rotate": 0,
+    "align": "left",
+    "subX": 0.055,
+    "subW": 0.4
+  },
+  "typography": {
+    "zh": {
+      "fontFamily": "Noto Serif SC",
+      "mainWeight": 500,
+      "mainSize": 52,
+      "minSize": 44,
+      "lineHeight": 1.28,
+      "letterSpacing": 0,
+      "subWeight": 400,
+      "subSize": 36,
+      "subLineHeight": 1.35,
+      "leadRatio": 0.6923076923076923
+    },
+    "th": {
+      "fontFamily": "Noto Serif Thai",
+      "mainWeight": 500,
+      "mainSize": 48,
+      "minSize": 44,
+      "lineHeight": 1.55,
+      "letterSpacing": 0,
+      "subWeight": 400,
+      "subSize": 36,
+      "subLineHeight": 1.55,
+      "leadRatio": 0.75
+    },
+    "en": {
+      "fontFamily": "Cormorant Garamond",
+      "mainWeight": 500,
+      "mainSize": 52,
+      "minSize": 44,
+      "lineHeight": 1.18,
+      "letterSpacing": 0,
+      "subWeight": 400,
+      "subSize": 36,
+      "subLineHeight": 1.25,
+      "leadRatio": 0.6923076923076923
+    }
+  },
+  "color": {
+    "main": "#49331C",
+    "sub": "#49331C"
+  },
+  "material": "film_grain",
+  "animation": {
+    "posterDuration": 600,
+    "textDelay": 250,
+    "textDuration": 900,
+    "blurFrom": 4,
+    "translateYFrom": 6
+  },
+  "layout": {
+    "maxMainLines": 3,
+    "avoidOrphanLine": true,
+    "protectDrinkNames": true,
+    "allowEllipsis": false
+  },
+  "id": "pina_colada"
+}

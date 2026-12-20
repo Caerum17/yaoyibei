@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch4_white_lady_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "白纸折起来，",
+   "留住一线柠檬光。"
+  ],
+  "th": [
+   "พับกระดาษขาว ",
+   "เก็บแสงสีเลมอนไว้"
+  ],
+  "en": [
+   "Fold the white paper. ",
+   "Keep a sliver of lemon light."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "白纸折起来，",
+   "留住一线柠檬光。"
+  ],
+  "th": [
+   "พับกระดาษขาว",
+   "เก็บแสงสีเลมอนไว้"
+  ],
+  "en": [
+   "Fold the white paper.",
+   "Keep a sliver of lemon light."
+  ]
+ },
+ "zh": "白纸折起来，留住一线柠檬光。",
+ "th": "พับกระดาษขาว เก็บแสงสีเลมอนไว้",
+ "en": "Fold the white paper. Keep a sliver of lemon light.",
+ "thai_native_review": false
+}

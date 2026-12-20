@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch3_vodka_pineapple_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "菠萝切面一转，",
+      "光比影子更冷。"
+    ],
+    "th": [
+      "พอหมุนชิ้นสับปะรด ",
+      "แสงกลับเย็นกว่าเงา"
+    ],
+    "en": [
+      "The pineapple turns. ",
+      "Light feels colder."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "菠萝切面一转，",
+      "光比影子更冷。"
+    ],
+    "th": [
+      "พอหมุนชิ้นสับปะรด",
+      "แสงกลับเย็นกว่าเงา"
+    ],
+    "en": [
+      "The pineapple turns.",
+      "Light feels colder."
+    ]
+  },
+  "zh": "菠萝切面一转，光比影子更冷。",
+  "th": "พอหมุนชิ้นสับปะรด แสงกลับเย็นกว่าเงา",
+  "en": "The pineapple turns. Light feels colder.",
+  "thai_native_review": false
+}

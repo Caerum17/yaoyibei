@@ -1,0 +1,77 @@
+{
+  "version": "2.0",
+  "recipe_id": "amaretto_ginger",
+  "status": "candidate",
+  "poster": "poster.webp",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "textArea": {
+    "x": 0.06,
+    "y": 0.6,
+    "w": 0.45,
+    "h": 0.3,
+    "rotate": 0,
+    "align": "left",
+    "subX": 0.06,
+    "subW": 0.45
+  },
+  "typography": {
+    "zh": {
+      "fontFamily": "Noto Serif SC",
+      "mainWeight": 500,
+      "mainSize": 52,
+      "minSize": 44,
+      "lineHeight": 1.28,
+      "letterSpacing": 0,
+      "subWeight": 400,
+      "subSize": 36,
+      "subLineHeight": 1.35,
+      "leadRatio": 0.6923076923076923
+    },
+    "th": {
+      "fontFamily": "Noto Serif Thai",
+      "mainWeight": 500,
+      "mainSize": 48,
+      "minSize": 44,
+      "lineHeight": 1.55,
+      "letterSpacing": 0,
+      "subWeight": 400,
+      "subSize": 36,
+      "subLineHeight": 1.55,
+      "leadRatio": 0.75
+    },
+    "en": {
+      "fontFamily": "Cormorant Garamond",
+      "mainWeight": 500,
+      "mainSize": 52,
+      "minSize": 44,
+      "lineHeight": 1.18,
+      "letterSpacing": 0,
+      "subWeight": 400,
+      "subSize": 36,
+      "subLineHeight": 1.25,
+      "leadRatio": 0.6923076923076923
+    }
+  },
+  "color": {
+    "main": "#481F16",
+    "sub": "#481F16"
+  },
+  "material": "film_grain",
+  "animation": {
+    "posterDuration": 600,
+    "textDelay": 250,
+    "textDuration": 900,
+    "blurFrom": 4,
+    "translateYFrom": 6
+  },
+  "layout": {
+    "maxMainLines": 3,
+    "avoidOrphanLine": true,
+    "protectDrinkNames": true,
+    "allowEllipsis": false
+  },
+  "id": "amaretto_ginger"
+}

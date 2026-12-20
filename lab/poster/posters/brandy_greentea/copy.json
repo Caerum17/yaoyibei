@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch3_brandy_greentea_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "金线走到叶脉，",
+   "茶色就深了一寸。"
+  ],
+  "th": [
+   "เส้นทองแตะเส้นใบ ",
+   "สีชาก็เข้มขึ้นอีกนิด"
+  ],
+  "en": [
+   "Gold meets the leaf vein. ",
+   "The tea turns darker."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "金线走到叶脉，",
+   "茶色就深了一寸。"
+  ],
+  "th": [
+   "เส้นทองแตะเส้นใบ",
+   "สีชาก็เข้มขึ้นอีกนิด"
+  ],
+  "en": [
+   "Gold meets the leaf vein.",
+   "The tea turns darker."
+  ]
+ },
+ "zh": "金线走到叶脉，茶色就深了一寸。",
+ "th": "เส้นทองแตะเส้นใบ สีชาก็เข้มขึ้นอีกนิด",
+ "en": "Gold meets the leaf vein. The tea turns darker.",
+ "thai_native_review": false
+}

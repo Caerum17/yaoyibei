@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_americano_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "气泡卡在砖缝，",
+      "红色没停。"
+    ],
+    "th": [
+      "ฟองติดอยู่ในร่องกระเบื้อง ",
+      "สีแดงยังไหลต่อ"
+    ],
+    "en": [
+      "Bubbles catch in the grout. ",
+      "Red keeps moving."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "气泡卡在砖缝，",
+      "红色没停。"
+    ],
+    "th": [
+      "ฟองติดอยู่ในร่องกระเบื้อง",
+      "สีแดงยังไหลต่อ"
+    ],
+    "en": [
+      "Bubbles catch in the grout.",
+      "Red keeps moving."
+    ]
+  },
+  "zh": "气泡卡在砖缝，红色没停。",
+  "th": "ฟองติดอยู่ในร่องกระเบื้อง สีแดงยังไหลต่อ",
+  "en": "Bubbles catch in the grout. Red keeps moving.",
+  "thai_native_review": false
+}

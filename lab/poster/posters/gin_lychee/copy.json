@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch3_gin_lychee_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "果皮剥开以后，",
+   "白色也有了香气。"
+  ],
+  "th": [
+   "พอแกะเปลือกลิ้นจี่ ",
+   "สีขาวก็มีกลิ่นหอม"
+  ],
+  "en": [
+   "Once the lychee is peeled, ",
+   "white has a scent."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "果皮剥开以后，",
+   "白色也有了香气。"
+  ],
+  "th": [
+   "พอแกะเปลือกลิ้นจี่",
+   "สีขาวก็มีกลิ่นหอม"
+  ],
+  "en": [
+   "Once the lychee is peeled,",
+   "white has a scent."
+  ]
+ },
+ "zh": "果皮剥开以后，白色也有了香气。",
+ "th": "พอแกะเปลือกลิ้นจี่ สีขาวก็มีกลิ่นหอม",
+ "en": "Once the lychee is peeled, white has a scent.",
+ "thai_native_review": false
+}

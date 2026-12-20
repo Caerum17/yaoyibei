@@ -1,0 +1,185 @@
+{
+ "canvas": {
+  "width": 1080,
+  "height": 1350
+ },
+ "poster": "poster.webp",
+ "background": "#1a1612",
+ "fonts": [
+  {
+   "family": "Noto Serif SC",
+   "src": "../../fonts/noto-serif-sc-500.woff2",
+   "weight": 500
+  },
+  {
+   "family": "Noto Serif SC",
+   "src": "../../fonts/noto-serif-sc-400.woff2",
+   "weight": 400
+  },
+  {
+   "family": "Noto Serif Thai",
+   "src": "../../fonts/noto-serif-thai-500.woff2",
+   "weight": 500
+  },
+  {
+   "family": "Noto Serif Thai",
+   "src": "../../fonts/noto-serif-thai-400.woff2",
+   "weight": 400
+  },
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-600.woff2",
+   "weight": 600
+  },
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-500.woff2",
+   "weight": 500
+  },
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-600-italic.woff2",
+   "weight": 600,
+   "style": "italic"
+  },
+  {
+   "family": "Cormorant Garamond",
+   "src": "../../fonts/cormorant-garamond-500-italic.woff2",
+   "weight": 500,
+   "style": "italic"
+  }
+ ],
+ "textArea": {
+  "x": 0.53,
+  "y": 0.63,
+  "w": 0.42,
+  "h": 0.26,
+  "rotate": 0,
+  "align": "left",
+  "subX": 0.53,
+  "subW": 0.42
+ },
+ "typography": {
+  "zh": {
+   "fontFamily": "Noto Serif SC",
+   "mainWeight": 500,
+   "mainSize": 52,
+   "minSize": 44,
+   "lineHeight": 1.28,
+   "letterSpacing": 0,
+   "subWeight": 400,
+   "subSize": 36,
+   "subLineHeight": 1.35,
+   "leadRatio": 0.6923076923076923,
+   "subLetterSpacing": 0
+  },
+  "th": {
+   "fontFamily": "Noto Serif Thai",
+   "mainWeight": 500,
+   "mainSize": 48,
+   "minSize": 44,
+   "lineHeight": 1.55,
+   "letterSpacing": 0,
+   "subWeight": 400,
+   "subSize": 36,
+   "subLineHeight": 1.55,
+   "leadRatio": 0.75,
+   "subLetterSpacing": 0
+  },
+  "en": {
+   "fontFamily": "Cormorant Garamond",
+   "mainWeight": 500,
+   "mainSize": 52,
+   "minSize": 44,
+   "lineHeight": 1.18,
+   "letterSpacing": 0,
+   "subWeight": 500,
+   "subSize": 36,
+   "subLineHeight": 1.25,
+   "leadRatio": 0.6923076923076923,
+   "subLetterSpacing": 0,
+   "mainStyle": "italic",
+   "subStyle": "italic"
+  }
+ },
+ "color": {
+  "main": "#F7E5C8",
+  "sub": "#F7E5C8",
+  "secondary": "#2E211A"
+ },
+ "layout": {
+  "maxMainLines": 3,
+  "avoidOrphanLine": true,
+  "protectDrinkNames": true,
+  "allowEllipsis": false,
+  "align": "left",
+  "paragraphGap": 24,
+  "maxSubLines": 2
+ },
+ "ink": "B",
+ "inkPresets": {
+  "A": null,
+  "B": {
+   "seed": 20261213,
+   "grainSize": 1.1,
+   "voidScale": 5,
+   "edgeScale": 3,
+   "toneScale": 38,
+   "grain": 0.06,
+   "voidCut": 0.82,
+   "voidDepth": 0.35,
+   "edge": 0.2,
+   "tone": 0.08,
+   "opacity": 0.97,
+   "paper": 0.2,
+   "multiply": 0.3
+  },
+  "C": {
+   "seed": 20261213,
+   "grainSize": 1.1,
+   "voidScale": 5,
+   "edgeScale": 3,
+   "toneScale": 38,
+   "grain": 0.1,
+   "voidCut": 0.76,
+   "voidDepth": 0.5,
+   "edge": 0.35,
+   "tone": 0.14,
+   "opacity": 0.95,
+   "paper": 0.35,
+   "multiply": 0.5
+  },
+  "D": {
+   "seed": 20261213,
+   "grainSize": 1.1,
+   "voidScale": 5,
+   "edgeScale": 3,
+   "toneScale": 38,
+   "grain": 0.09,
+   "voidCut": 0.78,
+   "voidDepth": 0.45,
+   "edge": 0.3,
+   "tone": 0.12,
+   "opacity": 0.92,
+   "paper": 0.6,
+   "multiply": 1
+  }
+ },
+ "animation": {
+  "posterDuration": 600,
+  "textDelay": 250,
+  "textDuration": 900,
+  "blurFrom": 4,
+  "translateYFrom": 6,
+  "easing": "cubic-bezier(0.22,1,0.36,1)"
+ },
+ "scrim": {
+  "color": "#000000",
+  "opacity": 0.4,
+  "spread": 1.2
+ },
+ "id": "mai_tai",
+ "version": "v1",
+ "status": "candidate（测试页，待 Yip 验收）",
+ "source": "GPT 交付包原始文件见 source/"
+}

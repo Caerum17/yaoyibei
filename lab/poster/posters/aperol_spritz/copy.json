@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch4_aperol_spritz_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "遮阳篷一开，",
+   "整面墙都橙了。"
+  ],
+  "th": [
+   "พอกางกันสาด ",
+   "ผนังก็กลายเป็นสีส้ม"
+  ],
+  "en": [
+   "The awning opens. ",
+   "The whole wall turns orange."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "遮阳篷一开，",
+   "整面墙都橙了。"
+  ],
+  "th": [
+   "พอกางกันสาด",
+   "ผนังก็กลายเป็นสีส้ม"
+  ],
+  "en": [
+   "The awning opens.",
+   "The whole wall turns orange."
+  ]
+ },
+ "zh": "遮阳篷一开，整面墙都橙了。",
+ "th": "พอกางกันสาด ผนังก็กลายเป็นสีส้ม",
+ "en": "The awning opens. The whole wall turns orange.",
+ "thai_native_review": false
+}

@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch3_vodka_lemontea_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "水汽一退，",
+   "留下柠檬的指纹。"
+  ],
+  "th": [
+   "พอไอน้ำจาง ",
+   "เหลือรอยนิ้วมือของเลมอน"
+  ],
+  "en": [
+   "The mist cleared. ",
+   "A lemon left its fingerprints."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "水汽一退，",
+   "留下柠檬的指纹。"
+  ],
+  "th": [
+   "พอไอน้ำจาง",
+   "เหลือรอยนิ้วมือของเลมอน"
+  ],
+  "en": [
+   "The mist cleared.",
+   "A lemon left its fingerprints."
+  ]
+ },
+ "zh": "水汽一退，留下柠檬的指纹。",
+ "th": "พอไอน้ำจาง เหลือรอยนิ้วมือของเลมอน",
+ "en": "The mist cleared. A lemon left its fingerprints.",
+ "thai_native_review": false
+}

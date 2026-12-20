@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch3_rum_pineapple_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "蓝布还湿着，",
+      "菠萝黄渗进布里。"
+    ],
+    "th": [
+      "ผ้าครามยังเปียก ",
+      "สีสับปะรดซึมเข้าไป"
+    ],
+    "en": [
+      "The indigo cloth is still wet. ",
+      "Pineapple yellow seeps in."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "蓝布还湿着，",
+      "菠萝黄渗进布里。"
+    ],
+    "th": [
+      "ผ้าครามยังเปียก",
+      "สีสับปะรดซึมเข้าไป"
+    ],
+    "en": [
+      "The indigo cloth is still wet.",
+      "Pineapple yellow seeps in."
+    ]
+  },
+  "zh": "蓝布还湿着，菠萝黄渗进布里。",
+  "th": "ผ้าครามยังเปียก สีสับปะรดซึมเข้าไป",
+  "en": "The indigo cloth is still wet. Pineapple yellow seeps in.",
+  "thai_native_review": false
+}

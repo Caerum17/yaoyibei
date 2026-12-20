@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch3_gin_grapefruit_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "光穿过果肉，",
+   "苦味留在这一侧。"
+  ],
+  "th": [
+   "แสงผ่านเนื้อเกรปฟรุต ",
+   "รสขมยังอยู่ฝั่งนี้"
+  ],
+  "en": [
+   "Light through the pulp. ",
+   "The bitterness stays here."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "光穿过果肉，",
+   "苦味留在这一侧。"
+  ],
+  "th": [
+   "แสงผ่านเนื้อเกรปฟรุต",
+   "รสขมยังอยู่ฝั่งนี้"
+  ],
+  "en": [
+   "Light through the pulp.",
+   "The bitterness stays here."
+  ]
+ },
+ "zh": "光穿过果肉，苦味留在这一侧。",
+ "th": "แสงผ่านเนื้อเกรปฟรุต รสขมยังอยู่ฝั่งนี้",
+ "en": "Light through the pulp. The bitterness stays here.",
+ "thai_native_review": false
+}

@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_martini_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "光只留一道，",
+      "多的一笔擦掉。"
+    ],
+    "th": [
+      "เหลือแสงไว้เส้นเดียว ",
+      "ลบเส้นที่เกินออก"
+    ],
+    "en": [
+      "Leave one line of light. ",
+      "Erase the rest."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "光只留一道，",
+      "多的一笔擦掉。"
+    ],
+    "th": [
+      "เหลือแสงไว้เส้นเดียว",
+      "ลบเส้นที่เกินออก"
+    ],
+    "en": [
+      "Leave one line of light.",
+      "Erase the rest."
+    ]
+  },
+  "zh": "光只留一道，多的一笔擦掉。",
+  "th": "เหลือแสงไว้เส้นเดียว ลบเส้นที่เกินออก",
+  "en": "Leave one line of light. Erase the rest.",
+  "thai_native_review": false
+}

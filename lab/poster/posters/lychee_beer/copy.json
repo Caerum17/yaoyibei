@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch3_lychee_beer_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "泡沫散开的时候，",
+   "露出一点荔枝白。"
+  ],
+  "th": [
+   "พอฟองแยกออก ",
+   "ถึงเห็นสีขาวของลิ้นจี่"
+  ],
+  "en": [
+   "The foam parts. ",
+   "Lychee white appears."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "泡沫散开的时候，",
+   "露出一点荔枝白。"
+  ],
+  "th": [
+   "พอฟองแยกออก",
+   "ถึงเห็นสีขาวของลิ้นจี่"
+  ],
+  "en": [
+   "The foam parts.",
+   "Lychee white appears."
+  ]
+ },
+ "zh": "泡沫散开的时候，露出一点荔枝白。",
+ "th": "พอฟองแยกออก ถึงเห็นสีขาวของลิ้นจี่",
+ "en": "The foam parts. Lychee white appears.",
+ "thai_native_review": false
+}

@@ -1,0 +1,62 @@
+{
+ "id": "shake_batch3_tequila_pineapple_01",
+ "status": "候选",
+ "source": "本批原创候选",
+ "segments": {
+  "zh": [
+   "石面留住了阳光，",
+   "只还给你一点酸。"
+  ],
+  "th": [
+   "ผิวหินเก็บแสงแดดไว้ ",
+   "คืนมาแค่รสเปรี้ยว"
+  ],
+  "en": [
+   "Stone keeps the sunlight. ",
+   "Only tartness returns."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.7,
+   1.0
+  ],
+  "th": [
+   0.7,
+   1.0
+  ],
+  "en": [
+   0.7,
+   1.0
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "石面留住了阳光，",
+   "只还给你一点酸。"
+  ],
+  "th": [
+   "ผิวหินเก็บแสงแดดไว้",
+   "คืนมาแค่รสเปรี้ยว"
+  ],
+  "en": [
+   "Stone keeps the sunlight.",
+   "Only tartness returns."
+  ]
+ },
+ "zh": "石面留住了阳光，只还给你一点酸。",
+ "th": "ผิวหินเก็บแสงแดดไว้ คืนมาแค่รสเปรี้ยว",
+ "en": "Stone keeps the sunlight. Only tartness returns.",
+ "thai_native_review": false
+}

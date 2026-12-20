@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_vermouth_tonic_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "叶影困在雾里，",
+      "还听得见气泡。"
+    ],
+    "th": [
+      "เงาใบไม้ติดอยู่ในหมอก ",
+      "ยังได้ยินเสียงฟองซ่า"
+    ],
+    "en": [
+      "Leaf shadows stay in the fog. ",
+      "The fizz is still audible."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "叶影困在雾里，",
+      "还听得见气泡。"
+    ],
+    "th": [
+      "เงาใบไม้ติดอยู่ในหมอก",
+      "ยังได้ยินเสียงฟองซ่า"
+    ],
+    "en": [
+      "Leaf shadows stay in the fog.",
+      "The fizz is still audible."
+    ]
+  },
+  "zh": "叶影困在雾里，还听得见气泡。",
+  "th": "เงาใบไม้ติดอยู่ในหมอก ยังได้ยินเสียงฟองซ่า",
+  "en": "Leaf shadows stay in the fog. The fizz is still audible.",
+  "thai_native_review": false
+}
