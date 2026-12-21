@@ -8,7 +8,7 @@
  * 底图：artPoster 就是要用的海报（ArtPoster 实例，已 setText）。如果某款酒有 GPT 的「社交版底图」，
  * 调用方用那份 config 建 ArtPoster 即可（同一套 config.json 格式：poster.webp + 文字区 + 颜色）。
  * 位置：config.share = { qr:{x,y,w}, photo:{x,y,w,rotate} }（海报比例坐标）可逐款指定；
- * 没写就自动放：二维码默认右下角，拍立得默认在二维码上方偏右，都会避开文案区。
+ * 没写就自动放：二维码默认右下角；拍立得放到画面最空的地方（避开主体、文案和二维码）。
  */
 (function (global) {
   'use strict';
@@ -58,6 +58,54 @@
     x.restore();
     x.fillStyle = INK;
     for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (q.isDark(i, j)) x.fillRect(ox + j * cell, oy + i * cell, cell, cell);
+  }
+
+  // 画面「繁忙度」图：把海报缩成小网格，每格 = 边缘强度 + 与背景色的差别（越大越像主体）。
+  // 用积分图快速求任意矩形的平均值，拍立得就放到平均值最小（最空）的地方。
+  var GW = 54, GH = 68;
+  function busyMap(img) {
+    var c = document.createElement('canvas'); c.width = GW; c.height = GH;
+    var x = c.getContext('2d'); x.drawImage(img, 0, 0, GW, GH);
+    var d = x.getImageData(0, 0, GW, GH).data, n = GW * GH, L = new Float32Array(n), i, j;
+    for (i = 0; i < n; i++) L[i] = 0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2];
+    // 背景色：四边一圈格子的中位数
+    var br = [], bg = [], bb = [];
+    for (j = 0; j < GH; j++) for (i = 0; i < GW; i++) if (i < 2 || j < 2 || i >= GW - 2 || j >= GH - 2) { var k = (j * GW + i) * 4; br.push(d[k]); bg.push(d[k + 1]); bb.push(d[k + 2]); }
+    function med(a) { a.sort(function (p, q) { return p - q; }); return a[a.length >> 1]; }
+    var mr = med(br), mg = med(bg), mb = med(bb);
+    var S = new Float64Array((GW + 1) * (GH + 1));
+    for (j = 0; j < GH; j++) for (i = 0; i < GW; i++) {
+      var o = j * GW + i, gx = Math.abs(L[o] - L[j * GW + Math.min(GW - 1, i + 1)]) + Math.abs(L[o] - L[j * GW + Math.max(0, i - 1)]);
+      var gy = Math.abs(L[o] - L[Math.min(GH - 1, j + 1) * GW + i]) + Math.abs(L[o] - L[Math.max(0, j - 1) * GW + i]);
+      var dc = Math.sqrt(Math.pow(d[o * 4] - mr, 2) + Math.pow(d[o * 4 + 1] - mg, 2) + Math.pow(d[o * 4 + 2] - mb, 2)) / 441;
+      var v = Math.min(1, (gx + gy) / 120) * 0.6 + dc * 0.4;
+      S[(j + 1) * (GW + 1) + i + 1] = v + S[j * (GW + 1) + i + 1] + S[(j + 1) * (GW + 1) + i] - S[j * (GW + 1) + i];
+    }
+    return function (r, CW, CH) { // 矩形（像素）内平均繁忙度
+      var x0 = Math.max(0, Math.floor(r.x / CW * GW)), y0 = Math.max(0, Math.floor(r.y / CH * GH));
+      var x1 = Math.min(GW, Math.ceil((r.x + r.w) / CW * GW)), y1 = Math.min(GH, Math.ceil((r.y + r.h) / CH * GH));
+      if (x1 <= x0 || y1 <= y0) return 1;
+      var s = S[y1 * (GW + 1) + x1] - S[y0 * (GW + 1) + x1] - S[y1 * (GW + 1) + x0] + S[y0 * (GW + 1) + x0];
+      return s / ((x1 - x0) * (y1 - y0));
+    };
+  }
+
+  // 拍立得自动位置：在整张图上滑动，避开文案和二维码，挑最空的地方；稍微偏好靠边
+  function calmPolaroid(busy, txt, qr, CW, CH) {
+    var best = null, m = CW * 0.04;
+    [0.25, 0.22].forEach(function (f) {
+      if (best && best.score < 0.18) return;
+      var w = Math.round(CW * f), h = Math.round(w * 1.14), step = CW * 0.02;
+      for (var y = m; y + h <= CH - m; y += step) for (var xx = m; xx + w <= CW - m; xx += step) {
+        var r = { x: xx, y: y, w: w, h: h }, pad = w * 0.08; // 倾斜后四角会多出一点
+        var rr = { x: xx - pad, y: y - pad, w: w + 2 * pad, h: h + 2 * pad };
+        if ((txt && rectsOverlap(rr, txt, 14)) || rectsOverlap(rr, qr, 10)) continue;
+        var edge = Math.min(xx, CW - xx - w, y, CH - y - h) / (CW / 2);
+        var score = busy(rr, CW, CH) + edge * 0.06 + (f < 0.25 ? 0.03 : 0);
+        if (!best || score < best.score) best = { x: xx, y: y, w: w, h: h, score: score, rot: xx + w / 2 < CW / 2 ? -4 : 4 };
+      }
+    });
+    return best;
   }
 
   // 拍立得：白边相纸，正方形照片居中裁切，底边留宽，写日期；整体倾斜，带投影
@@ -116,7 +164,10 @@
         x.drawImage(base, 0, 0, CW, CH);
         var txt = textRect(ap, CW, CH);
         var qr = qrRect(cfg, txt, CW, CH);
-        if (opts.photo) drawPolaroid(x, opts.photo, polaroidRect(cfg, txt, qr, CW, CH), opts.date || '', '"Cormorant Garamond", "Noto Serif SC", serif');
+        if (opts.photo) {
+          var pr = cfg.photo ? null : calmPolaroid(busyMap(base), txt, qr, CW, CH);
+          drawPolaroid(x, opts.photo, pr || polaroidRect(cfg, txt, qr, CW, CH), opts.date || '', '"Cormorant Garamond", "Noto Serif SC", serif');
+        }
         if (opts.url) drawQR(x, opts.url, qr);
         return new Promise(function (r) { c.toBlob(r, opts.type || 'image/jpeg', 0.92); });
       });
