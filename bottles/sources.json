@@ -22,5 +22,13 @@
   "version": "4.0-brandy-dynamic-test",
   "status": "test-only",
   "imported": "2026-12-13T12:12:44+00:00"
+ },
+ {
+  "zip": "1xT-OueD4GA40bfhQKqB9xOig6w199aKQ__yaoyibei_bottles_v5_four_ingredients.zip",
+  "sha256": "c47ed5a480c8657c70dfa1e4714356adca9347edcf130dc2adb7308e7462150e",
+  "dir": "v5",
+  "version": "5.0-four-spirits-dynamic-test",
+  "status": "test-only",
+  "imported": "2026-12-21T04:53:30+00:00"
  }
 ]

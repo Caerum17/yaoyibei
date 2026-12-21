@@ -1,0 +1,61 @@
+{
+  "id": "shake_20261214_b_04",
+  "status": "候选",
+  "source": "https://docs.google.com/document/d/1mCZtM7TUVw150BRXgYoAJU3tYYd3edV0JbwGV8pi-V0/edit",
+  "segments": {
+    "zh": [
+      "曼谷的冬天，",
+      "是空调遥控器上的一个数字。"
+    ],
+    "th": [
+      "ฤดูหนาวของกรุงเทพฯ ",
+      "คือตัวเลขบนรีโมตแอร์"
+    ],
+    "en": [
+      "Bangkok's winter ",
+      "is a number on the AC remote."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.68,
+      1.0
+    ],
+    "th": [
+      0.68,
+      1.0
+    ],
+    "en": [
+      0.68,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "曼谷的冬天，",
+      "是空调遥控器上的一个数字。"
+    ],
+    "th": [
+      "ฤดูหนาวของกรุงเทพฯ ",
+      "คือตัวเลขบนรีโมตแอร์"
+    ],
+    "en": [
+      "Bangkok's winter ",
+      "is a number on the AC remote."
+    ]
+  },
+  "zh": "曼谷的冬天，是空调遥控器上的一个数字。",
+  "th": "ฤดูหนาวของกรุงเทพฯ คือตัวเลขบนรีโมตแอร์",
+  "en": "Bangkok's winter is a number on the AC remote."
+}

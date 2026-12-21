@@ -1,0 +1,64 @@
+{
+  "id": "seed_mojito_001",
+  "theme": "自由",
+  "zh": "风没有形状，自由也没有。",
+  "th": "สายลมไม่มีรูปร่าง อิสรภาพก็เช่นกัน",
+  "en": "The wind has no shape. Neither does freedom.",
+  "line_breaks": {
+    "zh": [
+      "风没有形状，"
+    ],
+    "en": [
+      "The wind has no shape."
+    ],
+    "th": [
+      "สายลมไม่มีรูปร่าง"
+    ]
+  },
+  "status": "candidate",
+  "sub": {
+    "zh": "自由也没有。",
+    "en": "Neither does freedom.",
+    "th": "อิสรภาพก็เช่นกัน"
+  },
+  "note": "文字与 seed_mojito_001 相同。层级按文案库 2026-12-13 补丁：segments 两段，emphasis 第 2 段（索引 1）为核心表达，visual_weight 0.68 : 1（三语一致，断行各自独立）。",
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "segments": {
+    "zh": [
+      "风没有形状，",
+      "自由也没有。"
+    ],
+    "th": [
+      "สายลมไม่มีรูปร่าง ",
+      "อิสรภาพก็เช่นกัน"
+    ],
+    "en": [
+      "The wind has no shape. ",
+      "Neither does freedom."
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.68,
+      1.0
+    ],
+    "th": [
+      0.68,
+      1.0
+    ],
+    "en": [
+      0.68,
+      1.0
+    ]
+  }
+}

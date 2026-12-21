@@ -1,0 +1,82 @@
+{
+  "version": "3.0",
+  "recipe_id": "brandy_soda",
+  "status": "candidate",
+  "poster": "poster.webp",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "textArea": {
+    "x": 0.515,
+    "y": 0.023,
+    "w": 0.445,
+    "h": 0.144,
+    "rotate": 0,
+    "align": "left",
+    "subX": 0.515,
+    "subW": 0.445
+  },
+  "typography": {
+    "zh": {
+      "fontFamily": "Noto Serif SC",
+      "mainWeight": 500,
+      "mainSize": 46,
+      "minSize": 44,
+      "lineHeight": 1.25,
+      "letterSpacing": 0.01,
+      "subWeight": 500,
+      "subSize": 40,
+      "subLineHeight": 1.35,
+      "leadRatio": 0.75
+    },
+    "th": {
+      "fontFamily": "Noto Serif Thai",
+      "mainWeight": 500,
+      "mainSize": 44,
+      "minSize": 44,
+      "lineHeight": 1.5,
+      "letterSpacing": 0,
+      "subWeight": 500,
+      "subSize": 36,
+      "subLineHeight": 1.5,
+      "leadRatio": 0.75
+    },
+    "en": {
+      "fontFamily": "Cormorant Garamond",
+      "mainWeight": 500,
+      "mainSize": 48,
+      "minSize": 44,
+      "lineHeight": 1.2,
+      "letterSpacing": 0,
+      "subWeight": 500,
+      "subSize": 40,
+      "subLineHeight": 1.25,
+      "leadRatio": 0.75
+    }
+  },
+  "color": {
+    "main": "#FFF7EA",
+    "sub": "#FFFDF8",
+    "gradient": [
+      "#FFFDF8",
+      "#FFF7EA"
+    ],
+    "gradientAngle": 135
+  },
+  "material": "ink_print",
+  "animation": {
+    "posterDuration": 600,
+    "textDelay": 250,
+    "textDuration": 900,
+    "blurFrom": 4,
+    "translateYFrom": 6
+  },
+  "layout": {
+    "maxMainLines": 3,
+    "avoidOrphanLine": true,
+    "protectDrinkNames": true,
+    "allowEllipsis": false
+  },
+  "id": "brandy_soda"
+}

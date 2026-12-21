@@ -1,77 +1,97 @@
 {
- "_note": "GPT 酒瓶包里的类名 → App 酒种 ID。一个类可以对应多个酒种。没写进来的 App 酒种显示原 SVG。locked 里列出已验收上线的（套名/酒种: 版本），新包不会覆盖它们。",
- "map": {
-  "gin": [
-   "gin"
+  "_note": "GPT 酒瓶包里的类名 → App 酒种 ID。一个类可以对应多个酒种。没写进来的 App 酒种显示原 SVG。locked 里列出已验收上线的（套名/酒种: 版本），新包不会覆盖它们。",
+  "map": {
+    "gin": [
+      "gin"
+    ],
+    "vodka": [
+      "vodka"
+    ],
+    "whisky": [
+      "bourbon",
+      "scotch"
+    ],
+    "rum": [
+      "dark_rum"
+    ],
+    "white_rum": [
+      "white_rum"
+    ],
+    "tequila": [
+      "tequila"
+    ],
+    "brandy": [
+      "brandy"
+    ],
+    "vermouth": [
+      "sweet_vermouth"
+    ],
+    "campari": [
+      "campari"
+    ],
+    "liqueur": [
+      "triple_sec",
+      "amaretto"
+    ],
+    "beer": [
+      "beer"
+    ],
+    "sparkling_wine": [
+      "sparkling_wine"
+    ],
+    "aperol": [
+      "aperol"
+    ],
+    "coffee_liqueur": [
+      "coffee_liqueur"
+    ],
+    "irish_cream": [
+      "irish_cream"
+    ],
+    "dry_vermouth": [
+      "dry_vermouth"
+    ]
+  },
+  "skins": [
+    "collector",
+    "kawaii"
   ],
-  "vodka": [
-   "vodka"
-  ],
-  "whisky": [
-   "bourbon",
-   "scotch"
-  ],
-  "rum": [
-   "dark_rum"
-  ],
-  "white_rum": [
-   "white_rum"
-  ],
-  "tequila": [
-   "tequila"
-  ],
-  "brandy": [
-   "brandy"
-  ],
-  "vermouth": [
-   "sweet_vermouth"
-  ],
-  "campari": [
-   "campari"
-  ],
-  "liqueur": [
-   "triple_sec",
-   "amaretto"
-  ],
-  "beer": [
-   "beer"
-  ],
-  "sparkling_wine": [
-   "sparkling_wine"
-  ]
- },
- "skins": [
-  "collector",
-  "kawaii"
- ],
- "locked": {
-  "collector/amaretto": "v2",
-  "collector/beer": "v2",
-  "collector/bourbon": "v1",
-  "collector/brandy": "v4",
-  "collector/campari": "v2",
-  "collector/dark_rum": "v1",
-  "collector/gin": "v1",
-  "collector/scotch": "v1",
-  "collector/sparkling_wine": "v2",
-  "collector/sweet_vermouth": "v2",
-  "collector/tequila": "v1",
-  "collector/triple_sec": "v2",
-  "collector/vodka": "v1",
-  "collector/white_rum": "v2",
-  "kawaii/amaretto": "v2",
-  "kawaii/beer": "v2",
-  "kawaii/bourbon": "v1",
-  "kawaii/brandy": "v4",
-  "kawaii/campari": "v2",
-  "kawaii/dark_rum": "v1",
-  "kawaii/gin": "v1",
-  "kawaii/scotch": "v1",
-  "kawaii/sparkling_wine": "v2",
-  "kawaii/sweet_vermouth": "v2",
-  "kawaii/tequila": "v1",
-  "kawaii/triple_sec": "v2",
-  "kawaii/vodka": "v1",
-  "kawaii/white_rum": "v2"
- }
+  "locked": {
+    "collector/amaretto": "v2",
+    "collector/beer": "v2",
+    "collector/bourbon": "v1",
+    "collector/brandy": "v4",
+    "collector/campari": "v2",
+    "collector/dark_rum": "v1",
+    "collector/gin": "v1",
+    "collector/scotch": "v1",
+    "collector/sparkling_wine": "v2",
+    "collector/sweet_vermouth": "v2",
+    "collector/tequila": "v1",
+    "collector/triple_sec": "v2",
+    "collector/vodka": "v1",
+    "collector/white_rum": "v2",
+    "kawaii/amaretto": "v2",
+    "kawaii/beer": "v2",
+    "kawaii/bourbon": "v1",
+    "kawaii/brandy": "v4",
+    "kawaii/campari": "v2",
+    "kawaii/dark_rum": "v1",
+    "kawaii/gin": "v1",
+    "kawaii/scotch": "v1",
+    "kawaii/sparkling_wine": "v2",
+    "kawaii/sweet_vermouth": "v2",
+    "kawaii/tequila": "v1",
+    "kawaii/triple_sec": "v2",
+    "kawaii/vodka": "v1",
+    "kawaii/white_rum": "v2",
+    "collector/aperol": "v5",
+    "collector/coffee_liqueur": "v5",
+    "collector/irish_cream": "v5",
+    "collector/dry_vermouth": "v5",
+    "kawaii/aperol": "v5",
+    "kawaii/coffee_liqueur": "v5",
+    "kawaii/irish_cream": "v5",
+    "kawaii/dry_vermouth": "v5"
+  }
 }

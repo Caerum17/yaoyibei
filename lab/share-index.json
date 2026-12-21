@@ -1,0 +1,74 @@
+{
+ "brandy_soda": {
+  "version": 1,
+  "drive_id": "1k0QfyZTm6fx3J8r8E5JAs6FeIwgcJE1J",
+  "zip": "1k0QfyZTm6fx3J8r8E5JAs6FeIwgcJE1J__brandy_soda_share_v1.zip",
+  "sha256": "55f748b63ee30e34c9ec27f7afe83730ae6984763a62924c497d50cc1b75b693"
+ },
+ "cuba_libre": {
+  "version": 1,
+  "drive_id": "1NjxGke8rjCFol6WwK6Gn752bde7CVf3l",
+  "zip": "1NjxGke8rjCFol6WwK6Gn752bde7CVf3l__cuba_libre_share_v1.zip",
+  "sha256": "b1bb4f9826f62f4e2d0e8a6d607303f63f8585a4632b7eb502397c8f42270b11"
+ },
+ "gin_tonic": {
+  "version": 1,
+  "drive_id": "17lkvfwD9bup_a2_5z9cmH-h7d04_LCFD",
+  "zip": "17lkvfwD9bup_a2_5z9cmH-h7d04_LCFD__gin_tonic_share_v1.zip",
+  "sha256": "d6a602ed71caecde6e9df58e3b9706df15feb0cc7fa64af0104687dbc442511b"
+ },
+ "highball": {
+  "version": 1,
+  "drive_id": "1eyAt70RxXqTWsxe_ThOILsEC8_krUkbO",
+  "zip": "1eyAt70RxXqTWsxe_ThOILsEC8_krUkbO__highball_share_v1.zip",
+  "sha256": "02c65d05e6c858c9670fa1d737854c100e86fa0233753053f95f9a7531fd1b7e"
+ },
+ "margarita": {
+  "version": 1,
+  "drive_id": "1NboYxs3hTJWpov_Mzu3Ry7JPwOSc7CBS",
+  "zip": "1NboYxs3hTJWpov_Mzu3Ry7JPwOSc7CBS__margarita_share_v1.zip",
+  "sha256": "c3ae97541c383c4379be984eda443906799c65f23cda1c377488a9ede9da8a53"
+ },
+ "mojito": {
+  "version": 1,
+  "drive_id": "1TzPz3Z067OtRIkiFGadeJqXH9d2wfUCy",
+  "zip": "1TzPz3Z067OtRIkiFGadeJqXH9d2wfUCy__mojito_share_v1.zip",
+  "sha256": "aebfb37b7a11cebb98828656fe85ed4f7ca2c09dd0443c863bad937924639562"
+ },
+ "negroni": {
+  "version": 1,
+  "drive_id": "1IakBi_SmY7VekLZp-KA9E9CUkLqRCGk8",
+  "zip": "1IakBi_SmY7VekLZp-KA9E9CUkLqRCGk8__negroni_share_v1.zip",
+  "sha256": "82ac2f090589d2de27438f4274899911d59633ab853c2b5b70c4904ede9b0cc9"
+ },
+ "old_fashioned": {
+  "version": 1,
+  "drive_id": "1EyMFDHmhG5EkqNycp8XRCmg-VQBcb9L4",
+  "zip": "1EyMFDHmhG5EkqNycp8XRCmg-VQBcb9L4__old_fashioned_share_v1.zip",
+  "sha256": "30107ae4b1f464c41e7170322ff7f8f1c070c5473a3a7acb2292a33a5a6b1aed"
+ },
+ "screwdriver": {
+  "version": 1,
+  "drive_id": "1SVa4ieRAVQ6YSnuOhwtJ0khC82QMAUG5",
+  "zip": "1SVa4ieRAVQ6YSnuOhwtJ0khC82QMAUG5__screwdriver_share_v1.zip",
+  "sha256": "f993e6c1b968cd3452eb9a24442e068cbff0e380f99372ba2755bdfbcabc067c"
+ },
+ "tequila_sunrise": {
+  "version": 1,
+  "drive_id": "1gHdtNtbcs69tNiCGYwPdkE10NJ5dcjr1",
+  "zip": "1gHdtNtbcs69tNiCGYwPdkE10NJ5dcjr1__tequila_sunrise_share_v1.zip",
+  "sha256": "02b3c907ec6f60019294587d5fe28658713371542e7abb65cf18e90ce94594dd"
+ },
+ "vodka_sprite": {
+  "version": 1,
+  "drive_id": "1e1TbMntgaCubyN9QED5oQ-l_TeRx-x8c",
+  "zip": "1e1TbMntgaCubyN9QED5oQ-l_TeRx-x8c__vodka_sprite_share_v1.zip",
+  "sha256": "a44d34f5e544948133be3c194a2dd53b07b958d1e846fbfe15a06d584bdbb7ae"
+ },
+ "whisky_cola": {
+  "version": 1,
+  "drive_id": "1Y-_OJU-fr9Q7hpwoCRLRbtIYMH2uPRk9",
+  "zip": "1Y-_OJU-fr9Q7hpwoCRLRbtIYMH2uPRk9__whisky_cola_share_v1.zip",
+  "sha256": "d351041f37c3a2cdf73dcf9215dfc39bbc712ce1380c6ba484306435faae32ae"
+ }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "shake_20261215_a_04",
+  "status": "候选",
+  "source": "https://docs.google.com/document/d/1mCZtM7TUVw150BRXgYoAJU3tYYd3edV0JbwGV8pi-V0/edit",
+  "segments": {
+    "zh": [
+      "今天不必有主题。"
+    ],
+    "th": [
+      "วันนี้ไม่ต้องมีธีมก็ได้"
+    ],
+    "en": [
+      "Today doesn't need a theme."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      0
+    ],
+    "th": [
+      0
+    ],
+    "en": [
+      0
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "今天不必",
+      "有主题。"
+    ],
+    "th": [
+      "วันนี้ไม่ต้อง",
+      "มีธีมก็ได้"
+    ],
+    "en": [
+      "Today doesn't",
+      "need a theme."
+    ]
+  },
+  "zh": "今天不必有主题。",
+  "th": "วันนี้ไม่ต้องมีธีมก็ได้",
+  "en": "Today doesn't need a theme."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "shake_20261214_b_02",
+  "status": "候选",
+  "source": "https://docs.google.com/document/d/1mCZtM7TUVw150BRXgYoAJU3tYYd3edV0JbwGV8pi-V0/edit",
+  "verified_date": "2026-12-15",
+  "segments": {
+    "zh": [
+      "有些歌，",
+      "前奏就够了。"
+    ],
+    "th": [
+      "เพลงบางเพลง ",
+      "แค่ท่อนอินโทรก็พอแล้ว"
+    ],
+    "en": [
+      "Some songs ",
+      "need only an intro."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.68,
+      1.0
+    ],
+    "th": [
+      0.68,
+      1.0
+    ],
+    "en": [
+      0.68,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "有些歌，",
+      "前奏就够了。"
+    ],
+    "th": [
+      "เพลงบางเพลง ",
+      "แค่ท่อนอินโทรก็พอแล้ว"
+    ],
+    "en": [
+      "Some songs ",
+      "need only an intro."
+    ]
+  },
+  "zh": "有些歌，前奏就够了。",
+  "th": "เพลงบางเพลง แค่ท่อนอินโทรก็พอแล้ว",
+  "en": "Some songs need only an intro."
+}

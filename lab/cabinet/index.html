@@ -791,7 +791,7 @@ function showArt(r){
 const SHARE_URL=location.protocol.startsWith("http")?new URL("./",document.baseURI).href:"https://caerum17.github.io/yaoyibei/";
 let shareState=null;
 // GPT 的「社交版底图」放在 art/posters/<id>/share/（同一套 config.json 格式）；没有就用正式海报
-const SHARE_EDITIONS=[];
+const SHARE_EDITIONS=["brandy_soda","cuba_libre","gin_tonic","highball","margarita","mojito","negroni","old_fashioned","screwdriver","tequila_sunrise","vodka_sprite","whisky_cola"];
 function shareAP(id){
   const r=R.find(x=>x.id===id),useLive=artAP&&artFor===id&&artAP.text.main&&artAP.text.lang===LANG;
   const dir="art/posters/"+id+"/"+(SHARE_EDITIONS.includes(id)?"share/":"");

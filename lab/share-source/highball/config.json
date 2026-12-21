@@ -1,0 +1,114 @@
+{
+  "id": "highball",
+  "poster": "poster.webp",
+  "version": "share-v1",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fonts": [
+    {
+      "family": "Noto Serif SC",
+      "src": "../../../fonts/noto-serif-sc-400.woff2",
+      "weight": 400
+    },
+    {
+      "family": "Noto Serif SC",
+      "src": "../../../fonts/noto-serif-sc-500.woff2",
+      "weight": 500
+    },
+    {
+      "family": "Noto Serif Thai",
+      "src": "../../../fonts/noto-serif-thai-400.woff2",
+      "weight": 400
+    },
+    {
+      "family": "Noto Serif Thai",
+      "src": "../../../fonts/noto-serif-thai-500.woff2",
+      "weight": 500
+    },
+    {
+      "family": "Cormorant Garamond",
+      "src": "../../../fonts/cormorant-garamond-500.woff2",
+      "weight": 500
+    }
+  ],
+  "textArea": {
+    "x": 0.075,
+    "y": 0.606,
+    "w": 0.46,
+    "h": 0.26,
+    "rotate": 0,
+    "subX": 0.075,
+    "subW": 0.46
+  },
+  "typography": {
+    "zh": {
+      "fontFamily": "Noto Serif SC",
+      "mainWeight": 500,
+      "mainSize": 56,
+      "minSize": 56,
+      "lineHeight": 1.2,
+      "letterSpacing": 0,
+      "subWeight": 400,
+      "subSize": 40,
+      "subLineHeight": 1.29,
+      "subAlign": "left",
+      "leadRatio": 0.72
+    },
+    "th": {
+      "fontFamily": "Noto Serif Thai",
+      "mainWeight": 500,
+      "mainSize": 56,
+      "minSize": 56,
+      "lineHeight": 1.55,
+      "letterSpacing": 0,
+      "subWeight": 400,
+      "subSize": 40,
+      "subLineHeight": 1.55,
+      "subAlign": "left",
+      "leadRatio": 0.72
+    },
+    "en": {
+      "fontFamily": "Cormorant Garamond",
+      "mainWeight": 500,
+      "mainSize": 56,
+      "minSize": 56,
+      "lineHeight": 1.2,
+      "letterSpacing": 0,
+      "subWeight": 500,
+      "subSize": 40,
+      "subLineHeight": 1.29,
+      "subAlign": "left",
+      "leadRatio": 0.72
+    }
+  },
+  "color": {
+    "main": "#202D38",
+    "secondary": "#202D38",
+    "sub": "#202D38",
+    "gradient": null
+  },
+  "layout": {
+    "align": "left",
+    "paragraphGap": 10,
+    "maxMainLines": 3,
+    "maxSubLines": 3,
+    "protectDrinkNames": true,
+    "avoidOrphanLine": true,
+    "allowEllipsis": false
+  },
+  "share": {
+    "qr": {
+      "x": 0.825,
+      "y": 0.84,
+      "w": 0.12
+    },
+    "photo": {
+      "x": 0.655,
+      "y": 0.54,
+      "w": 0.265,
+      "rotate": -4
+    }
+  }
+}

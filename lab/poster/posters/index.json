@@ -161,6 +161,14 @@
    "state": "candidate"
   },
   {
+   "dir": "brandy_soda-v3",
+   "drink": "brandy_soda",
+   "version": "v3",
+   "name": "白兰地苏打",
+   "nameEn": "Brandy Soda",
+   "state": "candidate"
+  },
+  {
    "dir": "brandy_soda",
    "drink": "brandy_soda",
    "version": "v1",
@@ -526,7 +534,7 @@
    "version": "v1",
    "name": "朗姆干姜",
    "nameEn": "Rum Ginger",
-   "state": "candidate"
+   "state": "production"
   },
   {
    "dir": "rum_orange",

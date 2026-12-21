@@ -1952,8 +1952,35 @@
    "result": "imported",
    "lab_dir": "lab/poster/posters/rum_ginger/",
    "version": "v1"
+  },
+  "1aoCgLCHoD9oJli_d0Nlg6bk435BtDnE9": {
+   "title": "brandy_soda_v3.zip",
+   "modifiedTime": "2026-12-21",
+   "sha256": "ba779307430409b8e5cbc92b5de62b8f28dd89350e6c45d03d1f989e0c8ad9af",
+   "checked": "2026-12-21T04:54:50+00:00",
+   "kind": "poster",
+   "drink": "brandy_soda",
+   "image": {
+    "format": "WEBP",
+    "w": 1080,
+    "h": 1350,
+    "mode": "RGB",
+    "bytes": 262360
+   },
+   "problems": [],
+   "result": "imported",
+   "lab_dir": "lab/poster/posters/brandy_soda-v3/",
+   "version": "v3"
+  },
+  "1xT-OueD4GA40bfhQKqB9xOig6w199aKQ": {
+   "title": "yaoyibei_bottles_v5_four_ingredients.zip",
+   "modifiedTime": null,
+   "sha256": "c47ed5a480c8657c70dfa1e4714356adca9347edcf130dc2adb7308e7462150e",
+   "checked": "2026-12-21T04:54:51+00:00",
+   "kind": "bottles",
+   "result": "routed"
   }
  },
  "accepted": {},
- "updated": "2026-12-20T20:38:30+00:00"
+ "updated": "2026-12-21T04:54:55+00:00"
 }

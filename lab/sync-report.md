@@ -1,4 +1,4 @@
-# 资产同步报告 2026-12-21 03:38（曼谷时间）
+# 资产同步报告 2026-12-21 11:54（曼谷时间）
 
 | 结果 | 资产 | 说明 |
 |---|---|---|
@@ -62,6 +62,7 @@
 | 跳过 | gin_lychee_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | brandy_soda_draft_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | gin_fizz_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
+| 跳过 | brandy_soda_v3.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | penicillin_lite_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | old_fashioned_draft_v2.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | black_russian_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
@@ -69,7 +70,7 @@
 | 跳过 | vodka_sprite_draft_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | paloma_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | irish_coffee_lite_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
-| 导入 | rum_ginger_v1.zip | → 测试页 rum_ginger（v1）；注意：浅色字，加了淡局部渐变衬底（contrast_assist） |
+| 跳过 | rum_ginger_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | thai_beer_ice_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | mojito_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | boulevardier_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
@@ -102,6 +103,7 @@
 | 跳过 | whisky_sour_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | rum_pineapple_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | daiquiri_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
+| 跳过 | yaoyibei_bottles_v5_four_ingredients.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | -x0KZsDVC4EgA__baileys_coffee_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | cuba_libre_draft_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
 | 跳过 | whisky_sprite_v1.zip | 已处理过（同一 Drive 文件、内容未变） |
@@ -132,6 +134,7 @@
 - brandy_ginger（白兰地干姜）v1 · 已上线
 - brandy_greentea（绿茶白兰地）v1 · 已上线
 - brandy_soda-v2（白兰地苏打）2.0 · 候选，待验收
+- brandy_soda-v3（白兰地苏打）v3 · 候选，待验收
 - brandy_soda（白兰地苏打）v1 · 已上线
 - campari_soda（金巴利苏打）v1 · 已上线
 - cape_codder（鳕鱼角）2.0 · 已上线
@@ -177,7 +180,7 @@
 - ranch_water（牧场水）v1 · 已上线
 - red_eye（红眼啤酒）v1 · 已上线
 - rum_coconut（椰子水朗姆）v1 · 已上线
-- rum_ginger（朗姆干姜）v1 · 候选，待验收
+- rum_ginger（朗姆干姜）v1 · 已上线
 - rum_orange（橙汁朗姆）v1 · 已上线
 - rum_pineapple（菠萝朗姆）v1 · 已上线
 - rum_soda（泰式朗姆苏打）2.0 · 已上线

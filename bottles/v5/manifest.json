@@ -1,0 +1,3445 @@
+{
+  "version": "5.0-four-spirits-dynamic-test",
+  "status": "test-only",
+  "canvas": {
+    "width": 400,
+    "height": 640,
+    "baseline_y": 580
+  },
+  "skins": {
+    "collector": {
+      "aperol": "collector/aperol.webp",
+      "coffee_liqueur": "collector/coffee_liqueur.webp",
+      "irish_cream": "collector/irish_cream.webp",
+      "dry_vermouth": "collector/dry_vermouth.webp"
+    },
+    "kawaii": {
+      "aperol": "kawaii/aperol.webp",
+      "coffee_liqueur": "kawaii/coffee_liqueur.webp",
+      "dry_vermouth": "kawaii/dry_vermouth.webp",
+      "irish_cream": "kawaii/irish_cream.webp"
+    }
+  },
+  "dynamic": {
+    "collector": {
+      "aperol": {
+        "empty": "collector/aperol_empty.webp",
+        "liquid": "collector/aperol_liquid.webp",
+        "front": "collector/aperol_front.webp",
+        "fill": {
+          "top": 194,
+          "bottom": 521
+        },
+        "mapping": "approximate apparent axisymmetric volume; no measured physical geometry",
+        "volume_to_y": [
+          {
+            "fraction": 0.0,
+            "y": 521
+          },
+          {
+            "fraction": 0.01,
+            "y": 511
+          },
+          {
+            "fraction": 0.02,
+            "y": 505
+          },
+          {
+            "fraction": 0.03,
+            "y": 500
+          },
+          {
+            "fraction": 0.04,
+            "y": 496
+          },
+          {
+            "fraction": 0.05,
+            "y": 492
+          },
+          {
+            "fraction": 0.06,
+            "y": 488
+          },
+          {
+            "fraction": 0.07,
+            "y": 484
+          },
+          {
+            "fraction": 0.08,
+            "y": 481
+          },
+          {
+            "fraction": 0.09,
+            "y": 477
+          },
+          {
+            "fraction": 0.1,
+            "y": 474
+          },
+          {
+            "fraction": 0.11,
+            "y": 471
+          },
+          {
+            "fraction": 0.12,
+            "y": 468
+          },
+          {
+            "fraction": 0.13,
+            "y": 465
+          },
+          {
+            "fraction": 0.14,
+            "y": 462
+          },
+          {
+            "fraction": 0.15,
+            "y": 459
+          },
+          {
+            "fraction": 0.16,
+            "y": 457
+          },
+          {
+            "fraction": 0.17,
+            "y": 454
+          },
+          {
+            "fraction": 0.18,
+            "y": 452
+          },
+          {
+            "fraction": 0.19,
+            "y": 449
+          },
+          {
+            "fraction": 0.2,
+            "y": 447
+          },
+          {
+            "fraction": 0.21,
+            "y": 444
+          },
+          {
+            "fraction": 0.22,
+            "y": 442
+          },
+          {
+            "fraction": 0.23,
+            "y": 439
+          },
+          {
+            "fraction": 0.24,
+            "y": 437
+          },
+          {
+            "fraction": 0.25,
+            "y": 435
+          },
+          {
+            "fraction": 0.26,
+            "y": 432
+          },
+          {
+            "fraction": 0.27,
+            "y": 430
+          },
+          {
+            "fraction": 0.28,
+            "y": 427
+          },
+          {
+            "fraction": 0.29,
+            "y": 425
+          },
+          {
+            "fraction": 0.3,
+            "y": 422
+          },
+          {
+            "fraction": 0.31,
+            "y": 420
+          },
+          {
+            "fraction": 0.32,
+            "y": 418
+          },
+          {
+            "fraction": 0.33,
+            "y": 415
+          },
+          {
+            "fraction": 0.34,
+            "y": 413
+          },
+          {
+            "fraction": 0.35,
+            "y": 410
+          },
+          {
+            "fraction": 0.36,
+            "y": 408
+          },
+          {
+            "fraction": 0.37,
+            "y": 405
+          },
+          {
+            "fraction": 0.38,
+            "y": 403
+          },
+          {
+            "fraction": 0.39,
+            "y": 400
+          },
+          {
+            "fraction": 0.4,
+            "y": 398
+          },
+          {
+            "fraction": 0.41,
+            "y": 396
+          },
+          {
+            "fraction": 0.42,
+            "y": 393
+          },
+          {
+            "fraction": 0.43,
+            "y": 391
+          },
+          {
+            "fraction": 0.44,
+            "y": 388
+          },
+          {
+            "fraction": 0.45,
+            "y": 386
+          },
+          {
+            "fraction": 0.46,
+            "y": 383
+          },
+          {
+            "fraction": 0.47,
+            "y": 381
+          },
+          {
+            "fraction": 0.48,
+            "y": 378
+          },
+          {
+            "fraction": 0.49,
+            "y": 376
+          },
+          {
+            "fraction": 0.5,
+            "y": 373
+          },
+          {
+            "fraction": 0.51,
+            "y": 371
+          },
+          {
+            "fraction": 0.52,
+            "y": 368
+          },
+          {
+            "fraction": 0.53,
+            "y": 366
+          },
+          {
+            "fraction": 0.54,
+            "y": 364
+          },
+          {
+            "fraction": 0.55,
+            "y": 361
+          },
+          {
+            "fraction": 0.56,
+            "y": 359
+          },
+          {
+            "fraction": 0.57,
+            "y": 356
+          },
+          {
+            "fraction": 0.58,
+            "y": 354
+          },
+          {
+            "fraction": 0.59,
+            "y": 351
+          },
+          {
+            "fraction": 0.6,
+            "y": 349
+          },
+          {
+            "fraction": 0.61,
+            "y": 346
+          },
+          {
+            "fraction": 0.62,
+            "y": 344
+          },
+          {
+            "fraction": 0.63,
+            "y": 341
+          },
+          {
+            "fraction": 0.64,
+            "y": 339
+          },
+          {
+            "fraction": 0.65,
+            "y": 336
+          },
+          {
+            "fraction": 0.66,
+            "y": 334
+          },
+          {
+            "fraction": 0.67,
+            "y": 331
+          },
+          {
+            "fraction": 0.68,
+            "y": 329
+          },
+          {
+            "fraction": 0.69,
+            "y": 326
+          },
+          {
+            "fraction": 0.7,
+            "y": 324
+          },
+          {
+            "fraction": 0.71,
+            "y": 321
+          },
+          {
+            "fraction": 0.72,
+            "y": 319
+          },
+          {
+            "fraction": 0.73,
+            "y": 316
+          },
+          {
+            "fraction": 0.74,
+            "y": 314
+          },
+          {
+            "fraction": 0.75,
+            "y": 311
+          },
+          {
+            "fraction": 0.76,
+            "y": 309
+          },
+          {
+            "fraction": 0.77,
+            "y": 306
+          },
+          {
+            "fraction": 0.78,
+            "y": 304
+          },
+          {
+            "fraction": 0.79,
+            "y": 301
+          },
+          {
+            "fraction": 0.8,
+            "y": 299
+          },
+          {
+            "fraction": 0.81,
+            "y": 296
+          },
+          {
+            "fraction": 0.82,
+            "y": 293
+          },
+          {
+            "fraction": 0.83,
+            "y": 291
+          },
+          {
+            "fraction": 0.84,
+            "y": 288
+          },
+          {
+            "fraction": 0.85,
+            "y": 285
+          },
+          {
+            "fraction": 0.86,
+            "y": 283
+          },
+          {
+            "fraction": 0.87,
+            "y": 280
+          },
+          {
+            "fraction": 0.88,
+            "y": 277
+          },
+          {
+            "fraction": 0.89,
+            "y": 274
+          },
+          {
+            "fraction": 0.9,
+            "y": 270
+          },
+          {
+            "fraction": 0.91,
+            "y": 267
+          },
+          {
+            "fraction": 0.92,
+            "y": 263
+          },
+          {
+            "fraction": 0.93,
+            "y": 259
+          },
+          {
+            "fraction": 0.94,
+            "y": 254
+          },
+          {
+            "fraction": 0.95,
+            "y": 250
+          },
+          {
+            "fraction": 0.96,
+            "y": 244
+          },
+          {
+            "fraction": 0.97,
+            "y": 238
+          },
+          {
+            "fraction": 0.98,
+            "y": 230
+          },
+          {
+            "fraction": 0.99,
+            "y": 219
+          },
+          {
+            "fraction": 1.0,
+            "y": 194
+          }
+        ],
+        "layer_order": [
+          "empty",
+          "liquid clipped below y",
+          "front"
+        ],
+        "surface_highlight": {
+          "color": "#ffffff",
+          "height_px": 2,
+          "opacity": 0.6,
+          "clip_to_liquid": true
+        }
+      },
+      "coffee_liqueur": {
+        "empty": "collector/coffee_liqueur_empty.webp",
+        "liquid": "collector/coffee_liqueur_liquid.webp",
+        "front": "collector/coffee_liqueur_front.webp",
+        "fill": {
+          "top": 196,
+          "bottom": 515
+        },
+        "mapping": "approximate apparent axisymmetric volume; no measured physical geometry",
+        "volume_to_y": [
+          {
+            "fraction": 0.0,
+            "y": 515
+          },
+          {
+            "fraction": 0.01,
+            "y": 510
+          },
+          {
+            "fraction": 0.02,
+            "y": 507
+          },
+          {
+            "fraction": 0.03,
+            "y": 504
+          },
+          {
+            "fraction": 0.04,
+            "y": 500
+          },
+          {
+            "fraction": 0.05,
+            "y": 497
+          },
+          {
+            "fraction": 0.06,
+            "y": 494
+          },
+          {
+            "fraction": 0.07,
+            "y": 491
+          },
+          {
+            "fraction": 0.08,
+            "y": 489
+          },
+          {
+            "fraction": 0.09,
+            "y": 486
+          },
+          {
+            "fraction": 0.1,
+            "y": 483
+          },
+          {
+            "fraction": 0.11,
+            "y": 480
+          },
+          {
+            "fraction": 0.12,
+            "y": 477
+          },
+          {
+            "fraction": 0.13,
+            "y": 475
+          },
+          {
+            "fraction": 0.14,
+            "y": 472
+          },
+          {
+            "fraction": 0.15,
+            "y": 469
+          },
+          {
+            "fraction": 0.16,
+            "y": 466
+          },
+          {
+            "fraction": 0.17,
+            "y": 463
+          },
+          {
+            "fraction": 0.18,
+            "y": 460
+          },
+          {
+            "fraction": 0.19,
+            "y": 458
+          },
+          {
+            "fraction": 0.2,
+            "y": 455
+          },
+          {
+            "fraction": 0.21,
+            "y": 452
+          },
+          {
+            "fraction": 0.22,
+            "y": 449
+          },
+          {
+            "fraction": 0.23,
+            "y": 446
+          },
+          {
+            "fraction": 0.24,
+            "y": 444
+          },
+          {
+            "fraction": 0.25,
+            "y": 441
+          },
+          {
+            "fraction": 0.26,
+            "y": 438
+          },
+          {
+            "fraction": 0.27,
+            "y": 435
+          },
+          {
+            "fraction": 0.28,
+            "y": 432
+          },
+          {
+            "fraction": 0.29,
+            "y": 430
+          },
+          {
+            "fraction": 0.3,
+            "y": 427
+          },
+          {
+            "fraction": 0.31,
+            "y": 424
+          },
+          {
+            "fraction": 0.32,
+            "y": 421
+          },
+          {
+            "fraction": 0.33,
+            "y": 418
+          },
+          {
+            "fraction": 0.34,
+            "y": 416
+          },
+          {
+            "fraction": 0.35,
+            "y": 413
+          },
+          {
+            "fraction": 0.36,
+            "y": 410
+          },
+          {
+            "fraction": 0.37,
+            "y": 407
+          },
+          {
+            "fraction": 0.38,
+            "y": 404
+          },
+          {
+            "fraction": 0.39,
+            "y": 402
+          },
+          {
+            "fraction": 0.4,
+            "y": 399
+          },
+          {
+            "fraction": 0.41,
+            "y": 396
+          },
+          {
+            "fraction": 0.42,
+            "y": 393
+          },
+          {
+            "fraction": 0.43,
+            "y": 390
+          },
+          {
+            "fraction": 0.44,
+            "y": 388
+          },
+          {
+            "fraction": 0.45,
+            "y": 385
+          },
+          {
+            "fraction": 0.46,
+            "y": 382
+          },
+          {
+            "fraction": 0.47,
+            "y": 379
+          },
+          {
+            "fraction": 0.48,
+            "y": 376
+          },
+          {
+            "fraction": 0.49,
+            "y": 374
+          },
+          {
+            "fraction": 0.5,
+            "y": 371
+          },
+          {
+            "fraction": 0.51,
+            "y": 368
+          },
+          {
+            "fraction": 0.52,
+            "y": 365
+          },
+          {
+            "fraction": 0.53,
+            "y": 362
+          },
+          {
+            "fraction": 0.54,
+            "y": 359
+          },
+          {
+            "fraction": 0.55,
+            "y": 357
+          },
+          {
+            "fraction": 0.56,
+            "y": 354
+          },
+          {
+            "fraction": 0.57,
+            "y": 351
+          },
+          {
+            "fraction": 0.58,
+            "y": 348
+          },
+          {
+            "fraction": 0.59,
+            "y": 345
+          },
+          {
+            "fraction": 0.6,
+            "y": 343
+          },
+          {
+            "fraction": 0.61,
+            "y": 340
+          },
+          {
+            "fraction": 0.62,
+            "y": 337
+          },
+          {
+            "fraction": 0.63,
+            "y": 334
+          },
+          {
+            "fraction": 0.64,
+            "y": 331
+          },
+          {
+            "fraction": 0.65,
+            "y": 329
+          },
+          {
+            "fraction": 0.66,
+            "y": 326
+          },
+          {
+            "fraction": 0.67,
+            "y": 323
+          },
+          {
+            "fraction": 0.68,
+            "y": 320
+          },
+          {
+            "fraction": 0.69,
+            "y": 317
+          },
+          {
+            "fraction": 0.7,
+            "y": 315
+          },
+          {
+            "fraction": 0.71,
+            "y": 312
+          },
+          {
+            "fraction": 0.72,
+            "y": 309
+          },
+          {
+            "fraction": 0.73,
+            "y": 306
+          },
+          {
+            "fraction": 0.74,
+            "y": 303
+          },
+          {
+            "fraction": 0.75,
+            "y": 301
+          },
+          {
+            "fraction": 0.76,
+            "y": 298
+          },
+          {
+            "fraction": 0.77,
+            "y": 295
+          },
+          {
+            "fraction": 0.78,
+            "y": 292
+          },
+          {
+            "fraction": 0.79,
+            "y": 289
+          },
+          {
+            "fraction": 0.8,
+            "y": 287
+          },
+          {
+            "fraction": 0.81,
+            "y": 284
+          },
+          {
+            "fraction": 0.82,
+            "y": 281
+          },
+          {
+            "fraction": 0.83,
+            "y": 278
+          },
+          {
+            "fraction": 0.84,
+            "y": 275
+          },
+          {
+            "fraction": 0.85,
+            "y": 272
+          },
+          {
+            "fraction": 0.86,
+            "y": 270
+          },
+          {
+            "fraction": 0.87,
+            "y": 267
+          },
+          {
+            "fraction": 0.88,
+            "y": 264
+          },
+          {
+            "fraction": 0.89,
+            "y": 261
+          },
+          {
+            "fraction": 0.9,
+            "y": 257
+          },
+          {
+            "fraction": 0.91,
+            "y": 254
+          },
+          {
+            "fraction": 0.92,
+            "y": 251
+          },
+          {
+            "fraction": 0.93,
+            "y": 247
+          },
+          {
+            "fraction": 0.94,
+            "y": 243
+          },
+          {
+            "fraction": 0.95,
+            "y": 239
+          },
+          {
+            "fraction": 0.96,
+            "y": 235
+          },
+          {
+            "fraction": 0.97,
+            "y": 229
+          },
+          {
+            "fraction": 0.98,
+            "y": 223
+          },
+          {
+            "fraction": 0.99,
+            "y": 213
+          },
+          {
+            "fraction": 1.0,
+            "y": 196
+          }
+        ],
+        "layer_order": [
+          "empty",
+          "liquid clipped below y",
+          "front"
+        ],
+        "surface_highlight": {
+          "color": "#ffffff",
+          "height_px": 2,
+          "opacity": 0.6,
+          "clip_to_liquid": true
+        }
+      },
+      "irish_cream": {
+        "empty": "collector/irish_cream_empty.webp",
+        "liquid": "collector/irish_cream_liquid.webp",
+        "front": "collector/irish_cream_front.webp",
+        "fill": {
+          "top": 160,
+          "bottom": 529
+        },
+        "mapping": "approximate apparent axisymmetric volume; no measured physical geometry",
+        "volume_to_y": [
+          {
+            "fraction": 0.0,
+            "y": 529
+          },
+          {
+            "fraction": 0.01,
+            "y": 520
+          },
+          {
+            "fraction": 0.02,
+            "y": 516
+          },
+          {
+            "fraction": 0.03,
+            "y": 512
+          },
+          {
+            "fraction": 0.04,
+            "y": 509
+          },
+          {
+            "fraction": 0.05,
+            "y": 506
+          },
+          {
+            "fraction": 0.06,
+            "y": 503
+          },
+          {
+            "fraction": 0.07,
+            "y": 500
+          },
+          {
+            "fraction": 0.08,
+            "y": 497
+          },
+          {
+            "fraction": 0.09,
+            "y": 494
+          },
+          {
+            "fraction": 0.1,
+            "y": 491
+          },
+          {
+            "fraction": 0.11,
+            "y": 488
+          },
+          {
+            "fraction": 0.12,
+            "y": 486
+          },
+          {
+            "fraction": 0.13,
+            "y": 483
+          },
+          {
+            "fraction": 0.14,
+            "y": 481
+          },
+          {
+            "fraction": 0.15,
+            "y": 478
+          },
+          {
+            "fraction": 0.16,
+            "y": 475
+          },
+          {
+            "fraction": 0.17,
+            "y": 473
+          },
+          {
+            "fraction": 0.18,
+            "y": 471
+          },
+          {
+            "fraction": 0.19,
+            "y": 468
+          },
+          {
+            "fraction": 0.2,
+            "y": 466
+          },
+          {
+            "fraction": 0.21,
+            "y": 463
+          },
+          {
+            "fraction": 0.22,
+            "y": 461
+          },
+          {
+            "fraction": 0.23,
+            "y": 459
+          },
+          {
+            "fraction": 0.24,
+            "y": 456
+          },
+          {
+            "fraction": 0.25,
+            "y": 454
+          },
+          {
+            "fraction": 0.26,
+            "y": 452
+          },
+          {
+            "fraction": 0.27,
+            "y": 449
+          },
+          {
+            "fraction": 0.28,
+            "y": 447
+          },
+          {
+            "fraction": 0.29,
+            "y": 445
+          },
+          {
+            "fraction": 0.3,
+            "y": 443
+          },
+          {
+            "fraction": 0.31,
+            "y": 440
+          },
+          {
+            "fraction": 0.32,
+            "y": 438
+          },
+          {
+            "fraction": 0.33,
+            "y": 436
+          },
+          {
+            "fraction": 0.34,
+            "y": 434
+          },
+          {
+            "fraction": 0.35,
+            "y": 432
+          },
+          {
+            "fraction": 0.36,
+            "y": 430
+          },
+          {
+            "fraction": 0.37,
+            "y": 427
+          },
+          {
+            "fraction": 0.38,
+            "y": 425
+          },
+          {
+            "fraction": 0.39,
+            "y": 423
+          },
+          {
+            "fraction": 0.4,
+            "y": 421
+          },
+          {
+            "fraction": 0.41,
+            "y": 419
+          },
+          {
+            "fraction": 0.42,
+            "y": 417
+          },
+          {
+            "fraction": 0.43,
+            "y": 414
+          },
+          {
+            "fraction": 0.44,
+            "y": 412
+          },
+          {
+            "fraction": 0.45,
+            "y": 410
+          },
+          {
+            "fraction": 0.46,
+            "y": 408
+          },
+          {
+            "fraction": 0.47,
+            "y": 406
+          },
+          {
+            "fraction": 0.48,
+            "y": 404
+          },
+          {
+            "fraction": 0.49,
+            "y": 402
+          },
+          {
+            "fraction": 0.5,
+            "y": 400
+          },
+          {
+            "fraction": 0.51,
+            "y": 397
+          },
+          {
+            "fraction": 0.52,
+            "y": 395
+          },
+          {
+            "fraction": 0.53,
+            "y": 393
+          },
+          {
+            "fraction": 0.54,
+            "y": 391
+          },
+          {
+            "fraction": 0.55,
+            "y": 389
+          },
+          {
+            "fraction": 0.56,
+            "y": 387
+          },
+          {
+            "fraction": 0.57,
+            "y": 384
+          },
+          {
+            "fraction": 0.58,
+            "y": 382
+          },
+          {
+            "fraction": 0.59,
+            "y": 380
+          },
+          {
+            "fraction": 0.6,
+            "y": 378
+          },
+          {
+            "fraction": 0.61,
+            "y": 376
+          },
+          {
+            "fraction": 0.62,
+            "y": 373
+          },
+          {
+            "fraction": 0.63,
+            "y": 371
+          },
+          {
+            "fraction": 0.64,
+            "y": 369
+          },
+          {
+            "fraction": 0.65,
+            "y": 366
+          },
+          {
+            "fraction": 0.66,
+            "y": 364
+          },
+          {
+            "fraction": 0.67,
+            "y": 362
+          },
+          {
+            "fraction": 0.68,
+            "y": 359
+          },
+          {
+            "fraction": 0.69,
+            "y": 357
+          },
+          {
+            "fraction": 0.7,
+            "y": 355
+          },
+          {
+            "fraction": 0.71,
+            "y": 352
+          },
+          {
+            "fraction": 0.72,
+            "y": 350
+          },
+          {
+            "fraction": 0.73,
+            "y": 347
+          },
+          {
+            "fraction": 0.74,
+            "y": 345
+          },
+          {
+            "fraction": 0.75,
+            "y": 342
+          },
+          {
+            "fraction": 0.76,
+            "y": 339
+          },
+          {
+            "fraction": 0.77,
+            "y": 337
+          },
+          {
+            "fraction": 0.78,
+            "y": 334
+          },
+          {
+            "fraction": 0.79,
+            "y": 331
+          },
+          {
+            "fraction": 0.8,
+            "y": 328
+          },
+          {
+            "fraction": 0.81,
+            "y": 325
+          },
+          {
+            "fraction": 0.82,
+            "y": 322
+          },
+          {
+            "fraction": 0.83,
+            "y": 319
+          },
+          {
+            "fraction": 0.84,
+            "y": 316
+          },
+          {
+            "fraction": 0.85,
+            "y": 313
+          },
+          {
+            "fraction": 0.86,
+            "y": 309
+          },
+          {
+            "fraction": 0.87,
+            "y": 306
+          },
+          {
+            "fraction": 0.88,
+            "y": 302
+          },
+          {
+            "fraction": 0.89,
+            "y": 298
+          },
+          {
+            "fraction": 0.9,
+            "y": 294
+          },
+          {
+            "fraction": 0.91,
+            "y": 289
+          },
+          {
+            "fraction": 0.92,
+            "y": 284
+          },
+          {
+            "fraction": 0.93,
+            "y": 279
+          },
+          {
+            "fraction": 0.94,
+            "y": 273
+          },
+          {
+            "fraction": 0.95,
+            "y": 266
+          },
+          {
+            "fraction": 0.96,
+            "y": 257
+          },
+          {
+            "fraction": 0.97,
+            "y": 246
+          },
+          {
+            "fraction": 0.98,
+            "y": 229
+          },
+          {
+            "fraction": 0.99,
+            "y": 198
+          },
+          {
+            "fraction": 1.0,
+            "y": 160
+          }
+        ],
+        "layer_order": [
+          "empty",
+          "liquid clipped below y",
+          "front"
+        ],
+        "surface_highlight": {
+          "color": "#ffffff",
+          "height_px": 2,
+          "opacity": 0.6,
+          "clip_to_liquid": true
+        }
+      },
+      "dry_vermouth": {
+        "empty": "collector/dry_vermouth_empty.webp",
+        "liquid": "collector/dry_vermouth_liquid.webp",
+        "front": "collector/dry_vermouth_front.webp",
+        "fill": {
+          "top": 179,
+          "bottom": 546
+        },
+        "mapping": "approximate apparent axisymmetric volume; no measured physical geometry",
+        "volume_to_y": [
+          {
+            "fraction": 0.0,
+            "y": 546
+          },
+          {
+            "fraction": 0.01,
+            "y": 535
+          },
+          {
+            "fraction": 0.02,
+            "y": 530
+          },
+          {
+            "fraction": 0.03,
+            "y": 526
+          },
+          {
+            "fraction": 0.04,
+            "y": 522
+          },
+          {
+            "fraction": 0.05,
+            "y": 519
+          },
+          {
+            "fraction": 0.06,
+            "y": 516
+          },
+          {
+            "fraction": 0.07,
+            "y": 513
+          },
+          {
+            "fraction": 0.08,
+            "y": 510
+          },
+          {
+            "fraction": 0.09,
+            "y": 507
+          },
+          {
+            "fraction": 0.1,
+            "y": 505
+          },
+          {
+            "fraction": 0.11,
+            "y": 502
+          },
+          {
+            "fraction": 0.12,
+            "y": 499
+          },
+          {
+            "fraction": 0.13,
+            "y": 497
+          },
+          {
+            "fraction": 0.14,
+            "y": 494
+          },
+          {
+            "fraction": 0.15,
+            "y": 491
+          },
+          {
+            "fraction": 0.16,
+            "y": 489
+          },
+          {
+            "fraction": 0.17,
+            "y": 487
+          },
+          {
+            "fraction": 0.18,
+            "y": 484
+          },
+          {
+            "fraction": 0.19,
+            "y": 482
+          },
+          {
+            "fraction": 0.2,
+            "y": 479
+          },
+          {
+            "fraction": 0.21,
+            "y": 477
+          },
+          {
+            "fraction": 0.22,
+            "y": 475
+          },
+          {
+            "fraction": 0.23,
+            "y": 473
+          },
+          {
+            "fraction": 0.24,
+            "y": 470
+          },
+          {
+            "fraction": 0.25,
+            "y": 468
+          },
+          {
+            "fraction": 0.26,
+            "y": 466
+          },
+          {
+            "fraction": 0.27,
+            "y": 464
+          },
+          {
+            "fraction": 0.28,
+            "y": 461
+          },
+          {
+            "fraction": 0.29,
+            "y": 459
+          },
+          {
+            "fraction": 0.3,
+            "y": 457
+          },
+          {
+            "fraction": 0.31,
+            "y": 455
+          },
+          {
+            "fraction": 0.32,
+            "y": 453
+          },
+          {
+            "fraction": 0.33,
+            "y": 451
+          },
+          {
+            "fraction": 0.34,
+            "y": 448
+          },
+          {
+            "fraction": 0.35,
+            "y": 446
+          },
+          {
+            "fraction": 0.36,
+            "y": 444
+          },
+          {
+            "fraction": 0.37,
+            "y": 442
+          },
+          {
+            "fraction": 0.38,
+            "y": 440
+          },
+          {
+            "fraction": 0.39,
+            "y": 438
+          },
+          {
+            "fraction": 0.4,
+            "y": 436
+          },
+          {
+            "fraction": 0.41,
+            "y": 434
+          },
+          {
+            "fraction": 0.42,
+            "y": 431
+          },
+          {
+            "fraction": 0.43,
+            "y": 429
+          },
+          {
+            "fraction": 0.44,
+            "y": 427
+          },
+          {
+            "fraction": 0.45,
+            "y": 425
+          },
+          {
+            "fraction": 0.46,
+            "y": 423
+          },
+          {
+            "fraction": 0.47,
+            "y": 421
+          },
+          {
+            "fraction": 0.48,
+            "y": 418
+          },
+          {
+            "fraction": 0.49,
+            "y": 416
+          },
+          {
+            "fraction": 0.5,
+            "y": 414
+          },
+          {
+            "fraction": 0.51,
+            "y": 412
+          },
+          {
+            "fraction": 0.52,
+            "y": 410
+          },
+          {
+            "fraction": 0.53,
+            "y": 407
+          },
+          {
+            "fraction": 0.54,
+            "y": 405
+          },
+          {
+            "fraction": 0.55,
+            "y": 403
+          },
+          {
+            "fraction": 0.56,
+            "y": 401
+          },
+          {
+            "fraction": 0.57,
+            "y": 398
+          },
+          {
+            "fraction": 0.58,
+            "y": 396
+          },
+          {
+            "fraction": 0.59,
+            "y": 394
+          },
+          {
+            "fraction": 0.6,
+            "y": 391
+          },
+          {
+            "fraction": 0.61,
+            "y": 389
+          },
+          {
+            "fraction": 0.62,
+            "y": 387
+          },
+          {
+            "fraction": 0.63,
+            "y": 384
+          },
+          {
+            "fraction": 0.64,
+            "y": 382
+          },
+          {
+            "fraction": 0.65,
+            "y": 379
+          },
+          {
+            "fraction": 0.66,
+            "y": 377
+          },
+          {
+            "fraction": 0.67,
+            "y": 375
+          },
+          {
+            "fraction": 0.68,
+            "y": 372
+          },
+          {
+            "fraction": 0.69,
+            "y": 370
+          },
+          {
+            "fraction": 0.7,
+            "y": 367
+          },
+          {
+            "fraction": 0.71,
+            "y": 364
+          },
+          {
+            "fraction": 0.72,
+            "y": 362
+          },
+          {
+            "fraction": 0.73,
+            "y": 359
+          },
+          {
+            "fraction": 0.74,
+            "y": 356
+          },
+          {
+            "fraction": 0.75,
+            "y": 354
+          },
+          {
+            "fraction": 0.76,
+            "y": 351
+          },
+          {
+            "fraction": 0.77,
+            "y": 348
+          },
+          {
+            "fraction": 0.78,
+            "y": 345
+          },
+          {
+            "fraction": 0.79,
+            "y": 342
+          },
+          {
+            "fraction": 0.8,
+            "y": 339
+          },
+          {
+            "fraction": 0.81,
+            "y": 336
+          },
+          {
+            "fraction": 0.82,
+            "y": 333
+          },
+          {
+            "fraction": 0.83,
+            "y": 330
+          },
+          {
+            "fraction": 0.84,
+            "y": 327
+          },
+          {
+            "fraction": 0.85,
+            "y": 323
+          },
+          {
+            "fraction": 0.86,
+            "y": 319
+          },
+          {
+            "fraction": 0.87,
+            "y": 316
+          },
+          {
+            "fraction": 0.88,
+            "y": 312
+          },
+          {
+            "fraction": 0.89,
+            "y": 308
+          },
+          {
+            "fraction": 0.9,
+            "y": 303
+          },
+          {
+            "fraction": 0.91,
+            "y": 299
+          },
+          {
+            "fraction": 0.92,
+            "y": 294
+          },
+          {
+            "fraction": 0.93,
+            "y": 288
+          },
+          {
+            "fraction": 0.94,
+            "y": 282
+          },
+          {
+            "fraction": 0.95,
+            "y": 275
+          },
+          {
+            "fraction": 0.96,
+            "y": 267
+          },
+          {
+            "fraction": 0.97,
+            "y": 256
+          },
+          {
+            "fraction": 0.98,
+            "y": 241
+          },
+          {
+            "fraction": 0.99,
+            "y": 219
+          },
+          {
+            "fraction": 1.0,
+            "y": 179
+          }
+        ],
+        "layer_order": [
+          "empty",
+          "liquid clipped below y",
+          "front"
+        ],
+        "surface_highlight": {
+          "color": "#ffffff",
+          "height_px": 2,
+          "opacity": 0.6,
+          "clip_to_liquid": true
+        }
+      }
+    },
+    "kawaii": {
+      "aperol": {
+        "empty": "kawaii/aperol_empty.webp",
+        "liquid": "kawaii/aperol_liquid.webp",
+        "front": "kawaii/aperol_front.webp",
+        "fill": {
+          "top": 218,
+          "bottom": 525
+        },
+        "mapping": "approximate apparent axisymmetric volume; no measured physical geometry",
+        "volume_to_y": [
+          {
+            "fraction": 0.0,
+            "y": 525
+          },
+          {
+            "fraction": 0.01,
+            "y": 514
+          },
+          {
+            "fraction": 0.02,
+            "y": 508
+          },
+          {
+            "fraction": 0.03,
+            "y": 503
+          },
+          {
+            "fraction": 0.04,
+            "y": 498
+          },
+          {
+            "fraction": 0.05,
+            "y": 494
+          },
+          {
+            "fraction": 0.06,
+            "y": 490
+          },
+          {
+            "fraction": 0.07,
+            "y": 487
+          },
+          {
+            "fraction": 0.08,
+            "y": 483
+          },
+          {
+            "fraction": 0.09,
+            "y": 480
+          },
+          {
+            "fraction": 0.1,
+            "y": 476
+          },
+          {
+            "fraction": 0.11,
+            "y": 473
+          },
+          {
+            "fraction": 0.12,
+            "y": 470
+          },
+          {
+            "fraction": 0.13,
+            "y": 467
+          },
+          {
+            "fraction": 0.14,
+            "y": 464
+          },
+          {
+            "fraction": 0.15,
+            "y": 462
+          },
+          {
+            "fraction": 0.16,
+            "y": 459
+          },
+          {
+            "fraction": 0.17,
+            "y": 456
+          },
+          {
+            "fraction": 0.18,
+            "y": 454
+          },
+          {
+            "fraction": 0.19,
+            "y": 451
+          },
+          {
+            "fraction": 0.2,
+            "y": 449
+          },
+          {
+            "fraction": 0.21,
+            "y": 446
+          },
+          {
+            "fraction": 0.22,
+            "y": 444
+          },
+          {
+            "fraction": 0.23,
+            "y": 442
+          },
+          {
+            "fraction": 0.24,
+            "y": 439
+          },
+          {
+            "fraction": 0.25,
+            "y": 437
+          },
+          {
+            "fraction": 0.26,
+            "y": 435
+          },
+          {
+            "fraction": 0.27,
+            "y": 432
+          },
+          {
+            "fraction": 0.28,
+            "y": 430
+          },
+          {
+            "fraction": 0.29,
+            "y": 428
+          },
+          {
+            "fraction": 0.3,
+            "y": 425
+          },
+          {
+            "fraction": 0.31,
+            "y": 423
+          },
+          {
+            "fraction": 0.32,
+            "y": 421
+          },
+          {
+            "fraction": 0.33,
+            "y": 419
+          },
+          {
+            "fraction": 0.34,
+            "y": 416
+          },
+          {
+            "fraction": 0.35,
+            "y": 414
+          },
+          {
+            "fraction": 0.36,
+            "y": 412
+          },
+          {
+            "fraction": 0.37,
+            "y": 409
+          },
+          {
+            "fraction": 0.38,
+            "y": 407
+          },
+          {
+            "fraction": 0.39,
+            "y": 405
+          },
+          {
+            "fraction": 0.4,
+            "y": 402
+          },
+          {
+            "fraction": 0.41,
+            "y": 400
+          },
+          {
+            "fraction": 0.42,
+            "y": 398
+          },
+          {
+            "fraction": 0.43,
+            "y": 395
+          },
+          {
+            "fraction": 0.44,
+            "y": 393
+          },
+          {
+            "fraction": 0.45,
+            "y": 391
+          },
+          {
+            "fraction": 0.46,
+            "y": 388
+          },
+          {
+            "fraction": 0.47,
+            "y": 386
+          },
+          {
+            "fraction": 0.48,
+            "y": 384
+          },
+          {
+            "fraction": 0.49,
+            "y": 381
+          },
+          {
+            "fraction": 0.5,
+            "y": 379
+          },
+          {
+            "fraction": 0.51,
+            "y": 377
+          },
+          {
+            "fraction": 0.52,
+            "y": 375
+          },
+          {
+            "fraction": 0.53,
+            "y": 372
+          },
+          {
+            "fraction": 0.54,
+            "y": 370
+          },
+          {
+            "fraction": 0.55,
+            "y": 368
+          },
+          {
+            "fraction": 0.56,
+            "y": 365
+          },
+          {
+            "fraction": 0.57,
+            "y": 363
+          },
+          {
+            "fraction": 0.58,
+            "y": 361
+          },
+          {
+            "fraction": 0.59,
+            "y": 358
+          },
+          {
+            "fraction": 0.6,
+            "y": 356
+          },
+          {
+            "fraction": 0.61,
+            "y": 354
+          },
+          {
+            "fraction": 0.62,
+            "y": 351
+          },
+          {
+            "fraction": 0.63,
+            "y": 349
+          },
+          {
+            "fraction": 0.64,
+            "y": 347
+          },
+          {
+            "fraction": 0.65,
+            "y": 344
+          },
+          {
+            "fraction": 0.66,
+            "y": 342
+          },
+          {
+            "fraction": 0.67,
+            "y": 340
+          },
+          {
+            "fraction": 0.68,
+            "y": 337
+          },
+          {
+            "fraction": 0.69,
+            "y": 335
+          },
+          {
+            "fraction": 0.7,
+            "y": 333
+          },
+          {
+            "fraction": 0.71,
+            "y": 330
+          },
+          {
+            "fraction": 0.72,
+            "y": 328
+          },
+          {
+            "fraction": 0.73,
+            "y": 326
+          },
+          {
+            "fraction": 0.74,
+            "y": 323
+          },
+          {
+            "fraction": 0.75,
+            "y": 321
+          },
+          {
+            "fraction": 0.76,
+            "y": 319
+          },
+          {
+            "fraction": 0.77,
+            "y": 316
+          },
+          {
+            "fraction": 0.78,
+            "y": 314
+          },
+          {
+            "fraction": 0.79,
+            "y": 312
+          },
+          {
+            "fraction": 0.8,
+            "y": 309
+          },
+          {
+            "fraction": 0.81,
+            "y": 307
+          },
+          {
+            "fraction": 0.82,
+            "y": 304
+          },
+          {
+            "fraction": 0.83,
+            "y": 302
+          },
+          {
+            "fraction": 0.84,
+            "y": 299
+          },
+          {
+            "fraction": 0.85,
+            "y": 296
+          },
+          {
+            "fraction": 0.86,
+            "y": 294
+          },
+          {
+            "fraction": 0.87,
+            "y": 291
+          },
+          {
+            "fraction": 0.88,
+            "y": 288
+          },
+          {
+            "fraction": 0.89,
+            "y": 285
+          },
+          {
+            "fraction": 0.9,
+            "y": 282
+          },
+          {
+            "fraction": 0.91,
+            "y": 279
+          },
+          {
+            "fraction": 0.92,
+            "y": 276
+          },
+          {
+            "fraction": 0.93,
+            "y": 272
+          },
+          {
+            "fraction": 0.94,
+            "y": 268
+          },
+          {
+            "fraction": 0.95,
+            "y": 264
+          },
+          {
+            "fraction": 0.96,
+            "y": 259
+          },
+          {
+            "fraction": 0.97,
+            "y": 253
+          },
+          {
+            "fraction": 0.98,
+            "y": 245
+          },
+          {
+            "fraction": 0.99,
+            "y": 235
+          },
+          {
+            "fraction": 1.0,
+            "y": 218
+          }
+        ],
+        "layer_order": [
+          "empty",
+          "liquid clipped below y",
+          "front"
+        ],
+        "surface_highlight": {
+          "color": "#ffffff",
+          "height_px": 2,
+          "opacity": 0.6,
+          "clip_to_liquid": true
+        }
+      },
+      "coffee_liqueur": {
+        "empty": "kawaii/coffee_liqueur_empty.webp",
+        "liquid": "kawaii/coffee_liqueur_liquid.webp",
+        "front": "kawaii/coffee_liqueur_front.webp",
+        "fill": {
+          "top": 220,
+          "bottom": 534
+        },
+        "mapping": "approximate apparent axisymmetric volume; no measured physical geometry",
+        "volume_to_y": [
+          {
+            "fraction": 0.0,
+            "y": 534
+          },
+          {
+            "fraction": 0.01,
+            "y": 530
+          },
+          {
+            "fraction": 0.02,
+            "y": 526
+          },
+          {
+            "fraction": 0.03,
+            "y": 523
+          },
+          {
+            "fraction": 0.04,
+            "y": 519
+          },
+          {
+            "fraction": 0.05,
+            "y": 516
+          },
+          {
+            "fraction": 0.06,
+            "y": 513
+          },
+          {
+            "fraction": 0.07,
+            "y": 510
+          },
+          {
+            "fraction": 0.08,
+            "y": 507
+          },
+          {
+            "fraction": 0.09,
+            "y": 504
+          },
+          {
+            "fraction": 0.1,
+            "y": 501
+          },
+          {
+            "fraction": 0.11,
+            "y": 499
+          },
+          {
+            "fraction": 0.12,
+            "y": 496
+          },
+          {
+            "fraction": 0.13,
+            "y": 493
+          },
+          {
+            "fraction": 0.14,
+            "y": 490
+          },
+          {
+            "fraction": 0.15,
+            "y": 487
+          },
+          {
+            "fraction": 0.16,
+            "y": 484
+          },
+          {
+            "fraction": 0.17,
+            "y": 481
+          },
+          {
+            "fraction": 0.18,
+            "y": 478
+          },
+          {
+            "fraction": 0.19,
+            "y": 475
+          },
+          {
+            "fraction": 0.2,
+            "y": 473
+          },
+          {
+            "fraction": 0.21,
+            "y": 470
+          },
+          {
+            "fraction": 0.22,
+            "y": 467
+          },
+          {
+            "fraction": 0.23,
+            "y": 464
+          },
+          {
+            "fraction": 0.24,
+            "y": 461
+          },
+          {
+            "fraction": 0.25,
+            "y": 458
+          },
+          {
+            "fraction": 0.26,
+            "y": 455
+          },
+          {
+            "fraction": 0.27,
+            "y": 452
+          },
+          {
+            "fraction": 0.28,
+            "y": 450
+          },
+          {
+            "fraction": 0.29,
+            "y": 447
+          },
+          {
+            "fraction": 0.3,
+            "y": 444
+          },
+          {
+            "fraction": 0.31,
+            "y": 441
+          },
+          {
+            "fraction": 0.32,
+            "y": 438
+          },
+          {
+            "fraction": 0.33,
+            "y": 435
+          },
+          {
+            "fraction": 0.34,
+            "y": 432
+          },
+          {
+            "fraction": 0.35,
+            "y": 429
+          },
+          {
+            "fraction": 0.36,
+            "y": 427
+          },
+          {
+            "fraction": 0.37,
+            "y": 424
+          },
+          {
+            "fraction": 0.38,
+            "y": 421
+          },
+          {
+            "fraction": 0.39,
+            "y": 418
+          },
+          {
+            "fraction": 0.4,
+            "y": 415
+          },
+          {
+            "fraction": 0.41,
+            "y": 412
+          },
+          {
+            "fraction": 0.42,
+            "y": 409
+          },
+          {
+            "fraction": 0.43,
+            "y": 407
+          },
+          {
+            "fraction": 0.44,
+            "y": 404
+          },
+          {
+            "fraction": 0.45,
+            "y": 401
+          },
+          {
+            "fraction": 0.46,
+            "y": 398
+          },
+          {
+            "fraction": 0.47,
+            "y": 395
+          },
+          {
+            "fraction": 0.48,
+            "y": 392
+          },
+          {
+            "fraction": 0.49,
+            "y": 389
+          },
+          {
+            "fraction": 0.5,
+            "y": 387
+          },
+          {
+            "fraction": 0.51,
+            "y": 384
+          },
+          {
+            "fraction": 0.52,
+            "y": 381
+          },
+          {
+            "fraction": 0.53,
+            "y": 378
+          },
+          {
+            "fraction": 0.54,
+            "y": 375
+          },
+          {
+            "fraction": 0.55,
+            "y": 372
+          },
+          {
+            "fraction": 0.56,
+            "y": 369
+          },
+          {
+            "fraction": 0.57,
+            "y": 367
+          },
+          {
+            "fraction": 0.58,
+            "y": 364
+          },
+          {
+            "fraction": 0.59,
+            "y": 361
+          },
+          {
+            "fraction": 0.6,
+            "y": 358
+          },
+          {
+            "fraction": 0.61,
+            "y": 355
+          },
+          {
+            "fraction": 0.62,
+            "y": 352
+          },
+          {
+            "fraction": 0.63,
+            "y": 350
+          },
+          {
+            "fraction": 0.64,
+            "y": 347
+          },
+          {
+            "fraction": 0.65,
+            "y": 344
+          },
+          {
+            "fraction": 0.66,
+            "y": 341
+          },
+          {
+            "fraction": 0.67,
+            "y": 338
+          },
+          {
+            "fraction": 0.68,
+            "y": 335
+          },
+          {
+            "fraction": 0.69,
+            "y": 332
+          },
+          {
+            "fraction": 0.7,
+            "y": 330
+          },
+          {
+            "fraction": 0.71,
+            "y": 327
+          },
+          {
+            "fraction": 0.72,
+            "y": 324
+          },
+          {
+            "fraction": 0.73,
+            "y": 321
+          },
+          {
+            "fraction": 0.74,
+            "y": 318
+          },
+          {
+            "fraction": 0.75,
+            "y": 315
+          },
+          {
+            "fraction": 0.76,
+            "y": 313
+          },
+          {
+            "fraction": 0.77,
+            "y": 310
+          },
+          {
+            "fraction": 0.78,
+            "y": 307
+          },
+          {
+            "fraction": 0.79,
+            "y": 304
+          },
+          {
+            "fraction": 0.8,
+            "y": 301
+          },
+          {
+            "fraction": 0.81,
+            "y": 299
+          },
+          {
+            "fraction": 0.82,
+            "y": 296
+          },
+          {
+            "fraction": 0.83,
+            "y": 293
+          },
+          {
+            "fraction": 0.84,
+            "y": 290
+          },
+          {
+            "fraction": 0.85,
+            "y": 287
+          },
+          {
+            "fraction": 0.86,
+            "y": 284
+          },
+          {
+            "fraction": 0.87,
+            "y": 281
+          },
+          {
+            "fraction": 0.88,
+            "y": 278
+          },
+          {
+            "fraction": 0.89,
+            "y": 275
+          },
+          {
+            "fraction": 0.9,
+            "y": 272
+          },
+          {
+            "fraction": 0.91,
+            "y": 269
+          },
+          {
+            "fraction": 0.92,
+            "y": 266
+          },
+          {
+            "fraction": 0.93,
+            "y": 263
+          },
+          {
+            "fraction": 0.94,
+            "y": 259
+          },
+          {
+            "fraction": 0.95,
+            "y": 256
+          },
+          {
+            "fraction": 0.96,
+            "y": 251
+          },
+          {
+            "fraction": 0.97,
+            "y": 246
+          },
+          {
+            "fraction": 0.98,
+            "y": 240
+          },
+          {
+            "fraction": 0.99,
+            "y": 232
+          },
+          {
+            "fraction": 1.0,
+            "y": 220
+          }
+        ],
+        "layer_order": [
+          "empty",
+          "liquid clipped below y",
+          "front"
+        ],
+        "surface_highlight": {
+          "color": "#ffffff",
+          "height_px": 2,
+          "opacity": 0.6,
+          "clip_to_liquid": true
+        }
+      },
+      "dry_vermouth": {
+        "empty": "kawaii/dry_vermouth_empty.webp",
+        "liquid": "kawaii/dry_vermouth_liquid.webp",
+        "front": "kawaii/dry_vermouth_front.webp",
+        "fill": {
+          "top": 192,
+          "bottom": 544
+        },
+        "mapping": "approximate apparent axisymmetric volume; no measured physical geometry",
+        "volume_to_y": [
+          {
+            "fraction": 0.0,
+            "y": 544
+          },
+          {
+            "fraction": 0.01,
+            "y": 539
+          },
+          {
+            "fraction": 0.02,
+            "y": 536
+          },
+          {
+            "fraction": 0.03,
+            "y": 532
+          },
+          {
+            "fraction": 0.04,
+            "y": 530
+          },
+          {
+            "fraction": 0.05,
+            "y": 527
+          },
+          {
+            "fraction": 0.06,
+            "y": 524
+          },
+          {
+            "fraction": 0.07,
+            "y": 521
+          },
+          {
+            "fraction": 0.08,
+            "y": 519
+          },
+          {
+            "fraction": 0.09,
+            "y": 516
+          },
+          {
+            "fraction": 0.1,
+            "y": 514
+          },
+          {
+            "fraction": 0.11,
+            "y": 511
+          },
+          {
+            "fraction": 0.12,
+            "y": 509
+          },
+          {
+            "fraction": 0.13,
+            "y": 506
+          },
+          {
+            "fraction": 0.14,
+            "y": 504
+          },
+          {
+            "fraction": 0.15,
+            "y": 501
+          },
+          {
+            "fraction": 0.16,
+            "y": 498
+          },
+          {
+            "fraction": 0.17,
+            "y": 496
+          },
+          {
+            "fraction": 0.18,
+            "y": 493
+          },
+          {
+            "fraction": 0.19,
+            "y": 491
+          },
+          {
+            "fraction": 0.2,
+            "y": 488
+          },
+          {
+            "fraction": 0.21,
+            "y": 486
+          },
+          {
+            "fraction": 0.22,
+            "y": 483
+          },
+          {
+            "fraction": 0.23,
+            "y": 480
+          },
+          {
+            "fraction": 0.24,
+            "y": 478
+          },
+          {
+            "fraction": 0.25,
+            "y": 475
+          },
+          {
+            "fraction": 0.26,
+            "y": 472
+          },
+          {
+            "fraction": 0.27,
+            "y": 470
+          },
+          {
+            "fraction": 0.28,
+            "y": 467
+          },
+          {
+            "fraction": 0.29,
+            "y": 465
+          },
+          {
+            "fraction": 0.3,
+            "y": 462
+          },
+          {
+            "fraction": 0.31,
+            "y": 459
+          },
+          {
+            "fraction": 0.32,
+            "y": 457
+          },
+          {
+            "fraction": 0.33,
+            "y": 454
+          },
+          {
+            "fraction": 0.34,
+            "y": 451
+          },
+          {
+            "fraction": 0.35,
+            "y": 449
+          },
+          {
+            "fraction": 0.36,
+            "y": 446
+          },
+          {
+            "fraction": 0.37,
+            "y": 443
+          },
+          {
+            "fraction": 0.38,
+            "y": 441
+          },
+          {
+            "fraction": 0.39,
+            "y": 438
+          },
+          {
+            "fraction": 0.4,
+            "y": 435
+          },
+          {
+            "fraction": 0.41,
+            "y": 433
+          },
+          {
+            "fraction": 0.42,
+            "y": 430
+          },
+          {
+            "fraction": 0.43,
+            "y": 427
+          },
+          {
+            "fraction": 0.44,
+            "y": 424
+          },
+          {
+            "fraction": 0.45,
+            "y": 422
+          },
+          {
+            "fraction": 0.46,
+            "y": 419
+          },
+          {
+            "fraction": 0.47,
+            "y": 416
+          },
+          {
+            "fraction": 0.48,
+            "y": 413
+          },
+          {
+            "fraction": 0.49,
+            "y": 411
+          },
+          {
+            "fraction": 0.5,
+            "y": 408
+          },
+          {
+            "fraction": 0.51,
+            "y": 405
+          },
+          {
+            "fraction": 0.52,
+            "y": 402
+          },
+          {
+            "fraction": 0.53,
+            "y": 399
+          },
+          {
+            "fraction": 0.54,
+            "y": 396
+          },
+          {
+            "fraction": 0.55,
+            "y": 394
+          },
+          {
+            "fraction": 0.56,
+            "y": 391
+          },
+          {
+            "fraction": 0.57,
+            "y": 388
+          },
+          {
+            "fraction": 0.58,
+            "y": 385
+          },
+          {
+            "fraction": 0.59,
+            "y": 382
+          },
+          {
+            "fraction": 0.6,
+            "y": 379
+          },
+          {
+            "fraction": 0.61,
+            "y": 376
+          },
+          {
+            "fraction": 0.62,
+            "y": 373
+          },
+          {
+            "fraction": 0.63,
+            "y": 370
+          },
+          {
+            "fraction": 0.64,
+            "y": 367
+          },
+          {
+            "fraction": 0.65,
+            "y": 364
+          },
+          {
+            "fraction": 0.66,
+            "y": 361
+          },
+          {
+            "fraction": 0.67,
+            "y": 358
+          },
+          {
+            "fraction": 0.68,
+            "y": 355
+          },
+          {
+            "fraction": 0.69,
+            "y": 352
+          },
+          {
+            "fraction": 0.7,
+            "y": 349
+          },
+          {
+            "fraction": 0.71,
+            "y": 346
+          },
+          {
+            "fraction": 0.72,
+            "y": 343
+          },
+          {
+            "fraction": 0.73,
+            "y": 340
+          },
+          {
+            "fraction": 0.74,
+            "y": 337
+          },
+          {
+            "fraction": 0.75,
+            "y": 333
+          },
+          {
+            "fraction": 0.76,
+            "y": 330
+          },
+          {
+            "fraction": 0.77,
+            "y": 327
+          },
+          {
+            "fraction": 0.78,
+            "y": 324
+          },
+          {
+            "fraction": 0.79,
+            "y": 320
+          },
+          {
+            "fraction": 0.8,
+            "y": 317
+          },
+          {
+            "fraction": 0.81,
+            "y": 314
+          },
+          {
+            "fraction": 0.82,
+            "y": 310
+          },
+          {
+            "fraction": 0.83,
+            "y": 307
+          },
+          {
+            "fraction": 0.84,
+            "y": 303
+          },
+          {
+            "fraction": 0.85,
+            "y": 300
+          },
+          {
+            "fraction": 0.86,
+            "y": 296
+          },
+          {
+            "fraction": 0.87,
+            "y": 293
+          },
+          {
+            "fraction": 0.88,
+            "y": 289
+          },
+          {
+            "fraction": 0.89,
+            "y": 285
+          },
+          {
+            "fraction": 0.9,
+            "y": 281
+          },
+          {
+            "fraction": 0.91,
+            "y": 276
+          },
+          {
+            "fraction": 0.92,
+            "y": 272
+          },
+          {
+            "fraction": 0.93,
+            "y": 267
+          },
+          {
+            "fraction": 0.94,
+            "y": 262
+          },
+          {
+            "fraction": 0.95,
+            "y": 256
+          },
+          {
+            "fraction": 0.96,
+            "y": 250
+          },
+          {
+            "fraction": 0.97,
+            "y": 242
+          },
+          {
+            "fraction": 0.98,
+            "y": 232
+          },
+          {
+            "fraction": 0.99,
+            "y": 214
+          },
+          {
+            "fraction": 1.0,
+            "y": 192
+          }
+        ],
+        "layer_order": [
+          "empty",
+          "liquid clipped below y",
+          "front"
+        ],
+        "surface_highlight": {
+          "color": "#ffffff",
+          "height_px": 2,
+          "opacity": 0.6,
+          "clip_to_liquid": true
+        }
+      },
+      "irish_cream": {
+        "empty": "kawaii/irish_cream_empty.webp",
+        "liquid": "kawaii/irish_cream_liquid.webp",
+        "front": "kawaii/irish_cream_front.webp",
+        "fill": {
+          "top": 202,
+          "bottom": 536
+        },
+        "mapping": "approximate apparent axisymmetric volume; no measured physical geometry",
+        "volume_to_y": [
+          {
+            "fraction": 0.0,
+            "y": 536
+          },
+          {
+            "fraction": 0.01,
+            "y": 525
+          },
+          {
+            "fraction": 0.02,
+            "y": 520
+          },
+          {
+            "fraction": 0.03,
+            "y": 516
+          },
+          {
+            "fraction": 0.04,
+            "y": 512
+          },
+          {
+            "fraction": 0.05,
+            "y": 509
+          },
+          {
+            "fraction": 0.06,
+            "y": 505
+          },
+          {
+            "fraction": 0.07,
+            "y": 502
+          },
+          {
+            "fraction": 0.08,
+            "y": 499
+          },
+          {
+            "fraction": 0.09,
+            "y": 496
+          },
+          {
+            "fraction": 0.1,
+            "y": 493
+          },
+          {
+            "fraction": 0.11,
+            "y": 490
+          },
+          {
+            "fraction": 0.12,
+            "y": 487
+          },
+          {
+            "fraction": 0.13,
+            "y": 484
+          },
+          {
+            "fraction": 0.14,
+            "y": 481
+          },
+          {
+            "fraction": 0.15,
+            "y": 479
+          },
+          {
+            "fraction": 0.16,
+            "y": 476
+          },
+          {
+            "fraction": 0.17,
+            "y": 473
+          },
+          {
+            "fraction": 0.18,
+            "y": 471
+          },
+          {
+            "fraction": 0.19,
+            "y": 468
+          },
+          {
+            "fraction": 0.2,
+            "y": 466
+          },
+          {
+            "fraction": 0.21,
+            "y": 463
+          },
+          {
+            "fraction": 0.22,
+            "y": 461
+          },
+          {
+            "fraction": 0.23,
+            "y": 458
+          },
+          {
+            "fraction": 0.24,
+            "y": 456
+          },
+          {
+            "fraction": 0.25,
+            "y": 453
+          },
+          {
+            "fraction": 0.26,
+            "y": 451
+          },
+          {
+            "fraction": 0.27,
+            "y": 449
+          },
+          {
+            "fraction": 0.28,
+            "y": 446
+          },
+          {
+            "fraction": 0.29,
+            "y": 444
+          },
+          {
+            "fraction": 0.3,
+            "y": 442
+          },
+          {
+            "fraction": 0.31,
+            "y": 439
+          },
+          {
+            "fraction": 0.32,
+            "y": 437
+          },
+          {
+            "fraction": 0.33,
+            "y": 435
+          },
+          {
+            "fraction": 0.34,
+            "y": 432
+          },
+          {
+            "fraction": 0.35,
+            "y": 430
+          },
+          {
+            "fraction": 0.36,
+            "y": 428
+          },
+          {
+            "fraction": 0.37,
+            "y": 426
+          },
+          {
+            "fraction": 0.38,
+            "y": 423
+          },
+          {
+            "fraction": 0.39,
+            "y": 421
+          },
+          {
+            "fraction": 0.4,
+            "y": 419
+          },
+          {
+            "fraction": 0.41,
+            "y": 417
+          },
+          {
+            "fraction": 0.42,
+            "y": 414
+          },
+          {
+            "fraction": 0.43,
+            "y": 412
+          },
+          {
+            "fraction": 0.44,
+            "y": 410
+          },
+          {
+            "fraction": 0.45,
+            "y": 408
+          },
+          {
+            "fraction": 0.46,
+            "y": 405
+          },
+          {
+            "fraction": 0.47,
+            "y": 403
+          },
+          {
+            "fraction": 0.48,
+            "y": 401
+          },
+          {
+            "fraction": 0.49,
+            "y": 399
+          },
+          {
+            "fraction": 0.5,
+            "y": 396
+          },
+          {
+            "fraction": 0.51,
+            "y": 394
+          },
+          {
+            "fraction": 0.52,
+            "y": 392
+          },
+          {
+            "fraction": 0.53,
+            "y": 389
+          },
+          {
+            "fraction": 0.54,
+            "y": 387
+          },
+          {
+            "fraction": 0.55,
+            "y": 385
+          },
+          {
+            "fraction": 0.56,
+            "y": 383
+          },
+          {
+            "fraction": 0.57,
+            "y": 380
+          },
+          {
+            "fraction": 0.58,
+            "y": 378
+          },
+          {
+            "fraction": 0.59,
+            "y": 376
+          },
+          {
+            "fraction": 0.6,
+            "y": 373
+          },
+          {
+            "fraction": 0.61,
+            "y": 371
+          },
+          {
+            "fraction": 0.62,
+            "y": 369
+          },
+          {
+            "fraction": 0.63,
+            "y": 366
+          },
+          {
+            "fraction": 0.64,
+            "y": 364
+          },
+          {
+            "fraction": 0.65,
+            "y": 361
+          },
+          {
+            "fraction": 0.66,
+            "y": 359
+          },
+          {
+            "fraction": 0.67,
+            "y": 357
+          },
+          {
+            "fraction": 0.68,
+            "y": 354
+          },
+          {
+            "fraction": 0.69,
+            "y": 352
+          },
+          {
+            "fraction": 0.7,
+            "y": 349
+          },
+          {
+            "fraction": 0.71,
+            "y": 347
+          },
+          {
+            "fraction": 0.72,
+            "y": 344
+          },
+          {
+            "fraction": 0.73,
+            "y": 341
+          },
+          {
+            "fraction": 0.74,
+            "y": 339
+          },
+          {
+            "fraction": 0.75,
+            "y": 336
+          },
+          {
+            "fraction": 0.76,
+            "y": 333
+          },
+          {
+            "fraction": 0.77,
+            "y": 331
+          },
+          {
+            "fraction": 0.78,
+            "y": 328
+          },
+          {
+            "fraction": 0.79,
+            "y": 325
+          },
+          {
+            "fraction": 0.8,
+            "y": 322
+          },
+          {
+            "fraction": 0.81,
+            "y": 319
+          },
+          {
+            "fraction": 0.82,
+            "y": 316
+          },
+          {
+            "fraction": 0.83,
+            "y": 313
+          },
+          {
+            "fraction": 0.84,
+            "y": 310
+          },
+          {
+            "fraction": 0.85,
+            "y": 307
+          },
+          {
+            "fraction": 0.86,
+            "y": 304
+          },
+          {
+            "fraction": 0.87,
+            "y": 300
+          },
+          {
+            "fraction": 0.88,
+            "y": 296
+          },
+          {
+            "fraction": 0.89,
+            "y": 293
+          },
+          {
+            "fraction": 0.9,
+            "y": 289
+          },
+          {
+            "fraction": 0.91,
+            "y": 285
+          },
+          {
+            "fraction": 0.92,
+            "y": 280
+          },
+          {
+            "fraction": 0.93,
+            "y": 275
+          },
+          {
+            "fraction": 0.94,
+            "y": 270
+          },
+          {
+            "fraction": 0.95,
+            "y": 265
+          },
+          {
+            "fraction": 0.96,
+            "y": 258
+          },
+          {
+            "fraction": 0.97,
+            "y": 250
+          },
+          {
+            "fraction": 0.98,
+            "y": 240
+          },
+          {
+            "fraction": 0.99,
+            "y": 223
+          },
+          {
+            "fraction": 1.0,
+            "y": 202
+          }
+        ],
+        "layer_order": [
+          "empty",
+          "liquid clipped below y",
+          "front"
+        ],
+        "surface_highlight": {
+          "color": "#ffffff",
+          "height_px": 2,
+          "opacity": 0.6,
+          "clip_to_liquid": true
+        }
+      }
+    }
+  }
+}

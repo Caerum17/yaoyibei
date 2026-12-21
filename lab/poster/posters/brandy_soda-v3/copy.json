@@ -1,0 +1,76 @@
+{
+ "id": "shake_20261213_am_07",
+ "status": "候选",
+ "source": "https://docs.google.com/document/d/1mCZtM7TUVw150BRXgYoAJU3tYYd3edV0JbwGV8pi-V0/edit",
+ "segments": {
+  "zh": [
+   "今晚的窗帘，",
+   "只为月亮留了一条缝。"
+  ],
+  "th": [
+   "คืนนี้ผ้าม่านแง้มไว้เพียงนิดเดียว",
+   "ให้แสงจันทร์ลอดเข้ามา"
+  ],
+  "en": [
+   "Tonight the curtains leave a narrow opening ",
+   "just for the moon."
+  ]
+ },
+ "emphasis": {
+  "zh": [
+   1
+  ],
+  "th": [
+   1
+  ],
+  "en": [
+   1
+  ]
+ },
+ "visual_weight": {
+  "zh": [
+   0.68,
+   1
+  ],
+  "th": [
+   0.68,
+   1
+  ],
+  "en": [
+   0.68,
+   1
+  ]
+ },
+ "recommended_lines": {
+  "zh": [
+   "今晚的窗帘，",
+   "只为月亮留了一条缝。"
+  ],
+  "th": [
+   "คืนนี้ผ้าม่านแง้มไว้เพียงนิดเดียว",
+   "ให้แสงจันทร์ลอดเข้ามา"
+  ],
+  "en": [
+   "Tonight the curtains leave a narrow opening ",
+   "just for the moon."
+  ]
+ },
+ "zh": "今晚的窗帘，只为月亮留了一条缝。",
+ "th": "คืนนี้ผ้าม่านแง้มไว้เพียงนิดเดียวให้แสงจันทร์ลอดเข้ามา",
+ "en": "Tonight the curtains leave a narrow opening just for the moon.",
+ "line_breaks": {
+  "zh": [
+   "今晚的窗帘，",
+   "只为月亮留了一条缝。"
+  ],
+  "th": [
+   "คืนนี้ผ้าม่านแง้มไว้เพียงนิดเดียว",
+   "ให้แสงจันทร์ลอดเข้ามา"
+  ],
+  "en": [
+   "Tonight the curtains",
+   "leave a narrow opening",
+   "just for the moon."
+  ]
+ }
+}
