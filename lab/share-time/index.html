@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>摇一杯 · 分享图时间色调小样</title>
+<style>
+body{margin:0;background:#14100d;color:#efe6da;font:15px/1.55 -apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+main{max-width:1200px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 6px}
+p.note{color:#a8998a;margin:4px 0 12px;font-size:14px}
+.live{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:18px;align-items:start}
+.live img{width:100%;border-radius:8px;display:block;background:#000}
+.ctl{display:grid;gap:12px}
+.ctl label{display:grid;gap:4px;color:#a8998a;font-size:14px}
+select,input[type=range]{width:100%}
+select{background:#1e1814;color:#efe6da;border:1px solid #3a2f27;border-radius:6px;padding:6px}
+.hour{font-size:28px;color:#d9a45b;font-weight:600}
+.grid{display:grid;grid-template-columns:110px repeat(6,1fr);gap:8px;align-items:start}
+.grid .h{font-size:13px;color:#a8998a;text-align:center}
+.grid .r{font-size:14px;align-self:center}
+.grid img{width:100%;border-radius:4px;display:block;background:#000;aspect-ratio:4/5}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tpl{background:#1e1814;border:1px solid #3a2f27;border-radius:8px;padding:10px}
+.tpl svg{width:100%;display:block;border-radius:4px}
+.tpl b{display:block;margin:8px 0 2px}.tpl p{margin:0;color:#a8998a;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 18px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #3a2f27;vertical-align:top}
+th{color:#a8998a;font-weight:500}
+h3{font-size:15px;margin:18px 0 4px;color:#d9a45b}h3 span{color:#a8998a;font-weight:400;font-size:13px}
+@media(max-width:760px){.live{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,1fr)}.grid .r{grid-column:1/-1;margin-top:8px}.grid .h{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>分享图「时间决定色调」小样</h1>
+<p class="note">只是测试页，没有接入正式网站。现有分享图都自带固定色调，这里先把它们压成「中性光」来模拟 GPT 新出的底图，再按分享时间叠色调。文案、二维码和真正分享时一样，由网站绘制。</p>
+
+<h2>① 拖动时间看效果</h2>
+<div class="live">
+ <img id="liveImg" alt="分享图预览">
+ <div class="ctl">
+  <label>酒款<select id="drink"></select></label>
+  <label>分享时间 <span class="hour" id="hourLbl"></span><input type="range" id="hour" min="0" max="23.75" step="0.25" value="21"></label>
+  <label><span><input type="checkbox" id="neutral" checked> 先压成中性底图（模拟 GPT 新底图）</span></label>
+  <p class="note" id="liveNote"></p>
+ </div>
+</div>
+
+<h2>② 推荐做法：中性底图 + 网站按时间叠色调</h2>
+<p class="note">每行同一张底图；右边 5 列是同一款酒在 5 个时刻分享出来的样子。中间时刻会连续过渡。</p>
+<div class="grid" id="gridA"></div>
+
+<h2>③ 对比：不改底图，直接在现在的彩色分享图上叠色调</h2>
+<p class="note">现在这批图本来色调就偏收敛，所以直接叠也还能看；但底图里已经画死的光色（比如乌龙威士忌的橙光）到了深夜还在，跟时间对不上。重做时要求底图是「中性光」，不画夕阳、夜色、霓虹这类时段光，时段全部交给网站来加。</p>
+<div class="grid" id="gridB"></div>
+<h2>④ 构图模板（8 种）</h2>
+<p class="note">金色块是主元素区，虚线框是文案区，白方块是二维码，斜放的框是用户加照片时拍立得的位置。每款的模板已经分好，同组 1～3 款才会重复同一模板；重复时镜头远近和主元素都不一样。</p>
+<div class="tpls" id="tpls"></div>
+<h2>⑤ 基酒分组与每款分配</h2>
+<p class="note">组决定元素，模板决定构图，「点缀」来自这杯的主要软饮或配料，让同组的几款再拉开一点。</p>
+<div id="groups"></div>
+</main>
+<script src="../../art/art-poster.js"></script>
+<script src="../../vendor/qrcode.js"></script>
+<script src="../../art/share-card.js"></script>
+<script src="time-tone.js"></script>
+<script>
+const DRINKS=[['gin_tonic','金汤力'],['margarita','玛格丽特'],['whisky_oolong','乌龙威士忌'],['thai_beer_ice','泰式冰啤'],['espresso_martini','浓缩咖啡马天尼']];
+const TIMES=[[7,'早上 7:00'],[14.5,'下午 2:30'],[18,'傍晚 6:00'],[21,'晚上 9:00'],[1,'凌晨 1:00']];
+const LINEN='#F3E9DC',INK='#2A1C14';
+const cache={};
+function load(id){
+ if(!cache[id]){const dir='../../art/posters/'+id+'/share/';
+  cache[id]=Promise.all([ArtPoster.load(dir),fetch(dir+'copy.json').then(r=>r.json())]).then(([cfg,cp])=>{
+   const img=new Image();img.src=dir+cfg.poster;return img.decode().then(()=>({cfg,cp,img}))})}
+ return cache[id];
+}
+function hh(h){const m=Math.round((h%1)*60);return Math.floor(h)+':'+String(m).padStart(2,'0')}
+async function render(id,hour,neutral){
+ const {cfg,cp,img}=await load(id);
+ const c2=JSON.parse(JSON.stringify(cfg));c2._base=cfg._base;
+ const src=neutral?TimeTone.neutralize(img):img;
+ const graded=hour==null?src:TimeTone.apply(src,hour,cfg.tone);
+ const ink=hour==null&&!neutral?null:TimeTone.inkFor(graded,cfg.textArea);
+ if(ink){const col=ink==='light'?LINEN:INK;c2.color=Object.assign({},c2.color,{main:col,secondary:col,sub:col,gradient:null});delete c2.ink;delete c2.scrim}
+ const ap=new ArtPoster(document.createElement('div'),c2);
+ const u=await new Promise(r=>graded.toBlob?graded.toBlob(b=>r(URL.createObjectURL(b)),'image/jpeg',0.92):r(graded.src));
+ ap.img.src=u;await ap.img.decode();
+ const name=DRINKS.find(d=>d[0]===id)[1];
+ await ap.setText(ArtPoster.textFromCopy(cp,'zh',[name]));
+ const blob=await ShareCard.render(ap,{url:'https://drink.caerum.top/?d='+id+'&l=zh',date:'2026.12.21'});
+ return {url:URL.createObjectURL(blob),ink,name:TimeTone.params(hour==null?12:hour).name};
+}
+async function grid(el,neutral){
+ el.innerHTML='<div class="h"></div><div class="h">现在的分享图</div>'+TIMES.map(t=>`<div class="h">${t[1]}</div>`).join('');
+ for(const [id,name] of DRINKS){
+  const cells=[`<div class="r">${name}</div>`];const urls=[(await render(id,null,false)).url];
+  for(const t of TIMES)urls.push((await render(id,t[0],neutral)).url);
+  el.insertAdjacentHTML('beforeend',cells.join('')+urls.map((u,i)=>`<img src="${u}" alt="${name} ${i?TIMES[i-1][1]:'现在的分享图'}">`).join(''));
+ }
+}
+const sel=document.getElementById('drink');sel.innerHTML=DRINKS.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('');
+let busy=0;
+async function live(){const my=++busy;const h=+document.getElementById('hour').value;document.getElementById('hourLbl').textContent=hh(h);
+ const r=await render(sel.value,h,document.getElementById('neutral').checked);if(my!==busy)return;
+ document.getElementById('liveImg').src=r.url;document.getElementById('liveNote').textContent=`时段：${r.name}　文案自动用${r.ink==='light'?'浅色':'深色'}字`;}
+['input','change'].forEach(e=>{document.getElementById('hour').addEventListener(e,live);sel.addEventListener(e,live);document.getElementById('neutral').addEventListener(e,live)});
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+fetch('plan.json').then(r=>r.json()).then(P=>{
+ document.getElementById('tpls').innerHTML=Object.entries(P.templates).map(([k,t])=>{const W=200,H=250,[ex,ey,ew,eh]=t.el,[tx,ty,tw,th]=t.text,[qx,qy,qw]=t.qr,[px,py,pw,pr]=t.photo;
+  const n=P.plan.filter(p=>p.template===k).length;
+  return `<div class="tpl"><svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#2a2119"/>
+  ${t.shape==="diag"?`<polygon points="0,${H} ${W},0 ${W},${H}" fill="#b07a3c" opacity=".75"/>`:`<rect x="${ex*W}" y="${ey*H}" width="${ew*W}" height="${eh*H}" fill="#b07a3c" opacity=".75"/>`}
+  <rect x="${tx*W}" y="${ty*H}" width="${tw*W}" height="${th*H}" fill="none" stroke="#efe6da" stroke-dasharray="4 3"/>
+  <text x="${tx*W+6}" y="${ty*H+16}" fill="#efe6da" font-size="11">文案</text>
+  <rect x="${qx*W}" y="${qy*H}" width="${qw*W}" height="${qw*W}" fill="#F3E9DC"/>
+  <rect x="${px*W}" y="${py*H}" width="${pw*W}" height="${pw*W*1.14}" fill="none" stroke="#9fb7c9" stroke-width="1.5" transform="rotate(${pr} ${(px+pw/2)*W} ${(py+pw*0.57)*H})"/></svg>
+  <b>${k} ${esc(t.name)} · ${n} 款</b><p>${esc(t.desc)}</p></div>`}).join('');
+ document.getElementById('groups').innerHTML=Object.entries(P.groups).map(([g,G])=>{const rows=P.plan.filter(p=>p.group===g);
+  return `<h3>${esc(G.name)} <span>${rows.length} 款 · 元素：${esc(G.elements.join('、'))}</span></h3><table><tr><th>酒</th><th>模板</th><th>主元素</th><th>点缀</th><th>镜头</th></tr>`+
+  rows.map(p=>`<tr><td>${esc(p.name)}<br><code>${p.id}</code></td><td>${p.template} ${esc(P.templates[p.template].name)}</td><td>${esc(p.element)}</td><td>${esc(p.accent||'—')}</td><td>${esc(p.camera)}</td></tr>`).join('')+'</table>'}).join('');
+});
+(async()=>{await live();await grid(document.getElementById('gridA'),true);await grid(document.getElementById('gridB'),false);document.body.dataset.done=1})();
+</script>
+</body>
+</html>
