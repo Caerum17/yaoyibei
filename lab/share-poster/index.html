@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>摇一杯 · 分享图改用海报（测试页）</title>
+<style>
+body{margin:0;background:#14100d;color:#efe6da;font:15px/1.55 -apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+main{max-width:1400px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 4px}
+p.note{color:#a8998a;margin:4px 0 12px;font-size:14px}
+.bar{display:flex;gap:10px;align-items:center;margin:0 0 14px;flex-wrap:wrap}
+button{background:#1e1814;color:#efe6da;border:1px solid #3a2f27;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+button.on{border-color:#d9a45b;color:#d9a45b}
+.row{background:#1e1814;border:1px solid #3a2f27;border-radius:10px;padding:12px;margin:0 0 14px}
+.row h3{margin:0 0 8px;font-size:16px}
+.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cells figure{margin:0}.cells img{width:100%;display:block;border-radius:4px;background:#000;aspect-ratio:4/5;cursor:zoom-in}
+.cells figcaption{font-size:12px;color:#a8998a;text-align:center;margin-top:2px}
+#big{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#big.on{display:flex}#big img{max-width:96vw;max-height:94vh}
+@media(max-width:900px){.cells{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.cells{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>分享图改用摇出来的海报（测试页）</h1>
+<p class="note">底图就是每款酒的海报，叠上海报文案、二维码；加照片时，拍立得自动放到画面最空、不挡文字和二维码的地方。只在测试页，线上分享图没有换。点任意图可以放大。</p>
+<p class="note">每行依次是：现在线上的分享图、海报版中文、英文、泰文、中文加照片、英文加照片。</p>
+<div class="bar"><button id="b10" class="on">挑出的 10 款</button><button id="ball">全部 100 款</button><span class="note" id="st"></span></div>
+<div id="rows"></div>
+</main>
+<div id="big"><img alt="放大"></div>
+<script src="../../art/art-poster.js"></script>
+<script src="../../vendor/qrcode.js"></script>
+<script src="share-card.js"></script>
+<script>
+const PICK=['negroni','mojito','gin_tonic','margarita','old_fashioned','bourbon_cola','cape_codder','sea_breeze','whisky_ginger','tom_collins'];
+let R=[],ALL=[];const cache={};
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nm(r,l){return l==='zh'?r.name:(r.nameEn||r.name)}
+function load(dir){
+ if(!cache[dir])cache[dir]=Promise.all([ArtPoster.load(dir),fetch(dir+'copy.json').then(r=>r.json())]).then(([cfg,cp])=>({cfg,cp}));
+ return cache[dir];
+}
+let PHOTO=null;
+function photo(){if(PHOTO)return PHOTO;const c=document.createElement('canvas');c.width=900;c.height=900;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,900,900);gr.addColorStop(0,'#6b8f71');gr.addColorStop(1,'#c9a26b');g.fillStyle=gr;g.fillRect(0,0,900,900);
+ g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(450,470,190,0,7);g.fill();g.fillStyle='#3a2a1e';g.font='64px serif';g.textAlign='center';g.fillText('用户照片',450,490);
+ return PHOTO=c}
+async function render(r,lang,{share=false,withPhoto=false}={}){
+ const dir='../../art/posters/'+r.id+'/'+(share?'share/':'');
+ const {cfg,cp}=await load(dir);
+ const ap=new ArtPoster(document.createElement('div'),cfg);
+ await ap._fonts();await ap.img.decode();
+ await ap.setText(ArtPoster.textFromCopy(cp,lang,[nm(r,lang)]));
+ const blob=await ShareCard.render(ap,{url:'https://drink.caerum.top/?d='+r.id+'&l='+lang,date:'2026.12.21',photo:withPhoto?photo():null});
+ return URL.createObjectURL(blob);
+}
+const CELLS=[['现在线上','zh',{share:true}],['海报版 中文','zh',{}],['海报版 English','en',{}],['海报版 ไทย','th',{}],['中文 加照片','zh',{withPhoto:true}],['English 加照片','en',{withPhoto:true}]];
+let run=0;
+async function show(ids){const my=++run,rows=document.getElementById('rows');rows.innerHTML='';delete document.body.dataset.done;
+ let n=0;for(const id of ids){const r=R.find(x=>x.id===id);if(!r)continue;
+  const urls=[];for(const [l,lang,o] of CELLS){let u='';try{u=await render(r,lang,o)}catch(e){console.error(id,l,e)}urls.push([u,l])}
+  if(my!==run)return;
+  rows.insertAdjacentHTML('beforeend',`<div class="row" data-id="${esc(id)}"><h3>${esc(r.name)} · ${esc(r.nameEn||'')}</h3><div class="cells">`+
+   urls.map(([u,l])=>`<figure><img src="${u}" alt="${esc(r.name)} ${esc(l)}"><figcaption>${esc(l)}</figcaption></figure>`).join('')+'</div></div>');
+  document.getElementById('st').textContent=(++n)+' / '+ids.length;}
+ document.body.dataset.done=1;}
+document.addEventListener('click',e=>{const b=document.getElementById('big');
+ if(e.target.matches('.cells img')){b.querySelector('img').src=e.target.src;b.classList.add('on')}else if(e.target.closest('#big'))b.classList.remove('on')});
+const tog=(a,ids)=>{document.querySelectorAll('.bar button').forEach(x=>x.classList.toggle('on',x===a));show(ids)};
+document.getElementById('b10').addEventListener('click',e=>tog(e.target,PICK));
+document.getElementById('ball').addEventListener('click',e=>tog(e.target,ALL));
+fetch('drinks.json').then(r=>r.json()).then(d=>{
+ R=d;ALL=R.map(r=>r.id);
+ if(new URLSearchParams(location.search).has('all'))tog(document.getElementById('ball'),ALL);else show(PICK);
+});
+</script>
+</body>
+</html>
