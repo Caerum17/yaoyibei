@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>摇一杯 · 分享图试做 10 款（share-v2）</title>
+<style>
+body{margin:0;background:#14100d;color:#efe6da;font:15px/1.55 -apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+main{max-width:1400px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:17px;margin:26px 0 6px}
+p.note{color:#a8998a;margin:4px 0 12px;font-size:14px}
+.live{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:18px;align-items:start}
+.live img{width:100%;border-radius:8px;display:block;background:#000;aspect-ratio:4/5}
+.ctl{display:grid;gap:12px}.ctl label{display:grid;gap:4px;color:#a8998a;font-size:14px}
+select,input[type=range]{width:100%}
+select{background:#1e1814;color:#efe6da;border:1px solid #3a2f27;border-radius:6px;padding:6px}
+.hour{font-size:28px;color:#d9a45b;font-weight:600}
+.row{background:#1e1814;border:1px solid #3a2f27;border-radius:10px;padding:12px;margin:0 0 14px}
+.row h3{margin:0 0 8px;font-size:16px}.row h3 span{color:#a8998a;font-weight:400;font-size:13px;margin-left:8px}
+.cells{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.cells figure{margin:0}.cells img{width:100%;display:block;border-radius:4px;background:#000;aspect-ratio:4/5;cursor:zoom-in}
+.cells figcaption{font-size:12px;color:#a8998a;text-align:center;margin-top:2px}
+#big{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#big.on{display:flex}#big img{max-width:96vw;max-height:94vh}
+@media(max-width:900px){.cells{grid-template-columns:repeat(4,1fr)}.live{grid-template-columns:1fr}}
+@media(max-width:520px){.cells{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>分享图试做 10 款（share-v2）</h1>
+<p class="note">GPT 交的「中性光」新底图，网站按分享时间叠色调。只在测试页，线上分享图没有换。点任意图可以放大。</p>
+<h2>拖动时间看效果</h2>
+<div class="live"><img id="liveImg" alt="预览">
+ <div class="ctl"><label>酒款<select id="drink"></select></label>
+  <label>分享时间 <span class="hour" id="hourLbl"></span><input type="range" id="hour" min="0" max="23.75" step="0.25" value="21"></label>
+  <label><span><input type="checkbox" id="photo"> 加一张用户照片（拍立得）</span></label>
+  <p class="note" id="liveNote"></p></div></div>
+<h2>每款 5 个时段</h2>
+<p class="note">每行依次是：现在线上的分享图、新底图原样（没叠色调）、早上 7:00、下午 2:30、傍晚 6:00、晚上 9:00、凌晨 1:00，最后一张是晚上 9:00 加照片的样子。</p>
+<div id="rows"></div>
+</main>
+<div id="big"><img alt="放大"></div>
+<script src="../../art/art-poster.js"></script>
+<script src="../../vendor/qrcode.js"></script>
+<script src="../../art/share-card.js"></script>
+<script src="time-tone.js"></script>
+<script>
+const IDS=['gin_tonic','moscow_mule','mojito','margarita','old_fashioned','sidecar','thai_beer_ice','aperol_spritz','baileys_coffee','amaretto_sour'];
+const TIMES=[[7,'早上 7:00'],[14.5,'下午 2:30'],[18,'傍晚 6:00'],[21,'晚上 9:00'],[1,'凌晨 1:00']];
+const LINEN='#F3E9DC',INK='#2A1C14';let PLAN={},TPL={};const cache={};
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function load(dir){
+ if(!cache[dir])cache[dir]=Promise.all([ArtPoster.load(dir),fetch(dir+'copy.json').then(r=>r.json())]).then(([cfg,cp])=>{const img=new Image();img.src=dir+cfg.poster;return img.decode().then(()=>({cfg,cp,img}))});
+ return cache[dir];
+}
+let PHOTO=null;
+function photo(){if(PHOTO)return PHOTO;const c=document.createElement('canvas');c.width=900;c.height=900;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,900,900);gr.addColorStop(0,'#6b8f71');gr.addColorStop(1,'#c9a26b');g.fillStyle=gr;g.fillRect(0,0,900,900);
+ g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(450,470,190,0,7);g.fill();g.fillStyle='#3a2a1e';g.font='64px serif';g.textAlign='center';g.fillText('用户照片',450,490);
+ return PHOTO=c}
+async function render(id,hour,{v1=false,withPhoto=false}={}){
+ const dir=v1?'../../art/posters/'+id+'/share/':'v2/'+id+'/';
+ const {cfg,cp,img}=await load(dir);
+ const c2=JSON.parse(JSON.stringify(cfg));c2._base=cfg._base;
+ let src=img;
+ if(!v1&&hour!=null){src=TimeTone.apply(img,hour,cfg.tone);
+  const ink=TimeTone.inkFor(src,cfg.textArea),col=ink==='light'?(cfg.colorLight||LINEN):(cfg.colorDark||INK);
+  c2.color=Object.assign({},c2.color,{main:col,secondary:col,sub:col,gradient:null});delete c2.ink;delete c2.scrim}
+ const ap=new ArtPoster(document.createElement('div'),c2);
+ if(src!==img){ap.img.src=await new Promise(r=>src.toBlob(b=>r(URL.createObjectURL(b)),'image/jpeg',0.92));}
+ await ap.img.decode();
+ await ap.setText(ArtPoster.textFromCopy(cp,'zh',[(PLAN[id]||{}).name||id]));
+ const blob=await ShareCard.render(ap,{url:'https://drink.caerum.top/?d='+id+'&l=zh',date:'2026.12.21',photo:withPhoto?photo():null});
+ return URL.createObjectURL(blob);
+}
+function hh(h){const m=Math.round((h%1)*60);return Math.floor(h)+':'+String(m).padStart(2,'0')}
+let busy=0;async function live(){const my=++busy,h=+document.getElementById('hour').value,id=document.getElementById('drink').value;
+ document.getElementById('hourLbl').textContent=hh(h);
+ const u=await render(id,h,{withPhoto:document.getElementById('photo').checked});if(my!==busy)return;
+ document.getElementById('liveImg').src=u;document.getElementById('liveNote').textContent='时段：'+TimeTone.params(h).name;}
+document.addEventListener('click',e=>{const b=document.getElementById('big');
+ if(e.target.matches('.cells img')){b.querySelector('img').src=e.target.src;b.classList.add('on')}else if(e.target.closest('#big'))b.classList.remove('on')});
+fetch('plan.json').then(r=>r.json()).then(async P=>{
+ P.plan.forEach(p=>PLAN[p.id]=p);TPL=P.templates;
+ const sel=document.getElementById('drink');sel.innerHTML=IDS.map(i=>`<option value="${i}">${esc(PLAN[i].name)}</option>`).join('');
+ ['input','change'].forEach(ev=>['hour','drink','photo'].forEach(k=>document.getElementById(k).addEventListener(ev,live)));
+ await live();
+ const rows=document.getElementById('rows');
+ for(const id of IDS){const p=PLAN[id];
+  const urls=[[await render(id,null,{v1:true}),'现在线上'],[await render(id,null),'新底图原样']];
+  for(const [h,l] of TIMES)urls.push([await render(id,h),l]);
+  urls.push([await render(id,21,{withPhoto:true}),'晚上 9:00 加照片']);
+  rows.insertAdjacentHTML('beforeend',`<div class="row"><h3>${esc(p.name)}<span>${esc(p.groupName)} · ${p.template} ${esc(TPL[p.template].name)} · 主元素 ${esc(p.element)} · 点缀 ${esc(p.accent||'—')}</span></h3><div class="cells">`+
+   urls.map(([u,l])=>`<figure><img src="${u}" alt="${esc(p.name)} ${l}"><figcaption>${l}</figcaption></figure>`).join('')+'</div></div>');
+ }
+ document.body.dataset.done=1;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "poster": "poster.webp",
+  "canvas": {
+    "width": 1080,
+    "height": 1350
+  },
+  "fonts": [
+    {
+      "family": "Noto Serif SC",
+      "src": "../../../../art/fonts/noto-serif-sc-400.woff2",
+      "weight": 400
+    },
+    {
+      "family": "Noto Serif SC",
+      "src": "../../../../art/fonts/noto-serif-sc-500.woff2",
+      "weight": 500
+    },
+    {
+      "family": "Noto Serif Thai",
+      "src": "../../../../art/fonts/noto-serif-thai-400.woff2",
+      "weight": 400
+    },
+    {
+      "family": "Noto Serif Thai",
+      "src": "../../../../art/fonts/noto-serif-thai-500.woff2",
+      "weight": 500
+    },
+    {
+      "family": "Cormorant Garamond",
+      "src": "../../../../art/fonts/cormorant-garamond-500.woff2",
+      "weight": 500
+    }
+  ],
+  "typography": {
+    "zh": {
+      "fontFamily": "Noto Serif SC",
+      "mainWeight": 500,
+      "mainSize": 56,
+      "minSize": 56,
+      "lineHeight": 1.2,
+      "letterSpacing": 0,
+      "subWeight": 400,
+      "subSize": 40,
+      "subLineHeight": 1.29,
+      "subAlign": "left",
+      "leadRatio": 0.72
+    },
+    "th": {
+      "fontFamily": "Noto Serif Thai",
+      "mainWeight": 500,
+      "mainSize": 56,
+      "minSize": 56,
+      "lineHeight": 1.55,
+      "letterSpacing": 0,
+      "subWeight": 400,
+      "subSize": 40,
+      "subLineHeight": 1.55,
+      "subAlign": "left",
+      "leadRatio": 0.72
+    },
+    "en": {
+      "fontFamily": "Cormorant Garamond",
+      "mainWeight": 500,
+      "mainSize": 56,
+      "minSize": 56,
+      "lineHeight": 1.2,
+      "letterSpacing": 0,
+      "subWeight": 500,
+      "subSize": 40,
+      "subLineHeight": 1.29,
+      "subAlign": "left",
+      "leadRatio": 0.72
+    }
+  },
+  "layout": {
+    "align": "left",
+    "paragraphGap": 10,
+    "maxMainLines": 3,
+    "maxSubLines": 3,
+    "protectDrinkNames": true,
+    "avoidOrphanLine": true,
+    "allowEllipsis": false
+  },
+  "id": "baileys_coffee",
+  "version": "share-v2",
+  "group": "coffee_cream",
+  "template": "T2",
+  "textArea": {
+    "x": 0.08,
+    "y": 0.1,
+    "w": 0.55,
+    "h": 0.2,
+    "rotate": 0,
+    "subX": 0.08,
+    "subW": 0.55
+  },
+  "share": {
+    "qr": {
+      "x": 0.825,
+      "y": 0.84,
+      "w": 0.12
+    },
+    "photo": {
+      "x": 0.66,
+      "y": 0.12,
+      "w": 0.26,
+      "rotate": 4
+    }
+  },
+  "tone": {
+    "light": [
+      0.54,
+      0.6
+    ],
+    "strength": 1
+  }
+}
