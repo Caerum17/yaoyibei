@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch2_vodka_tonic_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "雨还没落地，",
+      "苦味先到了。"
+    ],
+    "th": [
+      "ฝนยังไม่ทันแตะพื้น ",
+      "รสขมก็มาถึงก่อน"
+    ],
+    "en": [
+      "Before the rain lands, ",
+      "the bitterness arrives."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "雨还没落地，",
+      "苦味先到了。"
+    ],
+    "th": [
+      "ฝนยังไม่ทันแตะพื้น",
+      "รสขมก็มาถึงก่อน"
+    ],
+    "en": [
+      "Before the rain lands,",
+      "the bitterness arrives."
+    ]
+  },
+  "zh": "雨还没落地，苦味先到了。",
+  "th": "ฝนยังไม่ทันแตะพื้น รสขมก็มาถึงก่อน",
+  "en": "Before the rain lands, the bitterness arrives.",
+  "thai_native_review": false
+}

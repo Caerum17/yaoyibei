@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_irish_coffee_lite_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "白雾落下时，",
+      "山间还有咖啡香"
+    ],
+    "th": [
+      "พอหมอกขาวลงมา ",
+      "ภูเขายังหอมกาแฟ"
+    ],
+    "en": [
+      "White fog descends. ",
+      "Coffee scents the hill."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "白雾落下时，",
+      "山间还有咖啡香"
+    ],
+    "th": [
+      "พอหมอกขาวลงมา",
+      "ภูเขายังหอมกาแฟ"
+    ],
+    "en": [
+      "White fog descends.",
+      "Coffee scents the hill."
+    ]
+  },
+  "zh": "白雾落下时，山间还有咖啡香",
+  "th": "พอหมอกขาวลงมา ภูเขายังหอมกาแฟ",
+  "en": "White fog descends. Coffee scents the hill.",
+  "thai_native_review": false
+}

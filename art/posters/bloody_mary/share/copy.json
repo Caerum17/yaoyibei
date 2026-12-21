@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_bloody_mary_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "盐落在红色上，",
+      "白得多了一层。"
+    ],
+    "th": [
+      "เกลือโปรยลงบนพื้นแดง ",
+      "สีขาวเด่นขึ้นอีกนิด"
+    ],
+    "en": [
+      "Salt falls on red. ",
+      "The white stands out."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "盐落在红色上，",
+      "白得多了一层。"
+    ],
+    "th": [
+      "เกลือโปรยลงบนพื้นแดง",
+      "สีขาวเด่นขึ้นอีกนิด"
+    ],
+    "en": [
+      "Salt falls on red.",
+      "The white stands out."
+    ]
+  },
+  "zh": "盐落在红色上，白得多了一层。",
+  "th": "เกลือโปรยลงบนพื้นแดง สีขาวเด่นขึ้นอีกนิด",
+  "en": "Salt falls on red. The white stands out.",
+  "thai_native_review": false
+}

@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_gin_fizz_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "柠檬一过，",
+      "纸上都是气泡。"
+    ],
+    "th": [
+      "พอเลมอนผ่านไป ",
+      "ฟองก็เต็มหน้ากระดาษ"
+    ],
+    "en": [
+      "Lemon passes by. ",
+      "Bubbles fill the page."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "柠檬一过，",
+      "纸上都是气泡。"
+    ],
+    "th": [
+      "พอเลมอนผ่านไป",
+      "ฟองก็เต็มหน้ากระดาษ"
+    ],
+    "en": [
+      "Lemon passes by.",
+      "Bubbles fill the page."
+    ]
+  },
+  "zh": "柠檬一过，纸上都是气泡。",
+  "th": "พอเลมอนผ่านไป ฟองก็เต็มหน้ากระดาษ",
+  "en": "Lemon passes by. Bubbles fill the page.",
+  "thai_native_review": false
+}

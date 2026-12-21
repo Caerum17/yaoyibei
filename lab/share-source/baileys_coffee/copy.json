@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_baileys_coffee_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "奶油沿着等高线，",
+      "慢慢爬上来。"
+    ],
+    "th": [
+      "ครีมไหลตามเส้นชั้นความสูง ",
+      "ค่อย ๆ ไต่ขึ้นมา"
+    ],
+    "en": [
+      "Cream follows the contour. ",
+      "It climbs slowly."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "奶油沿着等高线，",
+      "慢慢爬上来。"
+    ],
+    "th": [
+      "ครีมไหลตามเส้นชั้นความสูง",
+      "ค่อย ๆ ไต่ขึ้นมา"
+    ],
+    "en": [
+      "Cream follows the contour.",
+      "It climbs slowly."
+    ]
+  },
+  "zh": "奶油沿着等高线，慢慢爬上来。",
+  "th": "ครีมไหลตามเส้นชั้นความสูง ค่อย ๆ ไต่ขึ้นมา",
+  "en": "Cream follows the contour. It climbs slowly.",
+  "thai_native_review": false
+}

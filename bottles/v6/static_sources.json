@@ -1,0 +1,32 @@
+{
+  "collector": {
+    "gin": "v1/collector/gin.webp",
+    "vodka": "v1/collector/vodka.webp",
+    "bourbon": "v1/collector/whisky.webp",
+    "scotch": "v1/collector/whisky.webp",
+    "dark_rum": "v1/collector/rum.webp",
+    "tequila": "v1/collector/tequila.webp",
+    "white_rum": "v2/collector/white_rum.webp",
+    "sweet_vermouth": "v2/collector/vermouth.webp",
+    "campari": "v2/collector/campari.webp",
+    "triple_sec": "v2/collector/liqueur.webp",
+    "amaretto": "v2/collector/liqueur.webp",
+    "beer": "v2/collector/beer.webp",
+    "sparkling_wine": "v2/collector/sparkling_wine.webp"
+  },
+  "kawaii": {
+    "gin": "v1/kawaii/gin.webp",
+    "vodka": "v1/kawaii/vodka.webp",
+    "bourbon": "v1/kawaii/whisky.webp",
+    "scotch": "v1/kawaii/whisky.webp",
+    "dark_rum": "v1/kawaii/rum.webp",
+    "tequila": "v1/kawaii/tequila.webp",
+    "white_rum": "v2/kawaii/white_rum.webp",
+    "sweet_vermouth": "v2/kawaii/vermouth.webp",
+    "campari": "v2/kawaii/campari.webp",
+    "triple_sec": "v2/kawaii/liqueur.webp",
+    "amaretto": "v2/kawaii/liqueur.webp",
+    "beer": "v2/kawaii/beer.webp",
+    "sparkling_wine": "v2/kawaii/sparkling_wine.webp"
+  }
+}

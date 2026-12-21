@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_coffee_tonic_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "咖啡那一侧，",
+      "气泡列成细针。"
+    ],
+    "th": [
+      "ฝั่งที่เป็นกาแฟ ",
+      "ฟองเรียงเหมือนเข็ม"
+    ],
+    "en": [
+      "On the coffee side, ",
+      "Bubbles turn to pins."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "咖啡那一侧，",
+      "气泡列成细针。"
+    ],
+    "th": [
+      "ฝั่งที่เป็นกาแฟ",
+      "ฟองเรียงเหมือนเข็ม"
+    ],
+    "en": [
+      "On the coffee side,",
+      "Bubbles turn to pins."
+    ]
+  },
+  "zh": "咖啡那一侧，气泡列成细针。",
+  "th": "ฝั่งที่เป็นกาแฟ ฟองเรียงเหมือนเข็ม",
+  "en": "On the coffee side, Bubbles turn to pins.",
+  "thai_native_review": false
+}

@@ -124,7 +124,8 @@ def main(zips):
                 elif any(b[1] > a[1] for a, b in zip(lut, lut[1:])): probs.append("volume_to_y 不是单调的（容量越多 y 应越小）")
                 if probs: errs.append(f"{s['dir']} 动态液面 {skin}/{cat}: " + "；".join(probs)); continue
                 for app in tm["map"].get(cat, []):
-                    lock = tm.get("locked", {}).get(f"{skin}/{app}")
+                    # 动态液面单独上锁（dynamic_locked）：静态原图锁住时，后来的“只补液面”包仍可接入
+                    lock = tm.get("dynamic_locked", {}).get(f"{skin}/{app}")
                     if lock and lock != s["dir"]: continue
                     index["dynamic"][f"{skin}/{app}"] = {k: f"{s['dir']}/{dy[k]}" for k in ("empty", "liquid", "front")} | {"lut": [[f, y] for f, y in lut]} | ({"hl": dy["surface_highlight"]} if isinstance(dy.get("surface_highlight"), dict) else {})
                     report.append(f"- 动态液面：{skin}/{app} ← {s['dir']}（empty → liquid → front）")

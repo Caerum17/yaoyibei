@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_amaretto_cola_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "杏仁壳开一道缝，",
+      "暗处也开始冒泡。"
+    ],
+    "th": [
+      "เปลือกอัลมอนด์แยกออก ",
+      "ฟองผุดขึ้นในความมืด"
+    ],
+    "en": [
+      "The almond shell splits. ",
+      "The dark begins to fizz."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "杏仁壳开一道缝，",
+      "暗处也开始冒泡。"
+    ],
+    "th": [
+      "เปลือกอัลมอนด์แยกออก",
+      "ฟองผุดขึ้นในความมืด"
+    ],
+    "en": [
+      "The almond shell splits.",
+      "The dark begins to fizz."
+    ]
+  },
+  "zh": "杏仁壳开一道缝，暗处也开始冒泡。",
+  "th": "เปลือกอัลมอนด์แยกออก ฟองผุดขึ้นในความมืด",
+  "en": "The almond shell splits. The dark begins to fizz.",
+  "thai_native_review": false
+}

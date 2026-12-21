@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_cosmopolitan_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "城里太亮，",
+      "夜被染成莓红。"
+    ],
+    "th": [
+      "ไฟเมืองสว่างเกินไป ",
+      "คืนเลยกลายเป็นสีแดงเบอร์รี"
+    ],
+    "en": [
+      "The city is too bright. ",
+      "Night turns berry-red."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "城里太亮，",
+      "夜被染成莓红。"
+    ],
+    "th": [
+      "ไฟเมืองสว่างเกินไป",
+      "คืนเลยกลายเป็นสีแดงเบอร์รี"
+    ],
+    "en": [
+      "The city is too bright.",
+      "Night turns berry-red."
+    ]
+  },
+  "zh": "城里太亮，夜被染成莓红。",
+  "th": "ไฟเมืองสว่างเกินไป คืนเลยกลายเป็นสีแดงเบอร์รี",
+  "en": "The city is too bright. Night turns berry-red.",
+  "thai_native_review": false
+}

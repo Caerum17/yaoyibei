@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch2_shandygaff_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "把麦香织进去，",
+      "留一根姜香的线。"
+    ],
+    "th": [
+      "ทอกลิ่นข้าวบาร์เลย์เข้าไป ",
+      "เหลือด้ายกลิ่นขิงไว้"
+    ],
+    "en": [
+      "Weave the barley in. ",
+      "Leave one ginger thread."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "把麦香织进去，",
+      "留一根姜香的线。"
+    ],
+    "th": [
+      "ทอกลิ่นข้าวบาร์เลย์เข้าไป",
+      "เหลือด้ายกลิ่นขิงไว้"
+    ],
+    "en": [
+      "Weave the barley in.",
+      "Leave one ginger thread."
+    ]
+  },
+  "zh": "把麦香织进去，留一根姜香的线。",
+  "th": "ทอกลิ่นข้าวบาร์เลย์เข้าไป เหลือด้ายกลิ่นขิงไว้",
+  "en": "Weave the barley in. Leave one ginger thread.",
+  "thai_native_review": false
+}

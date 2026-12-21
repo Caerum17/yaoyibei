@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_penicillin_lite_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "柠檬有棱角，",
+      "蜂蜜替它磨平。"
+    ],
+    "th": [
+      "เลมอนมีเหลี่ยมคม ",
+      "น้ำผึ้งช่วยลบมุม"
+    ],
+    "en": [
+      "Lemon has sharp edges. ",
+      "Honey rounds them off."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "柠檬有棱角，",
+      "蜂蜜替它磨平。"
+    ],
+    "th": [
+      "เลมอนมีเหลี่ยมคม",
+      "น้ำผึ้งช่วยลบมุม"
+    ],
+    "en": [
+      "Lemon has sharp edges.",
+      "Honey rounds them off."
+    ]
+  },
+  "zh": "柠檬有棱角，蜂蜜替它磨平。",
+  "th": "เลมอนมีเหลี่ยมคม น้ำผึ้งช่วยลบมุม",
+  "en": "Lemon has sharp edges. Honey rounds them off.",
+  "thai_native_review": false
+}

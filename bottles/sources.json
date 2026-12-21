@@ -30,5 +30,13 @@
   "version": "5.0-four-spirits-dynamic-test",
   "status": "test-only",
   "imported": "2026-12-21T04:53:30+00:00"
+ },
+ {
+  "zip": "1yv8W9nNULf1asvvCoaTvdX9sqqkt5QdF__yaoyibei_bottles_v6_legacy_layers.zip",
+  "sha256": "64e2d5e42f7fdcfd7d60f9bca8b9fa3ca6ff0a05631693278ea4dc7b0e2785dc",
+  "dir": "v6",
+  "version": "6.0-legacy-dynamic-only",
+  "status": "integration-ready",
+  "imported": "2026-12-21T05:44:42+00:00"
  }
 ]

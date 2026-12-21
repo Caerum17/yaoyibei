@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch2_michelada_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "红纸剪开，",
+      "盐粒掉了一地。"
+    ],
+    "th": [
+      "พอตัดกระดาษแดง ",
+      "เม็ดเกลือก็ร่วงเต็มพื้น"
+    ],
+    "en": [
+      "Cut the red paper. ",
+      "Salt spills everywhere."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "红纸剪开，",
+      "盐粒掉了一地。"
+    ],
+    "th": [
+      "พอตัดกระดาษแดง",
+      "เม็ดเกลือก็ร่วงเต็มพื้น"
+    ],
+    "en": [
+      "Cut the red paper.",
+      "Salt spills everywhere."
+    ]
+  },
+  "zh": "红纸剪开，盐粒掉了一地。",
+  "th": "พอตัดกระดาษแดง เม็ดเกลือก็ร่วงเต็มพื้น",
+  "en": "Cut the red paper. Salt spills everywhere.",
+  "thai_native_review": false
+}

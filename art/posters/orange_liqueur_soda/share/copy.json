@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch4_orange_liqueur_soda_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "光照过橙皮，",
+      "在底片留下光。"
+    ],
+    "th": [
+      "แสงส่องผ่านเปลือกส้ม ",
+      "ทิ้งภาพไว้บนฟิล์ม"
+    ],
+    "en": [
+      "Light through orange peel. ",
+      "The film keeps its glow."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "光照过橙皮，",
+      "在底片留下光。"
+    ],
+    "th": [
+      "แสงส่องผ่านเปลือกส้ม",
+      "ทิ้งภาพไว้บนฟิล์ม"
+    ],
+    "en": [
+      "Light through orange peel.",
+      "The film keeps its glow."
+    ]
+  },
+  "zh": "光照过橙皮，在底片留下光。",
+  "th": "แสงส่องผ่านเปลือกส้ม ทิ้งภาพไว้บนฟิล์ม",
+  "en": "Light through orange peel. The film keeps its glow.",
+  "thai_native_review": false
+}

@@ -1,0 +1,310 @@
+{
+  "collector/gin": {
+    "live_file": "v1/collector/gin.webp",
+    "sha256": "66a0ebada326baf1b4e38cb2a8ef95b25befd136c39ff4e61c8f646b0a51b881",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 2,
+    "transition_changed_pixels": [
+      11690,
+      3395,
+      6668,
+      18803
+    ],
+    "editable_live_source_used": false
+  },
+  "collector/vodka": {
+    "live_file": "v1/collector/vodka.webp",
+    "sha256": "b69bb957af3bd66d844d33cf6d5ed9187821a960192c907ffb3833467d04a300",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 1,
+    "transition_changed_pixels": [
+      16905,
+      5140,
+      2277,
+      16289
+    ],
+    "editable_live_source_used": false
+  },
+  "collector/whisky": {
+    "live_file": "v1/collector/whisky.webp",
+    "sha256": "7193777c389540d6fb36b599e42dde70901143ef95ae378d1ca00ab52d6ab4a9",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 1,
+    "transition_changed_pixels": [
+      17322,
+      5419,
+      4280,
+      9972
+    ],
+    "editable_live_source_used": false
+  },
+  "collector/rum": {
+    "live_file": "v1/collector/rum.webp",
+    "sha256": "3a4b16478f83ab64dea04009bd00766c77929f8f6613e2bac2fb7df0488439f1",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 1,
+    "transition_changed_pixels": [
+      20410,
+      6120,
+      4994,
+      19663
+    ],
+    "editable_live_source_used": false
+  },
+  "collector/tequila": {
+    "live_file": "v1/collector/tequila.webp",
+    "sha256": "13d72888d708409a507b60546b42114beb505c2afa15c2ba70c8770064636f1c",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 0,
+    "transition_changed_pixels": [
+      18985,
+      7454,
+      5622,
+      6583
+    ],
+    "editable_live_source_used": false
+  },
+  "collector/white_rum": {
+    "live_file": "v2/collector/white_rum.webp",
+    "sha256": "bd2b9e2452d736c9a53989ae532612a7a0b5b7e55f8b11549966e8f27467537f",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      8953,
+      2529,
+      2726,
+      13165
+    ],
+    "editable_live_source_used": false
+  },
+  "collector/vermouth": {
+    "live_file": "v2/collector/vermouth.webp",
+    "sha256": "a99060fb101511a0f79f6608531804492e3e0de7288251347fe1afc3bae07d43",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      8675,
+      1328,
+      1418,
+      6290
+    ],
+    "editable_live_source_used": false
+  },
+  "collector/campari": {
+    "live_file": "v2/collector/campari.webp",
+    "sha256": "193ebdadf4c26cad2849b3b3a118a445dd7153c7eefbb021e31f3c18e5a6ab66",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      12711,
+      4938,
+      1692,
+      11302
+    ],
+    "editable_live_source_used": false
+  },
+  "collector/liqueur": {
+    "live_file": "v2/collector/liqueur.webp",
+    "sha256": "3a43e0924cd07a28ef5fdd61a664db23321b4e2a785455f1f7cc1fa25d6ea155",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      9991,
+      4846,
+      5240,
+      13334
+    ],
+    "editable_live_source_used": false
+  },
+  "collector/beer": {
+    "live_file": "v2/collector/beer.webp",
+    "sha256": "76015ebb30c84ca89ef6be3f671c99f1e486e4e69380f7ac6d10a92e18899b59",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      6910,
+      269,
+      535,
+      8139
+    ],
+    "editable_live_source_used": false
+  },
+  "collector/sparkling_wine": {
+    "live_file": "v2/collector/sparkling_wine.webp",
+    "sha256": "165bedb368714e2ebc69a336b150e1598cdf0278d764b95db875523cd6b43cba",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      5053,
+      553,
+      4264,
+      13538
+    ],
+    "editable_live_source_used": false
+  },
+  "kawaii/gin": {
+    "live_file": "v1/kawaii/gin.webp",
+    "sha256": "46f9f3710ce2ee03e82987e9bf8c7c20ba1eecfb3d810d649ae9feea73fb5c44",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      4989,
+      2856,
+      9797,
+      14019
+    ],
+    "editable_live_source_used": false
+  },
+  "kawaii/vodka": {
+    "live_file": "v1/kawaii/vodka.webp",
+    "sha256": "25a32f59e50ba46069f9372e8e0affd377a86e02ab26cc88c5132d74caccea69",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      4429,
+      3180,
+      11653,
+      14657
+    ],
+    "editable_live_source_used": false
+  },
+  "kawaii/whisky": {
+    "live_file": "v1/kawaii/whisky.webp",
+    "sha256": "1896c6a47408c61fac799bf15595d953c64c75772fe2873553a127b8c93483a1",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 0,
+    "transition_changed_pixels": [
+      10714,
+      4752,
+      10861,
+      16798
+    ],
+    "editable_live_source_used": false
+  },
+  "kawaii/rum": {
+    "live_file": "v1/kawaii/rum.webp",
+    "sha256": "ca590ec0ec3a5f3b4fa6fbee5efb98949a7b0a4955d8cc2d026c927c05389f95",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      7369,
+      5591,
+      11493,
+      13534
+    ],
+    "editable_live_source_used": false
+  },
+  "kawaii/tequila": {
+    "live_file": "v1/kawaii/tequila.webp",
+    "sha256": "3852ce735093aeb4c2db642bfdca398887ddbbb28e7e852c9ec2888ad0e09df2",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      7318,
+      5371,
+      10165,
+      16020
+    ],
+    "editable_live_source_used": false
+  },
+  "kawaii/white_rum": {
+    "live_file": "v2/kawaii/white_rum.webp",
+    "sha256": "1d7f875047183e68309b9932081c9ca227b4a478bed8d655fab1762350c67d6c",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      4538,
+      2290,
+      7149,
+      11529
+    ],
+    "editable_live_source_used": false
+  },
+  "kawaii/vermouth": {
+    "live_file": "v2/kawaii/vermouth.webp",
+    "sha256": "abd0055dd62f3f800b026aec8e4e7a2e6ebb15d1cd882ac080cffa72da704bfa",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      6651,
+      1717,
+      6493,
+      12576
+    ],
+    "editable_live_source_used": false
+  },
+  "kawaii/campari": {
+    "live_file": "v2/kawaii/campari.webp",
+    "sha256": "ae510271ae5cf53071a57c07551a80a9144e6b878e136463cc39d8d28feac492",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      8395,
+      3407,
+      8522,
+      13816
+    ],
+    "editable_live_source_used": false
+  },
+  "kawaii/liqueur": {
+    "live_file": "v2/kawaii/liqueur.webp",
+    "sha256": "e04f5949e9009823d5405193041202e00bc9bff43197fecf71d39fa59d9bd417",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      8105,
+      4656,
+      9749,
+      10336
+    ],
+    "editable_live_source_used": false
+  },
+  "kawaii/beer": {
+    "live_file": "v2/kawaii/beer.webp",
+    "sha256": "dba83df6189d61c61daf390e6e1e00e4c63614ea601b911c787928a5226e6848",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      3887,
+      5726,
+      6701,
+      7374
+    ],
+    "editable_live_source_used": false
+  },
+  "kawaii/sparkling_wine": {
+    "live_file": "v2/kawaii/sparkling_wine.webp",
+    "sha256": "4dc530f038ac8abd11d08725b69424500a2b2ed4e96f8668aa6394759591fc43",
+    "unchanged_full_rgb_at_all_visible_pixels": true,
+    "unchanged_approved_outline_alpha_at_every_fill": true,
+    "max_internal_alpha_adjustment": 5,
+    "transition_changed_pixels": [
+      5607,
+      1737,
+      4256,
+      12108
+    ],
+    "editable_live_source_used": false
+  }
+}

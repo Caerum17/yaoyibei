@@ -1,0 +1,62 @@
+{
+  "id": "shake_batch1_dark_stormy_01",
+  "status": "候选",
+  "source": "本批原创候选",
+  "segments": {
+    "zh": [
+      "低低的雷声，",
+      "刚好够当配乐。"
+    ],
+    "th": [
+      "เสียงฟ้าร้องเบา ๆ ",
+      "พอดีเป็นเพลงประกอบ"
+    ],
+    "en": [
+      "A low rumble. ",
+      "Just enough soundtrack."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "低低的雷声，",
+      "刚好够当配乐。"
+    ],
+    "th": [
+      "เสียงฟ้าร้องเบา ๆ",
+      "พอดีเป็นเพลงประกอบ"
+    ],
+    "en": [
+      "A low rumble.",
+      "Just enough soundtrack."
+    ]
+  },
+  "zh": "低低的雷声，刚好够当配乐。",
+  "th": "เสียงฟ้าร้องเบา ๆ พอดีเป็นเพลงประกอบ",
+  "en": "A low rumble. Just enough soundtrack.",
+  "thai_native_review": false
+}

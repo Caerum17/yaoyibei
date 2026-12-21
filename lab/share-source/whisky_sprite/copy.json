@@ -1,0 +1,62 @@
+{
+  "id": "shake_20261214_b_01",
+  "status": "候选",
+  "source": "https://docs.google.com/document/d/1mCZtM7TUVw150BRXgYoAJU3tYYd3edV0JbwGV8pi-V0/edit",
+  "segments": {
+    "zh": [
+      "气泡是",
+      "透明的烟花。"
+    ],
+    "th": [
+      "ฟองซ่าคือ",
+      "ดอกไม้ไฟที่โปร่งใส"
+    ],
+    "en": [
+      "Bubbles are ",
+      "transparent fireworks."
+    ]
+  },
+  "emphasis": {
+    "zh": [
+      1
+    ],
+    "th": [
+      1
+    ],
+    "en": [
+      1
+    ]
+  },
+  "visual_weight": {
+    "zh": [
+      0.7,
+      1.0
+    ],
+    "th": [
+      0.7,
+      1.0
+    ],
+    "en": [
+      0.7,
+      1.0
+    ]
+  },
+  "recommended_lines": {
+    "zh": [
+      "气泡是",
+      "透明的烟花。"
+    ],
+    "th": [
+      "ฟองซ่าคือ",
+      "ดอกไม้ไฟที่โปร่งใส"
+    ],
+    "en": [
+      "Bubbles are ",
+      "transparent fireworks."
+    ]
+  },
+  "zh": "气泡是透明的烟花。",
+  "th": "ฟองซ่าคือดอกไม้ไฟที่โปร่งใส",
+  "en": "Bubbles are transparent fireworks.",
+  "thai_native_review": false
+}
