@@ -43,7 +43,7 @@ async function setup(ctx,mode,log){
    return j(current.id==='g-1'?[{joined_at:'2026-12-01',households:{id:'h-cloud',name:'我家酒柜',invite_code:'CLOUD123'}}]:[])}
   if(u.pathname==='/rest/v1/cabinets'&&m==='GET'){const hid=u.searchParams.get('household_id');
    return j(hid==='eq.h-cloud'?{data:{bottles:[{type:'gin',size:700,left:500,brand:'云端金酒',photo:'',added:1}],mixers:[],made:3,log:[]},updated_at:'2026-12-17T00:00:00Z'}:{data:{},updated_at:'2026-12-17T00:00:01Z'})}
-  if(u.pathname==='/rest/v1/cabinets')return j({updated_at:new Date().toISOString()});
+  if(u.pathname==='/rest/v1/cabinets')return j([{updated_at:new Date().toISOString()}]); // PATCH + select：PostgREST 返回数组
   if(u.pathname.startsWith('/realtime'))return r.abort();
   return j({});
  });
