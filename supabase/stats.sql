@@ -123,3 +123,4 @@ $$;
 revoke all on function public.log_events(jsonb), public.get_stats(int), public.is_stats_admin(), public.save_line(text,text,text), public.get_line(text) from public;
 grant execute on function public.log_events(jsonb), public.save_line(text,text,text), public.get_line(text) to anon, authenticated;
 grant execute on function public.get_stats(int), public.is_stats_admin() to authenticated;
+revoke execute on function public.get_stats(int), public.is_stats_admin() from anon;  -- Supabase 默认会给新函数开 anon 权限，这里收回
