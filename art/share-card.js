@@ -38,7 +38,7 @@
   // 二维码方块：亚麻白底 + 深色码（模版里的 QR 占位位置：右下角）
   function qrRect(cfg, txt, CW, CH, avoid) {
     if (cfg && cfg.qr) return rel(cfg.qr, CW, CH);
-    var s = Math.round(CW * 0.115), m = Math.round(CW * 0.055);
+    var s = Math.round(CW * 0.155), m = Math.round(CW * 0.05); // 二维码约占宽度 15.5%（原 11.5% 太小，从屏幕上不好扫）
     var cands = [{ x: CW - m - s, y: CH - m - s }, { x: m, y: CH - m - s }, { x: CW - m - s, y: m + CH * 0.06 }];
     for (var i = 0; i < cands.length; i++) {
       var r = { x: cands[i].x, y: cands[i].y, w: s, h: s };
@@ -163,12 +163,14 @@
         var x = c.getContext('2d');
         x.drawImage(base, 0, 0, CW, CH);
         var txt = textRect(ap, CW, CH);
-        var qr = qrRect(cfg, txt, CW, CH);
+        var qr = qrRect(cfg, txt, CW, CH), prr;
         if (opts.photo) {
           var pr = cfg.photo ? null : calmPolaroid(busyMap(base), txt, qr, CW, CH);
-          drawPolaroid(x, opts.photo, pr || polaroidRect(cfg, txt, qr, CW, CH), opts.date || '', '"Cormorant Garamond", "Noto Serif SC", serif');
+          prr = pr || polaroidRect(cfg, txt, qr, CW, CH);
+          drawPolaroid(x, opts.photo, prr, opts.date || '', '"Cormorant Garamond", "Noto Serif SC", serif');
         }
         if (opts.url) drawQR(x, opts.url, qr);
+        ShareCard._last = { txt: txt, qr: qr, photo: prr || null, CW: CW, CH: CH }; // 测试用：记录这次的文字区和二维码位置
         return new Promise(function (r) { c.toBlob(r, opts.type || 'image/jpeg', 0.92); });
       });
     },
