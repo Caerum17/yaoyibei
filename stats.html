@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1b1426">
+<title>摇一杯 · 使用统计</title>
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#17121f;--card:#231b2e;--card2:#2e2440;--ink:#f4ece0;--mute:#a89cb8;--gold:#f0b94a;--teal:#5fc4b0;--rose:#e57a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans Thai",sans-serif}
+main{max-width:880px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:22px;margin:0}.sub{color:var(--mute);font-size:13px;margin:2px 0 18px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{background:var(--card2);color:var(--ink);border:0;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}.chip.on{background:var(--gold);color:#2a1d05;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.k{background:var(--card);border-radius:14px;padding:12px 14px}.k b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2}.k span{color:var(--mute);font-size:13px}.k small{color:var(--mute);font-size:12px;display:block}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:14px}.card h2{font-size:15px;margin:0 0 10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.row{display:grid;grid-template-columns:7.5em 1fr 3em;gap:8px;align-items:center;font-size:14px;margin:5px 0}.row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .n{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.track{background:var(--card2);border-radius:4px;height:10px;overflow:hidden}.track i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:8px}.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.chart i{display:block;width:100%;background:var(--teal);border-radius:3px 3px 0 0;min-height:1px}.chart em{font-style:normal;font-size:10px;color:var(--mute);margin-top:4px;white-space:nowrap}
+.legend{color:var(--mute);font-size:12px;margin-top:6px}
+.msg{background:var(--card);border-radius:14px;padding:20px;text-align:center;color:var(--mute)}.msg a{color:var(--gold)}
+.mute{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>摇一杯 · 使用统计</h1>
+<div class="sub">只统计匿名事件：设备随机编号 + 做了什么，不含账号、姓名或邮箱。时间按曼谷时区。</div>
+<div class="bar" id="days"></div>
+<div id="out"><div class="msg">加载中…</div></div>
+</main>
+<script src="vendor/supabase.js"></script>
+<script>
+const SB_URL="https://ctbzixfcdxqmldoalztd.supabase.co",SB_KEY="sb_publishable_RN-Yqptsj4oCA_lPs4LKsA_t1UjKIEy";
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"yaoyibei-auth"}});
+const $=s=>document.querySelector(s),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+let DAYS=+(new URLSearchParams(location.search).get("days"))||30,NAMES={};
+const nm=id=>NAMES[id]||id;
+function daysBar(){$("#days").innerHTML=[7,30,90].map(d=>`<button class="chip ${d===DAYS?"on":""}" onclick="DAYS=${d};daysBar();load()">最近 ${d} 天</button>`).join("")}
+const pct=(a,b)=>b?Math.round(a/b*100)+"%":"—";
+function list(title,arr,fmt){const max=Math.max(1,...arr.map(x=>x[1]));
+ return `<div class="card"><h2>${title}</h2>${arr.length?arr.map(([k,n])=>`<div class="row"><span class="nm" title="${esc(fmt?fmt(k):k)}">${esc(fmt?fmt(k):k)}</span><span class="track"><i style="width:${n/max*100}%"></i></span><span class="n">${n}</span></div>`).join(""):`<p class="mute" style="margin:0">还没有数据</p>`}</div>`}
+async function load(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session||session.user.is_anonymous){$("#out").innerHTML=`<div class="msg">请先在 <a href="./">摇一杯</a> 的「酒柜」页用 Google 登录，再回到这个页面。</div>`;return}
+ const {data,error}=await sb.rpc("get_stats",{p_days:DAYS});
+ if(error){$("#out").innerHTML=`<div class="msg">${/not allowed/.test(error.message)?"这个账号（"+esc(session.user.email)+"）没有查看统计的权限。":"读取失败："+esc(error.message)}</div>`;return}
+ const T=data.totals||{},D=data.daily||[];
+ const k=(n,l,s)=>`<div class="k"><b>${n??0}</b><span>${l}</span>${s?`<small>${s}</small>`:""}</div>`;
+ const maxV=Math.max(1,...D.map(d=>d.visitors));
+ const langs=Object.entries(data.langs||{}).map(([l,n])=>[{zh:"中文",th:"泰文",en:"英文"}[l]||l,n]).sort((a,b)=>b[1]-a[1]);
+ const how={preset:"默认文案",next:"换过一句",own:"自己写的"};
+ const shareHow=Object.entries(data.share_how||{}).map(([k,n])=>[k.split("+").map((x,i)=>i?"带照片":how[x]||x).join(" · "),n]).sort((a,b)=>b[1]-a[1]);
+ $("#out").innerHTML=`<div class="grid">
+  ${k(T.visitors,"访客（设备）",`回访 ${data.returning||0} 台`)}${k(T.shakes,"摇了几次",T.visitors?`平均每人 ${(T.shakes/T.visitors).toFixed(1)} 次`:"")}
+  ${k(T.makes,"做了几杯")}${k(T.shares,"分享出去",`打开分享页 ${T.share_opens||0} 次`)}
+  ${k(T.from_share,"扫分享码进来",`其中 ${pct(T.land_shakes,T.from_share)} 点了摇一杯`)}${k(T.bottles_added,"添加酒瓶",`登录 ${T.logins||0} 次`)}</div>
+ <div class="card"><h2>每天的访客</h2><div class="chart">${D.length?D.map(d=>`<div title="${d.day}：访客 ${d.visitors}，摇 ${d.shakes}，做 ${d.makes}，分享 ${d.shares}"><i style="height:${d.visitors/maxV*120}px"></i><em>${d.day.slice(5)}</em></div>`).join(""):`<p class="mute">还没有数据</p>`}</div><div class="legend">柱子高度是当天访客数，鼠标停在柱子上看摇、做、分享的次数</div></div>
+ <div class="cols">${list("摇到最多的酒",data.top_shaken||[],nm)}${list("做得最多的酒",data.top_made||[],nm)}</div>
+ <div class="cols">${list("分享最多的酒",data.top_shared||[],nm)}${list("分享图用的文案",shareHow)}</div>
+ <div class="cols">${list("访客语言",langs)}<div></div></div>`;
+}
+fetch("index.html").then(r=>r.text()).then(h=>{const m=h.match(/const DATA = (\{.*?\});\n/s);if(m){try{JSON.parse(m[1]).recipes.forEach(r=>NAMES[r.id]=r.name)}catch(e){}}}).catch(()=>{}).finally(()=>{daysBar();load()});
+</script>
+</body>
+</html>
