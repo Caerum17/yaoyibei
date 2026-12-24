@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), stage=$('stage');
 const T=(zh,th,en)=>({zh,th,en}), langs=['zh','th','en'];
-const MODES=[{id:'ice',name:T('破冰','ปาร์ตี้','ICE')},{id:'flirt',name:T('暧昧','จีบกัน','FLIRT')},{id:'adult',name:T('成人 18+','ผู้ใหญ่ 18+','AFTER DARK')}];
+const MODES=[{id:'ice',name:T('破冰','ปาร์ตี้','ICE')},{id:'flirt',name:T('暧昧 18+','จีบกัน 18+','FLIRT 18+')},{id:'adult',name:T('成人 18+','ผู้ใหญ่ 18+','AFTER DARK')}];
 const GAMES=[
 {id:'pressure',glyph:'◈',name:T('加压','อัดแรงดัน','HOLD'),title:T('气泡危机','แรงดันลุ้นระเบิด','PRESSURE')},
 {id:'balance',glyph:'⊜',name:T('平衡','ทรงตัว','BALANCE'),title:T('危险平衡','ทรงตัวให้รอด','BALANCE')},
@@ -53,14 +53,17 @@ function head(title,number=null){return '<div class="stage-top"><div class="stag
 function button(obj,{id='action',extra='',secondary=false}={}){return '<button type="button" class="'+(secondary?'secondary':'action')+(extra?' '+extra:'')+'" id="'+id+'">'+flag(obj)+'</button>'}
 function instructions(obj){return '<div id="message" class="instructions" role="status" aria-live="polite">'+msg(obj)+'</div>'}
 const NEXT=T('下一位','คนต่อไป','Next player'), NEW=T('再来一轮','เล่นรอบใหม่','New round'), LOSS=T('挑战时间','ถึงเวลาท้าทาย','Challenge time'), HOLD=T('按住','กดค้าง','Hold'), STOP=T('停！','หยุด!','STOP!');
+const DRINK_NOTE=T('喝酒或软饮都行。在泰国，满 20 岁才能喝酒。','เหล้าหรือน้ำอัดลมก็ได้ ในไทยต้องอายุ 20 ปีขึ้นไปถึงดื่มเหล้าได้','Alcohol or a soft drink, both count. In Thailand you must be 20 to drink alcohol.');
+const OR_SIP=T('不想做，就喝一口','ไม่อยากทำ ดื่ม 1 อึกแทนได้','Or take a sip instead'), NOD=T('对方点头才做；摇头，你喝一口','เขาพยักหน้าค่อยทำ ถ้าส่ายหน้า คุณดื่ม 1 อึก','Only if they nod. If not, you take a sip');
 function renderNav(){
   $('languages').innerHTML=langs.map(l=>'<button type="button" data-lang="'+l+'" aria-pressed="'+S.langs.includes(l)+'" class="'+(S.langs.includes(l)?'active':'')+'">'+({zh:'中',th:'ไทย',en:'EN'}[l])+'</button>').join('');
   $('modes').innerHTML=MODES.map(m=>'<button type="button" data-mode="'+m.id+'" aria-pressed="'+(S.mode===m.id)+'" class="mode '+(S.mode===m.id?'active':'')+'">'+flag(m.name)+'</button>').join('');
   $('tools').innerHTML=GAMES.map(g=>'<button type="button" data-game="'+g.id+'" aria-pressed="'+(S.game===g.id)+'" class="tool '+(S.game===g.id?'active':'')+'"><span class="glyph" aria-hidden="true">'+g.glyph+'</span>'+flag(g.name)+'</button>').join('');
   $('foot').textContent=phrase(T('一张桌 · 多种语言','โต๊ะเดียวกัน หลายภาษา','One table · many languages'));
   $('help').textContent=phrase(T('玩法','วิธีเล่น','Rules'));
-  const help=T('轮流操作，无需注册或记名字。输家或转盘抽卡者就是卡上的「你」。按卡面指定对象完成当前挑战，桌上的规则由你们商量。双人互动由双方选择参与，不合适就换卡。成人场仅供成年人。','ผลัดกันเล่น ไม่ต้องสมัครหรือกรอกชื่อ คนแพ้หรือคนหมุนวงล้อคือ “คุณ” บนการ์ด ทำภารกิจรอบนี้กับคนที่ระบุ ตกลงกติกากันเอง ภารกิจคู่ให้ทั้งสองคนเลือกเข้าร่วม หากไม่เหมาะให้เปลี่ยนการ์ด โหมดผู้ใหญ่สำหรับผู้ใหญ่เท่านั้น','Take turns. No sign-up or names. “You” on a card means the loser or the wheel spinner. Follow its participant label for this round. Your table decides the rules. Both people choose to take part in pair actions; swap cards if unsuitable. After Dark is for adults.');
+  const help=T('输了小游戏或转到转盘的人抽卡，卡上的「你」就是抽卡的人。不想做，就喝一口，这张卡就过了，别人不能再追加。「选一个人」就是用手指对方：对方点头才做；摇头，你喝一口，对方不用喝。暧昧场和成人场仅限 18 岁以上，不拍照、不录像；已经喝多的人不抽，也不能被选。','คนแพ้มินิเกมหรือคนหมุนวงล้อเป็นคนจั่วการ์ด “คุณ” ในการ์ดคือคนที่จั่ว ไม่อยากทำก็ดื่ม 1 อึกแทน แล้วผ่านเลย ห้ามใครสั่งเพิ่ม “เลือกหนึ่งคน” คือชี้ไปที่เขา เขาพยักหน้าค่อยทำ ถ้าส่ายหน้า คุณดื่ม 1 อึก เขาไม่ต้องดื่ม โหมดจีบกันและโหมดผู้ใหญ่สำหรับอายุ 18 ปีขึ้นไป ห้ามถ่ายรูปหรือวิดีโอ ใครเมามากแล้วไม่ต้องเล่นและห้ามเลือกเขา','Lose a game or spin the wheel and you draw a card. “You” is whoever drew it. Don’t want to do it? Take one sip and the card is over; nobody can add more. “Pick someone” means point at them: they nod, you do it. They shake their head, you take a sip and they don’t. Flirt and After Dark are 18+ only, with no photos or video. Anyone who has had too much doesn’t draw and can’t be picked.');
   $('helpPanel').innerHTML=S.langs.map(l=>'<p lang="'+l+'">'+escape(help[l])+'</p>').join('');
+  $('drinkNote').innerHTML=S.langs.map(l=>'<span lang="'+l+'">'+escape(DRINK_NOTE[l])+'</span>').join('');
   document.documentElement.lang=S.langs[0]==='zh'?'zh-Hans':S.langs[0];
 }
 function newData(game=S.game){
@@ -80,10 +83,10 @@ function showResult(reason,slot=null,kind='loss'){
 function lose(reason,delay=650){setMsg(reason);vibrate([75,70,150]);stage.classList.add('shock');later(()=>showResult(reason),delay)}
 function renderResult(){
   const mode=MODES.find(m=>m.id===S.mode),card=S.card;
-  const actor=S.resultType==='draw'?T('你 = 抽卡者','คุณ = คนเปิดการ์ด','You = Spinner'):T('你 = 本轮输家','คุณ = คนแพ้รอบนี้','You = Loser');
+  const seat=S.selected+1,actor=S.resultType==='pick'?T('你 = 第 '+seat+' 位','คุณ = คนที่ '+seat,'You = Seat '+seat):S.resultType==='draw'?T('你 = 抽卡者','คุณ = คนเปิดการ์ด','You = Spinner'):T('你 = 本轮输家','คุณ = คนแพ้รอบนี้','You = Loser');
   const scope=CARD_SCOPES[card.scope],kind=CARD_KINDS[card.kind];
-  stage.innerHTML=head(S.resultLabel||LOSS)+'<div class="center"><div class="result result-v03" data-cardid="'+escape(card.id)+'" data-kind="'+escape(card.kind)+'" data-scope="'+escape(card.scope)+'" data-mode="'+escape(S.mode)+'"><div class="result-top"><div class="deck-label">'+escape(phrase(mode.name))+'</div><div class="result-kind">'+flag(kind)+'</div></div><div class="result-symbol" aria-hidden="true">'+card.icon+'</div><div class="result-scope">'+flag(scope)+'</div><div class="result-body">'+msg(card)+'</div><div class="result-actor">'+escape(phrase(actor))+'</div></div></div><div class="actions">'+button(T('换一张','เปลี่ยนการ์ด','Swap'),{id:'swap',secondary:true})+button(NEW,{id:'next'})+'</div>';
-  listenClick('swap',()=>{S.card=draw(S.mode);renderStage()});listenClick('next',()=>fresh(S.game));
+  stage.innerHTML=head(S.resultLabel||LOSS)+'<div class="center"><div class="result result-v03" data-cardid="'+escape(card.id)+'" data-kind="'+escape(card.kind)+'" data-scope="'+escape(card.scope)+'" data-mode="'+escape(S.mode)+'"><div class="result-top"><div class="deck-label">'+escape(phrase(mode.name))+'</div><div class="result-kind">'+flag(kind)+'</div></div><div class="result-symbol" aria-hidden="true">'+card.icon+'</div><div class="result-scope">'+flag(scope)+'</div><div class="result-body">'+msg(card)+'</div><div class="result-rule">'+flag(card.scope==='pair'?NOD:OR_SIP)+'</div><div class="result-actor">'+escape(phrase(actor))+'</div></div></div><div class="actions">'+button(T('喝一口','ดื่ม 1 อึก','Take a sip'),{id:'sip',secondary:true})+button(T('做了','ทำแล้ว','Did it'),{id:'next'})+'</div><button type="button" class="swap" id="swap">'+escape(phrase(T('做不了？换一张','ทำไม่ได้? เปลี่ยนการ์ด','Can’t play this? Swap')))+'</button>';
+  listenClick('swap',()=>{S.card=draw(S.mode);renderStage()});listenClick('next',()=>fresh(S.game));listenClick('sip',()=>fresh(S.game));
 }
 // Unified pointer/keyboard hold: stable element, pointer capture; no click-to-pump shortcuts.
 function holdInput(el,start,move,end){
@@ -232,11 +235,12 @@ function wheel(){
  listenClick('picker-mode',()=>{S.wheelMode='pick';S.selected=-1;renderStage()});
 }
 function picker(){
- let running=false;
- stage.innerHTML=head(T('随机选人','สุ่มคน','PICK A SEAT'))+'<div class="center"><div class="seat-picker"><div class="seat-count"><button id="minus" type="button">−</button><b id="seats-count">'+S.seats+'</b><button id="plus" type="button">+</button></div><div id="seats" class="seats"></div></div></div>'+instructions(T('按座位顺序编号','นับตามลำดับที่นั่ง','Number seats in order'))+button(T('随机选择','สุ่มเลย','Pick'))+button(T('返回挑战转盘','กลับไปวงล้อภารกิจ','Back to challenges'),{id:'wheel-mode',secondary:true});
+ const PICK=T('随机选择','สุ่มเลย','Pick'),DRAW=T('抽卡','จั่วการ์ด','Draw a card'),ORDER=T('按座位顺序编号','นับตามลำดับที่นั่ง','Number seats in order');
+ let running=false;S.selected=-1;
+ stage.innerHTML=head(T('随机选人','สุ่มคน','PICK A SEAT'))+'<div class="center"><div class="seat-picker"><div class="seat-count"><button id="minus" type="button">−</button><b id="seats-count">'+S.seats+'</b><button id="plus" type="button">+</button></div><div id="seats" class="seats"></div></div></div>'+instructions(ORDER)+button(PICK)+button(T('返回挑战转盘','กลับไปวงล้อภารกิจ','Back to challenges'),{id:'wheel-mode',secondary:true});
  function paint(hot=false){$('seats-count').textContent=S.seats;$('seats').innerHTML=Array.from({length:S.seats},(_,i)=>'<div class="seat '+(i===S.selected?(hot?'hot':'selected'):'')+'">'+(i+1)+'</div>').join('');$('minus').disabled=running||S.seats<=2;$('plus').disabled=running||S.seats>=12}
- function change(by){if(running)return;S.seats=clamp(S.seats+by,2,12);S.selected=-1;paint()}
- listenClick('minus',()=>change(-1));listenClick('plus',()=>change(1));listenClick('action',()=>{if(running)return;running=true;$('action').disabled=true;$('wheel-mode').disabled=true;const end=rint(S.seats);let tick=0;function step(){S.selected=(S.selected+1)%S.seats;if(++tick>=15){S.selected=end;running=false;paint();setMsg(T('第 '+(end+1)+' 位','คนที่ '+(end+1),'Seat '+(end+1)));$('action').disabled=false;$('wheel-mode').disabled=false;vibrate(40)}else{paint(true);later(step,45+tick*4)}}step()});
+ function change(by){if(running)return;if(S.selected>=0){setButton('action',PICK);setMsg(ORDER)}S.seats=clamp(S.seats+by,2,12);S.selected=-1;paint()}
+ listenClick('minus',()=>change(-1));listenClick('plus',()=>change(1));listenClick('action',()=>{if(running)return;if(S.selected>=0){showResult(T('第 '+(S.selected+1)+' 位','คนที่ '+(S.selected+1),'Seat '+(S.selected+1)),null,'pick');return}running=true;$('action').disabled=true;$('wheel-mode').disabled=true;const end=rint(S.seats);let tick=0;function step(){S.selected=(S.selected+1)%S.seats;if(++tick>=15){S.selected=end;running=false;paint();setMsg(T('第 '+(end+1)+' 位，请抽卡','คนที่ '+(end+1)+' จั่วการ์ดเลย','Seat '+(end+1)+', draw a card'));setButton('action',DRAW);$('action').disabled=false;$('wheel-mode').disabled=false;vibrate(40)}else{paint(true);later(step,45+tick*4)}}step()});
  listenClick('wheel-mode',()=>{S.wheelMode='card';renderStage()});paint();
 }
 $('languages').addEventListener('click',ev=>{const l=ev.target.closest('button')?.dataset.lang;if(!l)return;if(S.langs.includes(l)){if(S.langs.length===1)return;S.langs=S.langs.filter(x=>x!==l)}else S.langs=langs.filter(x=>S.langs.includes(x)||x===l);savePrefs();refreshLanguage()});

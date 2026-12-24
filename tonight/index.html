@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#130f1b"><meta name="description" content="No language barrier. One table. Play together."><title>今晚不在家 · NOT HOME TONIGHT</title><meta property="og:type" content="website"><meta property="og:title" content="今晚不在家 · NOT HOME TONIGHT"><meta property="og:description" content="一台手机，中文 · ไทย · English 一起玩的酒桌小游戏"><meta property="og:url" content="https://drink.caerum.top/tonight/"><link rel="icon" href="../icon.svg"><link rel="apple-touch-icon" href="../icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="style.css">
-<style>/* 接入「摇一杯」加的：返回链接 + 刘海屏留白。GPT 原版 style.css / game.js / cards.js 保持不动 */
+<style>/* 接入「摇一杯」加的：返回链接 + 刘海屏留白。style.css 是 GPT 原版 */
 body{padding-top:env(safe-area-inset-top)}.back{justify-self:start;color:#d9bccb;font-size:13px;line-height:1.5;text-decoration:none;padding:4px 8px 4px 0}
-.age{border:1px solid #f0ac8966;border-radius:20px;background:#221b2e;color:#fdf0dc;padding:20px 16px;width:min(92vw,400px);text-align:center}.age::backdrop{background:#0b0910d9}.age p{margin:0 0 6px;line-height:1.5}.age p:first-child{font-size:20px;font-weight:800}.age .actions{margin-top:16px}</style></head>
+.age{border:1px solid #f0ac8966;border-radius:20px;background:#221b2e;color:#fdf0dc;padding:20px 16px;width:min(92vw,400px);text-align:center}.age::backdrop{background:#0b0910d9}.age p{margin:0 0 6px;line-height:1.5}.age p:first-child{font-size:20px;font-weight:800}.age .actions{margin-top:16px}.result-rule{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;font-size:13px;line-height:1.5;color:#ffdcaf}.result-rule .head{font-weight:750}.swap{display:block;margin:2px auto 0;padding:8px 10px;border:0;background:none;color:#cfb6c2;font:inherit;font-size:13px;line-height:1.5;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.drink-note{display:grid;gap:1px;margin:6px 4px 0;font-size:11px;line-height:1.5;color:#a996ab;text-align:center}</style></head>
 <body>
 <main class="app">
 <a class="back" id="back" href="../">← 摇一杯 · เขย่าสักแก้ว · Shake One</a>
@@ -10,13 +10,14 @@ body{padding-top:env(safe-area-inset-top)}.back{justify-self:start;color:#d9bccb
 <nav id="tools" class="tools" aria-label="Games"></nav>
 <section id="stage" class="stage"></section>
 <footer><span id="foot"></span><button type="button" id="help" aria-expanded="false">规则 / Rules</button></footer>
+<div class="drink-note" id="drinkNote"></div>
 <aside id="helpPanel" class="help-panel" hidden></aside>
 </main>
-<dialog class="age" id="age"><p lang="zh">成人场，仅限 18 岁以上</p><p lang="th">โหมดผู้ใหญ่ สำหรับอายุ 18 ปีขึ้นไป</p><p lang="en">Adults only. Are you all 18 or over?</p><div class="actions"><button type="button" class="secondary" id="ageNo">返回 · กลับ · Back</button><button type="button" class="action" id="ageYes">都满 18 岁<br>ทุกคนอายุ 18+<br>We are all 18+</button></div></dialog>
-<script>/* 成人场年龄确认：每次打开网页问一次。game.js 不动，在它之前拦下点击 */
-(()=>{const g=id=>document.getElementById(id),ok=()=>{try{return sessionStorage.getItem('nht-adult-ok')==='1'}catch{return passed}};let passed=false;
-try{const p=JSON.parse(localStorage.getItem('nht-prefs-v02'));if(p?.mode==='adult'&&!ok()){p.mode='ice';localStorage.setItem('nht-prefs-v02',JSON.stringify(p))}}catch{}
-g('modes').addEventListener('click',e=>{if(!e.target.closest('[data-mode="adult"]')||passed||ok())return;e.stopImmediatePropagation();g('age').showModal()},true);
+<dialog class="age" id="age"><p lang="zh">暧昧场和成人场，仅限 18 岁以上</p><p lang="th">โหมดจีบกันและโหมดผู้ใหญ่ สำหรับอายุ 18 ปีขึ้นไป</p><p lang="en">Flirt and After Dark are 18+. Are you all 18 or over?</p><div class="actions"><button type="button" class="secondary" id="ageNo">返回 · กลับ · Back</button><button type="button" class="action" id="ageYes">都满 18 岁<br>ทุกคนอายุ 18+<br>We are all 18+</button></div></dialog>
+<script>/* 暧昧场和成人场的年龄确认：每次打开网页问一次，在 game.js 之前拦下点击 */
+(()=>{const g=id=>document.getElementById(id),ok=()=>{try{return sessionStorage.getItem('nht-adult-ok')==='1'}catch{return passed}};let passed=false,want='flirt';
+try{const p=JSON.parse(localStorage.getItem('nht-prefs-v02'));if(p?.mode&&p.mode!=='ice'&&!ok()){p.mode='ice';localStorage.setItem('nht-prefs-v02',JSON.stringify(p))}}catch{}
+g('modes').addEventListener('click',e=>{const m=e.target.closest('[data-mode]')?.dataset.mode;if(!m||m==='ice'||passed||ok())return;want=m;e.stopImmediatePropagation();g('age').showModal()},true);
 g('ageNo').onclick=()=>g('age').close();
-g('ageYes').onclick=()=>{passed=true;try{sessionStorage.setItem('nht-adult-ok','1')}catch{}g('age').close();document.querySelector('[data-mode="adult"]').click()}})();</script>
+g('ageYes').onclick=()=>{passed=true;try{sessionStorage.setItem('nht-adult-ok','1')}catch{}g('age').close();document.querySelector('[data-mode="'+want+'"]').click()}})();</script>
 <script src="cards.js"></script><script src="game.js"></script></body></html>
