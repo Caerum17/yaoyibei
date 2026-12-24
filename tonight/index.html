@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#130f1b"><meta name="description" content="No language barrier. One table. Play together."><title>今晚不在家 · NOT HOME TONIGHT</title><link rel="icon" href="../icon.svg"><link rel="apple-touch-icon" href="../icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="style.css">
+<style>/* 接入「摇一杯」加的：返回链接 + 刘海屏留白。GPT 原版 style.css / game.js / cards.js 保持不动 */
+body{padding-top:env(safe-area-inset-top)}.back{justify-self:start;color:#d9bccb;font-size:13px;line-height:1.5;text-decoration:none;padding:4px 8px 4px 0}</style></head>
+<body>
+<main class="app">
+<a class="back" id="back" href="../">← 摇一杯 · เขย่าสักแก้ว · Shake One</a>
+<header><div class="brand"><span class="brand-title">今晚不在家</span><span class="brand-sub">NOT HOME TONIGHT</span></div><div class="languages" id="languages" aria-label="Languages"></div></header>
+<div id="modes" class="modes" aria-label="Game modes"></div>
+<nav id="tools" class="tools" aria-label="Games"></nav>
+<section id="stage" class="stage"></section>
+<footer><span id="foot"></span><button type="button" id="help" aria-expanded="false">规则 / Rules</button></footer>
+<aside id="helpPanel" class="help-panel" hidden></aside>
+</main>
+<script src="cards.js"></script><script src="game.js"></script></body></html>
