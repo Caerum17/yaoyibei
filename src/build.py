@@ -10,7 +10,7 @@ THEME_NAMES = {"vintage_press": "Vintage Press"}
 t = t.replace("__THEMES__", json.dumps({k: {**json.loads((here.parent/"themes"/k/"theme.json").read_text()), "name": n} for k, n in THEME_NAMES.items()}, ensure_ascii=False))
 (here.parent/"index.html").write_text(t)
 # 酒柜皮肤测试页：lab/cabinet/index.html（同一份代码，资源路径指回根目录；皮肤选择单独存，不影响正式页）
-lab = t.replace("<head>", '<head>\n<base href="../../">', 1).replace('"yaoyibei_skin"', '"yaoyibei_skin_lab"').replace('"yaoyibei_theme"', '"yaoyibei_theme_lab"').replace("<title>摇一杯 · 打工人宅家调酒</title>", "<title>摇一杯 · 酒柜皮肤测试</title>")
+lab = t.replace("<head>", '<head>\n<base href="../../">', 1).replace('"yaoyibei_skin"', '"yaoyibei_skin_lab"').replace('"yaoyibei_theme"', '"yaoyibei_theme_lab"').replace('DEFAULT_THEME="vintage_press"', 'DEFAULT_THEME="classic"').replace("<title>摇一杯 · 打工人宅家调酒</title>", "<title>摇一杯 · 酒柜皮肤测试</title>")
 (here.parent/"lab"/"cabinet").mkdir(parents=True, exist_ok=True)
 (here.parent/"lab"/"cabinet"/"index.html").write_text(lab)
 

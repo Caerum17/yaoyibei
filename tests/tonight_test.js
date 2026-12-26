@@ -45,7 +45,7 @@ for(const mode of ['flirt','adult']){const [c,p]=await open();await p.addInitScr
 // 60 张卡在窄屏三语下都不横向溢出
 {const [c,p]=await open({viewport:{width:320,height:700}});await p.goto(BASE+'tonight/');const bad=await p.evaluate(()=>{const o=[];for(const m of ['ice','flirt','adult'])for(const x of DECKS[m]){S.mode=m;S.card=x;S.screen='result';S.resultType='loss';renderNav();renderStage();if(document.documentElement.scrollWidth>innerWidth)o.push(x.id)}return o});ok(!bad.length,'窄屏溢出 '+bad);await c.close()}
 // 离线：只开过主页，断网后也能进游戏
-{const [c,p]=await open();await p.goto(BASE);await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(800);await c.setOffline(true);
- await p.reload();await p.click('#partyEntry');await p.waitForSelector('#pressure-value',{timeout:5000}).catch(()=>ok(false,'离线打不开游戏'));
- ok(await p.evaluate(()=>typeof DECKS==='object'&&getComputedStyle(document.querySelector('.stage')).borderRadius==='23px'),'离线样式或题库缺失');await p.click('#back');await p.waitForSelector('#shakeBtn');await c.close()}
+for(const [theme,door] of [['classic','#partyEntry'],['vintage_press','#vpDoor']]){const [c,p]=await open();await p.addInitScript(v=>localStorage.setItem('yaoyibei_theme',v),theme);await p.goto(BASE);await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(800);await c.setOffline(true);
+ await p.reload();await p.click(door);await p.waitForSelector('#pressure-value',{timeout:5000}).catch(()=>ok(false,'离线打不开游戏'));
+ ok(await p.evaluate(()=>typeof DECKS==='object'&&getComputedStyle(document.querySelector('.stage')).borderRadius==='23px'),'离线样式或题库缺失');await p.click('#back');await p.waitForSelector(door);await c.close()}
 await b.close();console.log(fails.length?'失败:\n- '+fails.join('\n- '):'全部通过');process.exit(fails.length?1:0)})().catch(e=>{console.error(e);process.exit(1)});

@@ -17,22 +17,42 @@
     {
       "id": "fresh",
       "sample": "highball",
-      "ink": "#133f5d"
+      "ink": "#133f5d",
+      "drinks": [
+        "highball",
+        "gin_tonic",
+        "brandy_soda"
+      ]
     },
     {
       "id": "sweet",
       "sample": "screwdriver",
-      "ink": "#78153c"
+      "ink": "#78153c",
+      "drinks": [
+        "screwdriver",
+        "rum_pineapple",
+        "gin_sprite"
+      ]
     },
     {
       "id": "rich",
       "sample": "whisky_cola",
-      "ink": "#603217"
+      "ink": "#603217",
+      "drinks": [
+        "whisky_cola",
+        "kahlua_milk",
+        "baileys_milk"
+      ]
     },
     {
       "id": "sour",
       "sample": "gimlet",
-      "ink": "#254b19"
+      "ink": "#254b19",
+      "drinks": [
+        "gimlet",
+        "daiquiri",
+        "whisky_lemontea"
+      ]
     }
   ]
 }
