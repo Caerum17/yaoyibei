@@ -1,0 +1,38 @@
+{
+  "id": "vintage_press",
+  "version": 1,
+  "scope": "drink",
+  "background": "#f7e7cf",
+  "panel": "#fff2dc",
+  "text": "#201810",
+  "secondary": "#594630",
+  "accent": "#bb2815",
+  "border": "#241b15",
+  "success": "#245d37",
+  "danger": "#a81910",
+  "radius": 4,
+  "shadow": "none",
+  "font": "system-ui,sans-serif",
+  "flavors": [
+    {
+      "id": "fresh",
+      "sample": "highball",
+      "ink": "#133f5d"
+    },
+    {
+      "id": "sweet",
+      "sample": "screwdriver",
+      "ink": "#78153c"
+    },
+    {
+      "id": "rich",
+      "sample": "whisky_cola",
+      "ink": "#603217"
+    },
+    {
+      "id": "sour",
+      "sample": "gimlet",
+      "ink": "#254b19"
+    }
+  ]
+}

@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base href="../../"><meta name="robots" content="noindex">
+<script>
+(()=>{const P="vp_preview:",s=sessionStorage,ls={getItem:k=>s.getItem(P+k),setItem:(k,v)=>s.setItem(P+k,v),removeItem:k=>s.removeItem(P+k)};
+Object.defineProperty(window,"localStorage",{value:ls,configurable:true});
+if(ls.getItem("yaoyibei")===null){ls.setItem("yaoyibei",JSON.stringify({bottles:[{type:"gin",brand:"",size:700,left:420,photo:"",added:1},{type:"vodka",brand:"",size:700,left:560,photo:"",added:2}],mixers:["ice","hot_water","salt","sugar","orange_juice"],made:0,log:[]}));ls.setItem("yaoyibei_theme","vintage_press")}})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1426">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="摇一杯">
+<meta name="description" content="摇一摇，今晚喝什么：记下家里的酒，一键抽一杯能做的调酒，100 款酒谱。เขย่าสักแก้ว คืนนี้ดื่มอะไรดี บันทึกเหล้าที่บ้าน แล้วสุ่มค็อกเทลที่ทำได้ทันที">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="摇一杯 · เขย่าสักแก้ว">
+<meta property="og:title" content="摇一杯 · เขย่าสักแก้ว｜今晚喝什么？">
+<meta property="og:description" content="记下家里的酒，摇一摇抽一杯今晚能做的调酒。บันทึกเหล้าที่บ้าน แล้วเขย่าสุ่มค็อกเทลที่ทำได้คืนนี้">
+<meta property="og:url" content="https://drink.caerum.top/">
+<meta property="og:image" content="https://drink.caerum.top/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="摇一杯 Shake One：鸡尾酒海报">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>预览 · Vintage Press（假数据）</title>
+<style>
+:root{--bg:#1b1426;--card:#271d36;--card2:#33274a;--ink:#f4eee6;--mute:#a99fb8;--gold:#f2b84b;--pink:#ff7a8a;--green:#6fd3a0;--line:#3d3156}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{padding:calc(14px + env(safe-area-inset-top)) 18px 6px}
+header h1{margin:0;font-size:22px}
+header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+main{padding:8px 16px}
+.tab{display:none}.tab.on{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#140f1d;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{flex:1;background:none;border:0;color:var(--mute);padding:10px 0 8px;font-size:12px}
+nav button b{display:block;font-size:22px;line-height:1.2}
+nav button.on{color:var(--gold)}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
+.btn{background:var(--gold);color:#2a1d05;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:600;width:100%}
+.btn.ghost{background:var(--card2);color:var(--ink)}
+.btn.small{width:auto;white-space:nowrap;padding:7px 12px;font-size:14px}
+.row{display:flex;gap:8px;align-items:center}
+.row input{min-width:0;flex:1}
+.mute{color:var(--mute);font-size:13px}
+h2{font-size:17px;margin:18px 0 10px}
+/* shake */
+#shakeZone{text-align:center;padding:26px 10px 18px}
+#stage{position:relative;height:130px;display:flex;align-items:center;justify-content:center}
+#shaker{font-size:84px;display:inline-block;transition:opacity .7s ease,filter .7s ease,transform .7s ease}
+#stage.mood #shaker{opacity:0;filter:blur(8px);transform:scale(.6)}
+#mood{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px;opacity:0;filter:blur(8px);transform:translateY(10px);transition:opacity .9s ease .25s,filter .9s ease .25s,transform .9s ease .25s;pointer-events:none}
+#stage.mood #mood{opacity:1;filter:blur(0);transform:none}
+#mood .m1{font-size:21px;font-weight:700;line-height:1.45;background:linear-gradient(90deg,#f2b84b,#ff7a8a,#c9a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#mood .m2{font-size:13px;color:var(--mute);margin-top:6px}
+#shaker.go{animation:shake .12s linear 8}
+#artBox{display:none;max-width:440px;margin:0 auto 6px;border-radius:2px;overflow:hidden}
+#shakeZone.art #stage{display:none}
+#shakeZone.art #artBox{display:block}
+#artHint{display:none;font-size:13px;color:var(--mute);margin:6px 0 2px}
+#shakeZone.art #artHint{display:block}
+@keyframes shake{0%{transform:rotate(-18deg) translateY(-6px)}50%{transform:rotate(18deg) translateY(6px)}100%{transform:rotate(-18deg)}}
+.stat{display:flex;justify-content:center;gap:22px;margin:10px 0 16px}
+.stat div{text-align:center}.stat b{display:block;font-size:24px;color:var(--gold)}
+.result h3{margin:0 0 2px;font-size:24px}
+.ing{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ing.miss{color:var(--pink)}
+ol{padding-left:20px;margin:8px 0}
+.tags span{display:inline-block;background:var(--card2);border-radius:20px;padding:1px 9px;font-size:12px;margin:0 4px 4px 0;color:var(--mute)}
+/* cabinet */
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bottle{min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3a2d52 0%,var(--card) 70%);border-radius:14px;padding:10px 6px 8px;text-align:center;position:relative;display:flex;flex-direction:column}
+.bottle>svg,.bottle>img{display:block;width:100%;height:130px;object-fit:contain}
+/* 酒瓶美术皮肤：皮肤只换瓶子，卡片背景/文字全站统一（规范 V1.0） */
+.bottle>img{border-radius:8px}
+.bottle .cbw{height:130px;display:flex;justify-content:center}
+.bottle .cb{position:relative;overflow:hidden;flex:none}
+.bottle .cb img{position:absolute;left:0;max-width:none;border-radius:0}
+.bottle .cb .hl{position:absolute;left:0;display:block}
+.bottle .cb img.dim{filter:grayscale(1) brightness(1.1) contrast(.7);opacity:.28}
+.bottle .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottle .ml{font-size:12px;color:var(--mute)}
+.bottle.low .ml{color:var(--pink)}
+.bar{height:4px;background:var(--line);border-radius:3px;margin:4px 6px 0;overflow:hidden;flex:none}
+.bottle .bar{margin-top:auto;position:relative;top:4px}
+.bottle .ml{margin-bottom:8px}.bar i{display:block;height:100%;background:var(--gold)}
+.low .bar i{background:var(--pink)}
+.add{border:2px dashed var(--line);background:none;color:var(--mute);border-radius:14px;min-height:170px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;color:var(--mute);border-radius:20px;padding:6px 12px;font-size:14px}
+.chip.on{background:var(--green);border-color:var(--green);color:#0d2a1c;font-weight:600}
+/* recipes */
+.rc{display:flex;justify-content:space-between;align-items:center;padding:11px 14px}
+.rc .st{font-size:12px;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.st.ok{background:var(--green);color:#0d2a1c}.st.one{background:var(--gold);color:#2a1d05}.st.no{background:var(--card2);color:var(--mute)}
+.filter{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:20}
+.modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
+input[type=range]{padding:0;accent-color:var(--gold)}
+.code{font:700 22px ui-monospace,Menlo,monospace;letter-spacing:3px;color:var(--gold)}
+.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--green);color:#0d2a1c;padding:9px 16px;border-radius:20px;font-weight:600;display:none;z-index:30}
+/* scanner */
+#scan{position:fixed;inset:0;background:#000;z-index:40;display:none;flex-direction:column}
+#scan.on{display:flex}
+#scan video{flex:1;width:100%;object-fit:cover}
+#scan .frame{position:absolute;left:10%;right:10%;top:35%;height:22%;border:3px solid var(--gold);border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.45)}
+#scan .bar2{padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--card)}
+.scanMsg{font-size:13px;color:var(--mute);margin:6px 0 0;min-height:18px}
+.scanMsg.ok{color:var(--green)}.scanMsg.err{color:var(--pink)}
+.sugg{background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-top:4px;overflow:hidden}
+.sugg div{padding:9px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.sugg div:last-child{border:0}.sugg small{color:var(--mute);white-space:nowrap}
+.shImg{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#1a100c;margin:12px 0;-webkit-touch-callout:default;user-select:auto}
+.shWait{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;background:#1a100c;color:#cdbfae;margin:12px 0;font-size:14px}
+/* 新手入门：一杯一张，左右滑（Yip 2026-12-15 选方案 C） */
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(art/fonts/cormorant-garamond-500-italic.woff2) format("woff2")}
+#starter{--st-serif:"Noto Serif SC","Songti SC","Noto Serif Thai",Georgia,serif;--st-lat:"Cormorant Garamond",Georgia,serif;font-family:var(--st-serif);border-top:1px solid var(--line);margin-top:10px;padding-top:22px}
+#starter .kick{font:italic 500 15px var(--st-lat);letter-spacing:.18em;color:var(--gold)}
+#starter h2{font-weight:600;font-size:26px;line-height:1.3;margin:4px 0 6px;letter-spacing:.02em}
+#starter .lead{color:var(--mute);font-size:14px;margin:0 0 16px}
+#starter .lat{font:italic 500 17px var(--st-lat);color:var(--mute);margin-left:4px}
+#stTrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+#stTrack::-webkit-scrollbar{display:none}
+#stTrack .cd{flex:none;width:min(78vw,320px);aspect-ratio:5/7;background:#241a13;position:relative;overflow:hidden;scroll-snap-align:center;cursor:pointer}
+#stTrack .cd>img.po{width:100%;height:100%;object-fit:cover;display:block}
+#stTrack .cd .bt{position:absolute;left:0;right:0;top:9%;height:58%;display:flex;justify-content:center}
+#stTrack .cd .bt img{height:100%;width:auto;display:block}
+#stTrack .cd .bt svg{height:100%;width:auto}
+#stTrack .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 18px;background:linear-gradient(transparent,rgba(12,8,5,.93) 42%)}
+#stTrack .cap .nm{font-size:23px;font-weight:600;line-height:1.3}
+#stTrack .cap .f{font-size:15px;margin-top:6px}
+#stTrack .cap .f em{font-style:normal;color:var(--gold);margin:0 7px}
+#stTrack .cap .f .ok{color:var(--mute)}
+#stDots{text-align:center;margin:12px 0 0;font-size:9px;letter-spacing:7px;color:var(--line)}
+#stDots b{color:var(--gold);font-weight:400}
+#starter .lbl{font-size:12px;letter-spacing:.2em;color:var(--mute);margin:20px 0 4px}
+html:lang(th) #starter .lbl{letter-spacing:0}
+#starter .buy{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+#starter .buy button{background:none;border:0;color:var(--gold);font:inherit;font-size:14px;padding:4px 0}
+#starter .buy .have{color:var(--mute);font-size:14px}
+#starter .age{color:var(--mute);font-size:12px;text-align:center;margin:18px 0 4px;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+/* 《今晚不在家》入口（游戏在 tonight/，由 GPT 设计制作） */
+.party{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:4px 0 14px}
+.party b{display:block;font:600 19px/1.35 "Noto Serif SC","Songti SC","Noto Serif Thai",Georgia,serif}
+.party span{display:block;color:var(--mute);font-size:13px}.party i{font-style:normal;color:var(--gold);font-size:20px}
+.shRow{display:flex;gap:8px;margin-bottom:8px}.shRow .btn{flex:1}
+/* 扫分享二维码进来的落地页 */
+.sheet.land{max-height:94vh;padding-top:14px}
+.land .lk{font:italic 500 14px var(--st-lat);letter-spacing:.16em;color:var(--gold);margin:2px 0 10px;text-align:center}
+.land .lpo{max-width:360px;margin:0 auto;border-radius:4px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.45);background:#000;aspect-ratio:4/5}
+.land .lpo>img{width:100%;height:100%;object-fit:cover;display:block}
+.land h3{margin:16px 0 0;text-align:center;font-size:22px}.land .lsub{text-align:center;color:var(--mute);font-size:13px;margin-top:2px}
+.land .lv{text-align:center;color:var(--ink);font-size:15px;line-height:1.6;margin:14px 6px 16px}
+.land .lmore{display:block;width:100%;background:none;border:0;color:var(--mute);font-size:14px;padding:12px 0 4px;text-decoration:underline;text-underline-offset:3px}
+.land .lrec{display:none;margin-top:8px}.land .lrec .result{padding-top:4px}.land .lrec .result>h3,.land .lrec .result>.mute:first-of-type{display:none}.land.open .lrec{display:block}.land.open .lmore{display:none}
+/* 界面主题加载中先不显示内容，避免闪一下经典版 */
+html.theme-boot body>*{visibility:hidden}
+</style>
+<script>
+/* 界面主题：themes/<id>/theme.json 由 src/build.py 嵌进来。默认经典版；存的主题不认识、文件加载失败，都退回经典版 */
+const THEMES={"vintage_press": {"id": "vintage_press", "version": 1, "scope": "drink", "background": "#f7e7cf", "panel": "#fff2dc", "text": "#201810", "secondary": "#594630", "accent": "#bb2815", "border": "#241b15", "success": "#245d37", "danger": "#a81910", "radius": 4, "shadow": "none", "font": "system-ui,sans-serif", "flavors": [{"id": "fresh", "sample": "highball", "ink": "#133f5d"}, {"id": "sweet", "sample": "screwdriver", "ink": "#78153c"}, {"id": "rich", "sample": "whisky_cola", "ink": "#603217"}, {"id": "sour", "sample": "gimlet", "ink": "#254b19"}], "name": "Vintage Press"}},THEME_KEY="yaoyibei_theme";
+let THEME="classic";try{const v=localStorage.getItem(THEME_KEY);if(Object.prototype.hasOwnProperty.call(THEMES,v))THEME=v}catch(e){}
+const THEME_VARS={background:"--bg",panel:"--card",text:"--ink",secondary:"--mute",accent:"--gold",border:"--line",success:"--green",danger:"--pink"};
+function themeVars(on){const h=document.documentElement,c=THEMES[THEME];for(const k in THEME_VARS)on?h.style.setProperty(THEME_VARS[k],c[k]):h.style.removeProperty(THEME_VARS[k]);
+ h.classList.toggle("theme-boot",on);if(on)h.dataset.theme=THEME;else delete h.dataset.theme;
+ document.querySelector("meta[name=theme-color]").content=on?c.background:"#1b1426"}
+if(THEME!=="classic")themeVars(true);
+</script>
+</head>
+<body>
+<header><div class="row" style="justify-content:space-between"><h1>🍸 <span data-i18n="appName"></span></h1><select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:4px 8px;font-size:14px"><option value="zh">中文</option><option value="en">English</option><option value="th">ไทย</option></select></div><p id="sub"></p></header>
+<main>
+ <div id="moveBar"></div>
+ <section class="tab on" id="t-shake">
+  <div id="shakeZone">
+   <div id="stage"><div id="shaker">🍸</div><div id="mood"><div class="m1"></div><div class="m2"></div></div></div>
+   <div id="artBox"></div><div id="artHint"></div>
+   <div class="stat"><div><b id="sCan">0</b><span class="mute" data-i18n="can"></span></div><div onclick="openNear()" style="cursor:pointer"><b id="sOne" style="text-decoration:underline dotted">0</b><span class="mute" data-i18n="one"></span></div><div><b id="sMade">0</b><span class="mute" data-i18n="made"></span></div></div>
+   <button class="btn" id="shakeBtn" data-i18n="shakeBtn"></button>
+   <label style="display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px;color:var(--ink)"><input type="checkbox" id="nearChk" style="width:auto" onchange="S.shakeNear=this.checked;localStorage.setItem('yaoyibei',JSON.stringify(S))"><span data-i18n="shakeNear"></span></label>
+   <label style="display:flex;justify-content:center;align-items:center;gap:6px;margin-top:6px;color:var(--ink)"><input type="checkbox" id="starterChk" style="width:auto" onchange="setStarter(this.checked)"><span data-i18n="starterChk"></span></label>
+   <p class="mute" id="motionHint" data-i18n="motion"></p>
+  </div>
+  <div id="result"></div>
+  <a class="party" id="partyEntry" href="tonight/"><div><b data-i18n="partyTitle"></b><span data-i18n="partySub"></span></div><i aria-hidden="true">→</i></a>
+  <div id="starter"></div>
+ </section>
+ <section class="tab" id="t-cab">
+  <h2 data-i18n="cab"></h2>
+  <div class="card" id="homeCard"></div>
+  <div class="chips" id="skins" style="margin-bottom:10px"></div>
+  <div class="chips" id="themes" style="margin-bottom:10px"></div>
+  <div class="shelf" id="shelf"></div>
+  <h2 data-i18n="mixers"></h2>
+  <p class="mute" style="margin-top:-6px" data-i18n="mixersHint"></p>
+  <div class="chips" id="mixers"></div>
+ </section>
+ <section class="tab" id="t-rec">
+  <h2 data-i18n="allRecipes"></h2>
+  <div class="filter" id="filter"></div>
+  <div id="recList"></div>
+ </section>
+</main>
+<nav>
+ <button class="on" data-t="shake"><b>🎲</b><span data-i18n="navShake"></span></button>
+ <button data-t="cab"><b>🍾</b><span data-i18n="navCab"></span></button>
+ <button data-t="rec"><b>📖</b><span data-i18n="navRec"></span></button>
+</nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="scan"><video id="scanVideo" playsinline muted></video><div class="frame"></div>
+ <div class="bar2"><p style="margin:0 0 8px" data-i18n="scanAim"></p>
+ <div class="row"><input id="scanManual" inputmode="numeric" data-i18n-ph="scanManualPh"><button class="btn small" onclick="manualCode()" data-i18n="query"></button></div>
+ <div style="height:8px"></div><button class="btn ghost" onclick="stopScan()" data-i18n="cancel"></button></div></div>
+<div class="toast" id="toast"></div>
+<script src="art/art-poster.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="art/share-card.js"></script>
+<script>
+const DATA = {"version": 1, "ingredients": {"gin": {"name": "金酒 Gin", "type": "spirit"}, "vodka": {"name": "伏特加 Vodka", "type": "spirit"}, "white_rum": {"name": "白朗姆 White Rum", "type": "spirit"}, "dark_rum": {"name": "黑朗姆 Dark Rum", "type": "spirit"}, "tequila": {"name": "龙舌兰 Tequila", "type": "spirit"}, "bourbon": {"name": "波本威士忌 Bourbon", "type": "spirit"}, "scotch": {"name": "苏格兰威士忌 Scotch", "type": "spirit"}, "brandy": {"name": "白兰地 Brandy", "type": "spirit"}, "triple_sec": {"name": "橙味利口酒 Triple Sec/君度", "type": "liqueur"}, "sweet_vermouth": {"name": "甜味美思 Sweet Vermouth", "type": "liqueur"}, "dry_vermouth": {"name": "干味美思 Dry Vermouth", "type": "liqueur"}, "campari": {"name": "金巴利 Campari", "type": "liqueur"}, "aperol": {"name": "阿佩罗 Aperol", "type": "liqueur"}, "coffee_liqueur": {"name": "咖啡利口酒 Kahlúa", "type": "liqueur"}, "amaretto": {"name": "杏仁利口酒 Amaretto", "type": "liqueur"}, "irish_cream": {"name": "百利甜 Irish Cream", "type": "liqueur"}, "sparkling_wine": {"name": "起泡酒 Prosecco", "type": "liqueur"}, "lime": {"name": "青柠汁", "type": "mixer"}, "lemon": {"name": "柠檬汁", "type": "mixer"}, "simple_syrup": {"name": "糖浆", "type": "mixer"}, "soda": {"name": "苏打水", "type": "mixer"}, "tonic": {"name": "汤力水", "type": "mixer"}, "cola": {"name": "可乐", "type": "mixer"}, "ginger_beer": {"name": "姜汁啤酒", "type": "mixer"}, "orange_juice": {"name": "橙汁", "type": "mixer"}, "cranberry_juice": {"name": "蔓越莓汁", "type": "mixer"}, "pineapple_juice": {"name": "菠萝汁", "type": "mixer"}, "grapefruit_juice": {"name": "西柚汁", "type": "mixer"}, "tomato_juice": {"name": "番茄汁", "type": "mixer"}, "coconut_cream": {"name": "椰浆", "type": "mixer"}, "cream": {"name": "淡奶油/牛奶", "type": "mixer"}, "espresso": {"name": "浓缩咖啡", "type": "mixer"}, "honey": {"name": "蜂蜜糖浆", "type": "mixer"}, "grenadine": {"name": "红石榴糖浆", "type": "mixer"}, "bitters": {"name": "苦精 Angostura", "type": "mixer"}, "mint": {"name": "薄荷叶", "type": "mixer"}, "egg_white": {"name": "蛋清", "type": "mixer"}, "sugar": {"name": "方糖/白砂糖", "type": "mixer"}, "salt": {"name": "盐", "type": "mixer"}, "ice": {"name": "冰块", "type": "mixer"}, "hot_water": {"name": "热水", "type": "mixer"}, "sprite": {"name": "雪碧/七喜 Sprite", "type": "mixer"}, "ginger_ale": {"name": "干姜水 Ginger Ale", "type": "mixer"}, "energy_drink": {"name": "红牛/能量饮料", "type": "mixer"}, "green_tea": {"name": "无糖绿茶", "type": "mixer"}, "oolong_tea": {"name": "乌龙茶", "type": "mixer"}, "lemon_tea": {"name": "柠檬茶", "type": "mixer"}, "apple_juice": {"name": "苹果汁", "type": "mixer"}, "coconut_water": {"name": "椰子水", "type": "mixer"}, "milk": {"name": "牛奶", "type": "mixer"}, "lychee_juice": {"name": "荔枝汁", "type": "mixer"}, "yogurt_drink": {"name": "养乐多", "type": "mixer"}, "beer": {"name": "啤酒 Beer", "type": "spirit"}}, "recipes": [{"id": "gin_tonic", "name": "金汤力", "nameEn": "Gin & Tonic", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "gin", "ml": 45}, {"item": "tonic", "ml": 120}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "倒入金酒", "沿杯壁倒入汤力水，轻搅一下", "挤一角青柠"], "tags": ["清爽", "入门"]}, {"id": "negroni", "name": "尼格罗尼", "nameEn": "Negroni", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "gin", "ml": 30}, {"item": "campari", "ml": 30}, {"item": "sweet_vermouth", "ml": 30}], "steps": ["三种酒倒入加冰的杯中", "搅拌 20 秒", "放一片橙皮"], "tags": ["苦甜", "经典"]}, {"id": "martini", "name": "干马天尼", "nameEn": "Dry Martini", "difficulty": 2, "glass": "马天尼杯", "ingredients": [{"item": "gin", "ml": 60}, {"item": "dry_vermouth", "ml": 10}], "steps": ["加冰搅拌 30 秒", "滤入冰过的杯子", "橄榄或柠檬皮装饰"], "tags": ["烈", "经典"]}, {"id": "gimlet", "name": "吉姆雷特", "nameEn": "Gimlet", "difficulty": 1, "glass": "碟形杯", "ingredients": [{"item": "gin", "ml": 60}, {"item": "lime", "ml": 20}, {"item": "simple_syrup", "ml": 15}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸甜"]}, {"id": "tom_collins", "name": "汤姆柯林斯", "nameEn": "Tom Collins", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "gin", "ml": 45}, {"item": "lemon", "ml": 25}, {"item": "simple_syrup", "ml": 15}, {"item": "soda", "ml": 90}], "steps": ["金酒、柠檬汁、糖浆加冰摇匀", "倒入装冰高球杯", "补满苏打水"], "tags": ["清爽"]}, {"id": "gin_fizz", "name": "金菲士", "nameEn": "Gin Fizz", "difficulty": 2, "glass": "高球杯", "ingredients": [{"item": "gin", "ml": 45}, {"item": "lemon", "ml": 25}, {"item": "simple_syrup", "ml": 15}, {"item": "soda", "ml": 60}, {"item": "egg_white", "qty": "1 个", "optional": true}], "steps": ["除苏打水外全部材料先无冰干摇，再加冰摇", "滤入杯中", "补苏打水"], "tags": ["绵密", "清爽"]}, {"id": "bees_knees", "name": "蜜蜂之膝", "nameEn": "Bee's Knees", "difficulty": 1, "glass": "碟形杯", "ingredients": [{"item": "gin", "ml": 60}, {"item": "lemon", "ml": 22}, {"item": "honey", "ml": 22}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸甜"]}, {"id": "french75", "name": "法式 75", "nameEn": "French 75", "difficulty": 2, "glass": "香槟杯", "ingredients": [{"item": "gin", "ml": 30}, {"item": "lemon", "ml": 15}, {"item": "simple_syrup", "ml": 10}, {"item": "sparkling_wine", "ml": 60}], "steps": ["金酒、柠檬汁、糖浆加冰摇匀", "滤入香槟杯", "补满起泡酒"], "tags": ["气泡", "派对"]}, {"id": "white_lady", "name": "白色佳人", "nameEn": "White Lady", "difficulty": 2, "glass": "碟形杯", "ingredients": [{"item": "gin", "ml": 40}, {"item": "triple_sec", "ml": 30}, {"item": "lemon", "ml": 20}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸甜"]}, {"id": "moscow_mule", "name": "莫斯科骡子", "nameEn": "Moscow Mule", "difficulty": 1, "glass": "铜杯/高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "ginger_beer", "ml": 120}, {"item": "lime", "ml": 10}], "steps": ["杯中加冰", "倒入伏特加和青柠汁", "补满姜汁啤酒"], "tags": ["清爽", "入门"]}, {"id": "screwdriver", "name": "螺丝刀", "nameEn": "Screwdriver", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "orange_juice", "ml": 120}], "steps": ["杯中加冰", "倒入伏特加和橙汁，搅一下"], "tags": ["入门", "果味"]}, {"id": "cosmopolitan", "name": "大都会", "nameEn": "Cosmopolitan", "difficulty": 2, "glass": "马天尼杯", "ingredients": [{"item": "vodka", "ml": 40}, {"item": "triple_sec", "ml": 15}, {"item": "cranberry_juice", "ml": 30}, {"item": "lime", "ml": 15}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["果味"]}, {"id": "bloody_mary", "name": "血腥玛丽", "nameEn": "Bloody Mary", "difficulty": 2, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "tomato_juice", "ml": 90}, {"item": "lemon", "ml": 15}, {"item": "salt", "qty": "少许"}], "steps": ["所有材料加冰在杯中搅匀", "可加黑胡椒、辣酱"], "tags": ["咸鲜", "早午餐"]}, {"id": "espresso_martini", "name": "浓缩咖啡马天尼", "nameEn": "Espresso Martini", "difficulty": 2, "glass": "马天尼杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "coffee_liqueur", "ml": 20}, {"item": "espresso", "ml": 30}], "steps": ["用力加冰摇 15 秒", "滤入杯中，表面有泡沫", "放三颗咖啡豆"], "tags": ["咖啡", "提神"]}, {"id": "black_russian", "name": "黑俄罗斯", "nameEn": "Black Russian", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "vodka", "ml": 50}, {"item": "coffee_liqueur", "ml": 20}], "steps": ["加冰搅拌即可"], "tags": ["咖啡", "入门"]}, {"id": "white_russian", "name": "白俄罗斯", "nameEn": "White Russian", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "coffee_liqueur", "ml": 20}, {"item": "cream", "ml": 30}], "steps": ["伏特加和咖啡利口酒倒入加冰的杯中", "缓缓倒入奶油"], "tags": ["奶香", "甜"]}, {"id": "sea_breeze", "name": "海风", "nameEn": "Sea Breeze", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 40}, {"item": "cranberry_juice", "ml": 90}, {"item": "grapefruit_juice", "ml": 30}], "steps": ["加冰在杯中搅匀"], "tags": ["果味", "清爽"]}, {"id": "mojito", "name": "莫吉托", "nameEn": "Mojito", "difficulty": 2, "glass": "高球杯", "ingredients": [{"item": "white_rum", "ml": 45}, {"item": "lime", "ml": 20}, {"item": "simple_syrup", "ml": 20}, {"item": "mint", "qty": "8-10 片"}, {"item": "soda", "ml": 60}], "steps": ["薄荷、青柠汁、糖浆在杯中轻压", "加白朗姆和碎冰", "补苏打水，搅拌"], "tags": ["清爽", "夏天"]}, {"id": "daiquiri", "name": "代基里", "nameEn": "Daiquiri", "difficulty": 1, "glass": "碟形杯", "ingredients": [{"item": "white_rum", "ml": 60}, {"item": "lime", "ml": 25}, {"item": "simple_syrup", "ml": 15}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸甜", "经典"]}, {"id": "cuba_libre", "name": "自由古巴", "nameEn": "Cuba Libre", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "white_rum", "ml": 45}, {"item": "cola", "ml": 120}, {"item": "lime", "ml": 10}], "steps": ["杯中加冰", "倒入朗姆和青柠汁", "补满可乐"], "tags": ["入门"]}, {"id": "pina_colada", "name": "椰林飘香", "nameEn": "Piña Colada", "difficulty": 2, "glass": "飓风杯", "ingredients": [{"item": "white_rum", "ml": 45}, {"item": "coconut_cream", "ml": 30}, {"item": "pineapple_juice", "ml": 90}], "steps": ["所有材料加冰摇匀或用搅拌机打碎", "倒入杯中"], "tags": ["热带", "甜"]}, {"id": "dark_stormy", "name": "月黑风高", "nameEn": "Dark 'n' Stormy", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "dark_rum", "ml": 50}, {"item": "ginger_beer", "ml": 100}, {"item": "lime", "ml": 10}], "steps": ["杯中加冰倒入姜汁啤酒", "缓缓倒入黑朗姆浮在上层"], "tags": ["辛香"]}, {"id": "mai_tai", "name": "迈泰", "nameEn": "Mai Tai", "difficulty": 3, "glass": "古典杯", "ingredients": [{"item": "white_rum", "ml": 30}, {"item": "dark_rum", "ml": 30}, {"item": "triple_sec", "ml": 15}, {"item": "lime", "ml": 25}, {"item": "amaretto", "ml": 10}], "steps": ["加冰摇匀约 10 秒，滤入杯中", "倒在碎冰上，薄荷装饰"], "tags": ["热带", "进阶"]}, {"id": "margarita", "name": "玛格丽特", "nameEn": "Margarita", "difficulty": 2, "glass": "玛格丽特杯", "ingredients": [{"item": "tequila", "ml": 50}, {"item": "triple_sec", "ml": 20}, {"item": "lime", "ml": 25}, {"item": "salt", "qty": "杯口一圈"}], "steps": ["杯口沾盐", "加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸爽", "经典"]}, {"id": "paloma", "name": "帕洛玛", "nameEn": "Paloma", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "tequila", "ml": 50}, {"item": "grapefruit_juice", "ml": 60}, {"item": "lime", "ml": 10}, {"item": "soda", "ml": 60}, {"item": "salt", "qty": "少许", "optional": true}], "steps": ["杯中加冰", "倒入所有材料，搅拌"], "tags": ["清爽"]}, {"id": "tequila_sunrise", "name": "龙舌兰日出", "nameEn": "Tequila Sunrise", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "tequila", "ml": 45}, {"item": "orange_juice", "ml": 90}, {"item": "grenadine", "ml": 15}], "steps": ["杯中加冰倒入龙舌兰和橙汁", "沿杯壁倒入红石榴糖浆，形成渐层"], "tags": ["颜值", "果味"]}, {"id": "old_fashioned", "name": "古典鸡尾酒", "nameEn": "Old Fashioned", "difficulty": 2, "glass": "古典杯", "ingredients": [{"item": "bourbon", "ml": 60}, {"item": "sugar", "qty": "1 块"}, {"item": "bitters", "qty": "2 抖"}, {"item": "soda", "qty": "少许"}], "steps": ["方糖加苦精和少量水压碎", "加大冰块和威士忌", "搅拌 30 秒，橙皮装饰"], "tags": ["烈", "经典"]}, {"id": "whisky_sour", "name": "威士忌酸", "nameEn": "Whisky Sour", "difficulty": 2, "glass": "古典杯", "ingredients": [{"item": "bourbon", "ml": 50}, {"item": "lemon", "ml": 25}, {"item": "simple_syrup", "ml": 20}, {"item": "egg_white", "qty": "1 个", "optional": true}], "steps": ["先无冰干摇，再加冰摇", "滤入加冰的杯中"], "tags": ["酸甜", "绵密"]}, {"id": "manhattan", "name": "曼哈顿", "nameEn": "Manhattan", "difficulty": 2, "glass": "马天尼杯", "ingredients": [{"item": "bourbon", "ml": 50}, {"item": "sweet_vermouth", "ml": 20}, {"item": "bitters", "qty": "2 抖"}], "steps": ["加冰搅拌 30 秒", "滤入杯中，樱桃装饰"], "tags": ["烈", "经典"]}, {"id": "highball", "name": "威士忌嗨棒", "nameEn": "Whisky Highball", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "scotch", "ml": 45}, {"item": "soda", "ml": 120}], "steps": ["杯中加满冰", "倒威士忌搅拌 13 圈", "沿杯壁倒苏打水，轻搅一次"], "tags": ["清爽", "入门"]}, {"id": "boulevardier", "name": "花花公子", "nameEn": "Boulevardier", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "bourbon", "ml": 40}, {"item": "campari", "ml": 30}, {"item": "sweet_vermouth", "ml": 30}], "steps": ["加冰搅拌", "橙皮装饰"], "tags": ["苦甜"]}, {"id": "godfather", "name": "教父", "nameEn": "Godfather", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "scotch", "ml": 45}, {"item": "amaretto", "ml": 20}], "steps": ["加冰搅拌即可"], "tags": ["甜", "入门"]}, {"id": "penicillin_lite", "name": "简易盘尼西林", "nameEn": "Penicillin (Easy)", "difficulty": 2, "glass": "古典杯", "ingredients": [{"item": "scotch", "ml": 50}, {"item": "lemon", "ml": 20}, {"item": "honey", "ml": 20}], "steps": ["加冰摇匀约 10 秒，滤入杯中", "可加一片姜"], "tags": ["暖身"]}, {"id": "hot_toddy", "name": "热托蒂", "nameEn": "Hot Toddy", "difficulty": 1, "glass": "马克杯", "ingredients": [{"item": "bourbon", "ml": 45}, {"item": "honey", "ml": 15}, {"item": "lemon", "ml": 10}, {"item": "hot_water", "ml": 100}], "steps": ["杯中放蜂蜜和柠檬汁", "倒入威士忌", "冲入热水搅匀"], "tags": ["暖身", "冬天"]}, {"id": "irish_coffee_lite", "name": "爱尔兰咖啡", "nameEn": "Irish Coffee (Easy)", "difficulty": 2, "glass": "玻璃杯", "ingredients": [{"item": "scotch", "ml": 40}, {"item": "espresso", "ml": 60}, {"item": "sugar", "qty": "1 茶匙"}, {"item": "hot_water", "ml": 60}, {"item": "cream", "ml": 20}], "steps": ["咖啡、热水和糖搅匀", "倒入威士忌", "表面缓缓铺上奶油"], "tags": ["咖啡", "冬天"]}, {"id": "sidecar", "name": "边车", "nameEn": "Sidecar", "difficulty": 2, "glass": "碟形杯", "ingredients": [{"item": "brandy", "ml": 50}, {"item": "triple_sec", "ml": 20}, {"item": "lemon", "ml": 20}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["酸甜", "经典"]}, {"id": "brandy_alexander", "name": "亚历山大", "nameEn": "Brandy Alexander", "difficulty": 2, "glass": "碟形杯", "ingredients": [{"item": "brandy", "ml": 30}, {"item": "coffee_liqueur", "ml": 30}, {"item": "cream", "ml": 30}], "steps": ["加冰摇匀约 10 秒，滤入杯中", "撒一点肉桂或豆蔻"], "tags": ["奶香", "甜点"]}, {"id": "aperol_spritz", "name": "阿佩罗橙光", "nameEn": "Aperol Spritz", "difficulty": 1, "glass": "红酒杯", "ingredients": [{"item": "aperol", "ml": 60}, {"item": "sparkling_wine", "ml": 90}, {"item": "soda", "ml": 30}], "steps": ["杯中加冰", "倒入起泡酒、Aperol、苏打水", "橙片装饰"], "tags": ["气泡", "低度"]}, {"id": "americano", "name": "美国佬", "nameEn": "Americano", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "campari", "ml": 30}, {"item": "sweet_vermouth", "ml": 30}, {"item": "soda", "ml": 90}], "steps": ["加冰倒入两种酒", "补满苏打水"], "tags": ["低度", "苦甜"]}, {"id": "amaretto_sour", "name": "杏仁酸", "nameEn": "Amaretto Sour", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "amaretto", "ml": 50}, {"item": "lemon", "ml": 25}, {"item": "simple_syrup", "ml": 10}], "steps": ["加冰摇匀约 10 秒，滤入杯中"], "tags": ["甜", "低度"]}, {"id": "baileys_coffee", "name": "百利甜咖啡", "nameEn": "Irish Cream Latte", "difficulty": 1, "glass": "马克杯", "ingredients": [{"item": "irish_cream", "ml": 40}, {"item": "espresso", "ml": 30}, {"item": "cream", "ml": 120}], "steps": ["咖啡倒入杯中", "加热牛奶和百利甜，搅匀"], "tags": ["奶香", "低度"]}, {"id": "mudslide", "name": "泥石流", "nameEn": "Mudslide", "difficulty": 1, "glass": "古典杯", "ingredients": [{"item": "vodka", "ml": 30}, {"item": "coffee_liqueur", "ml": 30}, {"item": "irish_cream", "ml": 30}], "steps": ["加冰搅拌或摇匀"], "tags": ["甜点"]}, {"id": "whisky_cola", "name": "威士忌可乐", "nameEn": "Whisky & Cola", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "scotch", "ml": 45}, {"item": "cola", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "入门"]}, {"id": "whisky_ginger", "name": "威士忌干姜", "nameEn": "Whisky Ginger", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "scotch", "ml": 45}, {"item": "ginger_ale", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "清爽"]}, {"id": "whisky_greentea", "name": "绿茶威士忌", "nameEn": "Whisky Green Tea", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "scotch", "ml": 40}, {"item": "green_tea", "ml": 150}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "清爽"]}, {"id": "whisky_oolong", "name": "乌龙威士忌", "nameEn": "Whisky Oolong", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "scotch", "ml": 40}, {"item": "oolong_tea", "ml": 150}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "清爽"]}, {"id": "whisky_soda_lime", "name": "泰式威士忌苏打", "nameEn": "Thai Whisky Soda", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "scotch", "ml": 45}, {"item": "soda", "ml": 120}, {"item": "lime", "ml": 10, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "清爽"]}, {"id": "whisky_apple", "name": "苹果威士忌", "nameEn": "Whisky Apple", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "scotch", "ml": 45}, {"item": "apple_juice", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "果味"]}, {"id": "whisky_lemontea", "name": "柠檬茶威士忌", "nameEn": "Whisky Lemon Tea", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "scotch", "ml": 45}, {"item": "lemon_tea", "ml": 150}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "酸甜"]}, {"id": "whisky_sprite", "name": "威士忌雪碧", "nameEn": "Whisky & Sprite", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "scotch", "ml": 45}, {"item": "sprite", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "入门"]}, {"id": "bourbon_cola", "name": "波本可乐", "nameEn": "Bourbon & Cola", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "bourbon", "ml": 45}, {"item": "cola", "ml": 120}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "入门"]}, {"id": "bourbon_ginger", "name": "波本干姜", "nameEn": "Bourbon Ginger", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "bourbon", "ml": 45}, {"item": "ginger_ale", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "辛香"]}, {"id": "gin_sprite", "name": "金酒雪碧", "nameEn": "Gin & Sprite", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "gin", "ml": 45}, {"item": "sprite", "ml": 120}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "入门"]}, {"id": "gin_grapefruit", "name": "西柚金酒", "nameEn": "Gin Grapefruit", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "gin", "ml": 45}, {"item": "grapefruit_juice", "ml": 90}, {"item": "soda", "ml": 30}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "果味"]}, {"id": "gin_apple", "name": "苹果金汤力", "nameEn": "Apple Gin Tonic", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "gin", "ml": 45}, {"item": "apple_juice", "ml": 90}, {"item": "tonic", "ml": 60}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "果味"]}, {"id": "gin_lychee", "name": "荔枝金酒苏打", "nameEn": "Lychee Gin Soda", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "gin", "ml": 40}, {"item": "lychee_juice", "ml": 60}, {"item": "soda", "ml": 60}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "果味"]}, {"id": "gin_ginger", "name": "金酒干姜", "nameEn": "Gin Buck", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "gin", "ml": 45}, {"item": "ginger_ale", "ml": 120}, {"item": "lime", "ml": 10, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "辛香"]}, {"id": "vodka_sprite", "name": "伏特加雪碧", "nameEn": "Vodka & Sprite", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "sprite", "ml": 120}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "入门"]}, {"id": "vodka_energy", "name": "伏特加红牛", "nameEn": "Vodka & Energy", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 40}, {"item": "energy_drink", "ml": 150}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "派对"]}, {"id": "cape_codder", "name": "鳕鱼角", "nameEn": "Cape Codder", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "cranberry_juice", "ml": 120}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "果味"]}, {"id": "greyhound", "name": "灵缇犬", "nameEn": "Greyhound", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "grapefruit_juice", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "清爽"]}, {"id": "vodka_apple", "name": "苹果伏特加", "nameEn": "Vodka Apple", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "apple_juice", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "果味"]}, {"id": "vodka_lemontea", "name": "柠檬茶伏特加", "nameEn": "Vodka Lemon Tea", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "lemon_tea", "ml": 150}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "酸甜"]}, {"id": "vodka_lychee", "name": "荔枝伏特加", "nameEn": "Lychee Vodka", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "lychee_juice", "ml": 90}, {"item": "soda", "ml": 30}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "果味"]}, {"id": "vodka_yakult", "name": "养乐多伏特加", "nameEn": "Yakult Vodka", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 30}, {"item": "yogurt_drink", "ml": 100}, {"item": "sprite", "ml": 60}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "甜"]}, {"id": "vodka_pineapple", "name": "菠萝伏特加", "nameEn": "Vodka Pineapple", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "pineapple_juice", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "热带"]}, {"id": "vodka_tonic", "name": "伏特加汤力", "nameEn": "Vodka Tonic", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "vodka", "ml": 45}, {"item": "tonic", "ml": 120}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "清爽"]}, {"id": "rum_sprite", "name": "朗姆雪碧", "nameEn": "Rum & Sprite", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "white_rum", "ml": 45}, {"item": "sprite", "ml": 120}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "入门"]}, {"id": "rum_coconut", "name": "椰子水朗姆", "nameEn": "Rum & Coconut Water", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "white_rum", "ml": 45}, {"item": "coconut_water", "ml": 150}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "热带"]}, {"id": "rum_pineapple", "name": "菠萝朗姆", "nameEn": "Rum Pineapple", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "white_rum", "ml": 45}, {"item": "pineapple_juice", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "热带"]}, {"id": "rum_orange", "name": "橙汁朗姆", "nameEn": "Rum & Orange", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "white_rum", "ml": 45}, {"item": "orange_juice", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "果味"]}, {"id": "thai_rum_energy", "name": "泰式红牛可乐朗姆", "nameEn": "Thai Rum Energy", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "dark_rum", "ml": 45}, {"item": "cola", "ml": 60}, {"item": "energy_drink", "ml": 60}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "派对"]}, {"id": "rum_ginger", "name": "朗姆干姜", "nameEn": "Rum Ginger", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "dark_rum", "ml": 45}, {"item": "ginger_ale", "ml": 120}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "辛香"]}, {"id": "rum_soda", "name": "泰式朗姆苏打", "nameEn": "Thai Rum Soda", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "dark_rum", "ml": 45}, {"item": "soda", "ml": 120}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "清爽"]}, {"id": "tequila_sprite", "name": "龙舌兰雪碧", "nameEn": "Tequila & Sprite", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "tequila", "ml": 45}, {"item": "sprite", "ml": 120}, {"item": "lime", "ml": 10, "optional": true}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "入门"]}, {"id": "ranch_water", "name": "牧场水", "nameEn": "Ranch Water", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "tequila", "ml": 45}, {"item": "soda", "ml": 120}, {"item": "lime", "ml": 15}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下", "挤一角青柠"], "tags": ["随手搭", "清爽"]}, {"id": "tequila_pineapple", "name": "菠萝龙舌兰", "nameEn": "Tequila Pineapple", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "tequila", "ml": 45}, {"item": "pineapple_juice", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "热带"]}, {"id": "brandy_soda", "name": "白兰地苏打", "nameEn": "Brandy Soda", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "brandy", "ml": 45}, {"item": "soda", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "清爽"]}, {"id": "brandy_cola", "name": "白兰地可乐", "nameEn": "Brandy & Cola", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "brandy", "ml": 45}, {"item": "cola", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "入门"]}, {"id": "brandy_ginger", "name": "白兰地干姜", "nameEn": "Brandy Ginger", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "brandy", "ml": 45}, {"item": "ginger_ale", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "辛香"]}, {"id": "brandy_greentea", "name": "绿茶白兰地", "nameEn": "Brandy Green Tea", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "brandy", "ml": 40}, {"item": "green_tea", "ml": 150}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "清爽"]}, {"id": "garibaldi", "name": "金巴利橙汁", "nameEn": "Garibaldi", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "campari", "ml": 45}, {"item": "orange_juice", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "苦甜"]}, {"id": "campari_soda", "name": "金巴利苏打", "nameEn": "Campari Soda", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "campari", "ml": 45}, {"item": "soda", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "低度"]}, {"id": "aperol_soda", "name": "阿佩罗苏打", "nameEn": "Aperol Soda", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "aperol", "ml": 60}, {"item": "soda", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "低度"]}, {"id": "kahlua_milk", "name": "咖啡利口酒牛奶", "nameEn": "Kahlúa Milk", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "coffee_liqueur", "ml": 45}, {"item": "milk", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "奶香"]}, {"id": "baileys_milk", "name": "百利甜牛奶", "nameEn": "Irish Cream Milk", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "irish_cream", "ml": 50}, {"item": "milk", "ml": 100}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "奶香"]}, {"id": "coffee_tonic", "name": "咖啡利口酒汤力", "nameEn": "Coffee Liqueur Tonic", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "coffee_liqueur", "ml": 30}, {"item": "tonic", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "咖啡"]}, {"id": "amaretto_cola", "name": "杏仁可乐", "nameEn": "Amaretto & Cola", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "amaretto", "ml": 45}, {"item": "cola", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "甜"]}, {"id": "amaretto_ginger", "name": "杏仁干姜", "nameEn": "Amaretto Ginger", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "amaretto", "ml": 45}, {"item": "ginger_ale", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "甜"]}, {"id": "orange_liqueur_soda", "name": "橙酒苏打", "nameEn": "Orange Liqueur Soda", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "triple_sec", "ml": 40}, {"item": "soda", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "低度"]}, {"id": "vermouth_tonic", "name": "味美思汤力", "nameEn": "Vermouth Tonic", "difficulty": 1, "glass": "高球杯", "ingredients": [{"item": "sweet_vermouth", "ml": 60}, {"item": "tonic", "ml": 120}], "steps": ["杯中加满冰", "先倒酒，再补满软饮", "轻轻搅两下"], "tags": ["随手搭", "低度"]}, {"id": "mimosa", "name": "含羞草", "nameEn": "Mimosa", "difficulty": 1, "glass": "香槟杯", "ingredients": [{"item": "sparkling_wine", "ml": 90}, {"item": "orange_juice", "ml": 60}], "steps": ["先倒橙汁", "再慢慢补满起泡酒"], "tags": ["随手搭", "气泡"]}, {"id": "thai_beer_ice", "name": "泰式冰啤", "nameEn": "Thai Beer on Ice", "difficulty": 1, "glass": "啤酒杯", "ingredients": [{"item": "beer", "ml": 330}, {"item": "lime", "ml": 5, "optional": true}], "steps": ["杯中加满冰", "倒入冰镇啤酒", "挤一角青柠"], "tags": ["随手搭", "啤酒", "清爽"]}, {"id": "shandy", "name": "柠檬香蒂", "nameEn": "Shandy", "difficulty": 1, "glass": "啤酒杯", "ingredients": [{"item": "beer", "ml": 200}, {"item": "sprite", "ml": 150}], "steps": ["啤酒和雪碧都先冰好", "先倒啤酒，再慢慢倒入雪碧"], "tags": ["随手搭", "啤酒", "低度"]}, {"id": "grapefruit_radler", "name": "西柚啤酒", "nameEn": "Grapefruit Radler", "difficulty": 1, "glass": "啤酒杯", "ingredients": [{"item": "beer", "ml": 200}, {"item": "grapefruit_juice", "ml": 100}, {"item": "soda", "ml": 50}], "steps": ["先倒西柚汁和苏打水", "再慢慢倒入冰啤酒"], "tags": ["随手搭", "啤酒", "果味"]}, {"id": "michelada", "name": "米切拉达", "nameEn": "Michelada", "difficulty": 1, "glass": "啤酒杯", "ingredients": [{"item": "beer", "ml": 300}, {"item": "lime", "ml": 20}, {"item": "tomato_juice", "ml": 60}, {"item": "salt", "qty": "杯口一圈"}], "steps": ["杯口沾盐，加冰", "倒入青柠汁和番茄汁", "补满啤酒，可加辣酱"], "tags": ["随手搭", "啤酒", "咸鲜"]}, {"id": "red_eye", "name": "红眼啤酒", "nameEn": "Red Eye", "difficulty": 1, "glass": "啤酒杯", "ingredients": [{"item": "beer", "ml": 250}, {"item": "tomato_juice", "ml": 100}], "steps": ["先倒番茄汁", "再慢慢倒入冰啤酒"], "tags": ["随手搭", "啤酒", "咸鲜"]}, {"id": "shandygaff", "name": "姜汁啤酒混饮", "nameEn": "Shandygaff", "difficulty": 1, "glass": "啤酒杯", "ingredients": [{"item": "beer", "ml": 200}, {"item": "ginger_ale", "ml": 150}], "steps": ["啤酒和干姜水都先冰好", "先倒啤酒，再慢慢倒入干姜水"], "tags": ["随手搭", "啤酒", "辛香"]}, {"id": "beer_cola", "name": "可乐啤酒", "nameEn": "Beer & Cola", "difficulty": 1, "glass": "啤酒杯", "ingredients": [{"item": "beer", "ml": 200}, {"item": "cola", "ml": 150}], "steps": ["啤酒和可乐都先冰好", "先倒啤酒，再慢慢倒入可乐"], "tags": ["随手搭", "啤酒", "甜"]}, {"id": "lychee_beer", "name": "荔枝啤酒", "nameEn": "Lychee Beer", "difficulty": 1, "glass": "啤酒杯", "ingredients": [{"item": "beer", "ml": 250}, {"item": "lychee_juice", "ml": 80}], "steps": ["先倒荔枝汁", "再慢慢倒入冰啤酒"], "tags": ["随手搭", "啤酒", "果味"]}]};
+const BRANDS = [["孟买蓝宝石 Bombay Sapphire", "bombay 孟买", "gin", 700], ["添加利 Tanqueray", "tanqueray 添加利 坦奎瑞", "gin", 700], ["必富达 Beefeater", "beefeater 必富达 将军", "gin", 700], ["亨利爵士 Hendrick's", "hendricks 亨利爵士 亨德里克斯", "gin", 700], ["哥顿 Gordon's", "gordons 哥顿 戈登", "gin", 700], ["植物学家 The Botanist", "botanist 植物学家", "gin", 700], ["罗库 Roku Gin", "roku 六", "gin", 700], ["猴王47 Monkey 47", "monkey 47 猴王", "gin", 500], ["希普史密斯 Sipsmith", "sipsmith", "gin", 700], ["Iron Balls Gin", "iron balls ไอรอนบอลส์", "gin", 700], ["Gilbey's 金酒 Gilbey's Special Dry Gin", "gilbeys gilbey special dry กิลบีย์ 吉尔贝", "gin", 700], ["绝对 Absolut", "absolut 绝对 瑞典", "vodka", 700], ["灰雁 Grey Goose", "grey goose 灰雁", "vodka", 700], ["斯米诺 Smirnoff", "smirnoff 斯米诺 皇冠", "vodka", 700], ["Gilbey's 伏特加 Gilbey's Vodka", "gilbeys gilbey vodka กิลบีย์ 吉尔贝", "vodka", 1000], ["雪树 Belvedere", "belvedere 雪树", "vodka", 700], ["苏连红 Stolichnaya", "stolichnaya stoli 苏连红", "vodka", 700], ["诗珞珂 Cîroc", "ciroc 诗珞珂", "vodka", 700], ["Tito's", "titos 蒂托", "vodka", 750], ["百加得白朗姆 Bacardi Carta Blanca", "bacardi 百加得 carta blanca 白", "white_rum", 700], ["百加得黑朗姆 Bacardi Carta Negra", "bacardi 百加得 carta negra 黑", "dark_rum", 700], ["摩根船长 Captain Morgan", "captain morgan 摩根船长", "dark_rum", 700], ["哈瓦那俱乐部3年 Havana Club 3", "havana club 哈瓦那 3年", "white_rum", 700], ["哈瓦那俱乐部7年 Havana Club 7", "havana club 哈瓦那 7年", "dark_rum", 700], ["海妖 Kraken", "kraken 海妖 克拉肯", "dark_rum", 700], ["萨凯帕 Zacapa", "zacapa 萨凯帕", "dark_rum", 700], ["外交官 Diplomático", "diplomatico 外交官", "dark_rum", 700], ["马利宝 Malibu", "malibu 马利宝 椰子", "white_rum", 700], ["桑颂 SangSom", "sangsom แสงโสม 桑颂 sang som", "dark_rum", 700], ["湄公 Mekhong", "mekhong แม่โขง 湄公", "dark_rum", 700], ["Chalong Bay 朗姆", "chalong bay ฉลองเบย์ 普吉", "white_rum", 700], ["培恩 Patrón Silver", "patron 培恩 silver", "tequila", 750], ["豪帅快活 Jose Cuervo", "jose cuervo 豪帅 快活 金", "tequila", 700], ["唐胡里奥 Don Julio", "don julio 唐胡里奥", "tequila", 750], ["奥美加 Olmeca", "olmeca 奥美加", "tequila", 700], ["1800 Tequila", "1800", "tequila", 750], ["Espolòn", "espolon 埃斯波隆", "tequila", 750], ["占边 Jim Beam", "jim beam 占边", "bourbon", 700], ["美格 Maker's Mark", "makers mark 美格", "bourbon", 700], ["野火鸡 Wild Turkey", "wild turkey 野火鸡", "bourbon", 700], ["水牛足迹 Buffalo Trace", "buffalo trace 水牛足迹", "bourbon", 700], ["四玫瑰 Four Roses", "four roses 四玫瑰", "bourbon", 700], ["活福 Woodford Reserve", "woodford 活福", "bourbon", 700], ["杰克丹尼 Jack Daniel's", "jack daniels 杰克丹尼 杰克丹尼尔", "bourbon", 700], ["尊尼获加红牌 Johnnie Walker Red", "johnnie walker 尊尼获加 红方 红牌 red", "scotch", 700], ["尊尼获加黑牌 Johnnie Walker Black", "johnnie walker 尊尼获加 黑方 黑牌 black", "scotch", 700], ["芝华士12年 Chivas Regal 12", "chivas 芝华士", "scotch", 700], ["百龄坛 Ballantine's", "ballantines 百龄坛", "scotch", 700], ["三只猴子 Monkey Shoulder", "monkey shoulder 三只猴子 猴肩", "scotch", 700], ["格兰菲迪12年 Glenfiddich 12", "glenfiddich 格兰菲迪", "scotch", 700], ["格兰威特12年 The Glenlivet 12", "glenlivet 格兰威特", "scotch", 700], ["麦卡伦12年 Macallan 12", "macallan 麦卡伦", "scotch", 700], ["拉弗格10年 Laphroaig 10", "laphroaig 拉弗格", "scotch", 700], ["威雀 Famous Grouse", "famous grouse 威雀", "scotch", 700], ["帝王 Dewar's", "dewars 帝王", "scotch", 700], ["尊美醇 Jameson", "jameson 尊美醇 爱尔兰", "scotch", 700], ["三得利角瓶 Suntory Kakubin", "suntory 三得利 角瓶 kakubin 角", "scotch", 700], ["三得利季 Suntory Toki", "suntory toki 季", "scotch", 700], ["一甲 Nikka From the Barrel", "nikka 一甲 余市 竹鹤", "scotch", 500], ["100 Pipers", "100 pipers ร้อยไปเปอร์ 百笛人", "scotch", 700], ["Blend 285", "blend 285 เบลนด์", "scotch", 700], ["Spey Royal", "spey royal สเปย์รอยัล", "scotch", 700], ["Hong Thong 红天鹅", "hong thong หงส์ทอง 红天鹅", "scotch", 700], ["Benmore", "benmore เบนมอร์", "scotch", 700], ["轩尼诗VS Hennessy VS", "hennessy 轩尼诗 vs", "brandy", 700], ["人头马VSOP Rémy Martin VSOP", "remy martin 人头马 vsop", "brandy", 700], ["马爹利 Martell", "martell 马爹利", "brandy", 700], ["Regency 丽晶白兰地", "regency รีเจนซี่ 丽晶", "brandy", 700], ["君度 Cointreau", "cointreau 君度", "triple_sec", 700], ["柑曼怡 Grand Marnier", "grand marnier 柑曼怡", "triple_sec", 700], ["迪凯堡橙皮 De Kuyper Triple Sec", "de kuyper dekuyper 迪凯堡 triple sec", "triple_sec", 700], ["仙山露红 Cinzano Rosso", "cinzano rosso 仙山露 红", "sweet_vermouth", 750], ["马天尼红威末 Martini Rosso", "martini rosso 马天尼 红", "sweet_vermouth", 750], ["马天尼干威末 Martini Extra Dry", "martini extra dry 马天尼 干", "dry_vermouth", 750], ["诺丽普拉 Noilly Prat", "noilly prat 诺丽普拉", "dry_vermouth", 750], ["卡帕诺 Carpano Antica", "carpano antica 卡帕诺", "sweet_vermouth", 1000], ["金巴利 Campari", "campari 金巴利", "campari", 700], ["阿佩罗 Aperol", "aperol 阿佩罗 开胃酒", "aperol", 700], ["甘露 Kahlúa", "kahlua 甘露 咖啡", "coffee_liqueur", 700], ["迪莎罗娜 Disaronno", "disaronno 迪莎罗娜 杏仁", "amaretto", 700], ["百利甜 Baileys", "baileys 百利甜 百利", "irish_cream", 700], ["马天尼起泡 Martini Prosecco", "martini prosecco 起泡", "sparkling_wine", 750], ["酩悦香槟 Moët & Chandon", "moet 酩悦 香槟 champagne", "sparkling_wine", 750], ["象牌 Chang", "chang ช้าง 象牌 象", "beer", 620], ["狮牌 Leo", "leo ลีโอ 狮牌 豹", "beer", 620], ["胜狮 Singha", "singha สิงห์ 胜狮", "beer", 630], ["Archa", "archa อาชา", "beer", 620], ["Federbräu", "federbrau federbräu เฟดเดอร์บรอย", "beer", 620], ["喜力 Heineken", "heineken 喜力", "beer", 330], ["虎牌 Tiger", "tiger 虎牌", "beer", 330], ["朝日 Asahi", "asahi 朝日 super dry", "beer", 330], ["麒麟 Kirin", "kirin 麒麟 一番榨", "beer", 330], ["科罗娜 Corona", "corona 科罗娜", "beer", 355], ["青岛 Tsingtao", "tsingtao 青岛", "beer", 330], ["雪花 Snow", "snow 雪花 勇闯天涯", "beer", 500], ["百威 Budweiser", "budweiser 百威", "beer", 330], ["嘉士伯 Carlsberg", "carlsberg 嘉士伯", "beer", 330], ["生力 San Miguel", "san miguel 生力", "beer", 330], ["福佳白 Hoegaarden", "hoegaarden 福佳 白啤", "beer", 330]];
+// 已知条码（公开库查不到的本地酒），条码: 品牌库里的显示名
+// 内置条码库（公开库查不到的东南亚酒）：条码 → 品牌库显示名，或 [显示名, 该条码对应容量ml]
+const KNOWN_CODES = {"8858820900022":"Regency 丽晶白兰地",
+ "4802306689110":["Gilbey's 伏特加 Gilbey's Vodka",1000],"4802306662151":["Gilbey's 金酒 Gilbey's Special Dry Gin",700]};
+const I = DATA.ingredients, R = DATA.recipes;
+const ALWAYS = ["ice","hot_water","salt","sugar"];
+const $ = s=>document.querySelector(s);
+const U={
+zh:{partyTitle:"什么？你说你今晚不在家？",partySub:"多国拼桌小游戏，中文、泰文、英文一起显示",shNext:"换一句",shWrite:"自己写一句",shWritePh:"想对朋友说的话…",shUse:"用这句",shTooLong:"太长了，海报上放不下，再短一点。",landKick:"A FRIEND POURED YOU ONE",landValue:"摇一杯：记下家里有的酒，摇一摇，抽一杯今晚就能做的。{0} 款酒谱，便利店就能买齐。",landShake:"摇一杯试试",landRecipe:"先看看{0}怎么做",syncConflict:"家人刚刚改过酒柜，你这次的改动没保存，已换成最新的酒柜，请再改一次。",saveFail:"存储空间满了，这次改动没保存。可以删掉几张酒瓶照片再试。",acctTitle:"👤 账号",acctIntro:"用 Google 登录后，酒柜存在云端：换手机、换网址、清缓存都能找回。",acctLogin:"用 Google 登录",acctAs:"已登录：{0}",acctLogout:"退出登录",logoutQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",loginOk:"已登录，酒柜已保存到账号",loginFail:"登录没成功：",moveTitle:"网站搬家啦 → drink.caerum.top",moveText:"新网址在泰国更快。先用 Google 登录，酒柜会跟着你一起搬过去。",moveGo:"直接去新网址",starterChk:"新手入门：推荐几杯简单好上手的",stKick:"FIRST POUR",stTitle:"今晚就能做的 {0} 杯。",stIntro:"左右滑。每杯只要一瓶酒 + 一样软饮，便利店都买得到。",stBuy:"这一杯要买的",stHave:"已有",stAddCab:"加进酒柜",stReady:"材料都齐了，点卡片看做法 🥂",stSeeList:"看新手入门",stAge:"仅限 20 岁以上 · 请适量饮酒",theme:"界面主题",theme_classic:"经典版",skin:"酒瓶皮肤",skin_collector:"收藏家",skin_cute:"可爱",tapAgain:"再摇一次，换一杯",shakeNear:"也摇「差一样」的",seeNear:"看看买什么能解锁更多",nearTitle:"差一样就能做的 {0} 款",nearIntro:"按缺的材料分组，买一样能解锁最多的排在前面。",buyUnlock:"缺{0} · 解锁 {1} 款",addIt:"添加这瓶",haveIt:"我家有",homeTitle:"☁️ 家庭共享酒柜",homeIntro:"和室友、对象共用一个酒柜，换手机也不丢。",homeCreate:"创建家庭酒柜",homeJoinPh:"输入邀请码",homeJoin:"加入",homeDefault:"我家酒柜",homeCode:"邀请码（发给要共享的人）",homeCopy:"复制",homeCopied:"已复制邀请码",homeLeave:"退出共享",homeLeaveQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",homeJoinQ:"加入后，这台手机上现有的酒柜会被家庭酒柜替换。确定吗？",synced:"已同步",syncing:"同步中…",syncFail:"同步失败，稍后自动重试",badCode:"邀请码不对，请检查一下",cloudFail:"连接云端失败：",members:"{0} 人共享",appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
+cab:"我的酒柜",mixers:"家里有的辅料",mixersHint:"点亮你手边有的，摇一摇只会推荐材料齐全的酒",allRecipes:"全部酒谱",navShake:"摇一摇",navCab:"酒柜",navRec:"酒谱",
+scanAim:"把酒瓶背面的条形码对准黄框",scanManualPh:"扫不出来？手动输入条码数字",query:"查询",cancel:"取消",subCount:"酒柜里有 {0} 瓶酒",subEmpty:"先去酒柜添加你家的酒吧 →",
+addBottle:"添加一瓶酒",all:"全部",stOk:"能做",miss1:"缺{0}",missN:"缺{0}样",noneYet:"还没有，去酒柜添加更多酒和辅料吧",optional:"可选",
+makeIt:"我做了这杯 🥂（自动扣减酒量）",shTitle:"分享这一杯",madeDone:"已记下这一杯：{0} 🥂",fromShare:"朋友分享给你的一杯，配方在这里 👇",fromShareGo:"我也来摇一杯（把家里的酒加进酒柜）",shMaking:"正在生成分享图…",shAddPhoto:"＋ 加一张我的实拍",shChangePhoto:"换一张照片",shNoPhoto:"去掉照片",shShare:"分享到 LINE / 微信 / 存到相册",shSave:"保存图片",shHint:"也可以长按图片保存。微信朋友圈需要先存到相册再发。",shPrivacy:"照片只在你的手机里合成，不会上传。",shBtn:"生成分享图",shFail:"生成失败，请再试一次",another:"换一杯",stillMiss:"还缺：{0}",sep:"、",cantMake:"现在的材料还凑不齐一杯 🥲",near:"差一样就能做的有：",nearItem:"{0}（缺{1}）",
+none:"暂无",emptyHint:"先去「酒柜」添加家里的酒，再点亮手边的辅料。",cheers:"干杯！已从酒柜扣减",cheersLow:"干杯！{0} 快喝完了",editTitle:"编辑一瓶酒",addTitle:"添加一瓶酒",
+scanBtn:"📷 扫条形码自动填写",type:"种类",brand:"品牌 / 名字（输入可搜索）",brandPh:"输入品牌搜索，比如：孟买、sangsom、芝华士",size:"瓶子容量",left:"还剩",
+photo:"照片（可选，用你自己那瓶的照片）",noPhoto:"去掉照片，用插画",save:"保存",del:"这瓶喝完了 / 删除",saved:"已放进酒柜",recognized:"✓ 认出来了：{0}",querying:"条码 {0}，正在查询…",
+found:"已找到",typeUnknown:"（种类没认出来，请手动选）",sizeConfirm:"（容量请确认）",netFail:"网络查询失败，请手动填写",notFound:"条码 {0} 没查到。",thaiHint:"泰国和东南亚产的酒在公开库里很少，",
+notFoundHint:"在下面「品牌」框里输入名字搜一下（比如 regency），保存后下次再扫这瓶就会秒认。也可以直接点种类：",camFail:"打不开相机：",camDenied:"请在浏览器设置里允许使用相机",camManual:"可以在下方手动输入条码",mine:"我的"},
+en:{partyTitle:"What? You're not home tonight?",partySub:"Table games in Chinese, Thai and English at once",shNext:"Another line",shWrite:"Write my own",shWritePh:"What do you want to tell your friend?",shUse:"Use this",shTooLong:"Too long to fit on the poster. Try something shorter.",landKick:"A FRIEND POURED YOU ONE",landValue:"Shake One: note what's in your home bar, shake, and get a drink you can make tonight. {0} recipes, all from the convenience store.",landShake:"Shake one for me",landRecipe:"See how to make {0}",syncConflict:"Someone else just changed the shared bar, so your last change wasn't saved. You're now seeing the latest version. Please make the change again.",saveFail:"Storage is full, so this change wasn't saved. Try removing some bottle photos.",acctTitle:"👤 Account",acctIntro:"Sign in with Google to keep your bar in the cloud. It stays with you on a new phone, a new address or after clearing the cache.",acctLogin:"Sign in with Google",acctAs:"Signed in: {0}",acctLogout:"Sign out",logoutQ:"This phone keeps a copy of the bar but stops syncing. Continue?",loginOk:"Signed in. Your bar is saved to your account",loginFail:"Sign-in failed: ",moveTitle:"We moved → drink.caerum.top",moveText:"The new address is faster in Thailand. Sign in with Google first and your bar moves with you.",moveGo:"Go to the new address",starterChk:"Beginner: suggest a few easy drinks",stKick:"FIRST POUR",stTitle:"{0} drinks you can make tonight.",stIntro:"Swipe. Each one is just one bottle + one soft drink from the convenience store.",stBuy:"To buy for this one",stHave:"Have it",stAddCab:"Add to my bar",stReady:"You have everything. Tap the card for the steps 🥂",stSeeList:"See beginner drinks",stAge:"Adults 20+ only · Please drink responsibly",theme:"Theme",theme_classic:"Classic",skin:"Bottle skin",skin_collector:"Collector",skin_cute:"Cute",tapAgain:"Shake again for another",shakeNear:"Also shake drinks missing 1 item",seeNear:"What to buy to unlock more",nearTitle:"{0} drinks just 1 item away",nearIntro:"Grouped by the missing item. Items that unlock the most drinks come first.",buyUnlock:"Need {0} · unlocks {1}",addIt:"Add bottle",haveIt:"I have it",homeTitle:"☁️ Shared home bar",homeIntro:"Share one bar with roommates or your partner, and keep it when you change phones.",homeCreate:"Create a shared bar",homeJoinPh:"Invite code",homeJoin:"Join",homeDefault:"Our bar",homeCode:"Invite code (send it to people you share with)",homeCopy:"Copy",homeCopied:"Invite code copied",homeLeave:"Stop sharing",homeLeaveQ:"This phone keeps a copy of the bar but stops syncing. Continue?",homeJoinQ:"Joining replaces the bar on this phone with the shared one. Continue?",synced:"Synced",syncing:"Syncing…",syncFail:"Sync failed, will retry",badCode:"That invite code is not valid",cloudFail:"Cloud connection failed: ",members:"{0} people sharing",appName:"Shake One",sub:"Home cocktails for busy people",can:"Can make",one:"1 missing",made:"Made",shakeBtn:"Shake! What's tonight's drink?",motion:"Or just shake your phone",motionIOS:"On iPhone, tap the button once to allow shake detection",
+cab:"My bar",mixers:"Mixers at home",mixersHint:"Light up what you have. Shake only picks drinks you can fully make.",allRecipes:"All recipes",navShake:"Shake",navCab:"My bar",navRec:"Recipes",
+scanAim:"Line up the barcode on the back of the bottle inside the frame",scanManualPh:"Can't scan? Type the barcode number",query:"Look up",cancel:"Cancel",subCount:"{0} bottles in your bar",subEmpty:"Add your bottles in My bar first →",
+addBottle:"Add a bottle",all:"All",stOk:"Ready",miss1:"Need {0}",missN:"Need {0}",noneYet:"Nothing yet. Add more bottles and mixers in My bar.",optional:"optional",
+makeIt:"I made this 🥂 (deduct from my bar)",shTitle:"Share this drink",madeDone:"Logged: {0} 🥂",fromShare:"A friend shared this drink with you. Here is the recipe 👇",fromShareGo:"Shake my own (add the bottles I have)",shMaking:"Making your share image…",shAddPhoto:"＋ Add my own photo",shChangePhoto:"Change photo",shNoPhoto:"Remove photo",shShare:"Share to LINE / WeChat / Save to Photos",shSave:"Save image",shHint:"You can also long-press the image to save it.",shPrivacy:"Your photo is combined on this phone only and never uploaded.",shBtn:"Make a share image",shFail:"Could not make the image, please try again",another:"Shake again",stillMiss:"Still missing: {0}",sep:", ",cantMake:"Not enough ingredients for a drink yet 🥲",near:"One ingredient away: ",nearItem:"{0} (need {1})",
+none:"none",emptyHint:"Add your bottles in My bar, then light up the mixers you have.",cheers:"Cheers! Deducted from your bar",cheersLow:"Cheers! {0} is almost empty",editTitle:"Edit bottle",addTitle:"Add a bottle",
+scanBtn:"📷 Scan barcode to fill in",type:"Type",brand:"Brand / name (type to search)",brandPh:"Search brands, e.g. Bombay, SangSom, Chivas",size:"Bottle size",left:"Left:",
+photo:"Photo (optional, your own bottle)",noPhoto:"Remove photo, use illustration",save:"Save",del:"Finished / delete",saved:"Added to your bar",recognized:"✓ Recognized: {0}",querying:"Barcode {0}, looking up…",
+found:"Found",typeUnknown:" (type not recognized, please pick)",sizeConfirm:" (please check size)",netFail:"Lookup failed, please fill in manually",notFound:"Barcode {0} not found. ",thaiHint:"Thai / Southeast Asian products are rarely in public databases. ",
+notFoundHint:"Search the name in the Brand box below (e.g. regency). After saving, this bottle will be recognized instantly next time. Or pick a type:",camFail:"Can't open camera: ",camDenied:"please allow camera access in browser settings",camManual:"you can type the barcode below",mine:"mine"},
+th:{partyTitle:"อะไรนะ? คืนนี้ไม่อยู่บ้านเหรอ?",partySub:"เกมบนโต๊ะ แสดงจีน ไทย อังกฤษพร้อมกัน",shNext:"เปลี่ยนข้อความ",shWrite:"เขียนเอง",shWritePh:"อยากบอกอะไรเพื่อน…",shUse:"ใช้ข้อความนี้",shTooLong:"ยาวเกินไป ใส่ในโปสเตอร์ไม่พอ ลองให้สั้นลง",landKick:"A FRIEND POURED YOU ONE",landValue:"เขย่าสักแก้ว: บันทึกเหล้าที่มีที่บ้าน เขย่า แล้วสุ่มค็อกเทลที่ทำได้คืนนี้ มี {0} สูตร ของหาซื้อได้ในร้านสะดวกซื้อ",landShake:"ลองเขย่าสักแก้ว",landRecipe:"ดูวิธีทำ{0}ก่อน",syncConflict:"มีคนในบ้านเพิ่งแก้บาร์ การแก้ไขล่าสุดของคุณจึงยังไม่ได้บันทึก ตอนนี้แสดงบาร์เวอร์ชันล่าสุดแล้ว กรุณาแก้ไขอีกครั้ง",saveFail:"พื้นที่เก็บข้อมูลเต็ม การแก้ไขนี้ยังไม่ได้บันทึก ลองลบรูปขวดบางรูปแล้วลองใหม่",acctTitle:"👤 บัญชี",acctIntro:"ลงชื่อเข้าใช้ด้วย Google เพื่อเก็บบาร์ไว้บนคลาวด์ เปลี่ยนโทรศัพท์ เปลี่ยนเว็บ หรือล้างแคชก็ยังอยู่",acctLogin:"ลงชื่อเข้าใช้ด้วย Google",acctAs:"ลงชื่อเข้าใช้แล้ว: {0}",acctLogout:"ออกจากระบบ",logoutQ:"โทรศัพท์นี้จะเก็บสำเนาบาร์ไว้ แต่จะไม่ซิงก์อีก ตกลงไหม?",loginOk:"ลงชื่อเข้าใช้แล้ว บาร์ถูกบันทึกในบัญชี",loginFail:"ลงชื่อเข้าใช้ไม่สำเร็จ: ",moveTitle:"เราย้ายเว็บแล้ว → drink.caerum.top",moveText:"เว็บใหม่เร็วกว่าในไทย ลงชื่อเข้าใช้ด้วย Google ก่อน แล้วบาร์จะย้ายไปด้วย",moveGo:"ไปเว็บใหม่เลย",starterChk:"มือใหม่: แนะนำเมนูง่ายๆ ที่ใช้ของไม่กี่อย่าง",stKick:"FIRST POUR",stTitle:"{0} แก้วที่ทำได้คืนนี้",stIntro:"ปัดซ้ายขวา แต่ละแก้วใช้แค่เหล้าหนึ่งขวด + เครื่องดื่มหนึ่งอย่างจากร้านสะดวกซื้อ",stBuy:"ของที่ต้องซื้อสำหรับแก้วนี้",stHave:"มีแล้ว",stAddCab:"เพิ่มเข้าบาร์",stReady:"ของครบแล้ว แตะการ์ดเพื่อดูวิธีทำ 🥂",stSeeList:"ดูเมนูสำหรับมือใหม่",stAge:"สำหรับผู้ที่มีอายุ 20 ปีขึ้นไป · โปรดดื่มอย่างรับผิดชอบ",theme:"ธีม",theme_classic:"คลาสสิก",skin:"สกินขวด",skin_collector:"นักสะสม",skin_cute:"น่ารัก",tapAgain:"เขย่าอีกครั้งเพื่อสุ่มใหม่",shakeNear:"สุ่มเมนูที่ขาด 1 อย่างด้วย",seeNear:"ดูว่าควรซื้ออะไรเพิ่ม",nearTitle:"ขาดอีกแค่ 1 อย่าง {0} เมนู",nearIntro:"จัดกลุ่มตามสิ่งที่ขาด สิ่งที่ปลดล็อกได้มากที่สุดอยู่บนสุด",buyUnlock:"ขาด{0} · ปลดล็อก {1} เมนู",addIt:"เพิ่มขวด",haveIt:"มีแล้ว",homeTitle:"☁️ บาร์แชร์ในบ้าน",homeIntro:"ใช้บาร์เดียวกันกับรูมเมทหรือแฟน และข้อมูลไม่หายเมื่อเปลี่ยนโทรศัพท์",homeCreate:"สร้างบาร์แชร์",homeJoinPh:"รหัสเชิญ",homeJoin:"เข้าร่วม",homeDefault:"บาร์ของเรา",homeCode:"รหัสเชิญ (ส่งให้คนที่จะแชร์ด้วย)",homeCopy:"คัดลอก",homeCopied:"คัดลอกรหัสเชิญแล้ว",homeLeave:"เลิกแชร์",homeLeaveQ:"โทรศัพท์นี้จะเก็บสำเนาบาร์ไว้ แต่จะไม่ซิงก์อีก ตกลงไหม?",homeJoinQ:"เมื่อเข้าร่วม บาร์ในโทรศัพท์นี้จะถูกแทนที่ด้วยบาร์ที่แชร์ ตกลงไหม?",synced:"ซิงก์แล้ว",syncing:"กำลังซิงก์…",syncFail:"ซิงก์ไม่สำเร็จ จะลองใหม่",badCode:"รหัสเชิญไม่ถูกต้อง",cloudFail:"เชื่อมต่อคลาวด์ไม่ได้: ",members:"แชร์กัน {0} คน",appName:"เขย่าสักแก้ว",sub:"คู่มือค็อกเทลทำเองที่บ้านสำหรับคนทำงาน",can:"ทำได้เลย",one:"ขาด 1 อย่าง",made:"ทำไปแล้ว",shakeBtn:"เขย่าเลย! คืนนี้ดื่มอะไรดี",motion:"หรือเขย่าโทรศัพท์ได้เลย",motionIOS:"บน iPhone แตะปุ่มครั้งแรกเพื่ออนุญาตการเขย่า",
+cab:"บาร์ของฉัน",mixers:"มิกเซอร์ที่มีที่บ้าน",mixersHint:"เลือกสิ่งที่คุณมี การเขย่าจะสุ่มเฉพาะเมนูที่ทำได้ครบ",allRecipes:"สูตรทั้งหมด",navShake:"เขย่า",navCab:"บาร์",navRec:"สูตร",
+scanAim:"เล็งบาร์โค้ดด้านหลังขวดให้อยู่ในกรอบ",scanManualPh:"สแกนไม่ได้? พิมพ์เลขบาร์โค้ด",query:"ค้นหา",cancel:"ยกเลิก",subCount:"มี {0} ขวดในบาร์",subEmpty:"เพิ่มขวดเหล้าในบาร์ของคุณก่อน →",
+addBottle:"เพิ่มขวด",all:"ทั้งหมด",stOk:"ทำได้",miss1:"ขาด{0}",missN:"ขาด {0} อย่าง",noneYet:"ยังไม่มี เพิ่มเหล้าและมิกเซอร์ในบาร์ก่อนนะ",optional:"ไม่ใส่ก็ได้",
+makeIt:"ทำแก้วนี้แล้ว 🥂 (หักปริมาณจากบาร์)",shTitle:"แชร์แก้วนี้",madeDone:"บันทึกแล้ว: {0} 🥂",fromShare:"เพื่อนแชร์แก้วนี้ให้คุณ นี่คือสูตร 👇",fromShareGo:"ขอเขย่าบ้าง (เพิ่มขวดที่มีในบ้าน)",shMaking:"กำลังสร้างรูปสำหรับแชร์…",shAddPhoto:"＋ เพิ่มรูปที่ถ่ายเอง",shChangePhoto:"เปลี่ยนรูป",shNoPhoto:"เอารูปออก",shShare:"แชร์ไป LINE / WeChat / บันทึกลงรูปภาพ",shSave:"บันทึกรูป",shHint:"กดค้างที่รูปเพื่อบันทึกได้เช่นกัน",shPrivacy:"รูปของคุณถูกรวมในโทรศัพท์เครื่องนี้เท่านั้น ไม่มีการอัปโหลด",shBtn:"สร้างรูปสำหรับแชร์",shFail:"สร้างรูปไม่สำเร็จ ลองอีกครั้ง",another:"สุ่มใหม่",stillMiss:"ยังขาด: {0}",sep:", ",cantMake:"ส่วนผสมยังไม่พอทำสักแก้ว 🥲",near:"ขาดอีกแค่อย่างเดียว: ",nearItem:"{0} (ขาด{1})",
+none:"ไม่มี",emptyHint:"เพิ่มขวดเหล้าในบาร์ของฉัน แล้วเลือกมิกเซอร์ที่มี",cheers:"ชนแก้ว! หักปริมาณจากบาร์แล้ว",cheersLow:"ชนแก้ว! {0} ใกล้หมดแล้ว",editTitle:"แก้ไขขวด",addTitle:"เพิ่มขวด",
+scanBtn:"📷 สแกนบาร์โค้ดเพื่อกรอกอัตโนมัติ",type:"ประเภท",brand:"ยี่ห้อ / ชื่อ (พิมพ์เพื่อค้นหา)",brandPh:"ค้นหายี่ห้อ เช่น แสงโสม, Regency, Chivas",size:"ขนาดขวด",left:"เหลือ",
+photo:"รูปภาพ (ไม่บังคับ ใช้รูปขวดของคุณเอง)",noPhoto:"ลบรูป ใช้ภาพวาดแทน",save:"บันทึก",del:"หมดขวดแล้ว / ลบ",saved:"เพิ่มเข้าบาร์แล้ว",recognized:"✓ จำได้แล้ว: {0}",querying:"บาร์โค้ด {0} กำลังค้นหา…",
+found:"พบแล้ว",typeUnknown:" (ไม่รู้ประเภท กรุณาเลือกเอง)",sizeConfirm:" (กรุณาตรวจสอบขนาด)",netFail:"ค้นหาไม่สำเร็จ กรุณากรอกเอง",notFound:"ไม่พบบาร์โค้ด {0} ",thaiHint:"สินค้าไทยและอาเซียนมักไม่มีในฐานข้อมูลสาธารณะ ",
+notFoundHint:"ค้นหาชื่อในช่องยี่ห้อด้านล่าง (เช่น regency) หลังบันทึกแล้ว ครั้งหน้าสแกนขวดนี้จะจำได้ทันที หรือเลือกประเภท:",camFail:"เปิดกล้องไม่ได้: ",camDenied:"กรุณาอนุญาตกล้องในการตั้งค่าเบราว์เซอร์",camManual:"พิมพ์บาร์โค้ดด้านล่างได้",mine:"ของฉัน"}};
+const TR={"P": {"杯中加满冰": ["Fill the glass with ice", "ใส่น้ำแข็งให้เต็มแก้ว"], "倒入金酒": ["Pour in the gin", "เทจินลงไป"], "沿杯壁倒入汤力水，轻搅一下": ["Pour tonic down the side of the glass, stir gently", "เททอนิกลงข้างแก้ว คนเบาๆ"], "挤一角青柠": ["Squeeze in a lime wedge", "บีบมะนาวลงไปหนึ่งชิ้น"], "三种酒倒入加冰的杯中": ["Pour all three into a glass with ice", "เทเหล้าทั้งสามอย่างลงแก้วที่ใส่น้ำแข็ง"], "搅拌 20 秒": ["Stir for 20 seconds", "คน 20 วินาที"], "放一片橙皮": ["Garnish with orange peel", "ตกแต่งด้วยผิวส้ม"], "加冰搅拌 30 秒": ["Stir with ice for 30 seconds", "ใส่น้ำแข็งแล้วคน 30 วินาที"], "滤入冰过的杯子": ["Strain into a chilled glass", "กรองลงแก้วที่แช่เย็นไว้"], "橄榄或柠檬皮装饰": ["Garnish with an olive or lemon peel", "ตกแต่งด้วยมะกอกหรือผิวเลมอน"], "加冰摇匀约 10 秒，滤入杯中": ["Shake with ice for about 10 seconds, strain into the glass", "เขย่ากับน้ำแข็งประมาณ 10 วินาที แล้วกรองลงแก้ว"], "金酒、柠檬汁、糖浆加冰摇匀": ["Shake gin, lemon juice and syrup with ice", "เขย่าจิน น้ำเลมอน และไซรัปกับน้ำแข็ง"], "倒入装冰高球杯": ["Pour into a highball glass with ice", "เทลงแก้วไฮบอลที่ใส่น้ำแข็ง"], "补满苏打水": ["Top up with soda water", "เติมโซดาให้เต็ม"], "除苏打水外全部材料先无冰干摇，再加冰摇": ["Dry shake everything except soda without ice, then shake again with ice", "เขย่าทุกอย่างยกเว้นโซดาโดยไม่ใส่น้ำแข็งก่อน แล้วเขย่าอีกครั้งกับน้ำแข็ง"], "滤入杯中": ["Strain into the glass", "กรองลงแก้ว"], "补苏打水": ["Top with soda water", "เติมโซดา"], "滤入香槟杯": ["Strain into a champagne flute", "กรองลงแก้วแชมเปญ"], "补满起泡酒": ["Top up with sparkling wine", "เติมสปาร์กลิงไวน์ให้เต็ม"], "杯中加冰": ["Add ice to the glass", "ใส่น้ำแข็งในแก้ว"], "倒入伏特加和青柠汁": ["Pour in vodka and lime juice", "เทวอดก้าและน้ำมะนาว"], "补满姜汁啤酒": ["Top up with ginger beer", "เติมจินเจอร์เบียร์ให้เต็ม"], "倒入伏特加和橙汁，搅一下": ["Pour in vodka and orange juice, stir", "เทวอดก้าและน้ำส้ม แล้วคน"], "所有材料加冰在杯中搅匀": ["Stir everything with ice in the glass", "คนส่วนผสมทั้งหมดกับน้ำแข็งในแก้ว"], "可加黑胡椒、辣酱": ["Add black pepper or hot sauce if you like", "เติมพริกไทยดำหรือซอสพริกได้ตามชอบ"], "用力加冰摇 15 秒": ["Shake hard with ice for 15 seconds", "เขย่าแรงๆ กับน้ำแข็ง 15 วินาที"], "滤入杯中，表面有泡沫": ["Strain into the glass, it should have foam on top", "กรองลงแก้ว ด้านบนจะมีฟอง"], "放三颗咖啡豆": ["Garnish with three coffee beans", "ตกแต่งด้วยเมล็ดกาแฟสามเม็ด"], "加冰搅拌即可": ["Just stir with ice", "คนกับน้ำแข็งก็พร้อมดื่ม"], "伏特加和咖啡利口酒倒入加冰的杯中": ["Pour vodka and coffee liqueur into a glass with ice", "เทวอดก้าและเหล้ากาแฟลงแก้วที่ใส่น้ำแข็ง"], "缓缓倒入奶油": ["Slowly pour in the cream", "ค่อยๆ เทครีมลงไป"], "加冰在杯中搅匀": ["Stir with ice in the glass", "คนกับน้ำแข็งในแก้ว"], "薄荷、青柠汁、糖浆在杯中轻压": ["Gently muddle mint, lime juice and syrup in the glass", "บดใบมินต์ น้ำมะนาว และไซรัปเบาๆ ในแก้ว"], "加白朗姆和碎冰": ["Add white rum and crushed ice", "ใส่รัมขาวและน้ำแข็งบด"], "补苏打水，搅拌": ["Top with soda water and stir", "เติมโซดาแล้วคน"], "倒入朗姆和青柠汁": ["Pour in rum and lime juice", "เทรัมและน้ำมะนาว"], "补满可乐": ["Top up with cola", "เติมโคล่าให้เต็ม"], "所有材料加冰摇匀或用搅拌机打碎": ["Shake everything with ice, or blend", "เขย่าทุกอย่างกับน้ำแข็ง หรือปั่นด้วยเครื่องปั่น"], "倒入杯中": ["Pour into the glass", "เทลงแก้ว"], "杯中加冰倒入姜汁啤酒": ["Fill glass with ice and pour in ginger beer", "ใส่น้ำแข็งในแก้วแล้วเทจินเจอร์เบียร์"], "缓缓倒入黑朗姆浮在上层": ["Slowly float the dark rum on top", "ค่อยๆ เทดาร์กรัมให้ลอยอยู่ด้านบน"], "倒在碎冰上，薄荷装饰": ["Pour over crushed ice, garnish with mint", "เทลงบนน้ำแข็งบด ตกแต่งด้วยใบมินต์"], "杯口沾盐": ["Rim the glass with salt", "ทาเกลือรอบขอบแก้ว"], "倒入所有材料，搅拌": ["Pour in everything and stir", "เทส่วนผสมทั้งหมดแล้วคน"], "杯中加冰倒入龙舌兰和橙汁": ["Fill glass with ice, add tequila and orange juice", "ใส่น้ำแข็งในแก้ว เทเตกีล่าและน้ำส้ม"], "沿杯壁倒入红石榴糖浆，形成渐层": ["Pour grenadine down the side to create a sunrise layer", "เทเกรนาดีนลงข้างแก้วให้เกิดชั้นสีไล่ระดับ"], "方糖加苦精和少量水压碎": ["Muddle a sugar cube with bitters and a splash of water", "บดน้ำตาลก้อนกับบิทเทอร์และน้ำเล็กน้อย"], "加大冰块和威士忌": ["Add a large ice cube and the whisky", "ใส่น้ำแข็งก้อนใหญ่และวิสกี้"], "搅拌 30 秒，橙皮装饰": ["Stir for 30 seconds, garnish with orange peel", "คน 30 วินาที ตกแต่งด้วยผิวส้ม"], "先无冰干摇，再加冰摇": ["Dry shake without ice, then shake with ice", "เขย่าโดยไม่ใส่น้ำแข็งก่อน แล้วเขย่ากับน้ำแข็ง"], "滤入加冰的杯中": ["Strain into a glass with ice", "กรองลงแก้วที่ใส่น้ำแข็ง"], "滤入杯中，樱桃装饰": ["Strain into the glass, garnish with a cherry", "กรองลงแก้ว ตกแต่งด้วยเชอร์รี่"], "倒威士忌搅拌 13 圈": ["Pour in whisky and stir 13 times", "เทวิสกี้แล้วคน 13 รอบ"], "沿杯壁倒苏打水，轻搅一次": ["Pour soda down the side, stir once gently", "เทโซดาลงข้างแก้ว คนเบาๆ หนึ่งครั้ง"], "加冰搅拌": ["Stir with ice", "คนกับน้ำแข็ง"], "橙皮装饰": ["Garnish with orange peel", "ตกแต่งด้วยผิวส้ม"], "可加一片姜": ["Add a slice of ginger if you like", "ใส่ขิงหนึ่งแว่นได้ตามชอบ"], "杯中放蜂蜜和柠檬汁": ["Put honey and lemon juice in the mug", "ใส่น้ำผึ้งและน้ำเลมอนในแก้ว"], "倒入威士忌": ["Pour in the whisky", "เทวิสกี้ลงไป"], "冲入热水搅匀": ["Top with hot water and stir", "เติมน้ำร้อนแล้วคน"], "咖啡、热水和糖搅匀": ["Stir coffee, hot water and sugar together", "คนกาแฟ น้ำร้อน และน้ำตาลให้เข้ากัน"], "表面缓缓铺上奶油": ["Gently float cream on top", "ค่อยๆ วางครีมไว้ด้านบน"], "撒一点肉桂或豆蔻": ["Dust with cinnamon or nutmeg", "โรยอบเชยหรือลูกจันทน์เทศเล็กน้อย"], "倒入起泡酒、Aperol、苏打水": ["Pour in sparkling wine, Aperol and soda", "เทสปาร์กลิงไวน์ อาเปรอล และโซดา"], "橙片装饰": ["Garnish with an orange slice", "ตกแต่งด้วยส้มฝาน"], "加冰倒入两种酒": ["Pour both over ice", "เทเหล้าทั้งสองอย่างลงบนน้ำแข็ง"], "咖啡倒入杯中": ["Pour the coffee into the mug", "เทกาแฟลงแก้ว"], "加热牛奶和百利甜，搅匀": ["Add warm milk and Irish cream, stir", "เติมนมอุ่นและไอริชครีม แล้วคน"], "加冰搅拌或摇匀": ["Stir or shake with ice", "คนหรือเขย่ากับน้ำแข็ง"], "低度": ["Light", "ดีกรีต่ำ"], "入门": ["Easy", "มือใหม่"], "冬天": ["Winter", "หน้าหนาว"], "咖啡": ["Coffee", "กาแฟ"], "咸鲜": ["Savory", "รสเค็ม"], "夏天": ["Summer", "หน้าร้อน"], "奶香": ["Creamy", "หอมนม"], "提神": ["Pick-me-up", "สดชื่น"], "早午餐": ["Brunch", "บรันช์"], "暖身": ["Warming", "อุ่นร่างกาย"], "果味": ["Fruity", "รสผลไม้"], "气泡": ["Bubbly", "ซ่า"], "派对": ["Party", "ปาร์ตี้"], "清爽": ["Refreshing", "สดชื่น"], "烈": ["Strong", "แรง"], "热带": ["Tropical", "ทรอปิคอล"], "甜": ["Sweet", "หวาน"], "甜点": ["Dessert", "ของหวาน"], "经典": ["Classic", "คลาสสิก"], "绵密": ["Silky", "นุ่มละมุน"], "苦甜": ["Bittersweet", "ขมอมหวาน"], "辛香": ["Spicy", "เผ็ดร้อน"], "进阶": ["Advanced", "ขั้นสูง"], "酸爽": ["Tangy", "เปรี้ยวจี๊ด"], "酸甜": ["Sweet & sour", "เปรี้ยวหวาน"], "颜值": ["Pretty", "สวยงาม"], "古典杯": ["Rocks glass", "แก้วร็อก"], "玛格丽特杯": ["Margarita glass", "แก้วมาร์การิต้า"], "玻璃杯": ["Glass mug", "แก้วใส"], "碟形杯": ["Coupe", "แก้วคูป"], "红酒杯": ["Wine glass", "แก้วไวน์"], "铜杯/高球杯": ["Copper mug / highball", "แก้วทองแดง/ไฮบอล"], "飓风杯": ["Hurricane glass", "แก้วเฮอริเคน"], "香槟杯": ["Champagne flute", "แก้วแชมเปญ"], "马克杯": ["Mug", "แก้วมัค"], "马天尼杯": ["Martini glass", "แก้วมาร์ตินี่"], "高球杯": ["Highball glass", "แก้วไฮบอล"], "1 个": ["1", "1 ฟอง"], "1 块": ["1 cube", "1 ก้อน"], "1 茶匙": ["1 tsp", "1 ช้อนชา"], "2 抖": ["2 dashes", "2 หยด"], "8-10 片": ["8-10 leaves", "8-10 ใบ"], "少许": ["A pinch", "เล็กน้อย"], "杯口一圈": ["For the rim", "รอบขอบแก้ว"], "先倒酒，再补满软饮": ["Pour the spirit first, then top up with the mixer", "เทเหล้าก่อน แล้วเติมน้ำผสมให้เต็ม"], "轻轻搅两下": ["Stir gently a couple of times", "คนเบาๆ สองสามที"], "先倒橙汁": ["Pour the orange juice first", "เทน้ำส้มก่อน"], "再慢慢补满起泡酒": ["Slowly top up with sparkling wine", "ค่อยๆ เติมสปาร์กลิงไวน์ให้เต็ม"], "随手搭": ["Quick mix", "ผสมง่าย"], "倒入冰镇啤酒": ["Pour in the cold beer", "เทเบียร์เย็นๆ ลงไป"], "啤酒和雪碧都先冰好": ["Chill the beer and Sprite first", "แช่เบียร์และสไปรท์ให้เย็นก่อน"], "先倒啤酒，再慢慢倒入雪碧": ["Pour the beer, then slowly add the Sprite", "เทเบียร์ก่อน แล้วค่อยๆ เติมสไปรท์"], "先倒西柚汁和苏打水": ["Pour grapefruit juice and soda first", "เทน้ำเกรปฟรุตและโซดาก่อน"], "再慢慢倒入冰啤酒": ["Then slowly pour in the cold beer", "แล้วค่อยๆ เทเบียร์เย็นลงไป"], "杯口沾盐，加冰": ["Salt the rim and add ice", "ทาเกลือรอบขอบแก้ว ใส่น้ำแข็ง"], "倒入青柠汁和番茄汁": ["Add lime juice and tomato juice", "ใส่น้ำมะนาวและน้ำมะเขือเทศ"], "补满啤酒，可加辣酱": ["Top up with beer, add hot sauce if you like", "เติมเบียร์ให้เต็ม ใส่ซอสพริกได้ตามชอบ"], "先倒番茄汁": ["Pour the tomato juice first", "เทน้ำมะเขือเทศก่อน"], "啤酒和干姜水都先冰好": ["Chill the beer and ginger ale first", "แช่เบียร์และจินเจอร์เอลให้เย็นก่อน"], "先倒啤酒，再慢慢倒入干姜水": ["Pour the beer, then slowly add the ginger ale", "เทเบียร์ก่อน แล้วค่อยๆ เติมจินเจอร์เอล"], "啤酒和可乐都先冰好": ["Chill the beer and cola first", "แช่เบียร์และโคล่าให้เย็นก่อน"], "先倒啤酒，再慢慢倒入可乐": ["Pour the beer, then slowly add the cola", "เทเบียร์ก่อน แล้วค่อยๆ เติมโคล่า"], "先倒荔枝汁": ["Pour the lychee juice first", "เทน้ำลิ้นจี่ก่อน"], "啤酒": ["Beer", "เบียร์"], "啤酒杯": ["Beer glass", "แก้วเบียร์"]}, "ING": {"gin": ["Gin", "จิน"], "vodka": ["Vodka", "วอดก้า"], "white_rum": ["White rum", "รัมขาว"], "dark_rum": ["Dark rum", "ดาร์กรัม"], "tequila": ["Tequila", "เตกีล่า"], "bourbon": ["Bourbon", "เบอร์เบิน"], "scotch": ["Scotch / whisky", "สก๊อตวิสกี้"], "brandy": ["Brandy", "บรั่นดี"], "triple_sec": ["Triple sec / Cointreau", "ทริปเปิลเซค"], "sweet_vermouth": ["Sweet vermouth", "สวีทเวอร์มุท"], "dry_vermouth": ["Dry vermouth", "ดรายเวอร์มุท"], "campari": ["Campari", "คัมปารี"], "aperol": ["Aperol", "อาเปรอล"], "coffee_liqueur": ["Coffee liqueur", "เหล้ากาแฟ"], "amaretto": ["Amaretto", "อมาเร็ตโต้"], "irish_cream": ["Irish cream", "ไอริชครีม"], "sparkling_wine": ["Sparkling wine", "สปาร์กลิงไวน์"], "lime": ["Lime juice", "น้ำมะนาว"], "lemon": ["Lemon juice", "น้ำเลมอน"], "simple_syrup": ["Simple syrup", "น้ำเชื่อม"], "soda": ["Soda water", "โซดา"], "tonic": ["Tonic water", "ทอนิก"], "cola": ["Cola", "โคล่า"], "ginger_beer": ["Ginger beer", "จินเจอร์เบียร์"], "orange_juice": ["Orange juice", "น้ำส้ม"], "cranberry_juice": ["Cranberry juice", "น้ำแครนเบอร์รี่"], "pineapple_juice": ["Pineapple juice", "น้ำสับปะรด"], "grapefruit_juice": ["Grapefruit juice", "น้ำเกรปฟรุต"], "tomato_juice": ["Tomato juice", "น้ำมะเขือเทศ"], "coconut_cream": ["Coconut cream", "กะทิ"], "cream": ["Cream / milk", "ครีม/นม"], "espresso": ["Espresso", "เอสเปรสโซ่"], "honey": ["Honey syrup", "น้ำผึ้ง"], "grenadine": ["Grenadine", "เกรนาดีน"], "bitters": ["Angostura bitters", "บิทเทอร์"], "mint": ["Mint leaves", "ใบมินต์"], "egg_white": ["Egg white", "ไข่ขาว"], "sugar": ["Sugar", "น้ำตาล"], "salt": ["Salt", "เกลือ"], "ice": ["Ice", "น้ำแข็ง"], "hot_water": ["Hot water", "น้ำร้อน"], "sprite": ["Lemon-lime soda (Sprite)", "สไปรท์"], "ginger_ale": ["Ginger ale", "จินเจอร์เอล"], "energy_drink": ["Energy drink (Red Bull)", "เครื่องดื่มชูกำลัง (กระทิงแดง)"], "green_tea": ["Unsweetened green tea", "ชาเขียวไม่หวาน"], "oolong_tea": ["Oolong tea", "ชาอู่หลง"], "lemon_tea": ["Lemon iced tea", "ชามะนาว"], "apple_juice": ["Apple juice", "น้ำแอปเปิ้ล"], "coconut_water": ["Coconut water", "น้ำมะพร้าว"], "milk": ["Milk", "นมสด"], "lychee_juice": ["Lychee juice", "น้ำลิ้นจี่"], "yogurt_drink": ["Yakult", "ยาคูลท์"], "beer": ["Beer", "เบียร์"]}, "NAME_TH": {"gin_tonic": "จินโทนิค", "negroni": "เนโกรนี", "martini": "ดรายมาร์ตินี่", "gimlet": "จิมเล็ต", "tom_collins": "ทอม คอลลินส์", "gin_fizz": "จินฟิซ", "bees_knees": "บีส์นีส์", "french75": "เฟรนช์ 75", "white_lady": "ไวท์เลดี้", "moscow_mule": "มอสโคว์ มิวล์", "screwdriver": "สกรูไดรเวอร์", "cosmopolitan": "คอสโมโพลิแทน", "bloody_mary": "บลัดดี้แมรี่", "espresso_martini": "เอสเปรสโซ่ มาร์ตินี่", "black_russian": "แบล็ค รัสเซียน", "white_russian": "ไวท์ รัสเซียน", "sea_breeze": "ซีบรีซ", "mojito": "โมจิโต้", "daiquiri": "ไดคิรี", "cuba_libre": "คิวบา ลิเบร", "pina_colada": "ปิญ่าโคลาด้า", "dark_stormy": "ดาร์ก แอนด์ สตอร์มมี่", "mai_tai": "ไมไท", "margarita": "มาร์การิต้า", "paloma": "พาโลมา", "tequila_sunrise": "เตกีล่า ซันไรส์", "old_fashioned": "โอลด์แฟชั่น", "whisky_sour": "วิสกี้ซาวร์", "manhattan": "แมนฮัตตัน", "highball": "วิสกี้ไฮบอล", "boulevardier": "บูเลอวาร์เดียร์", "godfather": "ก็อดฟาเธอร์", "penicillin_lite": "เพนิซิลลิน (แบบง่าย)", "hot_toddy": "ฮอท ทอดดี้", "irish_coffee_lite": "ไอริชคอฟฟี่ (แบบง่าย)", "sidecar": "ไซด์คาร์", "brandy_alexander": "บรั่นดี อเล็กซานเดอร์", "aperol_spritz": "อาเปรอล สปริตซ์", "americano": "อเมริกาโน่", "amaretto_sour": "อมาเร็ตโต้ ซาวร์", "baileys_coffee": "ไอริชครีม ลาเต้", "mudslide": "มัดสไลด์", "whisky_cola": "วิสกี้โคล่า", "whisky_ginger": "วิสกี้จินเจอร์เอล", "whisky_greentea": "วิสกี้ชาเขียว", "whisky_oolong": "วิสกี้อู่หลง", "whisky_soda_lime": "วิสกี้โซดามะนาว", "whisky_apple": "วิสกี้แอปเปิ้ล", "whisky_lemontea": "วิสกี้ชามะนาว", "whisky_sprite": "วิสกี้สไปรท์", "bourbon_cola": "เบอร์เบินโคล่า", "bourbon_ginger": "เบอร์เบินจินเจอร์เอล", "gin_sprite": "จินสไปรท์", "gin_grapefruit": "จินเกรปฟรุต", "gin_apple": "จินแอปเปิ้ลโทนิค", "gin_lychee": "จินลิ้นจี่โซดา", "gin_ginger": "จินบัค", "vodka_sprite": "วอดก้าสไปรท์", "vodka_energy": "วอดก้ากระทิงแดง", "cape_codder": "เคปคอดเดอร์", "greyhound": "เกรย์ฮาวด์", "vodka_apple": "วอดก้าแอปเปิ้ล", "vodka_lemontea": "วอดก้าชามะนาว", "vodka_lychee": "วอดก้าลิ้นจี่", "vodka_yakult": "วอดก้ายาคูลท์", "vodka_pineapple": "วอดก้าสับปะรด", "vodka_tonic": "วอดก้าโทนิค", "rum_sprite": "รัมสไปรท์", "rum_coconut": "รัมน้ำมะพร้าว", "rum_pineapple": "รัมสับปะรด", "rum_orange": "รัมน้ำส้ม", "thai_rum_energy": "รัมโคล่ากระทิงแดง", "rum_ginger": "รัมจินเจอร์เอล", "rum_soda": "รัมโซดา", "tequila_sprite": "เตกีล่าสไปรท์", "ranch_water": "แรนช์วอเตอร์", "tequila_pineapple": "เตกีล่าสับปะรด", "brandy_soda": "บรั่นดีโซดา", "brandy_cola": "บรั่นดีโคล่า", "brandy_ginger": "บรั่นดีจินเจอร์เอล", "brandy_greentea": "บรั่นดีชาเขียว", "garibaldi": "การิบัลดี", "campari_soda": "คัมปารีโซดา", "aperol_soda": "อาเปรอลโซดา", "kahlua_milk": "คาลัวร์นม", "baileys_milk": "ไอริชครีมนม", "coffee_tonic": "เหล้ากาแฟโทนิค", "amaretto_cola": "อมาเร็ตโต้โคล่า", "amaretto_ginger": "อมาเร็ตโต้จินเจอร์เอล", "orange_liqueur_soda": "ทริปเปิลเซคโซดา", "vermouth_tonic": "เวอร์มุทโทนิค", "mimosa": "มิโมซ่า", "thai_beer_ice": "เบียร์ใส่น้ำแข็ง", "shandy": "แชนดี้", "grapefruit_radler": "เบียร์เกรปฟรุต", "michelada": "มิเชลาด้า", "red_eye": "เรดอาย", "shandygaff": "แชนดี้แกฟ", "beer_cola": "เบียร์โคล่า", "lychee_beer": "เบียร์ลิ้นจี่"}}, LI={en:0,th:1};
+// 分享图二维码：?d=酒谱ID&l=分享者语言（只在这台手机没选过语言时采用，不保存）
+const QS=new URLSearchParams(location.search),QL=QS.get("l");
+let LANG=localStorage.getItem("yaoyibei_lang")||(["zh","en","th"].includes(QL)?QL:null)||((navigator.language||"").startsWith("th")?"th":(navigator.language||"").startsWith("zh")?"zh":"en");
+const t=(k,...a)=>(U[LANG][k]??U.zh[k]).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const tp=s=>LANG==="zh"||!TR.P[s]?s:TR.P[s][LI[LANG]];
+const ingName=k=>LANG==="zh"?I[k].name:TR.ING[k][LI[LANG]];
+const rname=r=>LANG==="zh"?r.name:LANG==="en"?r.nameEn:TR.NAME_TH[r.id];
+const rsub=r=>LANG==="zh"?r.nameEn:LANG==="en"?r.name:r.nameEn;
+function applyStatic(){document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
+ document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+ document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+ $("#langSel").value=LANG;$("#nearChk").checked=!!S.shakeNear;$("#starterChk").checked=starterOn();}
+window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();renderAll();
+ if(last&&$("#result").innerHTML){const r=R.find(x=>x.id===last);$("#result").innerHTML=recipeHTML(r,true);if($("#shakeZone").classList.contains("art"))showArt(r);else if($("#stage").classList.contains("mood"))showMood(r)}};
+
+// 存档读不出来（损坏）时：原文另存一份，用空酒柜启动，不让整个页面白屏
+const S0=()=>({bottles:[],mixers:ALWAYS.slice(),made:0,log:[]});
+let S=(()=>{let raw=null;try{raw=localStorage.getItem("yaoyibei");const v=JSON.parse(raw||"null");if(v&&typeof v==="object")return Object.assign(S0(),v,{bottles:Array.isArray(v.bottles)?v.bottles:[],mixers:Array.isArray(v.mixers)?v.mixers:ALWAYS.slice(),log:Array.isArray(v.log)?v.log:[]})}
+ catch(e){try{if(raw)localStorage.setItem("yaoyibei_corrupt",raw)}catch(_){}}return S0()})();
+// 2. 用户或外部数据（品牌名、扫码结果、家庭名）写进网页前一律转义
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const safeImg=v=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v||"")?v:"";
+const save=()=>{try{localStorage.setItem("yaoyibei",JSON.stringify(S))}catch(e){toast(t("saveFail"))}if(S.home&&!window._applying)schedulePush()};
+// 2026-12-13 修正：4802306689110 曾被内置成 Gilbey's 金酒，其实是 Gilbey's 伏特加 1L。只改仍是旧错误值的记录，用户自己改过的不动
+function fixKnownCodes(){let ch=false;const C="4802306689110",bad="Gilbey's 金酒 Gilbey's Special Dry Gin",good="Gilbey's 伏特加 Gilbey's Vodka";
+ const bc=(S.barcodes||{})[C];if(bc&&bc.brand===bad){bc.brand=good;bc.type="vodka";ch=true}
+ (S.bottles||[]).forEach(b=>{if(b.barcode===C&&b.brand===bad){b.brand=good;if(b.type==="gin")b.type="vodka";ch=true}});
+ return ch}
+if(fixKnownCodes())localStorage.setItem("yaoyibei",JSON.stringify(S)); // 云端的会在 pull 后由 applyRemote 修正并推送
+const nm=k=>LANG==="zh"?I[k].name.split(" ")[0]:TR.ING[k][LI[LANG]];
+const isTracked=k=>I[k].type!=="mixer";
+const toast=(t,ms)=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",ms||1800)};
+
+function stock(k){return S.bottles.filter(b=>b.type===k).reduce((a,b)=>a+b.left,0)}
+function check(r){ // returns list of missing required items
+  return r.ingredients.filter(g=>!g.optional).filter(g=>isTracked(g.item)? stock(g.item)<(g.ml||0) : !S.mixers.includes(g.item)).map(g=>g.item);
+}
+const BOT={ // shape, glass tint, liquid color, cap color, label bg, label fg, label text
+ gin:["tall","#dff1f7","#d6eef6","#1f3b73","#e8f3f8","#1f3b73","GIN"],
+ vodka:["tall","#eef2f7","#e9eef4","#b9c3cf","#ffffff","#8a1c2b","VODKA"],
+ white_rum:["tall","#f3efe1","#f2ead2","#c49a3a","#fff7e3","#7a4d12","RUM"],
+ dark_rum:["tall","#5a3a22","#7a3b14","#2b1a0e","#e9d6b0","#4a2410","DARK RUM"],
+ tequila:["tall","#f7efd1","#f1dc9a","#6b8f3a","#f6f0dc","#466022","TEQUILA"],
+ bourbon:["square","#e2b57a","#c9741f","#2a1a10","#1d1d1d","#e5b55c","BOURBON"],
+ scotch:["square","#ecc98a","#d89a3a","#3a2414","#f3e6c8","#4a2b14","WHISKY"],
+ brandy:["round","#c98a5a","#9c4a1a","#7a2e12","#f1e2c4","#6b2a10","BRANDY"],
+ triple_sec:["squat","#fbd9a0","#f6b54a","#c05a10","#ff9a2a","#fff3df","TRIPLE SEC"],
+ sweet_vermouth:["wine","#6a2330","#7b1e2b","#2b0d12","#f0e1c4","#7b1e2b","VERMOUTH"],
+ dry_vermouth:["wine","#eef0dc","#e9e4c7","#4a5a2a","#ffffff","#3d4a22","DRY VERMOUTH"],
+ campari:["squat","#e46a72","#d8202f","#6a0c12","#ffffff","#c4101f","CAMPARI"],
+ aperol:["squat","#ff9e62","#ff6a1a","#9a3a08","#fff0e2","#d0490a","APEROL"],
+ coffee_liqueur:["squat","#4a2a18","#3a1d0f","#c9a227","#f2c94c","#2b160b","COFFEE"],
+ amaretto:["square","#d79a5a","#b8661f","#3a1e0c","#f5e3c2","#6b3510","AMARETTO"],
+ irish_cream:["squat","#e6d2b2","#d9bf98","#2b4a2a","#1f3d2a","#f2e4c8","IRISH CREAM"],
+ beer:["beer","#7a4a12","#f2c14e","#c9c9c9","#ffffff","#0a6b3a","BEER"],
+ sparkling_wine:["wine","#3f5a3a","#f4e7a6","#d6b24a","#f7f1dd","#3f5a3a","PROSECCO"]};
+const SHP={
+ beer:{p:"M45 16H55V48C55 56 68 58 68 70V136Q68 142 62 142H38Q32 142 32 136V70C32 58 45 56 45 48Z",top:60,l:[34,66],lab:[36,92,28,24]},
+ tall:{p:"M44 16H56V44C56 52 72 56 72 68V136Q72 142 66 142H34Q28 142 28 136V68C28 56 44 52 44 44Z",top:52,l:[30,70],lab:[34,88,32,34]},
+ square:{p:"M44 18H56V40C56 46 74 46 74 54V136Q74 142 68 142H32Q26 142 26 136V54C26 46 44 46 44 40Z",top:46,l:[28,72],lab:[31,80,38,36]},
+ round:{p:"M45 16H55V50C72 56 82 74 82 96C82 124 68 142 50 142C32 142 18 124 18 96C18 74 28 56 45 50Z",top:52,l:[22,78],lab:[30,86,40,28]},
+ wine:{p:"M45 10H55V40C55 58 70 60 70 76V136Q70 142 64 142H36Q30 142 30 136V76C30 60 45 58 45 40Z",top:62,l:[32,68],lab:[33,92,34,32]},
+ squat:{p:"M43 20H57V50C57 56 76 58 76 72V134Q76 142 68 142H32Q24 142 24 134V72C24 58 43 56 43 50Z",top:56,l:[26,74],lab:[29,86,42,34]}};
+function S_now(type,pct){
+ const d=BOT[type]||BOT.vodka,s=SHP[d[0]],id="b"+Math.random().toString(36).slice(2,8);
+ pct=Math.max(0,Math.min(1,pct));const bot=141,y=bot-(bot-s.top)*pct;
+ const [lx,ly,lw,lh]=s.lab, fs=d[6].length>9?5.4:d[6].length>6?6.4:8, fit=d[6].length*fs*.68>lw-6?`textLength="${lw-6}" lengthAdjust="spacingAndGlyphs"`:"";
+ const cap=type==="sparkling_wine"?`<path d="M44 8H56V44C56 46 53 47 50 47S44 46 44 44Z" fill="${d[3]}"/><path d="M44 30H56" stroke="#fff" stroke-opacity=".4"/>`
+  :`<rect x="42.5" y="${s.p.match(/M\d+ (\d+)/)[1]-8}" width="15" height="12" rx="2.5" fill="${d[3]}"/><rect x="42.5" y="${s.p.match(/M\d+ (\d+)/)[1]-8}" width="15" height="3" rx="1.5" fill="#fff" opacity=".25"/>`;
+ return `<svg viewBox="0 0 100 150"><defs>
+ <clipPath id="${id}c"><path d="${s.p}"/></clipPath>
+ <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="${d[1]}" stop-opacity=".55"/><stop offset=".5" stop-color="${d[1]}" stop-opacity=".18"/><stop offset="1" stop-color="${d[1]}" stop-opacity=".6"/></linearGradient>
+ <linearGradient id="${id}l" x1="0" x2="1"><stop offset="0" stop-color="${d[2]}" stop-opacity=".95"/><stop offset=".45" stop-color="${d[2]}" stop-opacity=".75"/><stop offset="1" stop-color="${d[2]}"/></linearGradient>
+ <linearGradient id="${id}h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ </defs>
+ <ellipse cx="50" cy="144" rx="${(s.l[1]-s.l[0])/2+4}" ry="3.5" fill="#000" opacity=".35"/>
+ <path d="${s.p}" fill="url(#${id}g)"/>
+ <g clip-path="url(#${id}c)">${pct>0?`<rect x="0" y="${y}" width="100" height="150" fill="url(#${id}l)"/><ellipse cx="50" cy="${y}" rx="30" ry="2.2" fill="#fff" opacity=".35"/>`:""}
+  <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="3" fill="${d[4]}"/>
+  <rect x="${lx+2}" y="${ly+2}" width="${lw-4}" height="${lh-4}" rx="2" fill="none" stroke="${d[5]}" stroke-width=".6" opacity=".6"/>
+  <text x="50" y="${ly+lh/2+fs*.3-2}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${fs}" fill="${d[5]}" letter-spacing=".4" ${fit}>${d[6]}</text>
+  <rect x="${50-lw/4}" y="${ly+lh-7}" width="${lw/2}" height=".8" fill="${d[5]}" opacity=".5"/>
+  <rect x="${s.l[0]+3}" y="0" width="6" height="150" fill="url(#${id}h)"/>
+ </g>
+ <path d="${s.p}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+ ${cap}</svg>`;
+}
+function S_cute(type,pct){
+ const d=BOT[type]||BOT.vodka,s=SHP[d[0]],id="k"+Math.random().toString(36).slice(2,8);
+ pct=Math.max(0,Math.min(1,pct));const y=142-(142-s.top)*pct, ny=+s.p.match(/M\d+ (\d+)/)[1], cy=s.lab[1]+4;
+ return `<svg viewBox="0 0 100 150"><defs><clipPath id="${id}"><path d="${s.p}"/></clipPath></defs>
+ <g clip-path="url(#${id})"><rect width="100" height="150" fill="#fff" opacity=".9"/>
+ <path d="M0 ${y} Q25 ${y-4} 50 ${y} T100 ${y} V150 H0Z" fill="${d[2]}"/></g>
+ <path d="${s.p}" fill="none" stroke="#2b1d3a" stroke-width="3.5" stroke-linejoin="round"/>
+ <rect x="41" y="${ny-10}" width="18" height="13" rx="5" fill="${d[3]}" stroke="#2b1d3a" stroke-width="3"/>
+ <circle cx="42" cy="${cy}" r="3.2" fill="#2b1d3a"/><circle cx="58" cy="${cy}" r="3.2" fill="#2b1d3a"/>
+ <circle cx="43" cy="${cy-1}" r="1" fill="#fff"/><circle cx="59" cy="${cy-1}" r="1" fill="#fff"/>
+ <path d="M46 ${cy+5} Q50 ${cy+9} 54 ${cy+5}" fill="none" stroke="#2b1d3a" stroke-width="2.2" stroke-linecap="round"/>
+ <ellipse cx="36" cy="${cy+6}" rx="4" ry="2.4" fill="#ff7a8a" opacity=".7"/><ellipse cx="64" cy="${cy+6}" rx="4" ry="2.4" fill="#ff7a8a" opacity=".7"/>
+ <path d="M${s.l[0]+6} ${s.top+8} v20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></svg>`;
+}
+/* ---------- 酒瓶美术皮肤（GPT 图片资产） ----------
+ bottles/index.json 由 tools/bottle_sync.py 从各版 GPT 酒瓶包合并生成：skins.<套>.<App 酒种 ID> = 图片路径。
+ 400×640 透明 WebP，底部基准线 y=580；静态插画，不表示液面，库存只看数字和进度条。
+ 没有图的酒种回退到原 SVG。说明见 docs/bottle-skin-assets.md。 */
+const PACK_DIR="bottles/";
+const PACK_OF={collector:["collector",S_now],cute:["kawaii",S_cute]}; // 皮肤 → [资产套名, 缺图回退]
+let PACK=undefined;
+function loadPack(){if(PACK!==undefined)return;PACK=null;
+ fetch(PACK_DIR+"index.json").then(r=>r.ok?r.json():null).then(m=>{if(m&&m.skins){PACK=m;renderShelf();renderStarter()}}).catch(()=>{})}
+function S_pack(skin,type,pct){
+ const [set,fb]=PACK_OF[skin],f=PACK&&PACK.skins[set]&&PACK.skins[set][type];
+ if(!f)return fb(type,pct);
+ const W=PACK.canvas.width,H=PACK.canvas.height,base=PACK.canvas.baseline_y,top=20;
+ const viewH=(base-top)/(142/150), s=130/viewH; // 瓶底对齐 SVG 皮肤的基准线（150 高画布里的 142）
+ const sz=`top:${(-top*s).toFixed(1)}px;width:${(W*s).toFixed(1)}px;height:${(H*s).toFixed(1)}px`, fr=PACK.fill&&PACK.fill[f], dy=PACK.dynamic&&PACK.dynamic[set+"/"+type];
+ pct=Math.max(0,Math.min(1,pct));
+ const im=(src,st,cl)=>`<img src="${PACK_DIR+src}" alt=""${cl?` class="${cl}"`:""} style="${sz}${st||""}">`, clip=y=>`;clip-path:inset(${(y/H*100).toFixed(2)}% 0 0 0);-webkit-clip-path:inset(${(y/H*100).toFixed(2)}% 0 0 0)`;
+ let liq;
+ if(dy){ // GPT 分层动态液面：空瓶 → 酒液（按 volume_to_y 插值裁切）→ 前景（酒标/高光）
+  const L=dy.lut;let y=L[L.length-1][1];for(let i=1;i<L.length;i++)if(pct<=L[i][0]){const[a,ya]=L[i-1],[b,yb]=L[i];y=ya+(yb-ya)*(pct-a)/((b-a)||1);break}
+  const h=dy.hl, hs=h&&pct>0?(()=>{const hp=(h.height_px||2)*s, m=`url(${PACK_DIR+dy.liquid})`, mk=h.clip_to_liquid===false?"":`;-webkit-mask-image:${m};mask-image:${m};-webkit-mask-size:${(W*s).toFixed(1)}px ${(H*s).toFixed(1)}px;mask-size:${(W*s).toFixed(1)}px ${(H*s).toFixed(1)}px;-webkit-mask-position:0 ${(-y*s).toFixed(1)}px;mask-position:0 ${(-y*s).toFixed(1)}px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat`;
+   return `<i class="hl" style="top:${((y-top)*s).toFixed(1)}px;width:${(W*s).toFixed(1)}px;height:${Math.max(hp,1).toFixed(1)}px;background:${h.color||"#fff"};opacity:${h.opacity??.6}${mk}"></i>`})():"";
+  liq=im(dy.empty)+(pct>0?im(dy.liquid,clip(y))+hs:"")+im(dy.front);
+ }else if(fr){ // 过渡做法：底层灰化 = 空的部分，上层原图按比例露出
+  liq=pct>=.995?im(f):im(f,"","dim")+im(f,clip(fr[1]-(fr[1]-fr[0])*pct)); // 满瓶直接显示原图（瓶颈不灰）
+ }else liq=im(f);
+ return `<div class="cbw"><div class="cb" style="width:${(W*s).toFixed(1)}px;height:130px">${liq}</div></div>`;
+}
+const SKINS=["collector","cute"];
+let SKIN=localStorage.getItem("yaoyibei_skin")||"collector";if(!SKINS.includes(SKIN))SKIN="collector";
+function bottleSVG(type,pct){if(PACK_OF[SKIN]){loadPack();return S_pack(SKIN,type,pct)}return S_now(type,pct)}
+window.setSkin=k=>{SKIN=k;localStorage.setItem("yaoyibei_skin",k);renderShelf()};
+// 界面主题只存在这台手机上，不写进酒柜数据，也不跟家庭酒柜同步；和酒瓶皮肤互不影响
+window.setTheme=k=>{if(k===THEME)return;try{localStorage.setItem(THEME_KEY,k)}catch(e){toast(t("saveFail"));return}location.reload()};
+// 主题的样式和脚本只在选用时才下载。themes/<id>/theme.js 要定义 window.THEME_START
+function loadTheme(){
+ if(THEME==="classic")return;
+ const dir="themes/"+THEME+"/",css=document.createElement("link"),js=document.createElement("script");let done=false;
+ const load=(e,k,v)=>new Promise((ok,no)=>{e.onload=ok;e.onerror=()=>no(new Error(v));e[k]=dir+v;document.head.appendChild(e)});css.rel="stylesheet";
+ Promise.race([Promise.all([load(css,"href","theme.css"),load(js,"src","theme.js")]),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),8000))])
+  .then(()=>{done=true;window.THEME_START(dir);document.documentElement.classList.remove("theme-boot")})
+  .catch(e=>{console.warn("theme",e.message);if(done){try{localStorage.setItem(THEME_KEY,"classic")}catch(_){}location.reload();return}
+   css.remove();js.remove();themeVars(false);THEME="classic";renderAll()});
+}
+/* ---------- render ---------- */
+function renderStats(){
+  let can=0,one=0;R.forEach(r=>{const m=check(r).length;if(!m)can++;else if(m===1)one++});
+  $("#sCan").textContent=can;$("#sOne").textContent=one;$("#sMade").textContent=S.made;
+  $("#sub").textContent=S.bottles.length?t("subCount",S.bottles.length):t("subEmpty");
+}
+function renderShelf(){
+  $("#shelf").className="shelf";
+  $("#skins").innerHTML=`<span class="mute" style="align-self:center">${t("skin")}</span>`+SKINS.map(k=>`<button class="chip ${k===SKIN?"on":""}" onclick="setSkin('${k}')">${t("skin_"+k)}</button>`).join("");
+  $("#themes").innerHTML=`<span class="mute" style="align-self:center">${t("theme")}</span>`+["classic",...Object.keys(THEMES)].map(k=>`<button class="chip ${k===THEME?"on":""}" onclick="setTheme('${k}')">${k==="classic"?t("theme_classic"):THEMES[k].name}</button>`).join("");
+  $("#shelf").innerHTML=S.bottles.map((b,i)=>{const pct=b.left/b.size, low=pct<.15;
+   return `<div class="bottle ${low?"low":""}" onclick="editBottle(${i})">${safeImg(b.photo)?`<img src="${safeImg(b.photo)}">`:bottleSVG(b.type,pct)}
+   <div class="nm">${esc(b.brand)||nm(b.type)}</div><div class="ml">${b.brand?nm(b.type)+" · ":""}${Math.round(b.left)}/${b.size}ml</div><div class="bar"><i style="width:${pct*100}%"></i></div></div>`}).join("")
+   +`<button class="add" onclick="editBottle(-1)">＋<br>${t("addBottle")}</button>`;
+  const mix=Object.keys(I).filter(k=>I[k].type==="mixer"&&!ALWAYS.includes(k));
+  $("#mixers").innerHTML=mix.map(k=>`<button class="chip ${S.mixers.includes(k)?"on":""}" onclick="toggleMix('${k}')">${ingName(k)}</button>`).join("");
+}
+let filt="all";
+function renderRecipes(){
+  const fs=[["all",t("all")],["ok",t("can")],["quick",tp("随手搭")],["one",t("one")]];
+  $("#filter").innerHTML=fs.map(([k,t])=>`<button class="chip ${filt===k?"on":""}" onclick="filt='${k}';renderRecipes()">${t}</button>`).join("");
+  const list=R.map(r=>({r,m:check(r)})).filter(x=>filt==="all"||(filt==="ok"?!x.m.length:filt==="quick"?x.r.tags.includes("随手搭"):x.m.length===1)).sort((a,b)=>a.m.length-b.m.length);
+  $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${rname(r)}</b> <span class="mute">${rsub(r)}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.map(tp).join(" · ")}</div></div>
+   <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?t("stOk"):m.length===1?t("miss1",nm(m[0])):t("missN",m.length)}</span></div>`).join("")||`<p class="mute">${t("noneYet")}</p>`;
+}
+function renderAll(){renderStats();renderShelf();renderRecipes();renderHome();renderStarter()}
+function recipeHTML(r,withMake,noCheck){
+  const m=noCheck?[]:check(r);
+  return `<div class="card result"><h3>${rname(r)}</h3><div class="mute">${rsub(r)} · ${tp(r.glass)} · ${"⭐".repeat(r.difficulty)}</div>
+  <div class="tags" style="margin:8px 0">${r.tags.map(x=>`<span>${tp(x)}</span>`).join("")}</div>
+  ${r.ingredients.map(g=>`<div class="ing ${m.includes(g.item)?"miss":""}"><span>${ingName(g.item)}${g.optional?` <span class="mute">${t('optional')}</span>`:""}</span><span>${g.ml?g.ml+" ml":tp(g.qty)}</span></div>`).join("")}
+  <ol>${r.steps.map(s=>`<li>${tp(s)}</li>`).join("")}</ol>
+  ${withMake&&!m.length?`<button class="btn" onclick="makeIt('${r.id}')">${t("makeIt")}</button><div style="height:8px"></div><button class="btn ghost" onclick="doShake()">${t("another")}</button>`:""}
+  ${m.length?`<p class="mute">${t("stillMiss",m.map(nm).join(t("sep")))}</p>`:""}</div>`;
+}
+window.showRecipe=id=>{const r=R.find(x=>x.id===id);openSheet(recipeHTML(r,true))};
+/* ---------- shake ---------- */
+let last=null,busy=false;
+window.doShake=function(){
+  closeSheet();
+  if(busy)return;busy=true;
+  const okR=r=>{const n=check(r).length;return n===0||(S.shakeNear&&n===1)};
+  let pool=R.filter(r=>okR(r)&&r.id!==last);if(!pool.length)pool=R.filter(okR);
+  // 新手入门打开、手上又做不了任何一杯：从入门酒款里摇，配方里标出还缺什么
+  let trial=false;if(!pool.length&&starterOn()){trial=true;pool=STARTER.map(id=>R.find(r=>r.id===id)).filter(r=>r.id!==last)}
+  hideArt();$("#stage").classList.remove("mood");const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
+  if(navigator.vibrate)navigator.vibrate([60,40,60]);
+  setTimeout(()=>{busy=false;
+    if(!pool.length){
+      const near=R.map(r=>({r,m:check(r)})).filter(x=>x.m.length===1);
+      $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.length?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p>${near.length?`<button class="btn ghost" onclick="openNear()">${t("seeNear")}</button>`:""}</div>`;return}
+    const r=pool[Math.floor(Math.random()*pool.length)];
+    last=r.id;track("shake",r.id,trial?{trial:1}:null);if(!showArt(r))showMood(r);$("#result").innerHTML=recipeHTML(r,true)+(trial?`<button class="btn ghost" onclick="$('#starter').scrollIntoView({behavior:'smooth'})">${t("stSeeList")}</button>`:"");scrollTo({top:0,behavior:"smooth"});
+  },1000);
+};
+$("#shakeBtn").onclick=()=>{askMotion();doShake()};
+let lastShake=0,motionOn=false;
+function onMotion(e){const a=e.accelerationIncludingGravity;if(!a)return;const f=Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z);
+  if(f>38&&Date.now()-lastShake>2000&&$("#t-shake").classList.contains("on")){lastShake=Date.now();doShake()}}
+function askMotion(){if(motionOn)return;
+  if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission){DeviceMotionEvent.requestPermission().then(s=>{if(s==="granted"){addEventListener("devicemotion",onMotion);motionOn=true}}).catch(()=>{})}
+  else if("ondevicemotion" in window){addEventListener("devicemotion",onMotion);motionOn=true}}
+if(!(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission))askMotion();
+else $("#motionHint").dataset.i18n="motionIOS";
+window.makeIt=function(id){
+  const r=R.find(x=>x.id===id);track("make",id);
+  r.ingredients.filter(g=>g.ml&&isTracked(g.item)).forEach(g=>{let need=g.ml;
+    S.bottles.filter(b=>b.type===g.item&&b.left>0).sort((a,b)=>a.left-b.left).forEach(b=>{const t=Math.min(need,b.left);b.left-=t;need-=t})});
+  S.made++;S.log.unshift({id,t:Date.now()});S.log=S.log.slice(0,200);save();
+  const low=S.bottles.filter(b=>b.left/b.size<.15).map(b=>b.brand||nm(b.type));
+  toast(low.length?t("cheersLow",low[0]):t("cheers"));
+  closeSheet();renderAll();
+  // 做完：配方收起，留一张「已记录」卡片，分享随时可以再打开
+  const canShare=ART_POSTERS.includes(id)&&window.ShareCard;
+  $("#result").innerHTML=`<div class="card"><b>${t("madeDone",rname(r))}</b>${canShare?`<div style="height:10px"></div><button class="btn" onclick="openShare('${id}')">${t("shTitle")}</button>`:""}<div style="height:8px"></div><button class="btn ghost" onclick="doShake()">${t("another")}</button></div>`;
+  if(canShare)openShare(id);
+};
+/* ---------- cabinet editing ---------- */
+window.toggleMix=k=>{S.mixers.includes(k)?S.mixers=S.mixers.filter(x=>x!==k):S.mixers.push(k);save();renderAll()};
+const SIZES=[200,330,350,500,620,700,750,1000];
+window.editBottle=function(i){
+  const b=i>=0?S.bottles[i]:{type:"gin",brand:"",size:700,left:700,photo:""};
+  const types=Object.keys(I).filter(isTracked);
+  openSheet(`<h3 style="margin:0">${i>=0?t("editTitle"):t("addTitle")}</h3>
+  ${i<0?`<button class="btn ghost" onclick="startScan()">${t("scanBtn")}</button><p class="scanMsg" id="scanMsg"></p>`:""}
+  <label>${t("type")}</label><select id="fType">${types.map(k=>`<option value="${k}" ${k===b.type?"selected":""}>${ingName(k)}</option>`).join("")}</select>
+  <label>${t("brand")}</label><input id="fBrand" value="${esc(b.brand)}" placeholder="${t("brandPh")}" autocomplete="off" oninput="brandSearch(this.value)"><div class="sugg" id="sugg" style="display:none"></div>
+  <label>${t("size")}</label><div class="chips">${SIZES.map(s=>`<button class="chip ${s==b.size?"on":""}" onclick="setSize(${s})">${s}ml</button>`).join("")}</div>
+  <input id="fSize" type="number" min="1" value="${b.size}" style="margin-top:8px" oninput="sizeTyped(this.value)">
+  <label>${t("left")} <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="5" value="${b.left}" oninput="fLeftV.textContent=this.value">
+  <label>${t("photo")}</label><input id="fPhoto" type="file" accept="image/*">
+  ${b.photo?`<label><input type="checkbox" id="fNoPhoto" style="width:auto"> ${t("noPhoto")}</label>`:""}
+  <div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">${t("save")}</button>
+  ${i>=0?`<div style="height:8px"></div><button class="btn ghost" onclick="delBottle(${i})">${t("del")}</button>`:""}`);
+  window._photo=b.photo||"";window._code="";
+  $("#fPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),k=240/Math.max(img.width,img.height);c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);window._photo=c.toDataURL("image/jpeg",.8)};img.src=URL.createObjectURL(f)};
+};
+window.sizeTyped=v=>{const s=Math.round(+v);if(!(s>0))return;const l=$("#fLeft"),full=+l.value>=+l.max;l.max=s;if(full||+l.value>s)l.value=s;$("#fLeftV").textContent=l.value;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
+window.setSize=s=>{$("#fSize").value=s;const l=$("#fLeft");l.max=s;l.value=s;$("#fLeftV").textContent=s;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
+window.saveBottle=function(i){
+  const size=Math.max(1,+$("#fSize").value||700);
+  const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:Math.min(size,+$("#fLeft").value),photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,barcode:i>=0?S.bottles[i].barcode:window._code,added:i>=0?S.bottles[i].added:Date.now()};
+  if(i>=0)S.bottles[i]=b;else{S.bottles.push(b);track("add_bottle",null,{type:b.type,scan:b.barcode?1:0})}if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}save();closeSheet();renderAll();toast(t("saved"));
+};
+window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
+
+/* ---------- barcode scan ---------- */
+const TYPE_RULES=[
+ ["beer",/^(?!.*ginger).*(\bbeers?\b|lager|pilsner|\bale\b|stout|เบียร์|啤酒|chang|ช้าง|\bleo\b|singha|สิงห์|heineken|tiger beer|asahi|tsingtao|青岛)/],
+ ["dark_rum",/sangsom|แสงโสม|mekhong|แม่โขง|sailor.?jerry|kraken/],["brandy",/regency|รีเจนซี่/],["scotch",/hong.?thong|หงส์ทอง|blend.?285|spey.?royal|100.?pipers|ร้อยไปเปอร์|chivas|johnnie|jameson|jack.?daniel/],
+ ["bourbon",/bourbon|波本|tennessee/],["irish_cream",/irish.?cream|baileys|百利/],["coffee_liqueur",/coffee.?liqueur|kahl[uú]a|咖啡利口/],
+ ["amaretto",/amaretto|disaronno|杏仁/],["campari",/campari|金巴利/],["aperol",/aperol/],
+ ["triple_sec",/triple.?sec|cointreau|cura[cç]ao|grand.?marnier|君度|橙皮/],
+ ["dry_vermouth",/(dry|extra.?dry|bianco).{0,20}vermouth|vermouth.{0,20}(dry|bianco)|干味美思/],["sweet_vermouth",/vermouth|味美思|rosso/],
+ ["sparkling_wine",/prosecco|champagne|sparkling|cava|起泡|香槟/],
+ ["scotch",/whisk(e)?y|scotch|威士忌/],["gin",/\bgins?\b|金酒|杜松子/],["vodka",/vodka|伏特加/],
+ ["dark_rum",/(dark|black|spiced|gold|a[nñ]ejo).{0,20}rum|rum.{0,20}(dark|black|spiced)|黑朗姆/],["white_rum",/\brums?\b|ron |朗姆/],
+ ["tequila",/tequila|mezcal|龙舌兰/],["brandy",/brand(y|ies)|cognac|armagnac|白兰地|干邑/]];
+function guessType(txt){txt=txt.toLowerCase();for(const [k,re] of TYPE_RULES)if(re.test(txt))return k;return null}
+function parseSize(q){if(!q)return null;const m=String(q).replace(",",".").match(/(\d+(?:\.\d+)?)\s*(ml|cl|l|litre|liter)\b/i);if(!m)return null;
+ const v=+m[1],u=m[2].toLowerCase();const ml=u==="ml"?v:u==="cl"?v*10:v*1000;return ml>=50&&ml<=3000?Math.round(ml):null}
+function scanMsg(t,c){const e=$("#scanMsg");if(e){e.textContent=t;e.className="scanMsg "+(c||"")}}
+function fillForm(info){
+ if(info.type)$("#fType").value=info.type;
+ if(info.brand)$("#fBrand").value=info.brand;
+ if(info.size)setSize(info.size);
+}
+async function lookup(code){
+ window._code=code;
+ let known=(S.barcodes||{})[code];
+ if(!known&&KNOWN_CODES[code]){const k=[].concat(KNOWN_CODES[code]),b=BRANDS.find(x=>x[0]===k[0]);if(b)known={brand:b[0],type:b[2],size:k[1]||b[3]}}
+ if(known){fillForm(known);scanMsg(t("recognized",known.brand),"ok");track("scan",null,{r:"known"});return}
+ scanMsg(t("querying",code));
+ try{
+  const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_zh,brands,quantity,categories_tags,generic_name`);
+  const d=await r.json();
+  let p=(d.status===1&&d.product)?d.product:null;
+  if(!p)p=await upcLookup(code);
+  if(!p){notFound(code);return}
+  const name=(p.product_name_zh||p.product_name||"").trim(), brand=(p.brands||"").split(",")[0].trim();
+  const type=guessType([(p.categories_tags||[]).join(" "),name,p.generic_name||"",brand].join(" "));
+  const size=parseSize(p.quantity);
+  const label=name&&brand&&!name.toLowerCase().includes(brand.toLowerCase())?brand+" "+name:(name||brand);
+  fillForm({type,brand:label,size});track("scan",null,{r:type?"api":"api_notype"});
+  scanMsg("✓ "+(label||t("found"))+(type?"":t("typeUnknown"))+(size?"":t("sizeConfirm")),type?"ok":"err");
+ }catch(e){scanMsg(t("netFail"),"err")}
+}
+async function upcLookup(code){ // 第二数据源，失败就忽略
+ try{const r=await fetch("https://api.upcitemdb.com/prod/trial/lookup?upc="+code);if(!r.ok)return null;const d=await r.json();const it=(d.items||[])[0];
+  if(!it)return null;return{product_name:it.title||"",brands:it.brand||"",quantity:(it.title||"")+" "+(it.size||""),categories_tags:[it.category||""]}}catch(e){return null}}
+function notFound(code){track("scan",null,{r:"none"});
+ $("#fBrand").value="";
+ setTimeout(()=>$("#fBrand").focus(),300);
+ const where=/^(885|480|899|888|955|893|884)/.test(code)?t("thaiHint"):""; // 泰/菲/印尼/新/马/越/柬
+ const e=$("#scanMsg");e.className="scanMsg err";
+ const quick=["gin","vodka","white_rum","dark_rum","tequila","scotch","bourbon","brandy"];
+ e.innerHTML=`${esc(t("notFound",code))}${where}${t("notFoundHint")}
+  <div class="chips" style="margin-top:8px">${quick.map(k=>`<button class="chip" onclick="pickType('${k}',this)">${nm(k)}</button>`).join("")}</div>`;
+}
+window.pickType=(k,el)=>{$("#fType").value=k;document.querySelectorAll("#scanMsg .chip").forEach(c=>c.classList.toggle("on",c===el));$("#fBrand").focus()};
+let scanStream=null,scanTimer=null;
+async function getDetector(){
+ const fm=["ean_13","ean_8","upc_a","upc_e","code_128"];
+ if("BarcodeDetector" in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes("ean_13"))return new BarcodeDetector({formats:fm})}catch(e){}}
+ if(!window.BarcodeDetectionAPI)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="vendor/barcode-detector.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ BarcodeDetectionAPI.setZXingModuleOverrides({locateFile:(f,pre)=>f.endsWith(".wasm")?new URL("vendor/"+f,location.href).href:pre+f});
+ return new BarcodeDetectionAPI.BarcodeDetector({formats:fm});
+}
+window.startScan=async function(){
+ $("#scan").classList.add("on");$("#scanManual").value="";
+ try{
+  const det=await getDetector();
+  scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1920},height:{ideal:1080}},audio:false});
+  const trk=scanStream.getVideoTracks()[0];try{const cap=trk.getCapabilities?trk.getCapabilities():{};if((cap.focusMode||[]).includes("continuous"))await trk.applyConstraints({advanced:[{focusMode:"continuous"}]})}catch(e){}
+  const v=$("#scanVideo");v.srcObject=scanStream;await v.play();
+  // 酒瓶背标的条码通常很小：整帧认不出时，把画面中间放大 2 倍再认一次
+  const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});let n=0;
+  const zoomed=()=>{const W=v.videoWidth,H=v.videoHeight;if(!W)return null;const w=W*.6,h=H*.5;cv.width=w*2;cv.height=h*2;cx.drawImage(v,(W-w)/2,(H-h)/2,w,h,0,0,cv.width,cv.height);return cv};
+  const tick=async()=>{if(!scanStream)return;
+   try{let c=await det.detect(v);if(!c.length&&(++n%2===0)){const z=zoomed();if(z)c=await det.detect(z)}
+    if(c.length){const code=c[0].rawValue;stopScan();if(navigator.vibrate)navigator.vibrate(80);lookup(code);return}}catch(e){}
+   scanTimer=setTimeout(tick,200)};
+  tick();
+ }catch(e){scanMsg(t("camFail")+(e.name==="NotAllowedError"?t("camDenied"):t("camManual")),"err")}
+};
+window.stopScan=function(){clearTimeout(scanTimer);if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null;$("#scan").classList.remove("on")};
+window.manualCode=function(){const c=$("#scanManual").value.replace(/\D/g,"");if(c.length<8){$("#scanManual").focus();return}stopScan();lookup(c)};
+
+/* ---------- brand search ---------- */
+function brandPool(){
+ const mine=[];const seen=new Set();
+ S.bottles.concat(Object.values(S.barcodes||{})).forEach(b=>{if(b.brand&&!seen.has(b.brand)){seen.add(b.brand);mine.push([b.brand,"",b.type,b.size,1])}});
+ return mine.concat(BRANDS.filter(x=>!seen.has(x[0])));
+}
+window.brandSearch=function(q){
+ const box=$("#sugg");q=q.trim().toLowerCase();
+ if(!q){box.style.display="none";return}
+ const toks=q.split(/\s+/);
+ const hits=brandPool().filter(b=>{const h=(b[0]+" "+b[1]).toLowerCase();return toks.every(k=>h.includes(k))}).slice(0,6);
+ if(!hits.length){box.style.display="none";return}
+ window._hits=hits;
+ box.innerHTML=hits.map((b,i)=>`<div onclick="pickBrand(${i})"><span>${esc(b[0])}${b[4]?` <small>${t('mine')}</small>`:''}</span><small>${nm(b[2])} · ${esc(b[3])}ml</small></div>`).join("");
+ box.style.display="block";
+};
+window.pickBrand=function(i){const b=window._hits[i];$("#fBrand").value=b[0];$("#fType").value=b[2];setSize(b[3]);$("#sugg").style.display="none";
+ if($("#scanMsg"))document.querySelectorAll("#scanMsg .chip").forEach(c=>c.classList.remove("on"))};
+
+/* ---------- cloud: shared home bar (Supabase) ---------- */
+const SB_URL="https://preview.invalid", SB_KEY="sb_publishable_RN-Yqptsj4oCA_lPs4LKsA_t1UjKIEy";
+let sb=null,pushTimer=null,chan=null,syncState="",memberCount=0;
+/* ---------- 匿名使用统计（supabase/stats.sql）：只记事件 + 这台设备的随机编号，不含账号和个人信息 ---------- */
+const TRACK=false&&/^(drink\.caerum\.top|caerum17\.github\.io)$/.test(location.hostname); // 本地测试不计入
+const VID=(()=>{try{let v=localStorage.getItem("yaoyibei_vid");if(!v){v=(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(0,14);localStorage.setItem("yaoyibei_vid",v)}return v}catch(e){return "nostorage00"}})();
+let evQ=[],evT=null;
+function track(ev,drink,props){if(!TRACK)return;evQ.push({vid:VID,ev,drink:drink||null,lang:LANG,props:props||{}});clearTimeout(evT);evT=setTimeout(flushEv,evQ.length>=20?0:4000)}
+function flushEv(){if(!evQ.length)return;const b=JSON.stringify({p:evQ.splice(0,50)});
+ try{fetch(SB_URL+"/rest/v1/rpc/log_events",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:SB_KEY},body:b}).catch(()=>{})}catch(e){}}
+addEventListener("pagehide",flushEv);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushEv()});
+// Supabase 函数（不需要登录）：自己写的那句存云端 / 取回
+const sbRpc=(fn,args)=>fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify(args)}).then(r=>r.ok?r.json():Promise.reject(new Error("rpc "+r.status)));
+// 账号：先匿名登录（家庭邀请码照常用）；点「用 Google 登录」把这个匿名身份升级成 Google 账号，酒柜和家庭都保留
+const NEW_SITE="https://drink.caerum.top/",OLD_SITE=location.hostname==="caerum17.github.io";
+let anonP=null,sbUser=(()=>{try{return JSON.parse(localStorage.getItem("yaoyibei-auth")).user||null}catch(e){return null}})();
+const isGoogle=u=>!!(u&&!u.is_anonymous&&u.email);
+async function sbClient(){
+ if(!window.supabase)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="vendor/supabase.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ if(!sb)sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"yaoyibei-auth"}});
+ return sb;
+}
+async function sbReady(){
+ await sbClient();
+ let {data:{session}}=await sb.auth.getSession();
+ if(!session){anonP=anonP||sb.auth.signInAnonymously();const r=await anonP;anonP=null;if(r.error)throw r.error;session=r.data.session}
+ sbUser=session.user;return sb;
+}
+const backTo=()=>location.origin+location.pathname;
+window.googleLogin=async function(){
+ try{await sbReady();localStorage.setItem("yaoyibei_login","1");
+  const o={provider:"google",options:{redirectTo:backTo()}};
+  const {error}=sbUser.is_anonymous?await sb.auth.linkIdentity(o):await sb.auth.signInWithOAuth(o);
+  if(error)throw error}
+ catch(e){localStorage.removeItem("yaoyibei_login");toast(t("loginFail")+(e.message||e))}
+};
+// 登录后：这台手机已在某个家庭 → 账号也加入它；否则用账号已有的家庭；都没有 → 用这台手机的酒柜新建一个
+async function adoptHome(){
+ if(S.home){const {error}=await sb.rpc("join_household",{p_code:S.home.code});if(error){delete S.home;delete S.cloudAt}}
+ if(!S.home){
+  const {data,error}=await sb.from("household_members").select("joined_at,households(id,name,invite_code)").eq("user_id",sbUser.id).order("joined_at",{ascending:false}).limit(1);
+  if(error)throw error;const h=data&&data[0]&&data[0].households;
+  if(h){if(S.bottles.length)localStorage.setItem("yaoyibei_backup",JSON.stringify(S));
+   S.home={id:h.id,name:h.name,code:h.invite_code};S.cloudAt=null;localStorage.setItem("yaoyibei",JSON.stringify(S))}
+  else{const r=await sb.rpc("create_household",{p_name:t("homeDefault"),p_data:cabData()});if(r.error)throw r.error;
+   S.home={id:r.data.id,name:r.data.name,code:r.data.invite_code};S.cloudAt=r.data.updated_at||null;localStorage.setItem("yaoyibei",JSON.stringify(S))}
+ }
+ await startCloud();renderAll();
+}
+// 从 Google 回来（或从旧网址带着登录状态搬过来）
+async function authReturn(){
+ const p=new URLSearchParams(location.search.slice(1)+"&"+location.hash.slice(1)),pending=localStorage.getItem("yaoyibei_login");
+ const handoff=p.get("handoff");
+ if(!pending&&!handoff&&!p.has("access_token"))return;
+ localStorage.removeItem("yaoyibei_login");
+ const err=p.get("error_code")||p.get("error"),desc=p.get("error_description")||"";
+ if(handoff||err){history.replaceState(null,"",location.pathname+(QS.get("d")?"?d="+QS.get("d")+(QL?"&l="+QL:""):""))}
+ try{
+  if(err==="identity_already_exists"||/already.*(linked|exists)/i.test(desc)){
+   // 这个 Google 账号以前用过（比如在别的手机上）：直接登录那个账号
+   await sbClient();localStorage.setItem("yaoyibei_login","1");
+   const r=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:backTo()}});if(r.error)throw r.error;return}
+  if(err)throw new Error(desc||err);
+  await sbClient();
+  if(handoff){const r=await sb.auth.refreshSession({refresh_token:handoff});if(r.error)throw r.error}
+  await sbReady();
+  if(location.hash.includes("access_token"))history.replaceState(null,"",location.pathname+location.search);
+  if(isGoogle(sbUser)){await adoptHome();toast(t("loginOk"));track("login")}
+ }catch(e){toast(t("loginFail")+(e.message||e));renderHome()}
+}
+window.logout=async function(){
+ if(!confirm(t("logoutQ")))return;
+ try{await sbClient();if(chan){sb.removeChannel(chan);chan=null}await sb.auth.signOut()}catch(e){}
+ sbUser=null;delete S.home;delete S.cloudAt;save();renderAll();
+};
+// 旧网址 github.io：登录了就带着登录状态跳到新网址；没数据直接跳；有数据但没登录，先提示登录
+async function oldSiteMove(){
+ if(!OLD_SITE)return;
+ const q=QS.toString(),go=extra=>location.replace(NEW_SITE+(q?"?"+q:"")+(extra||""));
+ if(isGoogle(sbUser)){try{await sbClient();const {data:{session}}=await sb.auth.getSession();if(session&&isGoogle(session.user))return go("#handoff="+encodeURIComponent(session.refresh_token))}catch(e){}}
+ if(!S.bottles.length&&!S.home&&!S.made)return go();
+ const e=$("#moveBar");if(e)e.innerHTML=`<div class="card"><b>${t("moveTitle")}</b><p class="mute" style="margin:4px 0 10px">${t("moveText")}</p>
+  <button class="btn" onclick="googleLogin()">${t("acctLogin")}</button><div style="height:8px"></div><a class="btn ghost" style="display:block;text-align:center;text-decoration:none" href="${NEW_SITE}">${t("moveGo")}</a></div>`;
+}
+const cabData=()=>({bottles:S.bottles,mixers:S.mixers,barcodes:S.barcodes||{},made:S.made,log:S.log});
+function applyRemote(row){
+ if(!row||row.updated_at===S.cloudAt)return;
+ window._applying=true;Object.assign(S,row.data||{});S.cloudAt=row.updated_at;save();window._applying=false;if(fixKnownCodes())save();renderAll();
+}
+function setSync(s){syncState=s;const e=$("#syncState");if(e)e.textContent=s?t(s):""}
+function schedulePush(){clearTimeout(pushTimer);setSync("syncing");pushTimer=setTimeout(push,800)}
+// 冲突检测（Yip 2026-12-23 选 A）：只在云端还是我们上次看到的那一版时才写入；
+// 别人在这期间改过（updated_at 变了），就不覆盖，改为取回云端最新版并提示这次改动没保存
+async function push(){
+ if(!S.home)return;
+ try{await sbReady();
+  let q=sb.from("cabinets").update({data:cabData()}).eq("household_id",S.home.id);
+  q=S.cloudAt?q.eq("updated_at",S.cloudAt):q.is("household_id",null); // 还没拿到过云端版本：不盲写，直接按冲突处理
+  const {data,error}=await q.select("updated_at");
+  if(error)throw error;
+  if(data&&data.length){S.cloudAt=data[0].updated_at;localStorage.setItem("yaoyibei",JSON.stringify(S));setSync("synced");return}
+  const cur=await sb.from("cabinets").select("data,updated_at").eq("household_id",S.home.id).single();
+  if(cur.error)throw cur.error;
+  const had=S.cloudAt;setSync("synced");applyRemote(cur.data);if(had)toast(t("syncConflict"),5000)}
+ catch(e){setSync("syncFail");clearTimeout(pushTimer);pushTimer=setTimeout(push,15000)}
+}
+async function pull(){
+ if(!S.home)return;
+ try{await sbReady();const {data,error}=await sb.from("cabinets").select("data,updated_at").eq("household_id",S.home.id).single();
+  if(error)throw error;if(!pushTimer||syncState==="synced")applyRemote(data);setSync("synced");
+  const m=await sb.from("household_members").select("user_id",{count:"exact",head:true}).eq("household_id",S.home.id);memberCount=m.count||0;renderHome()}
+ catch(e){setSync("syncFail")}
+}
+function subscribe(){
+ if(!S.home||chan)return;
+ chan=sb.channel("cab-"+S.home.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"cabinets",filter:"household_id=eq."+S.home.id},
+  p=>{if(syncState!=="syncing")applyRemote(p.new)}).subscribe();
+}
+async function startCloud(){if(!S.home)return;try{await pull();subscribe()}catch(e){}}
+window.createHome=async function(){
+ try{await sbReady();const {data,error}=await sb.rpc("create_household",{p_name:t("homeDefault"),p_data:cabData()});if(error)throw error;
+  S.home={id:data.id,name:data.name,code:data.invite_code};save();setSync("synced");startCloud();renderHome();track("home_create")}
+ catch(e){toast(t("cloudFail")+(e.message||e))}
+};
+window.joinHome=async function(){
+ const code=($("#homeJoinCode").value||"").trim();if(code.length<4)return;
+ if(S.bottles.length&&!confirm(t("homeJoinQ")))return;
+ try{await sbReady();const {data,error}=await sb.rpc("join_household",{p_code:code});if(error)throw error;
+  S.home={id:data.id,name:data.name,code:data.invite_code};S.cloudAt=null;localStorage.setItem("yaoyibei",JSON.stringify(S));track("home_join");await startCloud();renderAll()}
+ catch(e){toast(/invalid code/.test(e.message||"")?t("badCode"):t("cloudFail")+(e.message||e))}
+};
+window.leaveHome=async function(){
+ if(!confirm(t("homeLeaveQ")))return;
+ try{await sbReady();await sb.rpc("leave_household",{p_id:S.home.id})}catch(e){}
+ if(chan){sb.removeChannel(chan);chan=null}
+ delete S.home;delete S.cloudAt;save();renderAll();
+};
+window.copyCode=()=>{navigator.clipboard&&navigator.clipboard.writeText(S.home.code);toast(t("homeCopied"))};
+function acctHTML(){
+ return isGoogle(sbUser)?`<div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="mute">${esc(t("acctAs",sbUser.email))}</span><button class="btn small ghost" onclick="logout()">${t("acctLogout")}</button></div>`
+  :`<b>${t("acctTitle")}</b><p class="mute" style="margin:4px 0 10px">${t("acctIntro")}</p><button class="btn" onclick="googleLogin()">${t("acctLogin")}</button><hr style="border:0;border-top:1px solid var(--card2);margin:14px 0">`}
+function renderHome(){
+ const e=$("#homeCard");if(!e)return;
+ if(!S.home){e.innerHTML=acctHTML()+`<b>${t("homeTitle")}</b><p class="mute" style="margin:4px 0 10px">${t("homeIntro")}</p>
+  <button class="btn" onclick="createHome()">${t("homeCreate")}</button>
+  <div class="row" style="margin-top:8px"><input id="homeJoinCode" placeholder="${t("homeJoinPh")}" autocapitalize="characters" style="text-transform:uppercase"><button class="btn small ghost" onclick="joinHome()">${t("homeJoin")}</button></div>`;return}
+e.innerHTML=acctHTML()+`<div class="row" style="justify-content:space-between"><b>☁️ ${["我家酒柜","Our bar","บาร์ของเรา"].includes(S.home.name)?t("homeDefault"):esc(S.home.name)}</b><span class="mute" id="syncState">${syncState?t(syncState):""}</span></div>
+  <p class="mute" style="margin:6px 0 2px">${t("homeCode")}${memberCount?" · "+t("members",memberCount):""}</p>
+  <div class="row" style="justify-content:space-between"><span class="code">${esc(S.home.code)}</span><button class="btn small ghost" onclick="copyCode()">${t("homeCopy")}</button></div>
+  <button class="btn ghost small" style="margin-top:10px" onclick="leaveHome()">${t("homeLeave")}</button>`;
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
+
+/* ---------- near misses: what to buy ---------- */
+window.openNear=function(){
+  const groups={};R.forEach(r=>{const m=check(r);if(m.length===1)(groups[m[0]]=groups[m[0]]||[]).push(r)});
+  const keys=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length);
+  if(!keys.length){openSheet(`<h3 style="margin:0 0 8px">${t("nearTitle",0)}</h3><p class="mute">${t("noneYet")}</p>`);return}
+  openSheet(`<h3 style="margin:0">${t("nearTitle",keys.reduce((a,k)=>a+groups[k].length,0))}</h3><p class="mute" style="margin:4px 0 12px">${t("nearIntro")}</p>`+
+   keys.map(k=>`<div class="card" style="background:var(--card2)"><div class="row" style="justify-content:space-between"><b>${t("buyUnlock",nm(k),groups[k].length)}</b>
+    ${isTracked(k)?`<button class="btn small" onclick="closeSheet();addTyped('${k}')">${t("addIt")}</button>`:`<button class="btn small" onclick="toggleMix('${k}');openNear()">${t("haveIt")}</button>`}</div>
+    <div class="chips" style="margin-top:8px">${groups[k].map(r=>`<button class="chip" onclick="showRecipe('${r.id}')">${rname(r)}</button>`).join("")}</div></div>`).join(""));
+};
+window.addTyped=function(k){editBottle(-1);$("#fType").value=k};
+
+/* ---------- 新手入门：没酒的人也有东西可看、知道该买什么 ---------- */
+const req=r=>r.ingredients.filter(g=>!g.optional&&!ALWAYS.includes(g.item)).map(g=>g.item);
+// 入门规则（Yip 2026-12-15）：一瓶酒 + 最多一样便宜好买的软饮/辅料；青柠之类只能是可选
+const easy=r=>{const q=req(r);return q.filter(isTracked).length===1&&q.length<=2};
+const STARTER=["gin_tonic","highball","whisky_cola","screwdriver","vodka_sprite","brandy_soda"].filter(id=>easy(R.find(r=>r.id===id)));
+// 没手动选过时：酒柜是空的就默认打开（只存在这台手机上，不跟家庭酒柜同步）
+const starterOn=()=>{const v=localStorage.getItem("yaoyibei_starter");return v===null?!S.bottles.length:v==="1"};
+window.setStarter=on=>{localStorage.setItem("yaoyibei_starter",on?"1":"0");renderStarter();if(on)$("#starter").scrollIntoView({behavior:"smooth"})};
+// 卡片图：有艺术海报用海报，否则用收藏家酒瓶图（缺图回退 SVG 酒瓶）
+function stArt(r){if(ART_POSTERS.includes(r.id))return `<img class="po" src="art/posters/${r.id}/poster.webp" alt="" loading="lazy">`;
+ const k=req(r).find(isTracked),f=PACK&&PACK.skins.collector&&PACK.skins.collector[k];if(PACK===undefined)loadPack();
+ return `<div class="bt">${f?`<img src="${PACK_DIR+f}" alt="" loading="lazy">`:S_now(k,1)}</div>`}
+let stIdx=0;
+function renderStarter(){const e=$("#starter");if(!e)return;
+ if(!starterOn()){e.innerHTML="";return}
+ const picks=STARTER.map(id=>R.find(r=>r.id===id)),keep=$("#stTrack")?$("#stTrack").scrollLeft:0;stIdx=Math.min(stIdx,picks.length-1);
+ e.innerHTML=`<div class="kick">${t("stKick")}</div><h2>${t("stTitle",picks.length)}</h2><p class="lead">${t("stIntro")}</p>
+  <div id="stTrack">${picks.map(r=>{const m=check(r);return `<div class="cd" onclick="showRecipe('${r.id}')">${stArt(r)}
+   <div class="cap"><div class="nm">${rname(r)}<span class="lat">${LANG==="zh"||LANG==="th"?r.nameEn:""}</span></div>
+   <div class="f">${req(r).map(k=>`<span class="${m.includes(k)?"":"ok"}">${m.includes(k)?"":"✓ "}${nm(k)}</span>`).join("<em>＋</em>")}</div></div></div>`}).join("")}</div>
+  <div id="stDots"></div><div id="stBuy"></div><p class="age">${t("stAge")}</p>`;
+ const tr=$("#stTrack");tr.scrollLeft=keep;tr.onscroll=()=>{const w=tr.firstElementChild.offsetWidth+14,i=Math.max(0,Math.min(picks.length-1,Math.round(tr.scrollLeft/w)));if(i!==stIdx){stIdx=i;stBuy()}};
+ stBuy()}
+// 当前这张卡要买的两样：酒「加进酒柜」，软饮「我家有」
+function stBuy(){const r=R.find(x=>x.id===STARTER[stIdx]),m=check(r);
+ $("#stDots").innerHTML=STARTER.map((_,i)=>i===stIdx?"<b>●</b>":"○").join("");
+ $("#stBuy").innerHTML=`<div class="lbl">${t("stBuy")}</div>`+(m.length?req(r).map(k=>`<div class="buy"><span>${nm(k)}</span>${!m.includes(k)?`<span class="have">✓ ${t("stHave")}</span>`:isTracked(k)?`<button onclick="addTyped('${k}')">${t("stAddCab")}</button>`:`<button onclick="toggleMix('${k}')">${t("haveIt")}</button>`}</div>`).join(""):`<div class="buy"><span>${t("stReady")}</span></div>`)}
+
+/* ---------- mood line after shaking ---------- */
+const MOODS={
+zh:{any:["辛苦了，今晚就用一杯{0}收工。","工作做不完，但今天可以先到这里。来杯{0}。","把手机调成静音，{0}已经在等你了。","今天的你也很努力，奖励一杯{0}刚刚好。","不用回消息的时间开始了，配一杯{0}。","下班后的世界只属于你，和这杯{0}。","慢慢喝，今晚不赶时间。","明天的事明天再说，今晚先干杯。"],
+ fri:["周五了！这杯{0}敬一整周的自己。"],late:["夜深了，一杯{0}，喝完早点睡。"],
+ tag:{"啤酒":"冰块和泡沫，是夏天最好的声音。","清爽":"冰块叮当响的那一刻，烦恼也跟着化了。","酸甜":"生活有酸有甜，今晚只留下甜的那部分。","苦甜":"先苦后甜，就像这一周。","暖身":"外面再冷，手里这杯是暖的。","咖啡":"咖啡给白天，{0}给晚上。","热带":"闭上眼，假装这里是海边。","派对":"叫上朋友，今晚热闹一点。","奶香":"甜甜的，像被温柔地抱了一下。","经典":"经典之所以经典，是因为它从不让人失望。","气泡":"冒泡的不只是酒，还有终于下班的心情。"}},
+en:{any:["You made it through today. Wrap it up with a {0}.","The to-do list can wait. Tonight, a {0}.","Phone on silent. Your {0} is ready.","You worked hard today. A {0} sounds just right.","No more replying to messages. Just you and a {0}.","The evening is yours, and so is this {0}.","Sip slowly. Nowhere to be tonight.","Tomorrow's problems are tomorrow's. Cheers."],
+ fri:["It's Friday! This {0} is for surviving the week."],late:["It's late. One {0}, then off to bed."],
+ tag:{"啤酒":"Ice, foam and a cold glass. That's the sound of the weekend.","清爽":"The clink of ice, and the day melts away.","酸甜":"Life is sweet and sour. Tonight, keep the sweet.","苦甜":"Bitter first, then sweet. Just like this week.","暖身":"Cold outside, warm in your hands.","咖啡":"Coffee for the day, {0} for the night.","热带":"Close your eyes. You're on a beach.","派对":"Call your friends. Make tonight a little louder.","奶香":"Sweet and soft, like a gentle hug.","经典":"Classics are classics because they never let you down.","气泡":"It's not just the drink that's bubbly. So is your off-work mood."}},
+th:{any:["วันนี้เหนื่อยแล้ว ปิดท้ายด้วย{0}สักแก้ว","งานไม่มีวันหมด แต่วันนี้พอแค่นี้ก่อน ขอ{0}สักแก้ว","ปิดเสียงโทรศัพท์ {0}รออยู่แล้ว","วันนี้คุณทำดีมาก รางวัลคือ{0}หนึ่งแก้ว","ช่วงเวลาที่ไม่ต้องตอบแชตเริ่มแล้ว จิบ{0}กัน","ค่ำคืนนี้เป็นของคุณ กับ{0}แก้วนี้","ค่อยๆ จิบ คืนนี้ไม่ต้องรีบ","เรื่องพรุ่งนี้ไว้ค่อยว่ากัน คืนนี้ชนแก้วก่อน"],
+ fri:["ศุกร์แล้ว! {0}แก้วนี้ให้ตัวเองที่ผ่านมาทั้งสัปดาห์"],late:["ดึกแล้ว {0}แก้วเดียว แล้วไปนอนนะ"],
+ tag:{"啤酒":"น้ำแข็ง ฟองเบียร์ และแก้วเย็นๆ เสียงของวันหยุดแท้ๆ","清爽":"เสียงน้ำแข็งกระทบแก้ว ความเครียดก็ละลายไปด้วย","酸甜":"ชีวิตมีทั้งเปรี้ยวและหวาน คืนนี้เก็บไว้แต่ความหวาน","苦甜":"ขมก่อนแล้วค่อยหวาน เหมือนสัปดาห์นี้เลย","暖身":"ข้างนอกหนาวแค่ไหน แก้วในมือก็ยังอุ่น","咖啡":"กาแฟสำหรับกลางวัน {0}สำหรับกลางคืน","热带":"หลับตาสิ แล้วนึกว่าอยู่ริมทะเล","派对":"ชวนเพื่อนมา คืนนี้คึกคักหน่อย","奶香":"หวานนุ่ม เหมือนได้กอดอุ่นๆ","经典":"คลาสสิกเพราะไม่เคยทำให้ผิดหวัง","气泡":"ไม่ใช่แค่เครื่องดื่มที่ซ่า อารมณ์เลิกงานก็ซ่าด้วย"}}};
+function moodLine(r){
+  const M=MOODS[LANG],now=new Date(),h=now.getHours(),pool=[...M.any,...M.any];
+  if(now.getDay()===5)pool.push(...M.fri,...M.fri,...M.fri);
+  if(h>=23||h<4)pool.push(...M.late,...M.late);
+  r.tags.forEach(x=>{if(M.tag[x])pool.push(M.tag[x],M.tag[x],M.tag[x])});
+  return pool[Math.floor(Math.random()*pool.length)].replace("{0}",LANG==="en"?rname(r):"「"+rname(r)+"」").replace(/「(.+?)」/g,LANG==="th"?"$1":"「$1」");
+}
+/* ---------- 艺术海报（只给验收通过的酒；其余沿用 showMood） ---------- */
+const ART_POSTERS=["negroni","mojito","gin_tonic","margarita","old_fashioned","tequila_sunrise","brandy_soda","cuba_libre","highball","screwdriver","vodka_sprite","whisky_cola","brandy_cola","gin_sprite","moscow_mule","rum_soda","thai_beer_ice","vodka_lychee","whisky_soda_lime","whisky_sprite","bees_knees","bourbon_cola","bourbon_ginger","cape_codder","daiquiri","dark_stormy","gimlet","gin_apple","gin_ginger","hot_toddy","paloma","sea_breeze","tom_collins","whisky_apple","whisky_ginger","beer_cola","brandy_ginger","greyhound","michelada","ranch_water","red_eye","rum_orange","rum_sprite","shandy","shandygaff","tequila_sprite","vodka_apple","vodka_tonic","amaretto_cola","amaretto_ginger","amaretto_sour","americano","aperol_soda","aperol_spritz","baileys_coffee","baileys_milk","black_russian","bloody_mary","boulevardier","brandy_alexander","brandy_greentea","campari_soda","coffee_tonic","cosmopolitan","espresso_martini","french75","garibaldi","gin_fizz","gin_grapefruit","gin_lychee","godfather","grapefruit_radler","irish_coffee_lite","kahlua_milk","lychee_beer","mai_tai","manhattan","martini","mimosa","mudslide","orange_liqueur_soda","penicillin_lite","pina_colada","rum_coconut","rum_pineapple","sidecar","tequila_pineapple","thai_rum_energy","vermouth_tonic","vodka_energy","vodka_lemontea","vodka_pineapple","vodka_yakult","whisky_greentea","whisky_lemontea","whisky_oolong","whisky_sour","white_lady","white_russian","rum_ginger"];
+let artAP=null,artFor=null;
+// 文案短码：二维码里只放 5 位，链接短、二维码格子大好扫（完整编号太长会让二维码变密）
+const cshort=id=>{let h=5381;for(const ch of String(id))h=(h*33+ch.charCodeAt(0))>>>0;return h.toString(36).slice(-5)};
+const artCache={};
+function artText(r,cp){
+  // V2：segments/emphasis/visual_weight 决定语义层级；旧格式 line_breaks + sub 也兼容
+  if(!((cp.segments&&cp.segments[LANG])||(cp.line_breaks&&cp.line_breaks[LANG])))return null;
+  return ArtPoster.textFromCopy(cp,LANG,[rname(r)]);
+}
+function loadArt(id){
+  if(!artCache[id]){const dir="art/posters/"+id+"/";
+    artCache[id]=window.ArtPoster?ArtPoster.load(dir).then(cfg=>fetch(dir+"copy.json").then(x=>x.json()).then(cp=>({cfg,cp}))):Promise.reject(new Error("no engine"));
+    artCache[id].catch(()=>{delete artCache[id]});}
+  return artCache[id];
+}
+function hideArt(){$("#shakeZone").classList.remove("art");artFor=null}
+// 原创文案总库（GPT）：海报自带文案 + 这款酒的专属文案 + 通用文案一起随机，放得下的才用（不改字，放不下就换一条）
+let artLib=null;
+function loadLib(){return artLib||(artLib=fetch("art/copy-library.json").then(x=>x.json()).then(j=>j.entries||[]).catch(()=>[]))}
+function showArt(r){
+  if(!ART_POSTERS.includes(r.id)||!window.ArtPoster)return false;
+  artFor=r.id;
+  Promise.all([loadArt(r.id),loadLib()]).then(([{cfg,cp},lib])=>{
+    if(artFor!==r.id)return;
+    if(!artText(r,cp)){hideArt();showMood(r);return}
+    if(artAP)artAP.destroy();
+    artAP=new ArtPoster($("#artBox"),cfg);
+    $("#artHint").textContent=t("tapAgain");
+    $("#shakeZone").classList.add("art");
+    const pool=[cp].concat(lib.filter(e=>e.id!==cp.id&&e[LANG]&&(!(e.drinks||[]).length||e.drinks.includes(r.id))));
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+    // 底图加载失败（离线且没看过这张）就退回原来的心情文案
+    const ok=artAP.img&&artAP.img.decode?artAP.img.decode():Promise.resolve();
+    return ok.then(()=>artAP._fonts()).then(()=>{
+      let o=null,oe=cp;for(const e of pool){const x=artText(r,e);if(x&&artAP.fits(x)){o=x;oe=e;break}}
+      artAP._cid=o?oe.id:cp.id; // 记住是哪句文案：分享图二维码带上它，朋友扫码看到同一句
+      return artAP.show(o||artText(r,cp));
+    });
+  }).catch(()=>{if(artFor===r.id){hideArt();showMood(r)}});
+  return true;
+}
+/* ---------- 社交分享图（GPT 版式 A 纯海报 / B 海报+实拍） ---------- */
+// 分享二维码指向当前访问的网站（drink.caerum.top 或 GitHub Pages）；本地文件打开时退回 GitHub Pages
+const SHARE_URL=location.protocol.startsWith("http")?new URL("./",document.baseURI).href:"https://caerum17.github.io/yaoyibei/";
+let shareState=null;
+// GPT 的「社交版底图」放在 art/posters/<id>/share/（同一套 config.json 格式）；没有就用正式海报
+const SHARE_EDITIONS=[];
+function shareAP(id){
+  const r=R.find(x=>x.id===id),useLive=artAP&&artFor===id&&artAP.text.main&&artAP.text.lang===LANG;
+  const dir="art/posters/"+id+"/"+(SHARE_EDITIONS.includes(id)?"share/":"");
+  const cfgP=SHARE_EDITIONS.includes(id)?ArtPoster.load(dir):loadArt(id).then(a=>a.cfg);
+  return Promise.all([cfgP,loadArt(id),loadLib()]).then(([cfg,{cp},lib])=>{
+    const ap=new ArtPoster(document.createElement("div"),cfg);
+    const W=(cfg.canvas||{width:1080}).width,H=(cfg.canvas||{height:1350}).height;
+    return ap._fonts().then(()=>{
+      const pool=[];if(useLive)pool.push({x:artAP.text,id:artAP._cid});
+      const rest=[cp].concat(lib.filter(e=>e.id!==cp.id&&e[LANG]&&(!(e.drinks||[]).length||e.drinks.includes(id)))).map(e=>({x:artText(r,e),id:e.id})).filter(o=>o.x);
+      for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
+      const o=pool.concat(rest).find(o=>ap.layoutFor(o.x,W,H).fits)||{x:artText(r,cp),id:cp.id};
+      ap._cid=o.id;ap._pool=pool.concat(rest).filter((v,i,a)=>a.findIndex(w=>w.id===v.id)===i);ap._wh=[W,H];return ap.setText(o.x).then(()=>ap);
+    });
+  });
+}
+function shareDate(){const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"."+p(d.getMonth()+1)+"."+p(d.getDate())}
+window.openShare=function(id){
+  const st=shareState={id,photo:null,blob:null,url:null,ap:null,line:"preset"};track("share_open",id);
+  openSheet(`<h3 style="margin:0">${t("shTitle")}</h3>
+  <div id="shBox"><div class="shWait">${t("shMaking")}</div></div>
+  <input type="file" id="shFile" accept="image/*" style="display:none" onchange="sharePhoto(this)">
+  <div class="shRow" id="shTextRow" style="display:none"><button class="btn ghost" onclick="shareNext()">${t("shNext")}</button><button class="btn ghost" onclick="shareWrite()">${t("shWrite")}</button></div>
+  <div id="shWriteBox" style="display:none;margin-bottom:8px"><textarea id="shWriteIn" rows="2" maxlength="60" placeholder="${t("shWritePh")}" style="width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--card2);background:var(--card2);color:var(--ink);padding:10px 12px;font:inherit;resize:none"></textarea>
+   <p class="mute" id="shWriteMsg" style="font-size:13px;margin:6px 0"></p><div class="shRow"><button class="btn ghost" onclick="$('#shWriteBox').style.display='none'">${t("cancel")}</button><button class="btn" onclick="shareUseOwn()">${t("shUse")}</button></div></div>
+  <div class="shRow" id="shPhotoRow"><button class="btn ghost" onclick="$('#shFile').click()" id="shPhotoBtn">${t("shAddPhoto")}</button></div>
+  <button class="btn" id="shGo" onclick="shareGo()" disabled>${t("shShare")}</button>
+  <p class="mute" style="font-size:13px;margin:10px 0 0">${t("shHint")}<br>${t("shPrivacy")}</p>`);
+  shareAP(id).then(ap=>{if(shareState!==st)return;st.ap=ap;return shareDraw(st)}).catch(()=>{if(shareState===st)$("#shBox").innerHTML=`<div class="shWait">${t("shFail")}</div>`});
+};
+function shareDraw(st){
+  $("#shGo").disabled=true;
+  return ShareCard.render(st.ap,{photo:st.photo,url:SHARE_URL+"?d="+st.id+"&l="+LANG+(st.ap._cid==="u"||/^~/.test(st.ap._cid||"")?"&c="+st.ap._cid:st.ap._cid?"&c="+cshort(st.ap._cid):""),date:shareDate()}).then(b=>{
+    if(shareState!==st)return;
+    if(st.url)URL.revokeObjectURL(st.url);
+    st.blob=b;st.url=URL.createObjectURL(b);
+    $("#shBox").innerHTML=`<img class="shImg" src="${st.url}" alt="">`;
+    $("#shGo").disabled=false;$("#shTextRow").style.display="";
+    const f=shareFile(st),canFile=navigator.canShare&&navigator.canShare({files:[f]});
+    $("#shGo").textContent=canFile?t("shShare"):t("shSave");
+    $("#shPhotoRow").innerHTML=st.photo?`<button class="btn ghost" onclick="$('#shFile').click()">${t("shChangePhoto")}</button><button class="btn ghost" onclick="shareNoPhoto()">${t("shNoPhoto")}</button>`:`<button class="btn ghost" onclick="$('#shFile').click()">${t("shAddPhoto")}</button>`;
+  });
+}
+function shareFile(st){return new File([st.blob],"yaoyibei-"+st.id+".jpg",{type:st.blob.type||"image/jpeg"})}
+window.sharePhoto=function(inp){
+  const st=shareState,f=inp.files&&inp.files[0];inp.value="";
+  if(!st||!f||!st.ap)return;
+  $("#shBox").innerHTML=`<div class="shWait">${t("shMaking")}</div>`;
+  ShareCard.readPhoto(f).then(img=>{st.photo=img;return shareDraw(st)}).catch(()=>{toast(t("shFail"));if(st.url)$("#shBox").innerHTML=`<img class="shImg" src="${st.url}" alt="">`});
+};
+// 换一句：在这款酒能用的文案里按顺序换，放得下的才用
+window.shareNext=function(){const st=shareState;if(!st||!st.ap||!st.ap._pool)return;const P=st.ap._pool,[W,H]=st.ap._wh;
+  let i=P.findIndex(o=>o.id===st.ap._cid);for(let k=1;k<=P.length;k++){const o=P[(i+k)%P.length];if(o.id!==st.ap._cid&&st.ap.layoutFor(o.x,W,H).fits){st.ap._cid=o.id;st.line="next";track("line_next",st.id);$("#shBox").innerHTML=`<div class="shWait">${t("shMaking")}</div>`;st.ap.setText(o.x).then(()=>shareDraw(st));return}}};
+// 自己写一句：只出现在分享图上（写进二维码会太密扫不出）；落地页只显示海报不叠字
+window.shareWrite=function(){const b=$("#shWriteBox");b.style.display="";$("#shWriteMsg").textContent="";$("#shWriteIn").focus()};
+window.shareUseOwn=function(){const st=shareState,v=($("#shWriteIn").value||"").trim().replace(/\n{2,}/g,"\n");if(!st||!st.ap||!v)return;
+  const lang=/[\u0E00-\u0E7F]/.test(v)?"th":/[\u3400-\u9FFF]/.test(v)?"zh":"en",o={main:v,sub:"",lang,names:[]},[W,H]=st.ap._wh;
+  if(!st.ap.layoutFor(o,W,H).fits){$("#shWriteMsg").textContent=t("shTooLong");return}
+  st.ap._cid="u";st.line="own";track("line_own",st.id);$("#shWriteBox").style.display="none";$("#shBox").innerHTML=`<div class="shWait">${t("shMaking")}</div>`;
+  // 存到云端换一个 6 位短码放进二维码，朋友扫码也能看到这句；存不了（离线等）就只上分享图
+  const saved=sbRpc("save_line",{p_body:v,p_lang:lang,p_drink:st.id}).then(k=>{if(/^[0-9a-f]{6}$/.test(k||""))st.ap._cid="~"+k}).catch(()=>{});
+  Promise.race([saved,new Promise(r=>setTimeout(r,4000))]).then(()=>st.ap.setText(o)).then(()=>{if(shareState===st)shareDraw(st)})};
+window.shareNoPhoto=function(){const st=shareState;if(!st)return;st.photo=null;$("#shBox").innerHTML=`<div class="shWait">${t("shMaking")}</div>`;shareDraw(st)};
+window.shareGo=function(){
+  const st=shareState;if(!st||!st.blob)return;
+  const f=shareFile(st),how=navigator.canShare&&navigator.canShare({files:[f]})?"share":"save";
+  track("share_done",st.id,{line:st.line,photo:st.photo?"1":"0",how});
+  if(how==="share"){navigator.share({files:[f]}).catch(()=>{});return}
+  const a=document.createElement("a");a.href=st.url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+};
+function showMood(r){
+  const m=$("#mood");m.querySelector(".m1").textContent=moodLine(r);
+  m.querySelector(".m2").textContent=t("tapAgain");
+  $("#stage").classList.add("mood");
+}
+/* ---------- ui ---------- */
+function openSheet(h){$("#sheet").innerHTML=h;$("#modal").classList.add("on")}
+function closeSheet(){$("#modal").classList.remove("on");$("#sheet").classList.remove("land")}
+window.closeSheet=closeSheet;
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeSheet()};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));scrollTo(0,0)});
+if(false&&"serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+applyStatic();renderAll();loadTheme();startCloud();authReturn().then(oldSiteMove);
+track("open",QS.get("d")||null,{src:QS.get("d")?"share":"direct",pwa:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0,bottles:S.bottles.length});
+// 朋友扫分享图二维码进来：先看到朋友分享的那张海报 + 一句话说明，主按钮直接「摇一杯试试」（没酒也能从入门酒款里摇），配方折叠在下面
+(()=>{const r=R.find(x=>x.id===QS.get("d"));if(!r)return;const cid=QS.get("c");window._landId=r.id;
+  history.replaceState(null,"",location.pathname);
+  const po=ART_POSTERS.includes(r.id);
+  openSheet(`<div class="land" id="land"><div class="lk">${t("landKick")}</div>
+   ${po?`<div class="lpo" id="landPo"><img src="art/posters/${r.id}/poster.webp" alt=""></div>`:""}
+   <h3>${rname(r)}</h3><div class="lsub">${rsub(r)} · ${tp(r.glass)} · ${"⭐".repeat(r.difficulty)}</div>
+   <p class="lv">${t("landValue",R.length)}</p>
+   <button class="btn" onclick="landShake()">${t("landShake")}</button>
+   <button class="lmore" onclick="$('#land').classList.add('open');track('land_recipe',window._landId)">${t("landRecipe",rname(r))}</button>
+   <div class="lrec">${recipeHTML(r,false,true)}<div style="height:10px"></div><button class="btn ghost" onclick="closeSheet();document.querySelector('nav button[data-t=cab]').click()">${t("fromShareGo")}</button></div></div>`);
+  $("#sheet").classList.add("land");
+  // 海报上叠朋友分享图上的那句（链接里的 c=文案编号；旧二维码没有就用这款酒自己的文案）（和分享图同一套排版引擎）；加载不了就只显示底图
+  const own=/^~[0-9a-f]{6}$/.test(cid||"")?sbRpc("get_line",{p_id:cid.slice(1)}).then(v=>v?{main:String(v).slice(0,60),sub:"",lang:/[\u0E00-\u0E7F]/.test(v)?"th":/[\u3400-\u9FFF]/.test(v)?"zh":"en",names:[]}:"none").catch(()=>"none"):null;
+  if(po&&window.ArtPoster&&cid!=="u")Promise.all([loadArt(r.id),cid&&!own?loadLib():[],own]).then(([{cfg,cp},lib,ow])=>{if(ow==="none")return; // 朋友自己写的那句取不到：只显示海报，不换成别的话
+   const m=e=>e.id===cid||cshort(e.id)===cid,e=cid&&!ow&&(m(cp)?cp:lib.find(m)),x=ow||(e&&artText(r,e))||artText(r,cp),box=$("#landPo");if(!x||!box||!$("#land"))return;box.innerHTML="";const ap=new ArtPoster(box,cfg);return ap._fonts().then(()=>ap.show(x))}).catch(()=>{});
+})();
+window.landShake=()=>{track("land_shake",window._landId);$("#sheet").classList.remove("land");if(localStorage.getItem("yaoyibei_starter")===null&&!S.bottles.length)renderStarter();doShake()};
+</script>
+</body>
+</html>
