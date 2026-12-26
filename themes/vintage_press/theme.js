@@ -3,19 +3,19 @@
 (() => {
 const X = {
 zh: { q: "今晚，想喝点什么？", fresh: "清爽一点", sweet: "甜一点", rich: "浓郁一点", sour: "酸一点", any: "随便，听你的",
-  egg: "喝酒？我从来不喝酒！", jokes: ["上次你也是这么说的。", "我替你的冰箱保密。", "那你收藏酒谱干什么？", "你最好是。"],
+  egg: "我戒酒了。明天生效。", jokes: ["上次你也是这么说的。", "我替你的冰箱保密。", "那你收藏酒谱干什么？", "你最好是。"],
   door: "今晚不在家？", cab: "只用我酒柜里的酒摇一杯", back: "返回", swap: "同口味换一杯", again: "换个口味", share: "分享海报", fav: "收藏", faved: "已收藏",
   use: "这一杯要用 {0}", have: "酒柜里有", low: "酒柜里只剩 {0} ml", no: "酒柜里还没有", left: "还剩 {0} ml", add: "我已经有了，放入酒柜",
   addHint: "下一步填品牌、容量和剩余量，点保存才会放进酒柜。", mixHint: "点了才会记到酒柜的辅料里。", more: "再加一瓶", close: "返回酒谱", tap: "点开看详情",
   shT: "分享预览", f45: "4:5 图片", f916: "9:16 竖屏", next: "换一句", hide: "隐藏文案", show: "显示文案", shReal: "加自己的照片或自己写一句", scan: "扫码看做法" },
 en: { q: "What are you in the mood for?", fresh: "Fresh", sweet: "Sweet", rich: "Rich", sour: "Sour", any: "Surprise me",
-  egg: "Drink? Me? Never!", jokes: ["That's what you said last time.", "Your fridge's secret is safe with me.", "So why are you saving recipes?", "Sure. If you say so."],
+  egg: "I quit drinking. Effective tomorrow.", jokes: ["That's what you said last time.", "Your fridge's secret is safe with me.", "So why are you saving recipes?", "Sure. If you say so."],
   door: "Not home tonight?", cab: "Shake with only what's in my bar", back: "Back", swap: "Another one like this", again: "Try another flavor", share: "Share the poster", fav: "Save", faved: "Saved",
   use: "This drink needs {0}", have: "In your bar", low: "Only {0} ml left in your bar", no: "Not in your bar yet", left: "{0} ml left", add: "I have it, add to my bar",
   addHint: "Next, fill in brand, size and what's left. Nothing is added until you tap Save.", mixHint: "Added to your mixers only when you tap.", more: "Add another bottle", close: "Back to recipe", tap: "Tap for details",
   shT: "Share preview", f45: "4:5 post", f916: "9:16 story", next: "Another line", hide: "Hide the line", show: "Show the line", shReal: "Add my photo or write my own line", scan: "Scan for the recipe" },
 th: { q: "คืนนี้อยากดื่มอะไรดี?", fresh: "สดชื่น", sweet: "หวาน", rich: "เข้มข้น", sour: "เปรี้ยว", any: "อะไรก็ได้ เลือกให้หน่อย",
-  egg: "ดื่มเหรอ? ฉันไม่เคยดื่มเลย!", jokes: ["คราวที่แล้วก็พูดแบบนี้", "เรื่องในตู้เย็นของคุณ ฉันจะเก็บเป็นความลับ", "แล้วเก็บสูตรไว้ทำไมล่ะ?", "จ้า เชื่อก็ได้"],
+  egg: "ฉันเลิกเหล้าแล้ว เริ่มพรุ่งนี้", jokes: ["คราวที่แล้วก็พูดแบบนี้", "เรื่องในตู้เย็นของคุณ ฉันจะเก็บเป็นความลับ", "แล้วเก็บสูตรไว้ทำไมล่ะ?", "จ้า เชื่อก็ได้"],
   door: "คืนนี้ไม่อยู่บ้านเหรอ?", cab: "เขย่าจากของที่มีในบาร์ของฉัน", back: "กลับ", swap: "ขออีกแก้วรสเดียวกัน", again: "เปลี่ยนรสชาติ", share: "แชร์โปสเตอร์", fav: "บันทึก", faved: "บันทึกแล้ว",
   use: "แก้วนี้ใช้ {0}", have: "มีในบาร์แล้ว", low: "ในบาร์เหลือแค่ {0} ml", no: "ยังไม่มีในบาร์", left: "เหลือ {0} ml", add: "มีแล้ว เพิ่มเข้าบาร์",
   addHint: "ขั้นต่อไปกรอกยี่ห้อ ขนาด และปริมาณที่เหลือ ต้องกดบันทึกก่อนจึงจะเพิ่มเข้าบาร์", mixHint: "จะเพิ่มในมิกเซอร์เมื่อกดเท่านั้น", more: "เพิ่มอีกขวด", close: "กลับไปที่สูตร", tap: "แตะเพื่อดูรายละเอียด",
@@ -27,17 +27,18 @@ const TH = THEMES.vintage_press, FL = TH.flavors, ALL = FL.flatMap(f => f.drinks
 const ART = { highball: "highball.webp", screwdriver: "screwdriver.webp", whisky_cola: "whisky_cola.webp", gimlet: "gimlet.webp" };
 // 分享图专用插画，crop 是取图片上方的比例（高球样稿底部印了一句英文，裁掉才能换文案）
 const SHARE_ART = { highball: { f: "share.webp", crop: .859 } };
-let dir = "", view = "home", cur = { id: null, fl: null, from: "home" }, joke = -1, order = [0, 1, 2, 3], box = null, photoShare = null;
+let dir = "", view = "home", cur = { id: null, fl: null, from: "home" }, joke = -1, said = false, order = [0, 1, 2, 3], box = null, photoShare = null;
 const byId = id => R.find(r => r.id === id), flOf = id => FL.find(f => f.id === id);
 const artURL = id => ART[id] ? dir + "art/" + ART[id] : "art/posters/" + id + "/poster.webp";
 const img = (src, alt) => `<img src="${src}" alt="${alt || ""}" onerror="this.parentNode.classList.add('noimg');this.remove()">`; // 缺图时留下文字
 
-const homeHTML = () => `<div class="vpHero">${img(dir + "art/hero.webp", "SHAKE ONE")}<b aria-hidden="true">SHAKE<br><i>ONE</i></b></div>
+// 彩蛋贴纸：没点过是带英文的图（图加载不了就显示同义的本地文字），点了换成本地化的回复纸片，不叠在英文图上
+const eggHTML = () => `<button class="vpEgg${said ? " said" : ""}" id="vpEgg" ${said ? "" : `aria-label="${esc(x("egg"))}"`} onclick="VP.joke()"><span class="in">${said ? "" : img(dir + "art/egg.webp")}<span class="slip" aria-live="polite">${said ? X[LANG].jokes[order[joke % 4]] : x("egg")}</span></span></button>`;
+const homeHTML = () => `<div class="vpHero">${img(dir + "art/hero.webp", "SHAKE ONE")}<b aria-hidden="true">SHAKE<br><i>ONE</i></b>${eggHTML()}</div>
  <h2 class="vpQ">${x("q")}</h2>
  <div class="vpFl">${FL.map(f => `<button data-fl="${f.id}" onclick="VP.flavor('${f.id}')"><span style="display:contents">${img(dir + "art/" + f.id + ".webp")}</span>${x(f.id)}</button>`).join("")}</div>
  <button class="vpGo tilt" id="vpAny" onclick="VP.any()"><span aria-hidden="true">⚄</span>${x("any")}</button>
- <button class="vpJoke" id="vpJoke" aria-live="polite" onclick="VP.joke()">${joke < 0 ? x("egg") : X[LANG].jokes[order[joke % 4]]}</button>
- <a class="vpDoor" id="vpDoor" href="tonight/"><span>${x("door")} →</span>${img(dir + "art/door.webp")}</a>
+ <a class="vpDoor" id="vpDoor" href="tonight/"><span>${x("door")}\u00a0→</span><span class="pic">${img(dir + "art/door.webp")}</span></a>
  <button class="vpCab" id="vpCab" onclick="askMotion();doShake()"><span>${x("cab")}</span><span aria-hidden="true">›</span></button>
  <p class="vpSmall">${t("stAge")}</p>`;
 
@@ -64,7 +65,7 @@ function recipeView() {
   ${f ? `<button class="vpOut" id="vpAgain" onclick="VP.home()">${x("again")} ↩</button>` : ""}</div>`;
 }
 function render() { box.innerHTML = view === "home" ? homeHTML() : view === "recipe" ? recipeView() : top(); }
-function go(v) { view = v; document.documentElement.dataset.vp = v; render(); scrollTo(0, 0); }
+function go(v) { view = v; if (v === "home") said = false; document.documentElement.dataset.vp = v; render(); scrollTo(0, 0); }
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* 同口味换杯：三款洗牌后轮着出，一轮完再洗，不会连着出同一杯。每次打开网页，第一杯先出有主题插画的样例 */
@@ -162,7 +163,10 @@ const VP = window.VP = {
   any() { const p = ALL.filter(d => d !== cur.id), id = p[Math.floor(Math.random() * p.length)]; open(id, FL.find(f => f.drinks.includes(id)).id, "any"); }, // 12 款里随机，不连续出同一杯
   open: id => open(id, null),
   fav() { toggleFav(cur.id); $("#vpFav").outerHTML = favBtn(cur.id); },
-  joke() { joke++; if (joke % 4 === 0) { const l = order[3]; do shuffle(order); while (joke && order[0] === l); } $("#vpJoke").textContent = X[LANG].jokes[order[joke % 4]]; }, // 只吐槽，不跳转
+  joke() { // 只吐槽，不跳转；四句轮完再洗，不连着重复
+    joke++; if (joke % 4 === 0) { const l = order[3]; do shuffle(order); while (joke && order[0] === l); }
+    const e = $("#vpEgg"), im = e.querySelector("img"); said = true; if (im) im.remove(); e.classList.add("said"); e.removeAttribute("aria-label"); e.querySelector(".slip").textContent = X[LANG].jokes[order[joke % 4]];
+  },
   item(i) {
     const g = byId(cur.id).ingredients[i], k = g.item, tr = isTracked(k), s = state(g);
     const own = tr ? S.bottles.filter(b => b.type === k) : [];

@@ -23,6 +23,11 @@ const shReady=(p,f)=>p.waitForSelector(`#vpShBox img[data-ready="${f}"]`,{timeou
 const job=async(lang,w)=>{const [c,p]=await open({viewport:{width:w,height:844},deviceScaleFactor:w===390?2:1});const tag=lang+w,shot=(s,o)=>p.screenshot({path:`${OUT}${tag}-${s}.png`,...o});
  await p.goto(LAB);await ready(p);await p.selectOption('#langSel',lang);await fit(p,tag+' 首页');await shot('home');
  const hero=await p.evaluate(()=>{const r=document.querySelector('.vpHero').getBoundingClientRect();return r.width/r.height});ok(Math.abs(hero-5/3)<.03,tag+' hero 比例 '+hero);
+ // 彩蛋贴纸：在主图里、不碰壶盖和标题；四句回复都放得下、不与英文图叠印、不跳转；离开首页再回来恢复贴纸
+ const egg=()=>p.evaluate(()=>{const H=document.querySelector('.vpHero').getBoundingClientRect(),e=document.querySelector('#vpEgg'),s=e.querySelector('.in').getBoundingClientRect(),sl=e.querySelector('.slip'),b=e.getBoundingClientRect();
+  return {l:(s.left-H.left)/H.width,t:(s.top-H.top)/H.height,r:(H.right-s.right),b:H.bottom-s.bottom,w:e.querySelector('.in').offsetWidth/H.width,img:!!e.querySelector('img'),slip:getComputedStyle(sl).display!=='none',txt:sl.textContent,over:sl.scrollWidth>sl.clientWidth+1,hit:Math.min(e.offsetWidth,e.offsetHeight),name:e.getAttribute('aria-label'),rat:[...document.querySelectorAll('.vpFl img,.vpDoor img')].every(i=>getComputedStyle(i).objectFit==='contain'||Math.abs(i.offsetWidth/i.offsetHeight-i.naturalWidth/i.naturalHeight)<.05)}});
+ let g=await egg();ok(g.img&&!g.slip&&g.name&&g.w>.27&&g.w<.37&&g.l>.52&&g.t>.55&&g.r>=0&&g.b>=0&&g.hit>=44&&g.rat,tag+' 贴纸 '+JSON.stringify(g));ok(!await p.$('#vpJoke'),tag+' 旧彩蛋入口还在');
+ {const said=new Set();for(let k=0;k<4;k++){await p.click('#vpEgg');g=await egg();said.add(g.txt);ok(!g.img&&g.slip&&!g.name&&!g.over&&g.l>.4&&g.t>.38&&g.r>=0&&g.b>=0,tag+' 回复纸片 '+JSON.stringify(g));await shot('egg'+k)}ok(said.size===4,tag+' 四句回复');await fit(p,tag+' 彩蛋');}
  for(const f of D){await p.click(`[data-fl=${f.id}]`);const got=[];for(let k=0;k<3;k++){const id=await drink(p);got.push(id);
    ok(await p.evaluate(()=>document.querySelector('.vpTx h2').textContent===rname(R.find(r=>r.id===document.querySelector('.vpRc').dataset.drink))),tag+' 酒名不对 '+id);await fit(p,tag+' '+id);
    const im=await p.evaluate(()=>{const i=document.querySelector('.vpPic img'),r=i.getBoundingClientRect();return [r.width,innerWidth,r.width/r.height,i.naturalWidth/i.naturalHeight]});ok(im[0]===im[1],tag+' 大图没有通栏 '+id);ok(Math.abs(im[2]-im[3])<.01,tag+' 图片变形 '+id);
@@ -66,7 +71,7 @@ for(const w of [320,390,430])await Promise.all(['zh','en','th'].map(l=>job(l,w))
  await p.click('.vpBack');const seen=[];for(let i=0;i<150;i++)seen.push(await p.evaluate(()=>{VP.any();return document.querySelector('.vpRc').dataset.drink}));
  ok(new Set(seen).size===12,'随机没有覆盖 12 款 '+new Set(seen).size);ok(seen.every((v,i)=>!i||v!==seen[i-1]),'随机连续出了同一杯');
  const mix=await p.evaluate(()=>{const o=[];for(let i=0;i<300;i++){if(i%7===3)VP.any();else VP.flavor(['fresh','sweet','rich','sour'][i>>4&3]);o.push(document.querySelector('.vpRc').dataset.drink)}return o});ok(mix.every((v,i)=>!i||v!==mix[i-1]),'换杯连续出了同一杯');
- await p.click('.vpBack');const url=p.url(),js=[];for(let i=0;i<9;i++){await p.click('#vpJoke');js.push(await p.textContent('#vpJoke'))}ok(new Set(js.slice(0,4)).size===4&&js.every((v,i)=>!i||v!==js[i-1])&&p.url()===url&&await p.isVisible('#vpAny'),'彩蛋 '+js);
+ await p.click('.vpBack');const url=p.url(),js=[];for(let i=0;i<9;i++){await p.click('#vpEgg');js.push(await p.textContent('#vpEgg'))}ok(new Set(js.slice(0,4)).size===4&&js.every((v,i)=>!i||v!==js[i-1])&&p.url()===url&&await p.isVisible('#vpAny'),'彩蛋 '+js);
  await p.click('#vpDoor');await p.waitForURL('**/tonight/');ok(await p.isVisible('#pressure-value'),'游戏入口');
  ok(!p.errs.length,'流程报错 '+p.errs);ok(!p.ext.length,'流程连了外网 '+p.ext);await c.close()}
 // 12 款 × 三语的分享图都能生成
