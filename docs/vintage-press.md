@@ -1,6 +1,6 @@
 # 界面主题：Vintage Press（调酒）
 
-状态（2026-12-27）：在 `feat/vintage-press`，等 Yip 验收，未合并。12 张海报是 GPT 定稿（`vintage_press_highball_v1.zip` 和 VP-fresh / sweet / rich / sour），首页小图见下，主图仍是概念图裁片。
+状态（2026-12-27）：在 `feat/vintage-press`，等 Yip 验收，未合并。首页小图见下，主图仍是概念图裁片。
 
 ## 文件
 - `themes/vintage_press/theme.json`：GPT 交付的颜色和「口味 → 三款酒」（`drinks`，第一款每次打开先出）。`python3 src/build.py` 把它嵌进页面，改颜色只改这里。
@@ -21,11 +21,12 @@
 - 首页 `hero.webp`：5:3，1440×864，四边至少留 6% 安全区，图上不叠任何按钮。
 - 首页小图（`vintage_press_home_v2.zip`，2026-12-26）：口味版画 384×384、`door.webp` 640×320，正片叠底；CSS 把纸底提亮，免得露出方框。
 - 彩蛋贴纸 `egg.webp`：透明底 600×222，压在主图右下角手腕上，逆时针 7 度，不用正片叠底。点了换成三语回复纸片（`theme.js` 的 `eggHTML` / `joke`），回到首页恢复贴纸。
-- 酒谱大图：4:5，1080×1350，通栏完整显示（390 宽屏上是 390×488），收藏和返回在图的上方，不压图。四口味 12 款都有自己的插画 `art/<id>.webp`；从酒谱列表打开的其他酒用正式海报 `art/posters/<id>/poster.webp`。
-- 图上印了英文酒名，所以有主题插画的酒，酒谱页和分享图都不再另写英文名（中文、泰文写本地名）。图里不要印文案。
+- 四口味 12 张复古插画（`art/<酒谱 id>.webp`，1080×1350）：留作素材，页面不加载，也没有选图入口（Yip 2026-12-27：皮肤与海报解耦，换皮肤不换画）。
 
-## 分享图
-`theme.js` 的 `drawShare`：4:5 是 1080×1350，9:16 是 1080×1920（上下留出快拍界面会盖住的地方）。用和酒谱页同一张插画，整张等比放进框里，不裁；文案、酒名、二维码在下面的纸上。文案来自正式文案库，按 `segments` / `visual_weight` 排，主字不小于 44、副字不小于 36（1080 宽画布），泰文行高 1.5，放不下的不用，不改字。隐藏文案时二维码链接带 `c=u`。
+## 海报和分享
+- 皮肤不带自己的画。酒谱大图用主页面的 `loadArt` / `fillArt`：`art/posters/<id>/` 的海报、正式文案库和 `art/art-poster.js` 排版，和经典版摇出来的一样。换语言时保持同一句。
+- 分享就是经典版的 `openShare` 面板（4:5、换一句、自己写、加实拍）。主题只接管 `liveArt(id)`，让分享图用屏幕上那一句。
+- 二维码默认有，取消勾选就不画，图上没有扫码提示文字；两种皮肤都有这个勾选，每次打开分享恢复成有。
 
 ## 测试
-仓库根目录 `python3 -m http.server 8765`，然后 `node tests/vintage_test.js`，截图在 `/tmp/vintage/`。 接着跑 `python3 tests/qr_check.py`，解每张分享图上的二维码。
+仓库根目录 `python3 -m http.server 8765`，然后 `node tests/vintage_test.js`，截图在 `/tmp/vintage/`。 接着跑 `python3 tests/qr_check.py`，检查有二维码的能解出正确链接、取消的确实没有。

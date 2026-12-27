@@ -7,7 +7,7 @@ const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=
 const con=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return (x+.05)/(y+.05)};
 (async()=>{const b=await chromium.launch();
 const open=async(o={},init)=>{const c=await b.newContext({viewport:{width:390,height:844},locale:'zh-CN',...o});c.setDefaultTimeout(10000);const p=await c.newPage();p.errs=[];p.ext=[];p.bad=[];p.on('pageerror',e=>p.errs.push(e.message));
- p.on('request',r=>{if(!r.url().startsWith(BASE)&&/^http/.test(r.url()))p.ext.push(r.url())});p.on('response',r=>{if(r.status()>=400)p.bad.push(r.url())});if(init)await p.addInitScript(...init);return [c,p]};
+ p.on('request',r=>{if(!r.url().startsWith(BASE)&&/^http/.test(r.url()))p.ext.push(r.url());const v=r.url().match(/vintage_press\/art\/(\w+)\.webp/);if(v&&ALL.includes(v[1]))ok(false,'下载了复古插画 '+v[1])});p.on('response',r=>{if(r.status()>=400)p.bad.push(r.url())});if(init)await p.addInitScript(...init);return [c,p]};
 const imgs=p=>p.evaluate(()=>Promise.all([...document.images].filter(i=>i.offsetParent).map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))));
 const fit=async(p,tag)=>{await imgs(p);const r=await p.evaluate(()=>{const vis=e=>e.getClientRects().length,sel='#vp button,#vp a,#vp h2,.vpSheet button,.vpSheet a,nav button,header .row>*';
  return {w:document.documentElement.scrollWidth-innerWidth,broken:[...document.images].filter(i=>vis(i)&&!i.naturalWidth).length,
@@ -18,7 +18,13 @@ const fit=async(p,tag)=>{await imgs(p);const r=await p.evaluate(()=>{const vis=e
 const ready=p=>p.waitForSelector('#vp .vpGo');
 const D=JSON.parse(fs.readFileSync(__dirname+'/../themes/vintage_press/theme.json')).flavors,ALL=D.flatMap(f=>f.drinks);
 const drink=p=>p.getAttribute('.vpRc','data-drink');
-const shReady=(p,f)=>p.waitForSelector(`#vpShBox img[data-ready="${f}"]`,{timeout:20000}).then(()=>p.waitForFunction(()=>!document.querySelector('#vpShGo').disabled));
+const shReady=p=>p.waitForFunction(()=>document.querySelector('#shBox .shImg')&&!document.querySelector('#shGo').disabled,null,{timeout:20000});
+const changed=async(p,act)=>{const o=await p.getAttribute('#shBox .shImg','src');await act();await p.waitForFunction(o=>{const i=document.querySelector('#shBox .shImg');return i&&i.src!==o&&!document.querySelector('#shGo').disabled},o,{timeout:20000})};
+const jpg=(p,f)=>p.evaluate(async()=>{const v=new Uint8Array(await shareState.blob.arrayBuffer());let s='';for(const x of v)s+=String.fromCharCode(x);return btoa(s)}).then(b=>{b=Buffer.from(b,'base64');if(f)fs.writeFileSync(OUT+f,b);return b});
+// 大图：经典版的海报和引擎排版，文字已渐显
+const posterOK=p=>p.waitForFunction(()=>{const a=document.querySelector('.vpArt.ap'),i=a&&a.querySelector('.ap-img');return i&&i.naturalWidth&&i.style.opacity==='1'&&a.querySelector('.ap-main').textContent&&getComputedStyle(a.querySelector('.ap-main')).opacity>.98},null,{timeout:15000});
+const poster=p=>p.evaluate(()=>{const a=document.querySelector('.vpArt'),i=a.querySelector('.ap-img'),r=a.getBoundingClientRect(),T=a.querySelector('.ap-text'),ls=[...T.querySelectorAll('.ap-line')].map(e=>e.getBoundingClientRect());return {src:i.getAttribute('src'),w:r.width,W:innerWidth,rat:r.width/r.height,nat:i.naturalWidth/i.naturalHeight,txt:(T.querySelector('.ap-main').innerText+T.querySelector('.ap-sub').innerText).replace(/\s/g,''),lang:T.lang,out:ls.some(b=>b.left<r.left-2||b.right>r.right+2||b.top<r.top-2||b.bottom>r.bottom+2)}});
+const artErr=(v,id,l)=>v.src!=='art/posters/'+id+'/poster.webp'||v.w!==v.W||Math.abs(v.rat-.8)>.01||Math.abs(v.rat-v.nat)>.02||v.lang!==l||!v.txt||v.out;
 // 1. 三语 × 屏宽：首页、四口味 12 款、材料详情、分享两种比例、主题面板、酒柜、酒谱、酒柜模式
 const job=async(lang,w)=>{const [c,p]=await open({viewport:{width:w,height:844},deviceScaleFactor:w===390?2:1});const tag=lang+w,shot=(s,o)=>p.screenshot({path:`${OUT}${tag}-${s}.png`,...o});
  await p.goto(LAB);await ready(p);await p.selectOption('#langSel',lang);await fit(p,tag+' 首页');await shot('home');
@@ -29,12 +35,13 @@ const job=async(lang,w)=>{const [c,p]=await open({viewport:{width:w,height:844},
  let g=await egg();ok(g.img&&!g.slip&&g.name&&g.w>.27&&g.w<.37&&g.l>.52&&g.t>.55&&g.r>=0&&g.b>=0&&g.hit>=44&&g.rat,tag+' 贴纸 '+JSON.stringify(g));ok(!await p.$('#vpJoke'),tag+' 旧彩蛋入口还在');
  {const said=new Set();for(let k=0;k<4;k++){await p.click('#vpEgg');g=await egg();said.add(g.txt);ok(!g.img&&g.slip&&!g.name&&!g.over&&g.l>.4&&g.t>.38&&g.r>=0&&g.b>=0,tag+' 回复纸片 '+JSON.stringify(g));await shot('egg'+k)}ok(said.size===4,tag+' 四句回复');await fit(p,tag+' 彩蛋');}
  for(const f of D){await p.click(`[data-fl=${f.id}]`);const got=[];for(let k=0;k<3;k++){const id=await drink(p);got.push(id);
-   ok(await p.evaluate(()=>document.querySelector('.vpTx h2').textContent===rname(R.find(r=>r.id===document.querySelector('.vpRc').dataset.drink))),tag+' 酒名不对 '+id);await fit(p,tag+' '+id);
-   const im=await p.evaluate(()=>{const i=document.querySelector('.vpPic img'),r=i.getBoundingClientRect();return [r.width,innerWidth,r.width/r.height,i.naturalWidth/i.naturalHeight]});ok(im[0]===im[1],tag+' 大图没有通栏 '+id);ok(Math.abs(im[2]-im[3])<.01,tag+' 图片变形 '+id);
+   ok(await p.evaluate(()=>document.querySelector('.vpTx h2').textContent===rname(R.find(r=>r.id===document.querySelector('.vpRc').dataset.drink))),tag+' 酒名不对 '+id);await posterOK(p);await fit(p,tag+' '+id);
+   const im=await poster(p);ok(!artErr(im,id,lang),tag+' 酒谱大图 '+id+JSON.stringify(im));
    if(w===390&&(k===0||lang==='zh'))await shot('r-'+id,{fullPage:true});else if(id==='highball')await shot('r-highball');await p.click('#vpSwap')}
   ok(got.slice().sort().join()===f.drinks.slice().sort().join(),tag+' 同口味没有轮完三款 '+got);await p.click('.vpBack')}
  await p.evaluate(()=>VP.open('highball'));await p.click('[data-item=scotch]');await fit(p,tag+' 材料');await shot('item');await p.click('#vpItem .btn.ghost');
- await p.click('#vpShare');await shReady(p,'4:5');await fit(p,tag+' 分享45');await shot('share45');await p.click('[data-fmt="9:16"]');await shReady(p,'9:16');await fit(p,tag+' 分享916');await shot('share916');await p.mouse.click(5,5);
+ await posterOK(p);await p.click('#vpShare');await shReady(p);const bx=async()=>{await fit(p,tag+' 分享');const b=await p.evaluate(()=>[...document.querySelectorAll('#sheet .btn,#sheet .shQr')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return [r.left,innerWidth-r.right,r.height,e.scrollWidth-e.clientWidth]}));ok(b.length>=4&&b.every(v=>v[0]>=0&&v[1]>=0&&v[2]>=43&&v[3]<=1),tag+' 分享面板按钮 '+JSON.stringify(b))};
+ ok(await p.isChecked('#shQr'),tag+' 二维码不是默认有');await bx();await shot('share-qr');await p.evaluate(()=>document.querySelector('#shQr').scrollIntoView({block:'center'}));await shot('share-panel');await changed(p,()=>p.click('.shQr'));await bx();await shot('share-panel-noqr');await p.mouse.click(5,5);
  await p.click('#themeBtn');await fit(p,tag+' 主题面板');await shot('theme');await p.mouse.click(5,5);
  await p.click('nav [data-t=cab]');await fit(p,tag+' 酒柜');await shot('cab');await p.click('nav [data-t=rec]');await fit(p,tag+' 酒谱');
  await p.click('nav [data-t=shake]');ok(await p.isVisible('#vpAny'),tag+' 点摇一摇没有回首页');await p.click('#vpCab');await p.waitForSelector('#result .result');await p.waitForTimeout(400);await fit(p,tag+' 酒柜模式');await shot('shake');
@@ -56,17 +63,22 @@ for(const w of [320,390,430])await Promise.all(['zh','en','th'].map(l=>job(l,w))
  const s1=JSON.stringify(await S());await p.click('#vpFav');ok(await p.getAttribute('#vpFav','aria-pressed')==='true','收藏没亮');ok(JSON.stringify(await S())===s1,'收藏写进了酒柜数据');
  await p.reload();await ready(p);await p.click('nav [data-t=rec]');await p.click('#filter .chip:has-text("收藏")');ok(await p.locator('#recList .rc').count()===1,'收藏列表');await p.screenshot({path:OUT+'flow-fav.png'});
  await p.click('#recList .rc');ok(await drink(p)==='highball'&&await p.getAttribute('#vpFav','aria-pressed')==='true','刷新后收藏丢了');await p.click('#vpFav');await p.click('.vpBack');ok(await p.isVisible('#recList')&&await p.locator('#recList .rc').count()===100&&!await p.$('#filter .chip:has-text("收藏")'),'取消收藏后回列表');
- // 分享：尺寸、不变形、换文案、隐藏、切比例保留选择、下载
- await p.click('nav [data-t=shake]');await p.evaluate(()=>VP.open('highball'));await p.click('#vpShare');await shReady(p,'4:5');
- const shInfo=()=>p.evaluate(async()=>{const i=document.querySelector('#vpShBox img');await i.decode();const l=VP._last;return {w:i.naturalWidth,h:i.naturalHeight,d:Math.abs(l.pic.w/l.pic.h-l.pic.ratio),url:l.url,src:i.src}});
- let a=await shInfo();ok(a.w===1080&&a.h===1350&&a.d<.01&&/[?]d=highball&l=zh&c=\w{5}$/.test(a.url),'4:5 '+JSON.stringify(a));
- const step=async(sel,f)=>{const old=await p.getAttribute('#vpShBox img','src');await p.click(sel);await p.waitForFunction(o=>{const i=document.querySelector('#vpShBox img');return i&&i.src!==o&&!document.querySelector('#vpShGo').disabled},old);return shInfo()};
- let u=await step('#vpShNext');ok(u.url!==a.url,'换一句没有换');u=await step('#vpShHide');ok(/&c=u$/.test(u.url)&&await p.isDisabled('#vpShNext'),'隐藏文案');
- await p.screenshot({path:OUT+'share-hidden.png'});u=await step('[data-fmt="9:16"]');ok(u.w===1080&&u.h===1920&&u.d<.01&&/&c=u$/.test(u.url),'9:16 或没保留隐藏');u=await step('#vpShHide');ok(!/&c=u$/.test(u.url),'显示文案');
- for(const [f,n] of [['9:16','9x16'],['4:5','4x5']]){if(f==='4:5')await step('[data-fmt="4:5"]');const [d]=await Promise.all([p.waitForEvent('download'),p.click('#vpShGo')]);ok(d.suggestedFilename()===`shake-one-highball-${n}.jpg`,'下载 '+d.suggestedFilename());await d.saveAs(OUT+d.suggestedFilename())}
- await p.click('#vpShareBox .lnk');await p.waitForSelector('.shImg',{timeout:20000});ok(await p.isVisible('#shPhotoRow'),'原来的加照片分享');await p.mouse.click(5,5);
+ // 分享：和屏幕上同一句文案；二维码开关、换一句、下载；连点只认最后一次；下次打开恢复有二维码
+ await p.click('nav [data-t=shake]');await p.evaluate(()=>{const o=ShareCard.render;ShareCard.render=(a,q)=>{window.__q=q;return o(a,q)};VP.open('highball')});await posterOK(p);const on=(await poster(p)).txt;await p.click('#vpShare');await shReady(p);
+ const info=()=>p.evaluate(async()=>{const i=document.querySelector('#shBox .shImg');await i.decode();const T=shareState.ap.text;return {w:i.naturalWidth,h:i.naturalHeight,url:__q.url,txt:(T.main+T.sub).replace(/\s/g,''),qr:document.querySelector('#shQr').checked}});
+ let a=await info();ok(a.w===1080&&a.h===1350&&a.qr&&/[?]d=highball&l=zh&c=\w{5}$/.test(a.url),'分享图 '+JSON.stringify(a));ok(a.txt===on,'分享文案和屏幕上不同 '+on+' / '+a.txt);
+ await changed(p,()=>p.click('.shQr'));let u=await info();ok(!u.url&&u.txt===a.txt&&!u.qr,'取消二维码 '+JSON.stringify(u));
+ await changed(p,()=>p.click('#shTextRow button:first-child'));u=await info();ok(!u.url&&u.txt!==a.txt,'换一句后二维码又出来了或没换');
+ {const [d]=await Promise.all([p.waitForEvent('download'),p.click('#shGo')]);ok(d.suggestedFilename()==='yaoyibei-highball.jpg','下载 '+d.suggestedFilename())}
+ await p.evaluate(()=>{for(let i=0;i<5;i++)document.querySelector('#shQr').click()});await p.waitForTimeout(1500);await shReady(p);ok(await p.isChecked('#shQr')&&!!(await info()).url,'连点后状态');await jpg(p,'share-zh-highball-toggle-qr.jpg');
+ await changed(p,()=>p.setInputFiles('#shFile',__dirname+'/../art/posters/mojito/poster.webp'));await changed(p,()=>p.click('.shQr'));ok(await p.evaluate(()=>!!shareState.photo&&!__q.url),'加照片后关二维码');await jpg(p,'share-zh-highball-photo-noqr.jpg');
+ await p.mouse.click(5,5);await p.click('#vpShare');await shReady(p);ok(await p.isChecked('#shQr')&&!!(await info()).url,'再次打开没有恢复二维码');await p.mouse.click(5,5);
+ // 能用系统分享的手机：一点就分享当前这张
+ await p.evaluate(()=>{navigator.canShare=()=>true;navigator.share=d=>{window.__s=d.files[0].size;return Promise.resolve()}});await p.click('#vpShare');await shReady(p);await p.click('#shGo');ok(await p.evaluate(()=>window.__s===shareState.blob.size),'一键分享');await p.evaluate(()=>{delete navigator.canShare;delete navigator.share});await p.mouse.click(5,5);
+ // 酒柜变了重画页面时画和话不变；换语言换成新语言的同一句
+ {const c0=await p.evaluate(()=>liveArt('highball')._cid),v0=(await poster(p)).txt;await p.evaluate(()=>renderAll());ok((await poster(p)).txt===v0,'重画后文案变了');await p.selectOption('#langSel','th');await posterOK(p);ok((await poster(p)).lang==='th'&&await p.evaluate(()=>liveArt('highball')._cid)===c0,'换语言');await p.selectOption('#langSel','zh');await posterOK(p)}
  // 做一杯
- await p.click('[data-item=scotch]');await p.click('#vpItem .btn.ghost');await p.click('#vpMade');s=await S();ok(s.bottles[2].left===655&&s.made===1,'“我做了”没有扣酒量');await shReady(p,'4:5');await p.mouse.click(5,5);
+ await p.click('[data-item=scotch]');await p.click('#vpItem .btn.ghost');await p.click('#vpMade');s=await S();ok(s.bottles[2].left===655&&s.made===1,'“我做了”没有扣酒量');await shReady(p);await p.mouse.click(5,5);
  // 随机与换杯：不连续重复；彩蛋四句轮完不重复、不跳转
  await p.click('.vpBack');const seen=[];for(let i=0;i<150;i++)seen.push(await p.evaluate(()=>{VP.any();return document.querySelector('.vpRc').dataset.drink}));
  ok(new Set(seen).size===12,'随机没有覆盖 12 款 '+new Set(seen).size);ok(seen.every((v,i)=>!i||v!==seen[i-1]),'随机连续出了同一杯');
@@ -74,17 +86,11 @@ for(const w of [320,390,430])await Promise.all(['zh','en','th'].map(l=>job(l,w))
  await p.click('.vpBack');const url=p.url(),js=[];for(let i=0;i<9;i++){await p.click('#vpEgg');js.push(await p.textContent('#vpEgg'))}ok(new Set(js.slice(0,4)).size===4&&js.every((v,i)=>!i||v!==js[i-1])&&p.url()===url&&await p.isVisible('#vpAny'),'彩蛋 '+js);
  await p.click('#vpDoor');await p.waitForURL('**/tonight/');ok(await p.isVisible('#pressure-value'),'游戏入口');
  ok(!p.errs.length,'流程报错 '+p.errs);ok(!p.ext.length,'流程连了外网 '+p.ext);await c.close()}
-// 12 款 × 三语 × 两种比例 × 有字无字：插画完整不变形，主字 ≥44、副字 ≥36（1080 宽），泰文行高 1.5，文案不压到酒名或出框，英文名不重复；导出图存成 share-*.jpg，二维码用 tests/qr_check.py 解
-await Promise.all(['zh','en','th'].map(async l=>{const [c,p]=await open();await p.goto(LAB);await ready(p);await p.selectOption('#langSel',l);const TITLE=await p.evaluate(()=>Object.fromEntries(R.map(r=>[r.id,r.nameEn])));
- for(const id of ALL){await p.evaluate(id=>VP.share(id),id);await shReady(p,'4:5').catch(()=>ok(false,'分享图失败 '+l+id));
-  for(const f of ['4:5','9:16']){if(f!=='4:5'){await p.click(`[data-fmt="${f}"]`);await shReady(p,f)}
-   for(const show of [1,0]){if(!show){const o=await p.getAttribute('#vpShBox img','src');await p.click('#vpShHide');await p.waitForFunction(o=>{const i=document.querySelector('#vpShBox img');return i&&i.src!==o&&!document.querySelector('#vpShGo').disabled},o)}
-    const [v,b]=await p.evaluate(async()=>{const v=await (await fetch(document.querySelector('#vpShBox img').src)).arrayBuffer();let s='';new Uint8Array(v).forEach(x=>s+=String.fromCharCode(x));return [VP._last,btoa(s)]}),tag=`分享 ${l} ${id} ${f} ${show?'有字':'无字'} `+JSON.stringify(v);
-    fs.writeFileSync(`${OUT}share-${l}-${id}-${f.replace(':','x')}-${show?'text':'bare'}.jpg`,Buffer.from(b,'base64'));
-    ok(Math.abs(v.pic.w/v.pic.h-v.pic.ratio)<.01&&v.pic.full&&Math.abs(v.pic.ratio-.8)<.001,'插画变形或被裁 '+tag);ok(!!v.line===!!show&&/c=u$/.test(v.url)===!show,'文案显示不对 '+tag);
-    if(show)ok(v.line.main>=44&&v.line.min>=36&&v.line.lh===(l==='th'?1.5:1.35)&&v.line.bottom<=v.line.limit,'文案字号或位置 '+tag);ok(v.name!==TITLE[id],'英文名重复 '+tag);
-    if(!show)await p.click('#vpShHide').then(()=>p.waitForFunction(()=>!/c=u$/.test(VP._last.url)&&!document.querySelector('#vpShGo').disabled))}}
-  await p.evaluate(()=>closeSheet())}ok(!p.errs.length,'分享报错 '+p.errs);await c.close()}));
+// 换皮肤不换画：12 款 × 三语 × 有无二维码，经典版和 Vintage Press 导出的分享图逐字节相同。存成 share-*.jpg，二维码用 tests/qr_check.py 解
+await Promise.all(['zh','en','th'].map(async l=>{const ps=[];for(const th of ['classic','vintage_press']){const [c,p]=await open({serviceWorkers:'block'},[([l,th])=>{Math.random=()=>.3;localStorage.setItem('yaoyibei_lang',l);localStorage.setItem('yaoyibei_theme',th)},[l,th]]);await p.route('**supabase.co/**',r=>r.abort());await p.goto(BASE);await p.waitForSelector(th==='classic'?'#shakeBtn':'#vpAny');ps.push([c,p])}
+ for(const id of ALL){const out=await Promise.all(ps.map(async([,p],i)=>{await p.evaluate(id=>openShare(id),id);await shReady(p);const a=await jpg(p,i?`share-${l}-${id}-4x5-qr.jpg`:null);await changed(p,()=>p.click('.shQr'));const b=await jpg(p,i?`share-${l}-${id}-4x5-noqr.jpg`:null);await p.evaluate(()=>closeSheet());return [a,b]}));
+  ok(out[0][0].equals(out[1][0])&&out[0][1].equals(out[1][1]),'两个皮肤分享图不同 '+l+id);ok(!out[0][0].equals(out[0][1]),'二维码开关没有变化 '+l+id)}
+ for(const [c,p] of ps){ok(!p.errs.length,'分享报错 '+p.errs);await c.close()}}));
 // 3. 预览页不碰真实数据
 {const [c,p]=await open();await p.route('**/seed',r=>r.fulfill({contentType:'text/html',body:'x'}));await p.goto(BASE+'seed');const real='{"bottles":[{"type":"gin","size":700,"left":123,"brand":"REAL","photo":"","added":1}],"mixers":[],"made":7,"log":[]}';
  await p.evaluate(v=>{localStorage.setItem('yaoyibei',v)},real);const keys=()=>p.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));const k0=await keys();
@@ -99,12 +105,12 @@ const noCloud=p=>p.route('**supabase.co/**',r=>r.abort());
  for(const w of [320,430]){await p.setViewportSize({width:w,height:844});for(const l of ['zh','en','th']){await p.selectOption('#langSel',l);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('.hdBtns').getBoundingClientRect().right<=innerWidth),'经典版顶栏溢出 '+l+w);if(w===320)await p.screenshot({path:OUT+'classic-'+l+'320.png'})}}await p.setViewportSize({width:390,height:844});await p.selectOption('#langSel','zh');
  const toVP=async()=>{await p.click('#themeBtn');await p.click('[data-theme-id=vintage_press]');await ready(p)};
  await toVP();await imgs(p);ok(await p.evaluate(()=>document.querySelector('meta[name=theme-color]').content==='#f7e7cf'),'状态栏颜色');
- await p.reload();await ready(p);await p.click('[data-fl=fresh]');await imgs(p);await p.click('#vpShare');await shReady(p,'4:5');await p.mouse.click(5,5);await p.waitForTimeout(500);
+ await p.reload();await ready(p);await p.click('[data-fl=fresh]');await imgs(p);await p.click('#vpShare');await shReady(p);await p.mouse.click(5,5);await p.waitForTimeout(500);
  await c.setOffline(true);await p.reload();await ready(p);await imgs(p);ok(await p.evaluate(()=>document.querySelector('.vpHero img')?.naturalWidth>0&&getComputedStyle(document.querySelector('.vpGo')).backgroundColor==='rgb(187, 40, 21)'),'断网后主题不完整');
- await p.click('[data-fl=fresh]');ok(await p.isVisible('.vpTx h2'),'断网打不开高球');await p.click('#vpShare');await shReady(p,'4:5').catch(()=>ok(false,'断网不能生成分享图'));await p.mouse.click(5,5);await c.setOffline(false);await p.click('.vpBack');
+ await p.click('[data-fl=fresh]');ok(await p.isVisible('.vpTx h2'),'断网打不开高球');await p.click('#vpShare');await shReady(p).catch(()=>ok(false,'断网不能生成分享图'));await p.mouse.click(5,5);await c.setOffline(false);await p.click('.vpBack');
  // 看过的海报断网后还在：12 款大图和分享图
- for(const id of ALL){await p.evaluate(id=>VP.open(id),id);await imgs(p)}await p.waitForTimeout(800);await c.setOffline(true);await p.reload();await ready(p);
- for(const id of ALL){await p.evaluate(id=>VP.open(id),id);await imgs(p);ok(await p.evaluate(()=>{const i=document.querySelector('.vpPic img');return !!i&&/themes\/vintage_press\/art\//.test(i.src)&&i.naturalWidth===1080}),'断网看不到海报 '+id);await p.evaluate(id=>VP.share(id),id);await shReady(p,'4:5').catch(()=>ok(false,'断网分享失败 '+id));ok(await p.evaluate(()=>VP._last.pic.full&&!!VP._last.line),'断网分享不完整 '+id);await p.evaluate(()=>closeSheet())}
+ for(const id of ALL){await p.evaluate(id=>VP.open(id),id);await posterOK(p)}await p.waitForTimeout(800);await c.setOffline(true);await p.reload();await ready(p);
+ for(const id of ALL){await p.evaluate(id=>VP.open(id),id);await posterOK(p).catch(()=>ok(false,'断网看不到海报 '+id));await p.click('#vpShare');await shReady(p).catch(()=>ok(false,'断网分享失败 '+id));await p.evaluate(()=>closeSheet())}
  await c.setOffline(false);await p.evaluate(()=>VP.home());
  await p.click('#themeBtn');await p.click('[data-theme-id=classic]');await p.waitForSelector('#shakeBtn',{state:'visible'});ok(!await p.$('#vp'),'没有换回经典版');ok(data===await p.evaluate(()=>localStorage.yaoyibei)&&skin===await p.evaluate(()=>localStorage.yaoyibei_skin),'切换主题改了酒柜或酒瓶皮肤');ok(!p.errs.length,'正式页报错 '+p.errs);await c.close()}
 // 第一次来：默认 Vintage Press，刷新和第二次来还是；换成经典后记住。以前来过（哪怕没加过酒）：经典
@@ -115,7 +121,7 @@ for(const v of ['no_such_theme','constructor','']){const [c,p]=await open({},[v=
 for(const f of ['theme.css','theme.js']){const [c,p]=await open({serviceWorkers:'block'},[()=>localStorage.setItem('yaoyibei_theme','vintage_press')]);await noCloud(p);await p.route('**/'+f,r=>r.abort());await p.goto(BASE);await p.waitForSelector('#shakeBtn',{state:'visible',timeout:5000}).catch(()=>{});
  ok(await p.isVisible('#shakeBtn')&&await p.evaluate(()=>getComputedStyle(document.body).backgroundColor==='rgb(27, 20, 38)'),f+' 加载失败没有退回经典版');await c.close()}
 // 图片全缺：文字和按钮照样能用
-{const [c,p]=await open();await p.route('**/themes/**/*.webp',r=>r.abort());await p.goto(LAB);await ready(p);await p.waitForTimeout(300);ok(await p.isVisible('.vpHero b'),'缺主图没有文字替代');await p.screenshot({path:OUT+'noimg-home.png'});await p.click('[data-fl=fresh]');await p.waitForTimeout(200);ok(await p.isVisible('.vpPic b'),'缺酒图没有文字替代');await c.close()}
+{const [c,p]=await open();await p.route('**/*.webp',r=>r.abort());await p.goto(LAB);await ready(p);await p.waitForTimeout(300);ok(await p.isVisible('.vpHero b'),'缺主图没有文字替代');await p.screenshot({path:OUT+'noimg-home.png'});await p.click('[data-fl=fresh]');await p.waitForTimeout(200);await p.waitForSelector('.vpPic.noimg');ok(await p.isVisible('.vpPic b'),'缺酒图没有文字替代');await c.close()}
 // 扫分享二维码进来 → 摇一杯
 {const [c,p]=await open();await p.goto(LAB+'?d=highball&l=zh');await p.waitForSelector('#land');await p.waitForTimeout(800);await p.click('#land .btn');await p.waitForSelector('#result .result',{state:'visible',timeout:5000}).catch(()=>ok(false,'落地页摇一杯'));ok(!p.errs.length,'落地页报错 '+p.errs);await c.close()}
 // 减少动态
