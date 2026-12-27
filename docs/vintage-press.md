@@ -1,6 +1,6 @@
 # 界面主题：Vintage Press（调酒）
 
-状态（2026-12-26，第二轮）：在 `feat/vintage-press`，等 Yip 验收，未合并。素材是 GPT 的 `vintage_press_drink_draft_v1.zip`（概念图裁片，成片后补）。
+状态（2026-12-27）：在 `feat/vintage-press`，等 Yip 验收，未合并。素材是 GPT 的 `vintage_press_drink_draft_v1.zip`（概念图裁片，成片后补）。
 
 ## 文件
 - `themes/vintage_press/theme.json`：GPT 交付的颜色和「口味 → 三款酒」（`drinks`，第一款是有主题插画的样例）。`python3 src/build.py` 把它嵌进页面，改颜色只改这里。
@@ -21,11 +21,11 @@
 - 首页 `hero.webp`：5:3，1440×864，四边至少留 6% 安全区，图上不叠任何按钮。
 - 首页小图（`vintage_press_home_v2.zip`，2026-12-26）：口味版画 384×384、`door.webp` 640×320，正片叠底；CSS 把纸底提亮，免得露出方框。
 - 彩蛋贴纸 `egg.webp`：透明底 600×222，压在主图右下角手腕上，逆时针 7 度，不用正片叠底。点了换成三语回复纸片（`theme.js` 的 `eggHTML` / `joke`），回到首页恢复贴纸。
-- 酒谱大图：4:5，1080×1350，通栏显示（390 宽屏上是 390×488），收藏和返回在图的上方，不压图。没有主题插画的酒先用 `art/posters/<id>/poster.webp`；补图后在 theme.js 的 `ART` 加一行。
-- 分享插画：4:5，1080×1350，图里不要印文案（酒名可以）。单独的分享插画写在 `SHARE_ART`；高球样稿底部印了 “Off the clock.”，所以现在裁掉下面 14%。
+- 酒谱大图：4:5，1080×1350，通栏完整显示（390 宽屏上是 390×488），收藏和返回在图的上方，不压图。没有主题插画的酒先用 `art/posters/<id>/poster.webp`；补图后在 theme.js 的 `ART` 加一行。
+- 图上印了英文酒名，所以有主题插画的酒，酒谱页和分享图都不再另写英文名（中文、泰文写本地名）。图里不要印文案。
 
 ## 分享图
-`theme.js` 的 `drawShare`：4:5 是 1080×1350，9:16 是 1080×1920（上下留出快拍界面会盖住的地方）。插画等比放进框里，文案、酒名、二维码在下面的纸上。文案来自正式文案库，按 `segments` / `visual_weight` 排，放不下的不用，不改字。隐藏文案时二维码链接带 `c=u`。
+`theme.js` 的 `drawShare`：4:5 是 1080×1350，9:16 是 1080×1920（上下留出快拍界面会盖住的地方）。用和酒谱页同一张插画，整张等比放进框里，不裁；文案、酒名、二维码在下面的纸上。文案来自正式文案库，按 `segments` / `visual_weight` 排，主字不小于 44、副字不小于 36（1080 宽画布），泰文行高 1.5，放不下的不用，不改字。隐藏文案时二维码链接带 `c=u`。
 
 ## 测试
-仓库根目录 `python3 -m http.server 8765`，然后 `node tests/vintage_test.js`，截图在 `/tmp/vintage/`。
+仓库根目录 `python3 -m http.server 8765`，然后 `node tests/vintage_test.js`，截图在 `/tmp/vintage/`。 接着跑 `python3 tests/qr_check.py`，解每张分享图上的二维码。

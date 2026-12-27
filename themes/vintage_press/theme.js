@@ -23,10 +23,8 @@ th: { q: "คืนนี้อยากดื่มอะไรดี?", fresh:
 };
 const x = (k, a) => X[LANG][k].replace("{0}", a);
 const TH = THEMES.vintage_press, FL = TH.flavors, ALL = FL.flatMap(f => f.drinks);
-// 主题自己的插画；没有的酒先用正式海报的无字底图占位。GPT 补图后在这里加一行
+// 主题自己的插画（4:5，图上印了英文名，所以页面和分享图不再重复写英文名）；没有的酒先用正式海报的无字底图占位。GPT 补图后在这里加一行
 const ART = { highball: "highball.webp", screwdriver: "screwdriver.webp", whisky_cola: "whisky_cola.webp", gimlet: "gimlet.webp" };
-// 分享图专用插画，crop 是取图片上方的比例（高球样稿底部印了一句英文，裁掉才能换文案）
-const SHARE_ART = { highball: { f: "share.webp", crop: .859 } };
 let dir = "", view = "home", cur = { id: null, fl: null, from: "home" }, joke = -1, said = false, order = [0, 1, 2, 3], box = null, photoShare = null;
 const byId = id => R.find(r => r.id === id), flOf = id => FL.find(f => f.id === id);
 const artURL = id => ART[id] ? dir + "art/" + ART[id] : "art/posters/" + id + "/poster.webp";
@@ -56,7 +54,7 @@ function recipeView() {
   const r = byId(cur.id), f = cur.fl && flOf(cur.fl);
   return top(favBtn(r.id)) + `<div class="vpRc" data-drink="${r.id}" style="--fl:${f ? f.ink : TH.text}">
   <div class="vpPic">${img(artURL(r.id), esc(r.nameEn))}<b>${esc(r.nameEn)}</b></div>
-  <div class="vpTx"><div class="fl">${f ? x(f.id) : r.tags.map(tp).join(" · ")}</div><h2>${rname(r)}</h2><div class="mt">${rsub(r)} · ${tp(r.glass)} · ${"★".repeat(r.difficulty)}</div></div>
+  <div class="vpTx"><div class="fl">${f ? x(f.id) : r.tags.map(tp).join(" · ")}</div><h2>${rname(r)}</h2><div class="mt">${ART[r.id] && LANG !== "en" ? "" : rsub(r) + " · "}${tp(r.glass)} · ${"★".repeat(r.difficulty)}</div></div>
   ${r.ingredients.map((g, i) => `<button class="vpLine" data-item="${g.item}" onclick="VP.item(${i})" title="${x("tap")}"><span>${ingName(g.item)}${g.optional ? ` <small style="display:inline">${t("optional")}</small>` : ""}<small class="${state(g)}">${stText(g)}</small></span><span class="n">${amount(g)} ›</span></button>`).join("")}
   <ol>${r.steps.map(s => `<li>${tp(s)}</li>`).join("")}</ol>
   <button class="vpGo" id="vpShare" onclick="VP.share('${r.id}')">${x("share")}</button>
@@ -105,11 +103,12 @@ function wrap(c, s, max) {
   }
   if (l.trim()) out.push(l.trim()); return out;
 }
+const MAIN = 44, SUB = 36; // 1080 宽画布上主字、副字的下限
 // 在 w×h 里排文案：从大字号往下试，放得下就用；最小还放不下返回 null
 function layLine(c, e, w, h, max) {
-  const lh = LANG === "th" ? 1.55 : 1.35;
-  for (let s = max; s >= 30; s -= 2) {
-    const ls = parts(e).flatMap(p => { const z = Math.round(s * p.w); c.font = `${z}px ${FAM()}`; return wrap(c, p.t, w).map(v => ({ t: v, z, wd: c.measureText(v).width })); });
+  const lh = LANG === "th" ? 1.5 : 1.35;
+  for (let s = max; s >= MAIN; s -= 2) {
+    const ls = parts(e).flatMap(p => { const z = p.w < 1 ? Math.max(SUB, Math.round(s * p.w)) : s; c.font = `${z}px ${FAM()}`; return wrap(c, p.t, w).map(v => ({ t: v, z, wd: c.measureText(v).width })); });
     const H = ls.reduce((a, l) => a + l.z * lh, 0);
     if (H <= h && ls.every(l => l.wd <= w)) return { ls, H, lh };
   }
@@ -122,8 +121,10 @@ function drawQR(c, url, X0, Y0, W) {
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (q.isDark(i, j)) c.fillRect(X0 + o + j * cell, Y0 + o + i * cell, cell, cell);
 }
 const BOXES = { // m 边距；top 刊头；pic 插画框；band 文案区；9:16 上下留出快拍界面会盖住的地方
-  "4:5": { W: 1080, H: 1350, m: 60, head: 52, pic: [134, 862], picBare: [134, 990], band: 1022, bandBare: 1150, end: 1296, max: 62 },
+  "4:5": { W: 1080, H: 1350, m: 60, head: 52, pic: [134, 820], picBare: [134, 980], band: 984, bandBare: 1144, end: 1300, max: 62 },
   "9:16": { W: 1080, H: 1920, m: 60, head: 170, pic: [250, 1140], picBare: [250, 1200], band: 1430, bandBare: 1490, end: 1690, max: 72 } };
+const hasName = st => LANG !== "en" || !st.printed;
+const lineH = st => { const b = BOXES[st.fmt]; return b.end - b.band - (hasName(st) ? 84 : 0); }; // 文案能用的高度，留出酒名那一行
 async function drawShare(st) {
   const r = byId(st.id), b = BOXES[st.fmt], cv = document.createElement("canvas"), c = cv.getContext("2d"), bare = !st.show; cv.width = b.W; cv.height = b.H;
   c.fillStyle = TH.background; c.fillRect(0, 0, b.W, b.H); c.imageSmoothingQuality = "high";
@@ -131,17 +132,17 @@ async function drawShare(st) {
   c.font = `900 50px ${DISP}`; c.fillText("CAERUM", b.m, b.head + 40);
   c.font = "700 28px system-ui,sans-serif"; c.textAlign = "right"; c.fillText("SHAKE ONE", b.W - b.m, b.head + 38); c.textAlign = "left"; c.fillRect(b.m, b.head + 56, b.W - 2 * b.m, 4);
   // 插画：等比放进框里，居中，不拉伸
-  const [py, ph] = bare ? b.picBare : b.pic, sh = st.img.naturalHeight * st.crop, sw = st.img.naturalWidth, k = Math.min((b.W - 2 * b.m) / sw, ph / sh), w = Math.round(sw * k), h = Math.round(sh * k), px = Math.round((b.W - w) / 2), y0 = Math.round(py + (ph - h) / 2);
+  const [py, ph] = bare ? b.picBare : b.pic, sh = st.img.naturalHeight, sw = st.img.naturalWidth, k = Math.min((b.W - 2 * b.m) / sw, ph / sh), w = Math.round(sw * k), h = Math.round(sh * k), px = Math.round((b.W - w) / 2), y0 = Math.round(py + (ph - h) / 2);
   c.drawImage(st.img, 0, 0, sw, sh, px, y0, w, h); c.lineWidth = 3; c.strokeRect(px, y0, w, h);
-  // 下面：左边文案和酒名，右边二维码
-  const by = bare ? b.bandBare : b.band, q = bare ? Math.min(180, b.end - by) : 212, tw = b.W - 2 * b.m - q - 36, nameH = 84;
+  // 下面：左边文案和酒名，右边二维码。插画上已经印了英文名，所以英文版不再写酒名，中文、泰文只写本地名
+  const by = bare ? b.bandBare : b.band, q = bare ? Math.min(180, b.end - by) : 212, tw = b.W - 2 * b.m - q - 36, name = hasName(st) ? rname(r) : "", small = "system-ui,'Noto Sans Thai',sans-serif";
   drawQR(c, st.url(), b.W - b.m - q, by, q);
-  c.fillStyle = TH.secondary; c.font = "600 22px system-ui,'Noto Sans Thai',sans-serif"; c.textAlign = "center"; if (!bare) c.fillText(x("scan"), b.W - b.m - q / 2, by + q + 34, q + 20); c.textAlign = "left";
-  const nm1 = rname(r), nmY = bare ? by + q / 2 : b.end - 44;
-  c.fillStyle = st.ink; let z = 46; do { c.font = `900 ${z}px system-ui,"PingFang SC","Noto Sans Thai",sans-serif`; z -= 2; } while (c.measureText(nm1).width > tw && z > 24); c.fillText(nm1, b.m, nmY);
-  c.fillStyle = TH.secondary; c.font = "600 27px system-ui,sans-serif"; c.fillText(LANG === "en" ? tp(r.glass) : r.nameEn, b.m, nmY + 40, tw);
-  if (!bare && st.line) { const L = layLine(c, st.line, tw, b.end - nameH - by - 24, b.max); if (L) { let y = by; c.fillStyle = TH.text; for (const l of L.ls) { c.font = `${l.z}px ${FAM()}`; c.fillText(l.t, b.m, y + l.z * L.lh * .76); y += l.z * L.lh; } } }
-  VP._last = { W: b.W, H: b.H, pic: { w, h, ratio: sw / sh }, url: st.url() }; // 测试用
+  c.fillStyle = TH.secondary; c.font = `600 ${bare ? SUB : 28}px ${small}`;
+  if (bare) c.fillText(x("scan"), b.m, by + q / 2 + (name ? 52 : 12), tw); else { c.textAlign = "center"; c.fillText(x("scan"), b.W - b.m - q / 2, by + q + 40, q + 30); c.textAlign = "left"; }
+  if (name) { c.fillStyle = st.ink; let z = 52; do { c.font = `900 ${z}px system-ui,"PingFang SC","Noto Sans Thai",sans-serif`; z -= 2; } while (c.measureText(name).width > tw && z >= MAIN); c.fillText(name, b.m, bare ? by + q / 2 - 8 : b.end - 18, tw); }
+  let line = null;
+  if (!bare && st.line) { const L = line = layLine(c, st.line, tw, lineH(st), b.max); if (L) { let y = by; c.fillStyle = TH.text; for (const l of L.ls) { c.font = `${l.z}px ${FAM()}`; c.fillText(l.t, b.m, y + l.z * L.lh * .76); y += l.z * L.lh; } } }
+  VP._last = { W: b.W, H: b.H, pic: { w, h, ratio: sw / sh, full: sh === st.img.naturalHeight }, url: st.url(), name, line: line && { main: Math.max(...line.ls.map(l => l.z)), min: Math.min(...line.ls.map(l => l.z)), lh: line.lh, bottom: by + line.H, limit: b.end - (name ? 84 : 0) } }; // 测试用
   return new Promise((ok, no) => cv.toBlob(v => v ? ok(v) : no(new Error("blob")), "image/jpeg", .92));
 }
 let sh = null;
@@ -179,8 +180,8 @@ const VP = window.VP = {
   share(id) {
     if (!ART_POSTERS.includes(id) && !ART[id]) return photoShare(id);
     if (sh && sh.src) URL.revokeObjectURL(sh.src);
-    const a = SHARE_ART[id], f = FL.find(v => v.drinks.includes(id));
-    const st = sh = { id, fmt: "4:5", show: true, n: 0, pool: [], i: 0, line: null, img: null, crop: a ? a.crop : 1, ink: f ? f.ink : TH.text, src: null,
+    const f = FL.find(v => v.drinks.includes(id));
+    const st = sh = { id, fmt: "4:5", show: true, n: 0, pool: [], i: 0, line: null, img: null, printed: !!ART[id], ink: f ? f.ink : TH.text, src: null,
       // 二维码和原来的分享图同一套链接；隐藏文案时 c=u，朋友打开只看到海报
       url: () => SHARE_URL + "?d=" + id + "&l=" + LANG + "&c=" + (st.show && st.line ? cshort(st.line.id) : "u") };
     track("share_open", id, { theme: "vintage_press" });
@@ -189,9 +190,9 @@ const VP = window.VP = {
      <div class="vpSeg"><button id="vpShNext" onclick="VP.nextLine()" disabled>${x("next")}</button><button id="vpShHide" onclick="VP.toggleLine()">${x("hide")}</button></div>
      <button class="vpGo" id="vpShGo" onclick="VP.export()" disabled>${t("shSave")}</button><button class="lnk" onclick="VP.photo('${id}')">${x("shReal")}</button></div>`);
     const own = fetch("art/posters/" + id + "/copy.json").then(v => v.ok ? v.json() : null).catch(() => null);
-    Promise.all([loadImg(a ? dir + "art/" + a.f : artURL(id)).catch(() => { st.crop = 1; return loadImg("art/posters/" + id + "/poster.webp"); }), own, loadLib(), loadFonts()]).then(([im, cp, lib]) => {
+    Promise.all([loadImg(artURL(id)).catch(() => { st.printed = false; return loadImg("art/posters/" + id + "/poster.webp"); }), own, loadLib(), loadFonts()]).then(([im, cp, lib]) => {
       if (sh !== st) return; st.img = im;
-      const c = document.createElement("canvas").getContext("2d"), b = BOXES["4:5"], fits = e => layLine(c, e, b.W - 2 * b.m - 248, b.end - 84 - b.band - 24, b.max);
+      const c = document.createElement("canvas").getContext("2d"), b = BOXES["4:5"], fits = e => layLine(c, e, b.W - 2 * b.m - 248, lineH(st), b.max);
       const ok = e => e && e.id && e[LANG], rest = lib.filter(e => ok(e) && (!cp || e.id !== cp.id) && (!(e.drinks || []).length || e.drinks.includes(id)));
       // 这款酒自己的文案在前，通用的随机排后；放不下的不用，不改字
       st.pool = [...(ok(cp) ? [cp] : []), ...rest.filter(e => (e.drinks || []).length), ...shuffle(rest.filter(e => !(e.drinks || []).length))].filter(fits);
