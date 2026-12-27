@@ -1,5 +1,5 @@
 /* Vintage Press（调酒）首页、酒谱页和分享图。由 src/template.html 的 loadTheme() 加载，直接用主页面的酒谱、酒柜、三语、收藏和文案库。
-   酒柜只通过原来的 editBottle / toggleMix 写入。口味 → 酒见 theme.json 的 flavors[].drinks（第一款是有主题插画的样例）。 */
+   酒柜只通过原来的 editBottle / toggleMix 写入。口味 → 酒见 theme.json 的 flavors[].drinks（第一款每次打开先出）。 */
 (() => {
 const X = {
 zh: { q: "今晚，想喝点什么？", fresh: "清爽一点", sweet: "甜一点", rich: "浓郁一点", sour: "酸一点", any: "随便，听你的",
@@ -23,8 +23,8 @@ th: { q: "คืนนี้อยากดื่มอะไรดี?", fresh:
 };
 const x = (k, a) => X[LANG][k].replace("{0}", a);
 const TH = THEMES.vintage_press, FL = TH.flavors, ALL = FL.flatMap(f => f.drinks);
-// 主题自己的插画（4:5，图上印了英文名，所以页面和分享图不再重复写英文名）；没有的酒先用正式海报的无字底图占位。GPT 补图后在这里加一行
-const ART = { highball: "highball.webp", screwdriver: "screwdriver.webp", whisky_cola: "whisky_cola.webp", gimlet: "gimlet.webp" };
+// 主题自己的插画：四口味 12 款都有，art/<酒谱 id>.webp，4:5。图上印了英文名，所以页面和分享图不再重复写英文名
+const ART = Object.fromEntries(ALL.map(id => [id, id + ".webp"]));
 let dir = "", view = "home", cur = { id: null, fl: null, from: "home" }, joke = -1, said = false, order = [0, 1, 2, 3], box = null, photoShare = null;
 const byId = id => R.find(r => r.id === id), flOf = id => FL.find(f => f.id === id);
 const artURL = id => ART[id] ? dir + "art/" + ART[id] : "art/posters/" + id + "/poster.webp";
@@ -66,7 +66,7 @@ function render() { box.innerHTML = view === "home" ? homeHTML() : view === "rec
 function go(v) { view = v; if (v === "home") said = false; document.documentElement.dataset.vp = v; render(); scrollTo(0, 0); }
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/* 同口味换杯：三款洗牌后轮着出，一轮完再洗，不会连着出同一杯。每次打开网页，第一杯先出有主题插画的样例 */
+/* 同口味换杯：三款洗牌后轮着出，一轮完再洗，不会连着出同一杯。每次打开网页，第一杯先出 theme.json 里排第一的 */
 const bags = {}, lastOf = {};
 function draw(fid) {
   let b = bags[fid];
@@ -106,13 +106,14 @@ function wrap(c, s, max) {
 const MAIN = 44, SUB = 36; // 1080 宽画布上主字、副字的下限
 // 在 w×h 里排文案：从大字号往下试，放得下就用；最小还放不下返回 null
 function layLine(c, e, w, h, max) {
-  const lh = LANG === "th" ? 1.5 : 1.35;
+  const lh = LANG === "th" ? 1.5 : 1.35; let best = null;
   for (let s = max; s >= MAIN; s -= 2) {
+    if (best && s < best.s * .78) break;
     const ls = parts(e).flatMap(p => { const z = p.w < 1 ? Math.max(SUB, Math.round(s * p.w)) : s; c.font = `${z}px ${FAM()}`; return wrap(c, p.t, w).map(v => ({ t: v, z, wd: c.measureText(v).width })); });
     const H = ls.reduce((a, l) => a + l.z * lh, 0);
-    if (H <= h && ls.every(l => l.wd <= w)) return { ls, H, lh };
+    if (H <= h && ls.every(l => l.wd <= w) && (!best || ls.length < best.ls.length)) best = { ls, H, lh, s }; // 稍小一点就能少折一行的，用小的，免得最后一行只剩一个词
   }
-  return null;
+  return best;
 }
 function drawQR(c, url, X0, Y0, W) {
   const q = qrcode(0, "M"); q.addData(url); q.make();
@@ -135,11 +136,11 @@ async function drawShare(st) {
   const [py, ph] = bare ? b.picBare : b.pic, sh = st.img.naturalHeight, sw = st.img.naturalWidth, k = Math.min((b.W - 2 * b.m) / sw, ph / sh), w = Math.round(sw * k), h = Math.round(sh * k), px = Math.round((b.W - w) / 2), y0 = Math.round(py + (ph - h) / 2);
   c.drawImage(st.img, 0, 0, sw, sh, px, y0, w, h); c.lineWidth = 3; c.strokeRect(px, y0, w, h);
   // 下面：左边文案和酒名，右边二维码。插画上已经印了英文名，所以英文版不再写酒名，中文、泰文只写本地名
-  const by = bare ? b.bandBare : b.band, q = bare ? Math.min(180, b.end - by) : 212, tw = b.W - 2 * b.m - q - 36, name = hasName(st) ? rname(r) : "", small = "system-ui,'Noto Sans Thai',sans-serif";
+  const by = bare ? b.bandBare : b.band, q = bare ? Math.min(180, b.end - by) : 212, tw = b.W - 2 * b.m - q - 36, name = hasName(st) ? rname(r) : "", small = "system-ui,'Noto Sans Thai',Thonburi,Loma,sans-serif";
   drawQR(c, st.url(), b.W - b.m - q, by, q);
   c.fillStyle = TH.secondary; c.font = `600 ${bare ? SUB : 28}px ${small}`;
   if (bare) c.fillText(x("scan"), b.m, by + q / 2 + (name ? 52 : 12), tw); else { c.textAlign = "center"; c.fillText(x("scan"), b.W - b.m - q / 2, by + q + 40, q + 30); c.textAlign = "left"; }
-  if (name) { c.fillStyle = st.ink; let z = 52; do { c.font = `900 ${z}px system-ui,"PingFang SC","Noto Sans Thai",sans-serif`; z -= 2; } while (c.measureText(name).width > tw && z >= MAIN); c.fillText(name, b.m, bare ? by + q / 2 - 8 : b.end - 18, tw); }
+  if (name) { c.fillStyle = st.ink; let z = 52; do { c.font = `900 ${z}px system-ui,"PingFang SC","Noto Sans Thai",Thonburi,Loma,sans-serif`; z -= 2; } while (c.measureText(name).width > tw && z >= MAIN); c.fillText(name, b.m, bare ? by + q / 2 - 8 : b.end - 18, tw); }
   let line = null;
   if (!bare && st.line) { const L = line = layLine(c, st.line, tw, lineH(st), b.max); if (L) { let y = by; c.fillStyle = TH.text; for (const l of L.ls) { c.font = `${l.z}px ${FAM()}`; c.fillText(l.t, b.m, y + l.z * L.lh * .76); y += l.z * L.lh; } } }
   VP._last = { W: b.W, H: b.H, pic: { w, h, ratio: sw / sh, full: sh === st.img.naturalHeight }, url: st.url(), name, line: line && { main: Math.max(...line.ls.map(l => l.z)), min: Math.min(...line.ls.map(l => l.z)), lh: line.lh, bottom: by + line.H, limit: b.end - (name ? 84 : 0) } }; // 测试用
