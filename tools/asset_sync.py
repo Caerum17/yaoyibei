@@ -138,6 +138,9 @@ def normalize_gpt(g):
     if 'recipe_id' in g: g.setdefault('id', g['recipe_id'])
     return g
 
+def is_light(h):
+    return bool(re.match(r'^#[0-9a-fA-F]{6}$', h or '')) and int(h[1:3], 16) * .299 + int(h[3:5], 16) * .587 + int(h[5:7], 16) * .114 > 150
+
 def map_config(g, pid, ver):
     """GPT 给的是“建议参数”。已经是引擎格式（含 fonts/inkPresets）的直接用；否则只做机械映射，
     不改构图：文字区、字号、字重、行高、字距、颜色全部照搬，只补引擎需要的默认项（字体文件、油墨材质 B、副句样式）。"""
@@ -164,7 +167,9 @@ def map_config(g, pid, ver):
         if gr and len(gr) >= 2:
             col.setdefault('main', gr[0]); col.setdefault('secondary', gr[-1])
             col['inkGradient'] = {'colors': gr, 'angle': ang, 'applyTo': ['focus']}
-        col.setdefault('main', '#22170F'); col.setdefault('secondary', '#2E211A')
+        col.setdefault('main', '#22170F')
+        # 引擎的副句颜色取 secondary。包里没写时：浅色主句用它自己的 sub（没有就同主句），深棕只留给深色主句，免得压在深底上看不见
+        col.setdefault('secondary', (col.get('sub') or col['main']) if is_light(col['main']) else '#2E211A')
         c['color'] = col
         lay = dict(g.get('layout') or {}); lay.setdefault('align', (g.get('textArea') or {}).get('align', 'left')); lay.setdefault('paragraphGap', 24); lay.setdefault('maxSubLines', 2)
         c['layout'] = lay
@@ -180,7 +185,7 @@ def map_config(g, pid, ver):
         t['minSize'] = max(min(t.get('minSize', MIN_MIN), t['mainSize']), MIN_MIN)
     # 浅色墨压在深色/繁杂底图上：加一层很淡的局部渐变（GPT contrast_assist 建议的 subtle local gradient）
     mc = (c.get('color') or {}).get('main', '#000')
-    if 'scrim' not in c and re.match(r'^#[0-9a-fA-F]{6}$', mc) and (int(mc[1:3], 16) * .299 + int(mc[3:5], 16) * .587 + int(mc[5:7], 16) * .114) > 150:
+    if 'scrim' not in c and is_light(mc):
         c['scrim'] = {'color': '#000000', 'opacity': 0.4, 'spread': 1.2}; NOTES.append('浅色字，加了淡局部渐变衬底（contrast_assist）')
     c['id'] = pid; c['version'] = ver
     c['status'] = 'candidate（测试页，待 Yip 验收）'

@@ -67,6 +67,13 @@
 3. `node tools/test_posters.cjs <截图目录>`（先在仓库根目录 `python3 -m http.server 8766`）：每张海报 × 中英泰 × 320/375/390/430 宽度，检查放得下、字体真正加载无缺字、层级比例等于 visual_weight、分享图导出、控制台错误；再回归正式页（酒谱加载、已上线海报显示、sw.js 离线清单）。
 4. 美术本身的问题（构图、颜色、文字区被画面挡住等）记录资产名、版本、截图交给 GPT 修订，不自行改艺术方向。
 
+### 副句颜色和对比度初筛（2026-12-27）
+
+- 引擎的副句（铺垫段）颜色取 `color.secondary`，没有才取 `color.sub`。GPT 新包请直接写 `color.secondary`；只写 `sub` 时，导入脚本对浅色主句沿用 `sub`，对深色主句仍用默认深棕 `#2E211A`。包里写明的 `secondary` 和 `gradient` 一律照用。
+- 正式海报 `art/posters/<id>/config.json` 会被 `tools/ship_posters.py` 用 `lab/poster/posters/<id>`（有多个版本时取最高版本）覆盖，所以改正式配置时要同时改 lab 里对应的那份；`source/` 是 GPT 原包，不改。
+- 导入后、发布前跑一次初筛（只读，不改文件）：`python3 -I tools/contrast_check.py lab/poster/posters`；不带参数时检查全部正式海报，也可以指定单张目录。
+- 它把文字区切成小格，算副句颜色和底图（含 `scrim` 衬底）的 WCAG 对比度，取三语里最低的中位数，**低于 3:1 列为「需复核」**。这只是初筛，不考虑文字具体落点、字号和油墨材质：列出的要打开中英泰预览看过再决定，不自动改色；没列出的也不等于已通过审美验收。
+
 ## 直接上线（Yip 2026-12-14，取代“先测试页、验收后上线”）
 同步 → 自动测试通过 → `python3 -I tools/ship_posters.py` 发布到 art/ 并更新 ART_POSTERS 与 sw.js → 推送。同一款酒的新版本也直接替换正式版（旧版本留在 lab/ 和 git 历史里）。
 

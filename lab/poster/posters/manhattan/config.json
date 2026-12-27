@@ -105,7 +105,7 @@
  "color": {
   "main": "#FFE9C6",
   "sub": "#FFE9C6",
-  "secondary": "#2E211A"
+  "secondary": "#FFE9C6"
  },
  "layout": {
   "maxMainLines": 3,
