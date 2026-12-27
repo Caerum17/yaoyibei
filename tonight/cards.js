@@ -1,8 +1,11 @@
-/* V0.4 (2026-12-25): every card is "do it, or take a sip". Card numbers match the review doc (A/B/C 1-20).
+/* V0.5 (2026-12-28): ice deck replaced by 22 short cards whose copies follow the number of players (see deck.js).
+   Flirt and After Dark keep the V0.4 cards: "do it, or take a sip". Card numbers match the review doc (B/C 1-20).
    Framework from GPT V0.3 — Original, single-device party challenges. No persistent roles or scores.
    Each card names its immediate participants, mechanic and complete action.
    Thai text is draft localization; native-speaker review remains pending. */
 const make=(id,scope,kind,icon,zh,th,en)=>({id,scope,kind,icon,zh,th,en});
+/* 破冰：type drink=直接饮用，safe=幸免，play=互动；table=全桌题；count(人数)=张数（最低 1）；min2:false=两人时不用；two=两人时的说法 */
+const ice=(id,type,icon,count,zh,th,en,more={})=>({id,type,icon,count,zh,th,en,...more});
 const CARD_SCOPES={
  solo:{zh:'你自己',th:'คุณคนเดียว',en:'You'},
  pair:{zh:'你＋你选的人',th:'คุณ + คนที่คุณเลือก',en:'You + your pick'},
@@ -22,26 +25,28 @@ const CARD_KINDS={
 };
 const DECKS={
 ice:[
-make('i01','solo','reveal','💞','比手指：你谈过几次恋爱？','ชูนิ้วตอบ: เคยมีแฟนมาแล้วกี่คน','Fingers up: how many relationships have you had?'),
-make('i02','solo','reveal','🪞','比手指：给自己今晚的样子打几分？满分十分。','ชูนิ้วตอบ: คืนนี้ให้คะแนนลุคตัวเองเท่าไหร่ เต็ม 10','Fingers up: rate your own look tonight out of ten.'),
-make('i03','solo','reveal','📲','比手指：你用过几个交友软件？','ชูนิ้วตอบ: เคยเล่นแอปหาคู่มาแล้วกี่แอป','Fingers up: how many dating apps have you used?'),
-make('i04','solo','reveal','💬','比手指：你最久几天没回别人消息？','ชูนิ้วตอบ: เคยดองแชตคนอื่นนานสุดกี่วัน','Fingers up: what’s the longest you’ve left a message unanswered, in days?'),
-make('i05','all','vote','🌊','数到三，一起指出全桌最像海王的人。被指最多的人喝。','นับ 1-2-3 แล้วชี้พร้อมกัน ใครดูเจ้าชู้ที่สุดในโต๊ะ คนที่โดนชี้เยอะสุดดื่ม','On three, point at the biggest player at the table. Most pointed at drinks.'),
-make('i06','all','vote','👻','数到三，一起指出最可能已读不回的人。被指最多的人喝。','นับ 1-2-3 แล้วชี้พร้อมกัน ใครน่าจะอ่านแล้วไม่ตอบที่สุด คนที่โดนชี้เยอะสุดดื่ม','On three, point at who’s most likely to leave you on read. Most pointed at drinks.'),
-make('i07','all','vote','📩','数到三，一起指出喝醉后最可能给前任发消息的人。被指最多的人喝。','นับ 1-2-3 แล้วชี้พร้อมกัน ใครเมาแล้วน่าจะทักหาแฟนเก่าที่สุด คนที่โดนชี้เยอะสุดดื่ม','On three, point at who’s most likely to drunk-text an ex. Most pointed at drinks.'),
-make('i08','all','vote','😇','数到三，一起指出看起来最乖、其实最会玩的人。被指最多的人喝。','นับ 1-2-3 แล้วชี้พร้อมกัน ใครดูเรียบร้อยแต่จริง ๆ แสบสุด คนที่โดนชี้เยอะสุดดื่ม','On three, point at who looks innocent but really isn’t. Most pointed at drinks.'),
-make('i09','all','choice','👀','偷看过前任社交账号的人举手，举手的喝。没人举手，你喝。','ใครเคยแอบส่องโซเชียลแฟนเก่า ยกมือแล้วดื่ม ถ้าไม่มีใครยก คุณดื่ม','Hands up if you’ve stalked an ex’s socials, then drink. No hands? You drink.'),
-make('i10','all','choice','🙈','看到消息却装作没看到的人举手，举手的喝。没人举手，你喝。','ใครเคยเห็นข้อความแล้วแกล้งทำเป็นไม่เห็น ยกมือแล้วดื่ม ถ้าไม่มีใครยก คุณดื่ม','Hands up if you’ve seen a message and pretended you didn’t, then drink. No hands? You drink.'),
-make('i11','all','choice','🥷','用小号看过别人动态的人举手，举手的喝。没人举手，你喝。','ใครเคยใช้แอคหลุมไปส่องคนอื่น ยกมือแล้วดื่ม ถ้าไม่มีใครยก คุณดื่ม','Hands up if you’ve used a secret account to check on someone, then drink. No hands? You drink.'),
-make('i12','all','choice','↩️','发完消息马上后悔撤回的人举手，举手的喝。没人举手，你喝。','ใครเคยส่งข้อความไปแล้วเปลี่ยนใจ รีบกดยกเลิกทันที ยกมือแล้วดื่ม ถ้าไม่มีใครยก คุณดื่ม','Hands up if you’ve sent a message and instantly unsent it, then drink. No hands? You drink.'),
-make('i13','all','match','🤫','你现在有没有正在聊的暧昧对象？全桌先用拇指朝上或朝下猜，你再点头或摇头。猜错的人喝。','ตอนนี้คุณมีคนคุยอยู่ไหม ให้ทุกคนทายก่อน นิ้วโป้งขึ้นคือมี คว่ำลงคือไม่มี แล้วคุณค่อยพยักหน้าหรือส่ายหน้า ใครทายผิดดื่ม','Are you talking to someone right now? Everyone guesses: thumbs up for yes, down for no. Then nod or shake your head. Wrong guesses drink.'),
-make('i14','solo','reveal','🔍','点头或摇头：你有没有偷偷翻过在座某个人的社交账号？','พยักหน้าหรือส่ายหน้า: เคยแอบส่องโซเชียลของใครในโต๊ะนี้ไหม','Nod or shake: have you secretly gone through the socials of anyone here?'),
-make('i15','front','duel','😏','和对面的人对视十秒，先笑的人喝。','จ้องตากับคนที่นั่งตรงข้าม 10 วินาที ใครหลุดขำก่อนดื่ม','Lock eyes with the person across from you for ten seconds. First to laugh drinks.'),
-make('i16','left','duel','✊','把一个小东西藏在一只手里，让左边的人猜。猜中你喝，猜错对方喝。','ซ่อนของชิ้นเล็ก ๆ ไว้ในมือข้างหนึ่ง ให้คนทางซ้ายทาย ทายถูกคุณดื่ม ทายผิดเขาดื่ม','Hide something small in one hand. Your left neighbor guesses which. Right, you drink. Wrong, they drink.'),
-make('i17','solo','action','🤳','把手机里最近一张自拍给全桌看。','เปิดเซลฟี่รูปล่าสุดในมือถือให้ทุกคนดู','Show everyone the latest selfie on your phone.'),
-make('i18','solo','action','😂','亮出你最常用的三个表情。','โชว์อีโมจิ 3 ตัวที่คุณใช้บ่อยที่สุด','Show your three most-used emojis.'),
-make('i19','solo','action','🔋','亮出手机电量，低于一半就喝。','โชว์แบตมือถือ ถ้าเหลือไม่ถึงครึ่ง ดื่ม','Show your phone battery. Under half? Drink.'),
-make('i20','solo','action','⏳','亮出今天的手机使用时间，超过五小时就喝。','โชว์ว่าวันนี้เล่นมือถือไปกี่ชั่วโมง ถ้าเกิน 5 ชั่วโมง ดื่ม','Show today’s screen time. Over five hours? Drink.')
+ice('i01','drink','🍺',n=>n+2,'自己喝一口','คุณดื่ม 1 อึก','You take a sip'),
+ice('i02','drink','🍻',n=>Math.ceil(n/2),'自己喝半杯','คุณดื่มครึ่งแก้ว','You drink half a glass'),
+ice('i03','safe','🍀',n=>Math.ceil(n/2),'这轮幸免！','รอบนี้รอดตัว!','Safe this round!'),
+ice('i04','drink','👈',n=>n,'左边的人喝','คนทางซ้ายดื่ม','Person on your left drinks',{two:{zh:'对方喝',th:'อีกฝ่ายดื่ม',en:'The other player drinks',icon:'🫵'}}),
+ice('i05','drink','👉',n=>n,'右边的人喝','คนทางขวาดื่ม','Person on your right drinks',{min2:false}),
+ice('i06','drink','🫵',n=>n,'指定一个人喝','เลือกหนึ่งคนให้ดื่ม','Pick someone to drink'),
+ice('i07','play','🎂',n=>n-2,'猜左边的人几月生，猜错你喝','ทายว่าคนทางซ้ายเกิดเดือนอะไร ทายผิดคุณดื่ม','Guess the birth month of the person on your left. Wrong? You drink',{two:{zh:'猜对方几月生，猜错你喝',th:'ทายว่าอีกฝ่ายเกิดเดือนอะไร ทายผิดคุณดื่ม',en:'Guess the other player’s birth month. Wrong? You drink'}}),
+ice('i08','play','💘',n=>n,'猜右边的人有没有对象，猜错你喝','ทายว่าคนทางขวามีแฟนไหม ทายผิดคุณดื่ม','Guess if the person on your right is taken. Wrong? You drink',{two:{zh:'猜对方有没有对象，猜错你喝',th:'ทายว่าอีกฝ่ายมีแฟนไหม ทายผิดคุณดื่ม',en:'Guess if the other player is taken. Wrong? You drink'}}),
+ice('i09','play','🫶',n=>n-1,'找个人比心，对方不接你喝','ทำมือรูปหัวใจให้ใครสักคน ถ้าเขาไม่ทำตอบ คุณดื่ม','Make a hand heart at someone. Not returned? You drink'),
+ice('i10','play','🤳',n=>n-2,'秀出最近一张自拍','โชว์เซลฟี่รูปล่าสุด','Show your latest selfie'),
+ice('i11','play','📲',n=>n-2,'找个还没互关的人交换 IG','แลก IG กับคนที่ยังไม่ได้ฟอลกัน','Swap IG with someone you don’t follow yet'),
+ice('i12','play','😍',n=>n-1,'指出今晚谁是你的菜','ชี้คนที่ตรงสเปกคุณที่สุดคืนนี้','Point at your type tonight'),
+ice('i13','play','🔢',n=>n-3,'找个人心里想个数 0–9，猜错你喝','เลือกหนึ่งคนให้นึกเลข 0–9 ในใจ คุณทายผิด คุณดื่ม','Someone thinks of a number, 0–9. Guess wrong? You drink'),
+ice('i14','play','♌',n=>n-3,'右边的人猜你的星座，猜对你喝','ให้คนทางขวาทายราศีคุณ ทายถูกคุณดื่ม','Person on your right guesses your star sign. Correct? You drink',{two:{zh:'对方猜你的星座，猜对你喝',th:'ให้อีกฝ่ายทายราศีคุณ ทายถูกคุณดื่ม',en:'The other player guesses your star sign. Correct? You drink'}}),
+ice('i15','play','✌️',n=>n-1,'找个人猜拳，输的喝','เป่ายิ้งฉุบกับใครสักคน คนแพ้ดื่ม','Rock-paper-scissors with someone. Loser drinks'),
+ice('i16','play','🌊',n=>n-2,'指出今晚的海王，被指的人喝','ชี้คนที่เจ้าชู้ที่สุดคืนนี้ คนโดนชี้ดื่ม','Point at tonight’s biggest player. They drink'),
+ice('i17','play','🖼️',()=>1,'全桌亮壁纸，用自己照片的喝','ทุกคนโชว์วอลเปเปอร์มือถือ ใครใช้รูปตัวเองดื่ม','Everyone shows their wallpaper. If it’s you, drink',{table:true}),
+ice('i18','play','🔋',()=>1,'全桌亮电量，最低的喝','ทุกคนโชว์แบตมือถือ แบตน้อยสุดดื่ม','Everyone shows their battery. Lowest drinks',{table:true}),
+ice('i19','play','☝️',()=>1,'全桌同时指人，没人指的喝','ทุกคนชี้พร้อมกัน ใครไม่มีคนชี้ดื่ม','Everyone points at once. Nobody points at you? Drink',{table:true,min2:false}),
+ice('i20','play','💞',()=>1,'全桌两两比心，落单的喝','ทุกคนจับคู่ทำมือรูปหัวใจ ใครไม่มีคู่ดื่ม','Everyone pairs up for hand hearts. Left out? Drink',{table:true,min2:false}),
+ice('i21','play','🥂',()=>1,'去跟隔壁桌敬一杯','ไปชนแก้วกับโต๊ะข้าง ๆ','Go toast the next table'),
+ice('i22','play','💌',()=>1,'找隔壁桌的人要个 IG','ไปขอ IG คนโต๊ะข้าง ๆ','Get an IG from someone at the next table')
 ],
 flirt:[
 make('f01','solo','reveal','💓','比手指：在座有几个人让你有点心动？','ชูนิ้วตอบ: ในโต๊ะนี้มีกี่คนที่ทำให้คุณใจเต้น','Fingers up: how many people here give you butterflies?'),
@@ -88,3 +93,9 @@ make('a19','pair','action','💄','选一个人，在对方脖子上留一个吻
 make('a20','pair','choice','😈','指一个今晚最想带走的人。对方点头，你就坐到对方腿上，直到下一张卡；摇头，你喝。','ชี้คนที่คืนนี้คุณอยากพากลับด้วยที่สุด ถ้าเขาพยักหน้า ไปนั่งตักเขาจนถึงการ์ดใบต่อไป ถ้าส่ายหน้า คุณดื่ม','Point at who you’d most like to take home tonight. They nod? Sit on their lap until the next card. They shake their head? You drink.')
 ]
 };
+/* 暧昧、成人的牌堆参数。rare：要道具、涉及个人信息或不宜频繁重复的题，张数更少。min2：两人时没法玩的集体题 */
+for(const c of [...DECKS.flirt,...DECKS.adult]){
+ if(['f07','f08','f09','f18','f19','a09','a15','a19','a20'].includes(c.id))c.rare=true;
+ if(['f02','f03','f15','f17','f20','a04','a17'].includes(c.id))c.min2=false;
+}
+if(typeof module==='object')module.exports={DECKS,CARD_SCOPES,CARD_KINDS};
