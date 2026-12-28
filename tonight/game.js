@@ -80,7 +80,7 @@ function fresh(game=S.game,resetRound=true){S.game=game;S.screen='game';S.card=n
 function refreshLanguage(){renderNav();if(S.view!=='game')return;if(S.screen==='result'){renderStage();return}if(S.game==='pressure'){S.data.held=false;renderStage();return}S.data=newData(S.game);renderStage()}
 function showResult(reason){
   if(S.screen!=='game')return;
-  S.resultLabel=reason;S.card=S.decks.draw(S.mode,S.seats);S.screen='result';renderStage();
+  S.resultLabel=reason;S.card=S.decks.draw(S.mode,S.seats);S.screen='result';renderStage();scrollTo(0,0);
 }
 function lose(reason,delay=650){setMsg(reason);vibrate([75,70,150]);stage.classList.add('shock');later(()=>showResult(reason),delay)}
 function swapCard(){S.card=S.decks.draw(S.mode,S.seats);renderStage();scrollTo(0,0)}
@@ -94,22 +94,44 @@ function revealKind(card){
 }
 const AIM='<svg class="aim" viewBox="0 0 200 130" aria-hidden="true"><path'+ROUGH+' d="M6 50l108-4l-3-40l84 60l-80 60l-2-38l-103 5l9-21z"/></svg>';
 const EVERYONE='<svg class="everyone" viewBox="0 0 320 150" aria-hidden="true"><g'+ROUGH+'>'+Array.from({length:9},(_,i)=>'<path transform="rotate('+(-80+i*20)+' 160 176)" d="M151 8h18l-1 52h15l-24 34l-22-34h15z"/>').join('')+'</g></svg>';
-const ANGEL='<svg class="angel" viewBox="0 0 320 210" aria-hidden="true"><g'+ROUGH+'><ellipse class="halo" cx="160" cy="27" rx="50" ry="13"/><path class="wing" d="M106 122C84 70 46 48 8 52c10 9 15 15 18 24c-9-2-14-1-20 2c12 7 19 14 24 24c-7 0-12 2-17 6c14 4 23 9 30 18c-6 1-10 4-13 8c26 8 54 7 76-12z"/><path class="wing" d="M214 122c22-52 60-74 98-70c-10 9-15 15-18 24c9-2 14-1 20 2c-12 7-19 14-24 24c7 0 12 2 17 6c-14 4-23 9-30 18c6 1 10 4 13 8c-26 8-54 7-76-12z"/><circle class="face" cx="160" cy="118" r="60"/><path class="shade" d="M102 96l116-3l-2 14c-2 21-12 29-27 29c-16 0-23-10-26-25h-6c-3 16-10 26-26 26c-15 0-25-9-27-28z"/><path class="glint" d="M118 106l14-1l-9 19zM176 104l14-1l-9 19z"/><path class="grin" d="M126 148c22 15 48 13 70-8c-4 24-18 34-35 34c-15 0-28-8-35-26z"/><path class="tooth" d="M150 157l13 0l-1 9l-11 0z"/></g></svg>';
+const ANGEL='<svg class="angel" viewBox="0 0 320 210" aria-hidden="true"><g'+ROUGH+'><ellipse class="halo" cx="160" cy="27" rx="50" ry="13"/><path class="wing" d="M106 122C84 70 46 48 8 52c10 9 15 15 18 24c-9-2-14-1-20 2c12 7 19 14 24 24c-7 0-12 2-17 6c14 4 23 9 30 18c-6 1-10 4-13 8c26 8 54 7 76-12z"/><path class="wing" d="M214 122c22-52 60-74 98-70c-10 9-15 15-18 24c9-2 14-1 20 2c-12 7-19 14-24 24c7 0 12 2 17 6c-14 4-23 9-30 18c6 1 10 4 13 8c-26 8-54 7-76-12z"/><circle class="face" cx="160" cy="118" r="60"/><path class="shade" d="M102 96l116-3l-2 14c-2 21-12 29-27 29c-16 0-23-10-26-25h-6c-3 16-10 26-26 26c-15 0-25-9-27-28z"/><path class="glint" d="M118 106l14-1l-9 19zM176 104l14-1l-9 19z"/><path class="grin" d="M126 148c22 15 48 13 70-8c-4 24-18 34-35 34c-15 0-28-8-35-26z"/><path class="tooth" d="M150 157l13 0l-1 9l-11 0z"/></g><g class="sparkles" fill="var(--paper)"><path d="M70 11q2 15 14 16-12 2-14 16-2-14-14-16 12-1 14-16"/><path d="M241 7q2 12 11 13-9 2-11 13-2-11-11-13 9-1 11-13"/><path d="M268 24q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9"/></g></svg>';
 function renderResult(){
   const card=S.card,kind=revealKind(card),turn=S.mode==='ice'?(S.seats>2||!card.two?ICE_TURN[card.id]:0)||0:0;
   const size=Math.max(...S.langs.map((l,i)=>card[l].length*(l==='zh'?2.2:1)*(i?.62:1))),len=size<34?'s':size<62?'m':size<105?'l':'xl';
-  const photo=kind==='self'||(kind==='aim'&&S.mode!=='ice');
+  const soloMark='<svg class="solo-mark" viewBox="0 0 200 160" aria-hidden="true"><g'+ROUGH+'><path d="M84 3l32 2-2 34 26-3-41 38-38-38 24 2z"/><circle cx="100" cy="102" r="21"/><path d="M47 154q4-28 53-28t53 28zM31 67l27 16-4 9-31-10zM169 67l-27 16 4 9 31-10zM23 108l31-6 2 9-30 11zM177 108l-31-6-2 9 30 11z"/></g></svg>';
   document.body.dataset.tone=kind;
-  stage.innerHTML='<div class="reveal k-'+kind+(photo?' has-photo':'')+' len-'+len+'" data-cardid="'+escape(card.id)+'" data-mode="'+S.mode+'">'
-    +(photo?'<div class="photo photo-'+S.mode+'" aria-hidden="true"></div>':'')
-    +'<div class="who torn '+(kind==='aim'?'pink':'ink')+'">'+escape(phrase(S.resultLabel||LOSS))+'</div>'
-    +(kind==='aim'?'<div class="aim-box turn'+(turn<0?'-left':turn>0?'-right':'-pick')+'">'+AIM+'</div>':kind==='all'?EVERYONE:kind==='safe'?ANGEL+'<div class="lucky"'+ROUGH+'>LUCKY<br>BASTARD!</div>':'')
-    +'<div class="reveal-text">'+msg(card)+'</div></div>'
+  stage.innerHTML='<div class="card-frame"><div class="reveal k-'+kind+' len-'+len+'" data-cardid="'+escape(card.id)+'" data-mode="'+S.mode+'">'
+    +'<div class="who torn pink">'+escape(phrase(S.resultLabel||LOSS))+'</div>'
+    +'<div class="card-art">'+(kind==='self'?soloMark:kind==='aim'?'<div class="aim-box turn'+(turn<0?'-left':turn>0?'-right':'-pick')+'">'+AIM+'</div>':kind==='all'?EVERYONE:kind==='safe'?ANGEL+'<div class="lucky"'+ROUGH+'>LUCKY BASTARD!</div>':'')
+    +'</div><div class="card-copy"><div class="reveal-text">'+msg(card)+'</div></div></div></div>'
     +'<div class="actions">'+button(T('换一张','เปลี่ยนการ์ด','Swap'),{id:'swap',secondary:true})+button(T('下一轮','รอบต่อไป','Next round'),{id:'next'})+'</div>';
   // 短句按标点断行，不把词拆开
   const main=stage.querySelector('.reveal-text .primary');
   if(main.lang==='zh'&&(len==='s'||len==='m'))main.innerHTML=card.zh.match(/[^，。！？：]+[，。！？：]?/g).map(s=>'<span class="seg">'+escape(s)+'</span>').join('');
   if(kind!=='safe')main.insertAdjacentHTML('beforeend',SCRIBBLE);
+  const slot=stage.querySelector('.card-copy'),text=slot.firstElementChild;
+  function fit(){
+    if(!slot.isConnected||!slot.clientHeight)return;
+    const max=Math.min(slot.clientWidth*.14,kind==='safe'?32:56);
+    function measure(t){
+      text.style.setProperty('--big',(13+(max-13)*t)+'px');
+      text.style.setProperty('--small',(11+9*Math.min(1,t*1.45))+'px');
+      return text.getBoundingClientRect().height<=slot.clientHeight-1 && text.scrollWidth<=slot.clientWidth+1;
+    }
+    if(!measure(1)){
+    let low=0,high=1;
+    for(let n=0;n<8;n++){const mid=(low+high)/2;if(measure(mid))low=mid;else high=mid}
+    measure(low);
+    }
+    if(kind==='safe'){
+      const art=stage.querySelector('.card-art'),label=art.querySelector('.lucky');
+      const room=text.getBoundingClientRect().top-art.getBoundingClientRect().top-label.offsetHeight-16;
+      const height=Math.min(art.clientWidth*.60,art.clientHeight*1.28,Math.max(0,room));
+      art.style.setProperty('--angel-height',height+'px');
+    }
+  }
+  fit();document.fonts.ready.then(fit);
+  const observer=new ResizeObserver(fit);observer.observe(slot);cleanups.push(()=>observer.disconnect());
   listenClick('swap',swapCard);listenClick('next',()=>fresh(S.game));
 }
 // Unified pointer/keyboard hold: stable element, pointer capture; no click-to-pump shortcuts.
@@ -124,27 +146,65 @@ function holdInput(el,start,move,end){
  on(window,'blur',()=>{if(keyboard||current!==null){keyboard=false;current=null;end(null,true)}});
 }
 function pressure(){
- const d=S.data;
+ const d=S.data,holdMs=630;
  const START=T('长按加压，松手换人','กดค้างเพิ่มแรงดัน ปล่อยให้คนต่อไป','Hold to pump. Release to pass.');
  const ACTIVE=T('继续加压…','เพิ่มแรงดันต่อ…','Pressure rising…');
  const PASS=T('松手，交给下一位','ปล่อยแล้วส่งให้คนต่อไป','Release to pass');
  const BURST=T('爆了！','ระเบิดแล้ว!','BOOM!');
- stage.innerHTML=head(GAMES[0].title,S.round)+'<div class="center"><div id="tank" class="tank" aria-hidden="true"><div class="bottle dim"></div><div id="liquid" class="bottle lit"></div><div class="bubbles">'+Array.from({length:16},(_,i)=>'<i style="left:'+(8+(i*29+i*i*7)%74)+'%;--s:'+(5+i*7%10)+'px;animation-delay:-'+(i*.37).toFixed(2)+'s"></i>').join('')+'</div><div class="bottle cap"></div><div class="splash">'+Array.from({length:14},(_,i)=>'<i style="--dx:'+Math.round(Math.cos(i*.449)*(70+i*13%60))+'px;--dy:'+Math.round(-30-Math.sin(i*.449/2)*(60+i*17%70))+'px;--s:'+(6+i*5%13)+'px"></i>').join('')+'</div></div><div class="scale" aria-hidden="true"><b id="needle"></b><span id="pressure-value">8%</span></div><div class="flash" id="flash"></div></div><div class="hold-zone">'+'<div class="hold-meter" aria-hidden="true"><b id="hold-bar"></b></div><div class="torn paper sticker">'+instructions(d.passed?NEXT:START)+'</div><button type="button" class="hold print" id="action" aria-label="'+escape(phrase(HOLD))+'"><i></i></button></div>';
+ stage.innerHTML='<div class="poster"><div class="fizz"'+ROUGH+'>FIZZ</div><div class="round">'+S.round+'<small>ROUND</small></div>'+ '<div id="tank" class="tank" aria-hidden="true"><div class="bottle dim"></div><div id="liquid" class="bottle lit"></div><div class="bubbles"></div><div class="bottle cap"></div><div class="splash">'+Array.from({length:14},(_,i)=>'<i style="--dx:'+Math.round(Math.cos(i*.449)*(70+i*13%60))+'px;--dy:'+Math.round(-30-Math.sin(i*.449/2)*(60+i*17%70))+'px;--s:'+(6+i*5%13)+'px"></i>').join('')+'</div></div>' + '<div class="meter"><div class="hold-meter"><b id="hold-bar"></b></div><b>'+escape(T("压力","แรงดัน","PRESSURE")[S.langs[0]])+'</b><strong id="pressure-value"></strong><svg viewBox="0 0 120 62"><path d="M6 59A54 54 0 0 1 114 59" stroke="currentColor" stroke-width="4" fill="none"/><path d="M96 22Q111 33 113 58L95 58Q94 45 84 34Z" fill="#b04a53"/>'+Array.from({length:11},(_,i)=>'<path d="M60 5v10" stroke="currentColor" stroke-width="2" transform="rotate('+(-90+i*18)+' 60 59)"/>').join('')+'<path id="needle" d="M55 59L60 7L65 59Z" fill="currentColor"/></svg></div><div id="flash"></div><button class="hold" id="action" aria-label="'+escape(phrase(HOLD))+'"><strong>HOLD</strong><span>'+escape(S.langs.filter(l=>l!=="en").map(l=>HOLD[l]).join(" · "))+'</span></button></div>'+instructions(d.passed?NEXT:START);
  let dead=false,passAnnounced=false;const action=$('action');
+
+ const tank=$('tank'), field=tank.querySelector('.bubbles'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const motes=[],randFloat=Math.random;
+ let strength=0,last=performance.now(),carry=0,flow=.08,raf=0;
+ function spawn(seed=false){
+   const el=document.createElement('i'),r=1.6+Math.pow(randFloat(),2)*6;
+   const y=seed?.18+randFloat()*.41:.42+randFloat()*.21;
+   const x=.15+randFloat()*.68;
+   el.style.cssText='width:'+r+'px;height:'+r+'px;left:'+100*x+'%;top:'+100*y+'%;opacity:0';
+   field.appendChild(el);
+   motes.push({el,r,x,y,start:y,phase:randFloat()*6.28,speed:.6+randFloat()*.8,alpha:.38+randFloat()*.6,age:seed?1:0});
+ }
+ function drift(time){
+   const dt=Math.min(.05,Math.max(0,(time-last)/1000));last=time;
+   const p=d.value/100;
+   flow+=((dead?1.3:p*.72+(d.held?.28:0))-flow)*(1-Math.exp(-dt*5));
+   if(!dead&&!reduced.matches){
+     carry+=dt*(4+flow*flow*63);
+     while(carry>=1){if(motes.length<100)spawn();carry--}
+   }
+   const width=field.clientWidth,h=field.clientHeight;
+   for(let k=motes.length-1;k>=0;k--){
+     const b=motes[k];b.age+=dt;
+     b.y-=dt*(.065+.024*b.r+.19*flow)*b.speed;
+     if(b.y<.062){b.el.remove();motes.splice(k,1);continue}
+     const neck=Math.min(1,Math.max(0,(b.y-.12)/.21));
+     const x=.5+(b.x-.5)*(.25+.75*neck)+(.008+.018*neck)*Math.sin(b.age*5+b.phase);
+     b.el.style.transform='translate3d('+((x-b.x)*width)+'px,'+((b.y-b.start)*h)+'px,0) scale('+(1+(b.start-b.y)*.8)+')';
+     b.el.style.opacity=b.alpha*Math.min(1,b.age*5,(b.y-.062)*18);
+   }
+   if(!dead){
+     strength+=(Number(d.held)-strength)*(1-Math.exp(-dt*17));
+     const wave=reduced.matches?0:strength*Math.sin(time/37);
+     tank.style.transform='translateY('+(-wave*p*3)+'px) rotate('+(29+wave*(.3+p*2))+'deg)';
+   }
+   if(!reduced.matches)raf=requestAnimationFrame(drift);
+ }
+ for(let n=0;n<15;n++)spawn(true);
+ drift(last);cleanups.push(()=>cancelAnimationFrame(raf));
  const paint=(now=0)=>{
-  $('needle').style.bottom=$('pressure-value').style.bottom=d.value+'%';
+  const p=d.value/100;
+  $('needle').setAttribute('transform','rotate('+(-90+180*p)+' 60 59)');
   $('pressure-value').textContent=Math.round(d.value)+'%';
-  $('liquid').style.clipPath='inset('+(100-(6+d.value*.8))+'% 0 0)';
-  $('tank').style.setProperty('--t',(2.6-d.value*.02).toFixed(2)+'s');$('tank').style.setProperty('--level',(6+d.value*.8)+'%');
-  $('tank').style.transform='scale('+(1+d.value*.0009)+') rotate('+(d.held?Math.sin(now/45)*d.value*.05:0)+'deg)';
-  if(d.held)$('hold-bar').style.width=clamp((now-d.start)/650*100,0,100)+'%';
+  if(d.held)$('hold-bar').style.width=clamp((now-d.start)/holdMs*100,0,100)+'%';
  };
  const explode=()=>{if(dead)return;dead=true;d.held=false;action.disabled=true;action.classList.remove('holding');$('tank').classList.add('burst');$('flash').classList.add('hit');lose(BURST,950)};
  const advance=now=>{const dt=Math.max(0,now-d.last)/1000;d.last=now;const ceiling=13.2/.052;d.value=(d.value+ceiling)*Math.exp(.052*dt)-ceiling;if(d.value>=d.limit){d.value=d.limit;paint(now);explode();return false}paint(now);return true};
- const tick=now=>{if(dead||!d.held||!advance(now))return false;if(!passAnnounced&&now-d.start>=650){passAnnounced=true;setMsg(PASS)}return true};
+ const tick=now=>{if(dead||!d.held||!advance(now))return false;if(!passAnnounced&&now-d.start>=holdMs){passAnnounced=true;setMsg(PASS)}return true};
  const start=()=>{if(dead||d.held)return;d.held=true;d.passed=false;passAnnounced=false;d.start=d.last=performance.now();action.classList.add('holding');setMsg(ACTIVE);animate(tick)};
- const end=(ev,cancelled)=>{if(dead||!d.held)return;const now=performance.now(),elapsed=now-d.start;if(!cancelled&&!advance(now))return;d.held=false;cancelAnimationFrame(frameId);action.classList.remove('holding');$('hold-bar').style.width='0%';paint();if(!cancelled&&elapsed>=630){S.round++;d.passed=true;stage.querySelector('.round').innerHTML=S.round+'<small>ROUND</small>';setMsg(NEXT);vibrate(30)}else setMsg(START)};
- holdInput(action,start,null,end);paint();
+ const end=(ev,cancelled)=>{if(dead||!d.held)return;const now=performance.now(),elapsed=now-d.start;if(!cancelled&&!advance(now))return;d.held=false;cancelAnimationFrame(frameId);action.classList.remove('holding');$('hold-bar').style.width='0%';paint();if(!cancelled&&elapsed>=holdMs){S.round++;d.passed=true;stage.querySelector('.round').innerHTML=S.round+'<small>ROUND</small>';setMsg(NEXT);vibrate(30)}else setMsg(START)};
+ on(action,'contextmenu',e=>e.preventDefault());
+ holdInput(action,start,null,(ev,cancelled)=>{const short=performance.now()-d.start<holdMs;end(ev,cancelled);if(short&&!dead&&!cancelled)setMsg(T('按住圆钮别松手','กดปุ่มกลมค้างไว้','Keep holding the circle'))});paint();
 }
 // Balance: drag direction changes the beam angle, not the outcome. Position, velocity and elapsed hold time are continuous.
 function balance(){
@@ -166,7 +226,7 @@ function balance(){
    $('beam').style.transform='rotate('+(d.tilt*14)+'deg)';
    $('ball').style.left=(50+d.x*48)+'%';
    $('balance-meter').style.width=clamp((1-d.out/1.0)*100,0,100)+'%';
-   $('balance-meter').style.background=d.out>.15?'#ff2e93':'#f2eae3';
+   $('balance-meter').style.background=d.out>.15?'#dc8b95':'#f2eae3';
  }
  function success(){
    d.held=false;d.success=true;board.classList.remove('active');vibrate(35);setMsg(OK);render();
@@ -205,7 +265,7 @@ function timing(){
  const FAIL=T('没停准！','พลาดแล้ว!','MISSED!');
  // 光标 0–1 对应表盘 -150° 到 150°，粉色扇形就是判定范围
  const deg=x=>-150+x*300,a0=deg(d.target-d.width/2),a1=deg(d.target+d.width/2);
- stage.innerHTML=head(GAMES[2].title,S.round)+'<div class="center"><div class="watch" id="timing-track"><div class="watch-zone" style="background:conic-gradient(from '+a0+'deg,#ff2e93 0 '+(a1-a0)+'deg,transparent 0)"></div><div id="cursor" class="watch-hand" style="transform:rotate('+deg(d.x)+'deg)"></div><div class="timing-value" id="timing-value"></div></div></div>'+instructions(START)+button(T('开始','เริ่ม','Start'));
+ stage.innerHTML=head(GAMES[2].title,S.round)+'<div class="center"><div class="watch" id="timing-track"><div class="watch-zone" style="background:conic-gradient(from '+a0+'deg,#dc8b95 0 '+(a1-a0)+'deg,transparent 0)"></div><div id="cursor" class="watch-hand" style="transform:rotate('+deg(d.x)+'deg)"></div><div class="timing-value" id="timing-value"></div></div></div>'+instructions(START)+button(T('开始','เริ่ม','Start'));
  const action=$('action');let dead=false;
  function begin(){d.active=true;d.start=performance.now();setMsg(ACTIVE);setButton('action',STOP);animate(now=>{if(!d.active)return false;const speed=clamp(.64+(S.round-1)*.12,.64,1.54);let x=((now-d.start)/1000*speed)%2;d.x=x<=1?x:2-x;$('cursor').style.transform='rotate('+deg(d.x)+'deg)';return true})}
  function click(){if(dead)return;if(d.success){S.round++;S.data=newData('timing');renderStage();return}if(!d.active){begin();return}

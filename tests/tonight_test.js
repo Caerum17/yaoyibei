@@ -21,6 +21,7 @@ for(const lang of ['zh','en','th'])for(const w of [320,390]){const [c,p]=await o
  await p.click('#back');await p.waitForSelector('#shakeBtn');ok(before===await p.evaluate(()=>localStorage.yaoyibei),tag+' 酒柜数据变了');
  ok(!p.errs.length,tag+' 报错 '+p.errs);await c.close()}
 {const [c,p]=await open();await p.goto(BASE+'tonight/');
+ ok(await p.evaluate(()=>S.view==='home'&&S.mode==='ice'&&document.body.dataset.view==='home')&&await p.isVisible('#start'),'直接打开没有停在首页');
  const d=await p.evaluate(()=>Object.fromEntries(Object.entries(DECKS).map(([k,v])=>[k,{n:v.length,ids:new Set(v.map(x=>x.id)).size,full:v.every(x=>x.zh&&x.th&&x.en&&x.icon&&(k==='ice'?['drink','safe','play'].includes(x.type):CARD_SCOPES[x.scope]&&CARD_KINDS[x.kind]))}])));
  for(const k of ['ice','flirt','adult'])ok(d[k].n===(k==='ice'?22:20)&&d[k].ids===d[k].n&&d[k].full,'题库 '+k+JSON.stringify(d[k]));
  // 语言切换，至少留一种
@@ -30,7 +31,10 @@ for(const lang of ['zh','en','th'])for(const w of [320,390]){const [c,p]=await o
  // 加压：短按松手换人，长按爆瓶
  await play(p,'pressure');
  const hold=async s=>{const x=await (await p.$(s)).boundingBox();await p.mouse.move(x.x+x.width/2,x.y+x.height/2);await p.mouse.down()};
- await hold('#action');await p.waitForTimeout(900);await p.mouse.up();ok(await p.evaluate(()=>S.round===2),'加压：没有换人');
+ ok(await p.evaluate(()=>!!document.querySelector('.poster .meter #hold-bar')&&!!document.querySelector('.poster .meter #needle')&&document.querySelectorAll('.bubbles i').length>=10),'加压：压力表、进度条或气泡缺失');
+ await hold('#action');await p.waitForTimeout(200);{const w=await p.evaluate(()=>parseFloat(document.getElementById('hold-bar').style.width));ok(w>5&&w<100,'加压：进度条没有走 '+w)}await p.mouse.up();ok(await p.evaluate(()=>S.round===1&&document.getElementById('hold-bar').style.width==='0%')&&(await p.textContent('.instructions')).includes('别松手'),'加压：按太短也换了人，或没有提示');
+ {const y=()=>p.evaluate(()=>[...document.querySelectorAll('.bubbles i')].map(e=>e.style.transform).join());const a=await y();await p.waitForTimeout(150);ok(await y()!==a,'加压：气泡不动')}
+ await p.evaluate(()=>{S.data.limit=95});await hold('#action');await p.waitForTimeout(900);await p.mouse.up();ok(await p.evaluate(()=>S.round===2),'加压：没有换人');
  await hold('#action');await card(p);await p.mouse.up();
  // 破冰卡：只有下一轮、换一张；换一张也消耗牌；没有重复说明；饮酒年龄提示还在
  ok(await p.evaluate(()=>S.mode==='ice'&&[...document.querySelectorAll('.stage button')].map(b=>b.id).join()==='swap,next'&&drinkNote.textContent.includes('20')),'破冰卡按钮或说明不对');
@@ -62,17 +66,17 @@ for(const lang of ['zh','en','th'])for(const w of [320,390]){const [c,p]=await o
  await p.goBack();ok(await p.isVisible('#tools'),'返回没有到选游戏');await p.goBack();ok(await p.isVisible('#start'),'返回没有到首页');ok(!p.errs.length,'游戏报错 '+p.errs);await c.close()}
 // 上次停在暧昧或成人场：重新打开要从破冰开始，不能跳过年龄确认
 for(const mode of ['flirt','adult']){const [c,p]=await open();await p.addInitScript(mode=>localStorage.setItem('nht-prefs-v02',JSON.stringify({langs:['zh','th'],mode})),mode);await p.goto(BASE+'tonight/');ok(await p.evaluate(()=>S.mode==='ice'&&S.langs.length===2),'重开跳过了年龄确认');await c.close()}
-// 62 张牌（含两人说法）× 三种宽度 × 三语同时或单语：不横向溢出，字不压住按钮，四类样式和照片都对
+// 62 张牌（含两人说法）× 三种宽度 × 三语同时或单语：不横向溢出，字不压住按钮，按钮固定在屏内，四类样式都对
 await Promise.all([320,390,430].map(async width=>{const [c,p]=await open({viewport:{width,height:width===320?568:844}});await p.goto(BASE+'tonight/');await p.evaluate(()=>document.fonts.ready);
  for(const g of ['pressure','balance','timing','duel','wheel']){await play(p,g);ok(await noX(p),width+' '+g+' 溢出');const a=await p.$('#action,#pad0');const r=await a.boundingBox();ok(r.y+r.height<=(width===320?700:844),width+' '+g+' 操作区太靠下 '+Math.round(r.y+r.height))}
  await p.click('#picker-mode');ok(await noX(p),width+' 选座溢出');
  const bad=await p.evaluate(()=>{const o=[],kinds={};S.view='game';for(const ls of [['zh','th','en'],['zh'],['th'],['en']])for(const m of ['ice','flirt','adult'])for(const x of m==='ice'?DECKS.ice.flatMap(x=>x.two?[x,{...x,...x.two}]:[x]):DECKS[m]){S.langs=ls;S.mode=m;S.card=x;S.screen='result';S.resultLabel=LOSS;renderNav();renderStage();
-   const el=document.querySelector('.reveal'),k=revealKind(x);(kinds[k]??=new Set).add(m);const tx=el.querySelector('.reveal-text'),t=tx.getBoundingClientRect(),w=el.querySelector('.who').getBoundingClientRect(),end=el.getBoundingClientRect().bottom;
-   if(document.documentElement.scrollWidth>innerWidth||[...tx.children].some(d=>d.scrollWidth>d.clientWidth+1||d.getBoundingClientRect().right>innerWidth)||t.bottom>end+1||t.top<w.bottom-1||tx.querySelectorAll('[lang]').length!==ls.length||tx.firstChild.textContent.trim()!==x[ls[0]])o.push(ls.length+x.id);
-   if(k==='self'&&!el.querySelector('.photo-'+m)||k==='aim'&&!el.querySelector('.aim')||k==='all'&&!el.querySelector('.everyone')||k==='safe'&&!el.querySelector('.angel'))o.push('样式 '+x.id)}
+   const el=document.querySelector('.card-frame>.reveal'),k=revealKind(x),slot=el.querySelector('.card-copy').getBoundingClientRect(),btn=document.querySelector('.stage>.actions').getBoundingClientRect();(kinds[k]??=new Set).add(m);const tx=el.querySelector('.reveal-text'),t=tx.getBoundingClientRect(),w=el.querySelector('.who').getBoundingClientRect(),end=el.getBoundingClientRect().bottom;
+   if(document.documentElement.scrollWidth>innerWidth||[...tx.children].some(d=>d.scrollWidth>d.clientWidth+1||d.getBoundingClientRect().right>innerWidth)||t.bottom>end+1||t.top<slot.top-1||t.bottom>slot.bottom+1||btn.top<end-1||btn.bottom>innerHeight+1||[...tx.querySelectorAll('[lang]')].some(d=>parseFloat(getComputedStyle(d).fontSize)<11)||t.top<w.bottom-1||tx.querySelectorAll('[lang]').length!==ls.length||tx.firstChild.textContent.trim()!==x[ls[0]])o.push(ls.length+x.id);
+   if(k==='self'&&!el.querySelector('.solo-mark')||k==='aim'&&!el.querySelector('.aim')||k==='all'&&!el.querySelector('.everyone')||k==='safe'&&!(el.querySelector('.angel')?.getBoundingClientRect().height>40&&parseFloat(el.querySelector('.card-art').style.getPropertyValue('--angel-height'))>40&&el.querySelector('.lucky').getBoundingClientRect().bottom<=t.top+1))o.push('样式 '+x.id)}
    return {o,kinds:Object.keys(kinds).sort().join()}});ok(!bad.o.length&&bad.kinds==='aim,all,safe,self',width+' 揭晓有问题 '+JSON.stringify(bad));ok(!p.errs.length,width+' 报错 '+p.errs);await c.close()}));
 // 减少动态效果：入口直接跳转，不盖纸，游戏能用
-{const [c,p]=await open({reducedMotion:'reduce'});await p.addInitScript(()=>localStorage.setItem('yaoyibei_theme','classic'));await p.goto(BASE);await p.click('#partyEntry');await p.waitForSelector('#start');ok(await p.evaluate(()=>!document.documentElement.classList.contains('rip-in')&&getComputedStyle(document.body,'::before').content==='none'),'减少动态效果时仍有转场');await play(p,'pressure');ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.bubbles i')).animationName==='none'),'减少动态效果时气泡还在动');await c.close()}
+{const [c,p]=await open({reducedMotion:'reduce'});await p.addInitScript(()=>localStorage.setItem('yaoyibei_theme','classic'));await p.goto(BASE);await p.click('#partyEntry');await p.waitForSelector('#start');ok(await p.evaluate(()=>!document.documentElement.classList.contains('rip-in')&&getComputedStyle(document.body,'::before').content==='none'),'减少动态效果时仍有转场');await play(p,'pressure');ok(await p.evaluate(async()=>{const f=()=>[...document.querySelectorAll('.bubbles i')].map(e=>e.style.transform+getComputedStyle(e).animationName).join(),a=f();await new Promise(r=>setTimeout(r,250));return f()===a&&!/fizzUp|rise/.test(a)}),'减少动态效果时气泡还在动');await c.close()}
 // 离线：只开过主页，断网后也能进游戏
 for(const [theme,door] of [['classic','#partyEntry'],['vintage_press','#vpDoor']]){const [c,p]=await open();await p.addInitScript(v=>localStorage.setItem('yaoyibei_theme',v),theme);await p.goto(BASE);await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(800);await c.setOffline(true);
  await p.reload();await p.click(door);await p.waitForSelector('#start',{timeout:5000}).catch(()=>ok(false,'离线打不开游戏'));
