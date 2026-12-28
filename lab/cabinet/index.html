@@ -150,6 +150,11 @@ html:lang(th) #starter .lbl{letter-spacing:0}
 .party{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:4px 0 14px}
 .party b{display:block;font:600 19px/1.35 "Noto Serif SC","Songti SC","Noto Serif Thai",Georgia,serif}
 .party span{display:block;color:var(--mute);font-size:13px}.party i{font-style:normal;color:var(--gold);font-size:20px}
+/* 点入口时两张撕纸盖住屏幕，游戏页接着把它们撕开；减少动态效果时直接跳转 */
+.rip{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}.rip i{position:absolute;left:-12vw;width:124vw;height:66vh;rotate:-5deg;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.rip i:first-child{top:-9vh;background:#ff2e93;transform:translateY(-120%);clip-path:polygon(0 0,100% 0,100% 98%,96% 99.4%,91% 97.6%,87% 98.8%,82% 97.2%,76% 99%,71% 98%,66% 99.6%,60% 97.8%,54% 98.6%,49% 97%,43% 99.2%,37% 98%,32% 99.5%,26% 97.4%,20% 98.8%,14% 97.8%,8% 99.4%,3% 98%,0 99%)}
+.rip i:last-child{bottom:-9vh;background:#f0e9e2;transform:translateY(120%);clip-path:polygon(0 1.6%,5% .4%,10% 2%,16% .8%,21% 2.4%,27% 1%,33% 2%,38% .3%,44% 1.8%,50% .6%,55% 2.2%,61% 1%,67% 2.4%,72% .5%,78% 1.9%,84% .8%,89% 2.2%,95% .6%,100% 1.8%,100% 100%,0 100%)}
+.rip.on i{transform:none!important}
 .shRow{display:flex;gap:8px;margin-bottom:8px}.shRow .btn{flex:1}
 .shQr{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 6px;font-size:15px;color:var(--ink);cursor:pointer}.shQr input{width:20px;height:20px;padding:0;flex:none;accent-color:var(--gold)}
 /* 扫分享二维码进来的落地页 */
@@ -985,6 +990,11 @@ $("#modal").onclick=e=>{if(e.target.id==="modal")closeSheet()};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));scrollTo(0,0)});
+// 进《今晚不在家》的撕纸转场，两套皮肤的入口共用；从游戏返回时清掉盖着的纸
+document.addEventListener("click",e=>{const a=e.target.closest?.('a[href="tonight/"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ e.preventDefault();if(document.querySelector(".rip"))return;const r=document.createElement("div");r.className="rip";r.innerHTML="<i></i><i></i>";document.body.append(r);r.offsetWidth;r.classList.add("on");
+ try{sessionStorage.setItem("nht-rip","1")}catch{}setTimeout(()=>{location.href=a.href},320);setTimeout(()=>r.remove(),4000)});
+addEventListener("pageshow",()=>{document.querySelector(".rip")?.remove();try{sessionStorage.removeItem("nht-rip")}catch{}});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 applyStatic();renderAll();loadTheme();startCloud();authReturn().then(oldSiteMove);
 track("open",QS.get("d")||null,{src:QS.get("d")?"share":"direct",pwa:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0,bottles:S.bottles.length});

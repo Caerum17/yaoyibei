@@ -76,7 +76,7 @@ for(const w of [320,390,430])await Promise.all(['zh','en','th'].map(l=>job(l,w))
  // 能用系统分享的手机：一点就分享当前这张
  await p.evaluate(()=>{navigator.canShare=()=>true;navigator.share=d=>{window.__s=d.files[0].size;return Promise.resolve()}});await p.click('#vpShare');await shReady(p);await p.click('#shGo');ok(await p.evaluate(()=>window.__s===shareState.blob.size),'一键分享');await p.evaluate(()=>{delete navigator.canShare;delete navigator.share});await p.mouse.click(5,5);
  // 酒柜变了重画页面时画和话不变；换语言换成新语言的同一句
- {const c0=await p.evaluate(()=>liveArt('highball')._cid),v0=(await poster(p)).txt;await p.evaluate(()=>renderAll());ok((await poster(p)).txt===v0,'重画后文案变了');await p.selectOption('#langSel','th');await posterOK(p);ok((await poster(p)).lang==='th'&&await p.evaluate(()=>liveArt('highball')._cid)===c0,'换语言');await p.selectOption('#langSel','zh');await posterOK(p)}
+ {const c0=await p.evaluate(()=>liveArt('highball')._cid),v0=(await poster(p)).txt;await p.evaluate(()=>renderAll());ok((await poster(p)).txt===v0,'重画后文案变了');await p.selectOption('#langSel','th');await posterOK(p);ok((await poster(p)).lang==='th'&&await p.evaluate(async c0=>{const a=liveArt('highball');if(a._cid===c0)return true;/* 原来那句没有泰文或放不下，才允许换别句 */const e=(await loadLib()).find(e=>e.id===c0),x=e&&e.th&&artText(R.find(r=>r.id==='highball'),e);return !!e&&!(x&&a.fits(x))},c0),'换语言');await p.selectOption('#langSel','zh');await posterOK(p)}
  // 做一杯
  await p.click('[data-item=scotch]');await p.click('#vpItem .btn.ghost');await p.click('#vpMade');s=await S();ok(s.bottles[2].left===655&&s.made===1,'“我做了”没有扣酒量');await shReady(p);await p.mouse.click(5,5);
  // 随机与换杯：不连续重复；彩蛋四句轮完不重复、不跳转
@@ -84,7 +84,7 @@ for(const w of [320,390,430])await Promise.all(['zh','en','th'].map(l=>job(l,w))
  ok(new Set(seen).size===12,'随机没有覆盖 12 款 '+new Set(seen).size);ok(seen.every((v,i)=>!i||v!==seen[i-1]),'随机连续出了同一杯');
  const mix=await p.evaluate(()=>{const o=[];for(let i=0;i<300;i++){if(i%7===3)VP.any();else VP.flavor(['fresh','sweet','rich','sour'][i>>4&3]);o.push(document.querySelector('.vpRc').dataset.drink)}return o});ok(mix.every((v,i)=>!i||v!==mix[i-1]),'换杯连续出了同一杯');
  await p.click('.vpBack');const url=p.url(),js=[];for(let i=0;i<9;i++){await p.click('#vpEgg');js.push(await p.textContent('#vpEgg'))}ok(new Set(js.slice(0,4)).size===4&&js.every((v,i)=>!i||v!==js[i-1])&&p.url()===url&&await p.isVisible('#vpAny'),'彩蛋 '+js);
- await p.click('#vpDoor');await p.waitForURL('**/tonight/');ok(await p.isVisible('#pressure-value'),'游戏入口');
+ await p.click('#vpDoor');await p.waitForURL('**/tonight/');ok(await p.isVisible('#start'),'游戏入口');
  ok(!p.errs.length,'流程报错 '+p.errs);ok(!p.ext.length,'流程连了外网 '+p.ext);await c.close()}
 // 换皮肤不换画：12 款 × 三语 × 有无二维码，经典版和 Vintage Press 导出的分享图逐字节相同。存成 share-*.jpg，二维码用 tests/qr_check.py 解
 await Promise.all(['zh','en','th'].map(async l=>{const ps=[];for(const th of ['classic','vintage_press']){const [c,p]=await open({serviceWorkers:'block'},[([l,th])=>{Math.random=()=>.3;localStorage.setItem('yaoyibei_lang',l);localStorage.setItem('yaoyibei_theme',th)},[l,th]]);await p.route('**supabase.co/**',r=>r.abort());await p.goto(BASE);await p.waitForSelector(th==='classic'?'#shakeBtn':'#vpAny');ps.push([c,p])}

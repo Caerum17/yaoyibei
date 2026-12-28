@@ -4,15 +4,20 @@ const BASE=process.argv[2]||'http://localhost:8765/';
 const fails=[];const ok=(c,m)=>{if(!c)fails.push(m)};
 (async()=>{const b=await chromium.launch();
 const open=async(o={})=>{const c=await b.newContext({viewport:{width:390,height:844},...o});const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));return [c,p]};
-const card=p=>p.waitForSelector('.result-v03',{timeout:15000});
+const card=p=>p.waitForSelector('.reveal',{timeout:15000});
+// 进游戏：首页「开始」→ 选游戏；已经在游戏里就先退回选游戏
+const play=async(p,g)=>{if(await p.isVisible('#start'))await p.click('#start');else if(await p.isVisible('#stage'))await p.click('#back');await p.click(`[data-game=${g}]`)};
+const home=async p=>{for(let i=0;i<3&&!await p.isVisible('#start');i++){await p.click('#back');await p.waitForTimeout(60)}};
+const noX=p=>p.evaluate(()=>{const w=document.documentElement;return w.scrollWidth<=innerWidth&&[...document.querySelectorAll('button,.back,.reveal-text div,.instructions div,.who')].filter(b=>b.offsetParent).every(b=>{const r=b.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&[...b.querySelectorAll('.head,.alt')].every(x=>{const g=document.createRange();g.selectNodeContents(x);const q=g.getBoundingClientRect();return q.left>=r.left-1&&q.right<=r.right+1})})});
 // 入口：三语 × 屏宽，点进去、返回，酒柜数据不变
 for(const lang of ['zh','en','th'])for(const w of [320,390]){const [c,p]=await open({viewport:{width:w,height:800}});const tag=lang+w;
  await p.addInitScript(l=>{localStorage.setItem('yaoyibei_lang',l);if(!localStorage.yaoyibei)localStorage.setItem('yaoyibei',JSON.stringify({bottles:[{type:'gin',size:700,left:500,brand:'x',photo:'',added:1}],mixers:['tonic'],made:0,log:[]}))},lang);
  await p.goto(BASE);const before=await p.evaluate(()=>localStorage.yaoyibei);
  ok(await p.evaluate(()=>[...document.querySelectorAll('#partyEntry b,#partyEntry span')].every(e=>e.textContent.trim())),tag+' 入口文字缺失');
  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),tag+' 主页横向溢出');
- await p.click('#partyEntry');await p.waitForSelector('#pressure-value');
- ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),tag+' 游戏横向溢出');
+ await p.click('#partyEntry');await p.waitForSelector('#start');ok(!await p.evaluate(()=>sessionStorage.getItem('nht-rip')),tag+' 转场标记没清掉');
+ ok(await noX(p),tag+' 游戏首页溢出');
+ if(w===320){await p.goBack();await p.waitForSelector('#shakeBtn');ok(await p.isVisible('#shakeBtn')&&!await p.$('.rip'),tag+' 返回后纸还盖着');await p.click('#partyEntry');await p.waitForSelector('#start')}
  await p.click('#back');await p.waitForSelector('#shakeBtn');ok(before===await p.evaluate(()=>localStorage.yaoyibei),tag+' 酒柜数据变了');
  ok(!p.errs.length,tag+' 报错 '+p.errs);await c.close()}
 {const [c,p]=await open();await p.goto(BASE+'tonight/');
@@ -23,41 +28,54 @@ for(const lang of ['zh','en','th'])for(const w of [320,390]){const [c,p]=await o
  ok(await p.evaluate(()=>S.langs.join()==='th'&&document.documentElement.lang==='th'),'语言切换');
  await p.reload();ok(await p.evaluate(()=>S.langs.join()==='th'),'语言没有记住');await p.click('[data-lang=zh]');await p.click('[data-lang=en]');
  // 加压：短按松手换人，长按爆瓶
+ await play(p,'pressure');
  const hold=async s=>{const x=await (await p.$(s)).boundingBox();await p.mouse.move(x.x+x.width/2,x.y+x.height/2);await p.mouse.down()};
  await hold('#action');await p.waitForTimeout(900);await p.mouse.up();ok(await p.evaluate(()=>S.round===2),'加压：没有换人');
  await hold('#action');await card(p);await p.mouse.up();
  // 破冰卡：只有下一轮、换一张；换一张也消耗牌；没有重复说明；饮酒年龄提示还在
- ok(await p.evaluate(()=>S.mode==='ice'&&[...document.querySelectorAll('.stage button')].map(b=>b.id).join()==='swap,next'&&!document.querySelector('.result-rule,.result-scope,.result-actor,#sip')&&drinkNote.textContent.includes('20')),'破冰卡按钮或说明不对');
+ ok(await p.evaluate(()=>S.mode==='ice'&&[...document.querySelectorAll('.stage button')].map(b=>b.id).join()==='swap,next'&&drinkNote.textContent.includes('20')),'破冰卡按钮或说明不对');
  {const n=await p.evaluate(()=>S.decks.state.ice.cards.length);await p.click('#swap');await card(p);ok(await p.evaluate(()=>S.decks.state.ice.cards.length)===n-1,'换一张没有消耗牌')}
  for(const [l,w] of [['zh','下一轮'],['th','รอบต่อไป'],['en','Next round']]){ok((await p.textContent(`#next [lang=${l}]`))===w&&!!(await p.textContent(`#swap [lang=${l}]`)),'按钮缺 '+l)}
  await p.screenshot({path:'/tmp/t-ice.png'});
  // 切语言、切游戏不动牌堆；人数在 2–12、有记忆，真变了才重建
  {const st=()=>p.evaluate(()=>S.decks.state.ice.n+':'+S.decks.state.ice.cards.join());const a=await st(),id=await p.evaluate(()=>S.card.id);await p.click('[data-lang=en]');ok(await p.evaluate(()=>S.card.id)===id&&!(await p.$('#next [lang=en]')),'切语言换了牌或没跟随语言');await p.click('[data-lang=en]');
-  await p.click('#next');ok(await p.evaluate(()=>S.screen==='game'),'下一轮没有回到游戏');for(const g of ['balance','timing','duel','wheel','pressure'])await p.click(`[data-game=${g}]`);await p.click('#plus');await p.click('#minus');ok(await st()===a,'切游戏或人数没真变却重置了牌堆');
+  await p.click('#next');ok(await p.evaluate(()=>S.screen==='game'),'下一轮没有回到游戏');for(const g of ['balance','timing','duel','wheel','pressure']){await play(p,g);ok(await p.isVisible('.g-'+g),'没有进 '+g)}await home(p);await p.click('#plus');await p.click('#minus');ok(await st()===a,'切游戏或人数没真变却重置了牌堆');
   for(let i=0;i<6;i++)await p.click('#plus');ok(await p.isDisabled('#plus')&&await p.textContent('#players-count')==='12','上限不是 12');await p.reload();ok(await p.textContent('#players-count')==='12','人数没有记住');
   for(let i=0;i<10;i++)await p.click('#minus');ok(await p.isDisabled('#minus')&&await p.textContent('#players-count')==='2','下限不是 2');
   ok(await p.evaluate(()=>{for(let i=0;i<80;i++){const c=S.decks.draw('ice',S.seats);if(['i05','i19','i20'].includes(c.id)||/左边|右边/.test(c.zh))return false}return true}),'两人时出现不适用的牌');
-  for(let i=0;i<4;i++)await p.click('#plus');await p.click('[data-game=pressure]').catch(()=>{})}
+  for(let i=0;i<4;i++)await p.click('#plus');}
  // 换场、年龄门槛
  await p.click('[data-mode=adult]');ok(await p.evaluate(()=>S.mode!=='adult'&&age.open),'成人场没有先问年龄');await p.click('#ageNo');await p.click('[data-mode=flirt]');ok(await p.evaluate(()=>S.mode==='ice'&&age.open),'暧昧场没有先问年龄');await p.screenshot({path:'/tmp/t-age.png'});await p.click('#ageNo');ok(await p.evaluate(()=>S.mode==='ice'),'点返回仍进了暧昧场');
  for(const m of ['ice','flirt','adult']){await p.click(`[data-mode=${m}]`);if(m==='flirt')await p.click('#ageYes');ok(await p.evaluate(m=>S.mode===m&&!age.open,m),'确认后没有进 '+m);ok(await p.textContent('#players-count')==='6',m+' 人数不一致')}
  // 平衡：不控制会掉；停针：故意停偏 / 命中
- await p.click('[data-game=balance]');await p.evaluate(()=>{S.data.x=.95;S.data.v=1});await hold('#action');await card(p);await p.mouse.up();
- await p.click('[data-game=timing]');await p.click('#action');await p.evaluate(()=>{S.data.target=9});await p.click('#action');await card(p);
- await p.click('#swap');await card(p);ok(await p.isVisible('.result-rule'),'卡上没有“喝一口”');await p.click('#sip');ok(await p.evaluate(()=>S.screen==='game'),'喝一口后没有回到游戏');await p.click('#action');await p.waitForTimeout(100);await p.evaluate(()=>{S.data.width=5});await p.click('#action');await p.click('#action');ok(await p.evaluate(()=>S.round===2),'停针：命中后没有换人');
+ await play(p,'balance');await p.evaluate(()=>{S.data.x=.95;S.data.v=1});await hold('#action');await card(p);await p.mouse.up();
+ await play(p,'timing');await p.click('#action');await p.evaluate(()=>{S.data.target=9});await p.click('#action');await card(p);
+ await p.click('#swap');await card(p);ok(await p.evaluate(()=>S.mode==='adult'&&[...document.querySelectorAll('.stage button')].map(b=>b.id).join()==='swap,next'),'成人场按钮不对');await p.click('#next');ok(await p.evaluate(()=>S.screen==='game'),'下一轮没有回到游戏');await p.click('#action');await p.waitForTimeout(100);await p.evaluate(()=>{S.data.width=5});await p.click('#action');await p.click('#action');ok(await p.evaluate(()=>S.round===2),'停针：命中后没有换人');
  // 对决：键盘 A/L，绿灯后右侧先松，左侧输
- await p.click('[data-game=duel]');await p.keyboard.down('a');await p.keyboard.down('l');await p.waitForFunction(()=>S.data.phase==='go');await p.waitForTimeout(150);await p.keyboard.up('l');await p.waitForTimeout(100);await p.keyboard.up('a');await card(p);
+ await play(p,'duel');await p.keyboard.down('a');await p.keyboard.down('l');await p.waitForFunction(()=>S.data.phase==='go');await p.waitForTimeout(150);await p.keyboard.up('l');await p.waitForTimeout(100);await p.keyboard.up('a');await card(p);
  ok(await p.evaluate(()=>S.resultLabel.en==='LEFT LOSES!'),'对决判定');
  // 转盘、选座位
- await p.click('[data-game=wheel]');await p.click('#action');await card(p);ok(await p.evaluate(()=>S.resultType==='draw'),'转盘');await p.screenshot({path:'/tmp/t-card.png'});
- await p.click('#next');await p.click('#picker-mode');await p.click('#plus');ok(await p.evaluate(()=>document.querySelectorAll('.seat').length===7&&document.querySelectorAll('.seat-count').length===1),'选人和人数步进器没有同步');await p.click('#action');await p.waitForFunction(()=>document.querySelector('.seat.selected'),{timeout:8000});const seat=await p.evaluate(()=>S.selected+1);await p.click('#action');await card(p);ok((await p.textContent('.result-actor')).includes('第 '+seat+' 位'),'选中的人没有接上抽卡');await p.click('#next');
- await p.click('#help');ok(await p.isVisible('#helpPanel'),'玩法说明');ok(!p.errs.length,'游戏报错 '+p.errs);await c.close()}
+ await play(p,'wheel');await p.click('#action');await card(p);await p.screenshot({path:'/tmp/t-card.png'});
+ await p.click('#next');await p.click('#picker-mode');await p.click('.seat-picker [data-step="1"]');ok(await p.evaluate(()=>document.querySelectorAll('.seat').length===7&&[...document.querySelectorAll('.players-count')].every(e=>e.textContent==='7')),'选人和人数步进器没有同步');await p.click('#action');await p.waitForFunction(()=>document.querySelector('.seat.selected'),{timeout:8000});const seat=await p.evaluate(()=>S.selected+1);await p.click('#action');await card(p);ok((await p.textContent('.who')).includes('第 '+seat+' 位'),'选中的人没有接上抽卡');await p.click('#next');
+ await p.click('#help');ok(await p.isVisible('#helpPanel'),'玩法说明');
+ // 手机返回手势：游戏 → 选游戏 → 首页 → 摇一杯
+ await p.goBack();ok(await p.isVisible('#tools'),'返回没有到选游戏');await p.goBack();ok(await p.isVisible('#start'),'返回没有到首页');ok(!p.errs.length,'游戏报错 '+p.errs);await c.close()}
 // 上次停在暧昧或成人场：重新打开要从破冰开始，不能跳过年龄确认
 for(const mode of ['flirt','adult']){const [c,p]=await open();await p.addInitScript(mode=>localStorage.setItem('nht-prefs-v02',JSON.stringify({langs:['zh','th'],mode})),mode);await p.goto(BASE+'tonight/');ok(await p.evaluate(()=>S.mode==='ice'&&S.langs.length===2),'重开跳过了年龄确认');await c.close()}
-// 62 张卡在窄屏三语下都不横向溢出，破冰的两个按钮不挤出屏
-for(const width of [320,360,430]){const [c,p]=await open({viewport:{width,height:700}});await p.goto(BASE+'tonight/');const bad=await p.evaluate(()=>{const o=[];for(const m of ['ice','flirt','adult'])for(const x of m==='ice'?DECKS.ice.flatMap(x=>x.two?[x,{...x,...x.two}]:[x]):DECKS[m]){S.mode=m;S.card=x;S.screen='result';S.resultType='loss';renderNav();renderStage();if(document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('button')].some(b=>b.getBoundingClientRect().right>innerWidth||b.scrollWidth>b.clientWidth+1))o.push(x.id)}return o});ok(!bad.length,'窄屏溢出 '+bad);await c.close()}
+// 62 张牌（含两人说法）× 三种宽度 × 三语同时或单语：不横向溢出，字不压住按钮，四类样式和照片都对
+await Promise.all([320,390,430].map(async width=>{const [c,p]=await open({viewport:{width,height:width===320?568:844}});await p.goto(BASE+'tonight/');await p.evaluate(()=>document.fonts.ready);
+ for(const g of ['pressure','balance','timing','duel','wheel']){await play(p,g);ok(await noX(p),width+' '+g+' 溢出');const a=await p.$('#action,#pad0');const r=await a.boundingBox();ok(r.y+r.height<=(width===320?700:844),width+' '+g+' 操作区太靠下 '+Math.round(r.y+r.height))}
+ await p.click('#picker-mode');ok(await noX(p),width+' 选座溢出');
+ const bad=await p.evaluate(()=>{const o=[],kinds={};S.view='game';for(const ls of [['zh','th','en'],['zh'],['th'],['en']])for(const m of ['ice','flirt','adult'])for(const x of m==='ice'?DECKS.ice.flatMap(x=>x.two?[x,{...x,...x.two}]:[x]):DECKS[m]){S.langs=ls;S.mode=m;S.card=x;S.screen='result';S.resultLabel=LOSS;renderNav();renderStage();
+   const el=document.querySelector('.reveal'),k=revealKind(x);(kinds[k]??=new Set).add(m);const tx=el.querySelector('.reveal-text'),t=tx.getBoundingClientRect(),w=el.querySelector('.who').getBoundingClientRect(),end=el.getBoundingClientRect().bottom;
+   if(document.documentElement.scrollWidth>innerWidth||[...tx.children].some(d=>d.scrollWidth>d.clientWidth+1||d.getBoundingClientRect().right>innerWidth)||t.bottom>end+1||t.top<w.bottom-1||tx.querySelectorAll('[lang]').length!==ls.length||tx.firstChild.textContent.trim()!==x[ls[0]])o.push(ls.length+x.id);
+   if(k==='self'&&!el.querySelector('.photo-'+m)||k==='aim'&&!el.querySelector('.aim')||k==='all'&&!el.querySelector('.everyone')||k==='safe'&&!el.querySelector('.angel'))o.push('样式 '+x.id)}
+   return {o,kinds:Object.keys(kinds).sort().join()}});ok(!bad.o.length&&bad.kinds==='aim,all,safe,self',width+' 揭晓有问题 '+JSON.stringify(bad));ok(!p.errs.length,width+' 报错 '+p.errs);await c.close()}));
+// 减少动态效果：入口直接跳转，不盖纸，游戏能用
+{const [c,p]=await open({reducedMotion:'reduce'});await p.addInitScript(()=>localStorage.setItem('yaoyibei_theme','classic'));await p.goto(BASE);await p.click('#partyEntry');await p.waitForSelector('#start');ok(await p.evaluate(()=>!document.documentElement.classList.contains('rip-in')&&getComputedStyle(document.body,'::before').content==='none'),'减少动态效果时仍有转场');await play(p,'pressure');ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.bubbles i')).animationName==='none'),'减少动态效果时气泡还在动');await c.close()}
 // 离线：只开过主页，断网后也能进游戏
 for(const [theme,door] of [['classic','#partyEntry'],['vintage_press','#vpDoor']]){const [c,p]=await open();await p.addInitScript(v=>localStorage.setItem('yaoyibei_theme',v),theme);await p.goto(BASE);await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(800);await c.setOffline(true);
- await p.reload();await p.click(door);await p.waitForSelector('#pressure-value',{timeout:5000}).catch(()=>ok(false,'离线打不开游戏'));
- ok(await p.evaluate(()=>typeof DECKS==='object'&&S.decks.draw('ice',6)&&getComputedStyle(document.querySelector('.stage')).borderRadius==='23px'),'离线样式或题库缺失');await p.click('#back');await p.waitForSelector(door);await c.close()}
+ await p.reload();await p.click(door);await p.waitForSelector('#start',{timeout:5000}).catch(()=>ok(false,'离线打不开游戏'));
+ ok(await p.evaluate(()=>typeof DECKS==='object'&&S.decks.draw('ice',6)),'离线题库缺失');
+ ok(await p.evaluate(async()=>{await document.fonts.ready;const css=[...document.styleSheets].flatMap(s=>[...s.cssRules]).map(r=>r.cssText).join(''),u=[...new Set(css.match(/(art|fonts)\/[\w-]+\.(webp|woff2)/g))];return u.length>=16&&(await Promise.all(u.map(x=>fetch(x).then(r=>r.ok,()=>false)))).every(Boolean)&&[...document.fonts].filter(f=>f.status==='loaded').length>=2}),'离线图片或字体缺失');await p.click('#back');await p.waitForSelector(door);await c.close()}
 await b.close();console.log(fails.length?'失败:\n- '+fails.join('\n- '):'全部通过');process.exit(fails.length?1:0)})().catch(e=>{console.error(e);process.exit(1)});
