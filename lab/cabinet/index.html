@@ -641,11 +641,13 @@ window.pickBrand=function(i){const b=window._hits[i];$("#fBrand").value=b[0];$("
 const SB_URL="https://ctbzixfcdxqmldoalztd.supabase.co", SB_KEY="sb_publishable_RN-Yqptsj4oCA_lPs4LKsA_t1UjKIEy";
 let sb=null,pushTimer=null,chan=null,syncState="",memberCount=0;
 /* ---------- 匿名使用统计（supabase/stats.sql）：只记事件 + 这台设备的随机编号，不含账号和个人信息 ---------- */
+try{if(location.hash==='#internal')localStorage.setItem('caerum-internal','1');if(location.hash==='#count-me')localStorage.removeItem('caerum-internal')}catch{}
+function skipStats(){try{return location.pathname.includes('/lab/')||localStorage.getItem('caerum-internal')==='1'||navigator.globalPrivacyControl===true}catch{return true}}
 const TRACK=/^(drink\.caerum\.top|caerum17\.github\.io)$/.test(location.hostname); // 本地测试不计入
 const VID=(()=>{try{let v=localStorage.getItem("yaoyibei_vid");if(!v){v=(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).slice(0,14);localStorage.setItem("yaoyibei_vid",v)}return v}catch(e){return "nostorage00"}})();
 let evQ=[],evT=null;
-function track(ev,drink,props){if(!TRACK)return;evQ.push({vid:VID,ev,drink:drink||null,lang:LANG,props:props||{}});clearTimeout(evT);evT=setTimeout(flushEv,evQ.length>=20?0:4000)}
-function flushEv(){if(!evQ.length)return;const b=JSON.stringify({p:evQ.splice(0,50)});
+function track(ev,drink,props){if(!TRACK||skipStats())return;evQ.push({vid:VID,ev,drink:drink||null,lang:LANG,props:props||{}});clearTimeout(evT);evT=setTimeout(flushEv,evQ.length>=20?0:4000)}
+function flushEv(){if(skipStats()){evQ=[];return}if(!evQ.length)return;const b=JSON.stringify({p:evQ.splice(0,50)});
  try{fetch(SB_URL+"/rest/v1/rpc/log_events",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:SB_KEY},body:b}).catch(()=>{})}catch(e){}}
 addEventListener("pagehide",flushEv);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushEv()});
 // Supabase 函数（不需要登录）：自己写的那句存云端 / 取回
@@ -704,7 +706,7 @@ async function authReturn(){
   if(handoff){const r=await sb.auth.refreshSession({refresh_token:handoff});if(r.error)throw r.error}
   await sbReady();
   if(location.hash.includes("access_token"))history.replaceState(null,"",location.pathname+location.search);
-  if(isGoogle(sbUser)){await adoptHome();toast(t("loginOk"));track("login")}
+  if(isGoogle(sbUser)){try{const a=await sb.rpc('is_stats_admin');if(a.data===true)localStorage.setItem('caerum-internal','1')}catch{}await adoptHome();toast(t("loginOk"));track("login")}
  }catch(e){toast(t("loginFail")+(e.message||e));renderHome()}
 }
 window.logout=async function(){
@@ -937,7 +939,7 @@ window.openShare=function(id){
 };
 function shareDraw(st){
   $("#shGo").disabled=true;const n=++st.n;
-  return ShareCard.render(st.ap,{photo:st.photo,url:st.qr&&SHARE_URL+"?d="+st.id+"&l="+LANG+(st.ap._cid==="u"||/^~/.test(st.ap._cid||"")?"&c="+st.ap._cid:st.ap._cid?"&c="+cshort(st.ap._cid):""),date:shareDate()}).then(b=>{
+  return ShareCard.render(st.ap,{photo:st.photo,url:st.qr&&SHARE_URL+"?d="+st.id+"&via=qr&l="+LANG+(st.ap._cid==="u"||/^~/.test(st.ap._cid||"")?"&c="+st.ap._cid:st.ap._cid?"&c="+cshort(st.ap._cid):""),date:shareDate()}).then(b=>{
     if(shareState!==st||n!==st.n)return; // 连点几下时只用最后一次的图
     if(st.url)URL.revokeObjectURL(st.url);
     st.blob=b;st.url=URL.createObjectURL(b);
@@ -974,7 +976,12 @@ window.shareGo=function(){
   const st=shareState;if(!st||!st.blob)return;
   const f=shareFile(st),how=navigator.canShare&&navigator.canShare({files:[f]})?"share":"save";
   track("share_done",st.id,{line:st.line,photo:st.photo?"1":"0",qr:st.qr?"1":"0",how});
-  if(how==="share"){navigator.share({files:[f]}).catch(()=>{});return}
+  if(how==="share"){
+    track('send_try',st.id);
+    try{navigator.share({files:[f]}).then(()=>track('send_ok',st.id),e=>track(e.name==='AbortError'?'send_cancel':'send_error',st.id))}catch{track('send_error',st.id)}
+    return
+  }
+  track('download_try',st.id);
   const a=document.createElement("a");a.href=st.url;a.download=f.name;document.body.appendChild(a);a.click();a.remove();
 };
 function showMood(r){
@@ -997,6 +1004,7 @@ document.addEventListener("click",e=>{const a=e.target.closest?.('a[href="tonigh
 addEventListener("pageshow",()=>{document.querySelector(".rip")?.remove();try{sessionStorage.removeItem("nht-rip")}catch{}});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 applyStatic();renderAll();loadTheme();startCloud();authReturn().then(oldSiteMove);
+if(QS.get('via')==='qr'&&R.some(r=>r.id===QS.get('d')))track('qr_open',QS.get('d'));
 track("open",QS.get("d")||null,{src:QS.get("d")?"share":"direct",pwa:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0,bottles:S.bottles.length});
 // 朋友扫分享图二维码进来：先看到朋友分享的那张海报 + 一句话说明，主按钮直接「摇一杯试试」（没酒也能从入门酒款里摇），配方折叠在下面
 (()=>{const r=R.find(x=>x.id===QS.get("d"));if(!r)return;const cid=QS.get("c");window._landId=r.id;

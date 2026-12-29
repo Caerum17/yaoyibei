@@ -66,7 +66,7 @@ for(const w of [320,390,430])await Promise.all(['zh','en','th'].map(l=>job(l,w))
  // 分享：和屏幕上同一句文案；二维码开关、换一句、下载；连点只认最后一次；下次打开恢复有二维码
  await p.click('nav [data-t=shake]');await p.evaluate(()=>{const o=ShareCard.render;ShareCard.render=(a,q)=>{window.__q=q;return o(a,q)};VP.open('highball')});await posterOK(p);const on=(await poster(p)).txt;await p.click('#vpShare');await shReady(p);
  const info=()=>p.evaluate(async()=>{const i=document.querySelector('#shBox .shImg');await i.decode();const T=shareState.ap.text;return {w:i.naturalWidth,h:i.naturalHeight,url:__q.url,txt:(T.main+T.sub).replace(/\s/g,''),qr:document.querySelector('#shQr').checked}});
- let a=await info();ok(a.w===1080&&a.h===1350&&a.qr&&/[?]d=highball&l=zh&c=\w{5}$/.test(a.url),'分享图 '+JSON.stringify(a));ok(a.txt===on,'分享文案和屏幕上不同 '+on+' / '+a.txt);
+ let a=await info();ok(a.w===1080&&a.h===1350&&a.qr&&/[?]d=highball&via=qr&l=zh&c=\w{5}$/.test(a.url),'分享图 '+JSON.stringify(a));ok(a.txt===on,'分享文案和屏幕上不同 '+on+' / '+a.txt);
  await changed(p,()=>p.click('.shQr'));let u=await info();ok(!u.url&&u.txt===a.txt&&!u.qr,'取消二维码 '+JSON.stringify(u));
  await changed(p,()=>p.click('#shTextRow button:first-child'));u=await info();ok(!u.url&&u.txt!==a.txt,'换一句后二维码又出来了或没换');
  {const [d]=await Promise.all([p.waitForEvent('download'),p.click('#shGo')]);ok(d.suggestedFilename()==='yaoyibei-highball.jpg','下载 '+d.suggestedFilename())}

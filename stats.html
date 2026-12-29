@@ -26,15 +26,17 @@ h1{font-size:22px;margin:0}.sub{color:var(--mute);font-size:13px;margin:2px 0 18
 .legend{color:var(--mute);font-size:12px;margin-top:6px}
 .msg{background:var(--card);border-radius:14px;padding:20px;text-align:center;color:var(--mute)}.msg a{color:var(--gold)}
 .mute{color:var(--mute)}
+table{width:100%;font-size:13px;border-collapse:collapse}td,th{text-align:right;padding:9px 3px;border-bottom:1px solid #ffffff19;white-space:nowrap;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}th{color:var(--teal)}h2{font-size:18px} @media(max-width:390px){table{font-size:11px}.card{padding:12px}.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <main>
-<h1>摇一杯 · 使用统计</h1>
-<div class="sub">只统计匿名事件：设备随机编号 + 做了什么，不含账号、姓名或邮箱。时间按曼谷时区。</div>
+<h1>CAERUM · 使用统计</h1>
+<div class="sub">曼谷时间 · 摇一杯按浏览器编号去重，游戏每次进入玩法临时编号。旧记录可能包含内部测试。</div>
 <div class="bar" id="days"></div>
 <div id="out"><div class="msg">加载中…</div></div>
 </main>
+<script src="tonight/cards.js"></script>
 <script src="vendor/supabase.js"></script>
 <script>
 const SB_URL="https://ctbzixfcdxqmldoalztd.supabase.co",SB_KEY="sb_publishable_RN-Yqptsj4oCA_lPs4LKsA_t1UjKIEy";
@@ -46,10 +48,28 @@ function daysBar(){$("#days").innerHTML=[7,30,90].map(d=>`<button class="chip ${
 const pct=(a,b)=>b?Math.round(a/b*100)+"%":"—";
 function list(title,arr,fmt){const max=Math.max(1,...arr.map(x=>x[1]));
  return `<div class="card"><h2>${title}</h2>${arr.length?arr.map(([k,n])=>`<div class="row"><span class="nm" title="${esc(fmt?fmt(k):k)}">${esc(fmt?fmt(k):k)}</span><span class="track"><i style="width:${n/max*100}%"></i></span><span class="n">${n}</span></div>`).join(""):`<p class="mute" style="margin:0">还没有数据</p>`}</div>`}
+function insights(d,k){
+ const a=d.actions||{},rows=d.cards||[],groups=d.groups||[];
+ const names={pressure:'气泡危机',balance:'危险平衡',timing:'精准停针',duel:'反应对决',wheel:'命运转盘',ice:'破冰',flirt:'暧昧',adult:'成人',fresh:'清爽',sweet:'甜',sour:'酸',rich:'浓郁',any:'随便',swap:'同口味换杯',zh:'中',en:'英',th:'泰'};
+ const section=(dim,title)=>list(title,groups.filter(g=>g.dimension===dim).map(g=>[g.label,g.n]),v=>dim==='seats'?v+' 人':String(v).split('-').map(x=>names[x]||x).join(' · '));
+ const labels=Object.fromEntries(Object.values(DECKS).flat().map(c=>[c.id,c.zh]));
+ return `<h2>今晚不在家</h2><div class="grid">
+ ${k(d.starts,'进入玩法次数')}${k(d.rounds,'揭晓轮数','换牌不加轮数')}${k(d.ten,'达到 10 轮的局')}${k(pct(d.multi,d.starts),'多语言开局占比')}</div>
+ <div class="cols">${section('game','玩法选择')}${section('mode','场次选择')}${section('seats','开局人数')}${section('langs','语言组合')}</div>
+ <div class="card"><h2>题目表现</h2><div class="sub">按展示量排列 · 停留只算换牌或下一轮前的前台时间，单次最多计 5 分钟。换牌不代表不喜欢。</div>
+ ${rows.length?'<table><thead><tr><th>题目</th><th>展示</th><th>换牌</th><th>换牌率</th><th>平均停留</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(labels[r.card]||r.card)+'</td><td>'+r.shown+'</td><td>'+r.swaps+'</td><td>'+pct(r.swaps,r.shown)+'</td><td>'+(r.seconds==null?'—':r.seconds+'s')+'</td></tr>').join('')+'</tbody></table>':'暂无记录'}</div>
+ <h2>摇一杯 · 分享与回流</h2><div class="grid">${k(a.send_try||0,'调用系统分享')}${k(a.send_ok||0,'系统返回成功')}${k(a.send_cancel||0,'取消或中止')}${k(a.send_error||0,'分享报错')}${k(a.download_try||0,'发起下载')}${k(a.qr_open||0,'二维码链接打开')}</div>
+ <div class="sub">系统成功不代表已发到社交平台。二维码链接也可能被转发或自己打开。以上新事件从升级后开始累计。</div>
+ ${section('pick','复古首页 · 选择与换杯')}<h2>摇一杯 · 历史兼容统计</h2>`;
+}
+
+let revision=0;
 async function load(){
+ const rev=++revision;$("#out").textContent="加载中…";
  const {data:{session}}=await sb.auth.getSession();
  if(!session||session.user.is_anonymous){$("#out").innerHTML=`<div class="msg">请先在 <a href="./">摇一杯</a> 的「酒柜」页用 Google 登录，再回到这个页面。</div>`;return}
  const {data,error}=await sb.rpc("get_stats",{p_days:DAYS});
+ if(rev!==revision)return;
  if(error){$("#out").innerHTML=`<div class="msg">${/not allowed/.test(error.message)?"这个账号（"+esc(session.user.email)+"）没有查看统计的权限。":"读取失败："+esc(error.message)}</div>`;return}
  const T=data.totals||{},D=data.daily||[];
  const k=(n,l,s)=>`<div class="k"><b>${n??0}</b><span>${l}</span>${s?`<small>${s}</small>`:""}</div>`;
@@ -57,13 +77,17 @@ async function load(){
  const langs=Object.entries(data.langs||{}).map(([l,n])=>[{zh:"中文",th:"泰文",en:"英文"}[l]||l,n]).sort((a,b)=>b[1]-a[1]);
  const how={preset:"默认文案",next:"换过一句",own:"自己写的"};
  const shareHow=Object.entries(data.share_how||{}).map(([k,n])=>[k.split("+").map((x,i)=>i?"带照片":how[x]||x).join(" · "),n]).sort((a,b)=>b[1]-a[1]);
- $("#out").innerHTML=`<div class="grid">
-  ${k(T.visitors,"访客（设备）",`回访 ${data.returning||0} 台`)}${k(T.shakes,"摇了几次",T.visitors?`平均每人 ${(T.shakes/T.visitors).toFixed(1)} 次`:"")}
-  ${k(T.makes,"做了几杯")}${k(T.shares,"分享出去",`打开分享页 ${T.share_opens||0} 次`)}
-  ${k(T.from_share,"扫分享码进来",`其中 ${pct(T.land_shakes,T.from_share)} 点了摇一杯`)}${k(T.bottles_added,"添加酒瓶",`登录 ${T.logins||0} 次`)}</div>
+ let internal='无法保存排除设置';
+ try{localStorage.setItem('caerum-internal','1');internal='本浏览器已排除后续统计'}catch{}
+ const extra=await sb.rpc("usage_report",{p_days:DAYS});
+ if(rev!==revision)return;
+ $("#out").innerHTML='<div class="sub">'+internal+'</div>'+(extra.error?'<div class="msg">新版统计暂不可用，请检查数据库迁移和权限。下方为旧版汇总。</div>':insights(extra.data,k))+`<div class="grid">
+  ${k(T.visitors,"访客浏览器",`回访 ${data.returning||0} 台`)}${k(T.shakes,"摇了几次",T.visitors?`平均每个编号 ${(T.shakes/T.visitors).toFixed(1)} 次`:"")}
+  ${k(T.makes,"制作确认次数")}${k(T.shares,"分享或保存点击",`打开分享页 ${T.share_opens||0} 次`)}
+  ${k(T.from_share,"分享链接访客",`其中 ${pct(T.land_shakes,T.from_share)} 点了摇一杯`)}${k(T.bottles_added,"添加酒瓶",`登录 ${T.logins||0} 次`)}</div>
  <div class="card"><h2>每天的访客</h2><div class="chart">${D.length?D.map(d=>`<div title="${d.day}：访客 ${d.visitors}，摇 ${d.shakes}，做 ${d.makes}，分享 ${d.shares}"><i style="height:${d.visitors/maxV*120}px"></i><em>${d.day.slice(5)}</em></div>`).join(""):`<p class="mute">还没有数据</p>`}</div><div class="legend">柱子高度是当天访客数，鼠标停在柱子上看摇、做、分享的次数</div></div>
- <div class="cols">${list("摇到最多的酒",data.top_shaken||[],nm)}${list("做得最多的酒",data.top_made||[],nm)}</div>
- <div class="cols">${list("分享最多的酒",data.top_shared||[],nm)}${list("分享图用的文案",shareHow)}</div>
+ <div class="cols">${list("摇到最多的酒",data.top_shaken||[],nm)}${list("制作确认排行",data.top_made||[],nm)}</div>
+ <div class="cols">${list("分享按钮点击排行",data.top_shared||[],nm)}${list("分享图用的文案",shareHow)}</div>
  <div class="cols">${list("访客语言",langs)}<div></div></div>`;
 }
 fetch("index.html").then(r=>r.text()).then(h=>{const m=h.match(/const DATA = (\{.*?\});\n/s);if(m){try{JSON.parse(m[1]).recipes.forEach(r=>NAMES[r.id]=r.name)}catch(e){}}}).catch(()=>{}).finally(()=>{daysBar();load()});

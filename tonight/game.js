@@ -74,16 +74,36 @@ function newData(game=S.game){
 function renderStage(){clearCycle();if(S.busy){S.busy=false;renderPlayers()}stage.className='stage g-'+S.game;stage.innerHTML='';document.body.dataset.tone='';if(S.view!=='game')return;if(S.screen==='result')renderResult();else ({pressure:pressure,balance:balance,timing:timing,duel:duel,wheel:wheel}[S.game])()}
 /* 三个画面：home 首页 → pick 选游戏 → game 游戏和揭晓。手机的返回手势和左上角箭头走同一条路。 */
 const VIEWS=['home','pick','game'];
-function show(view){S.view=view;if(view==='game')fresh(S.game);else{S.screen='game';S.card=null;renderNav();renderStage()}scrollTo(0,0)}
+// One random id per game selection. Never send the bar visitor id or card text.
+try{if(location.hash==='#internal')localStorage.setItem('caerum-internal','1');if(location.hash==='#count-me')localStorage.removeItem('caerum-internal')}catch{}
+let visitId='',visibleSince=0,elapsed=0;
+function pauseClock(){if(visibleSince){elapsed+=performance.now()-visibleSince;visibleSince=0}}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)pauseClock();else if(S.screen==='result')visibleSince=performance.now();
+});
+function metric(event){
+ try{
+  if(location.hostname!=='drink.caerum.top'||navigator.globalPrivacyControl||localStorage.getItem('caerum-internal')==='1')return;
+  if(event==='start')visitId=crypto.randomUUID();
+  if(!visitId)return;
+  const p={event,sid:visitId,game:S.game,mode:S.mode,seats:S.seats,langs:langs.filter(l=>S.langs.includes(l)).join('-')};
+  if(event==='show'){elapsed=0;visibleSince=document.hidden?0:performance.now()}
+  if(event==='swap'||event==='next'){pauseClock();p.seconds=Math.min(300,Math.round(elapsed/1000))}
+  if(S.card)p.card=S.card.id;
+  const SB_URL="https://ctbzixfcdxqmldoalztd.supabase.co", SB_KEY="sb_publishable_RN-Yqptsj4oCA_lPs4LKsA_t1UjKIEy";
+  fetch(SB_URL+'/rest/v1/rpc/party_event',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p})}).catch(()=>{});
+ }catch{}
+}
+function show(view){S.view=view;if(view==='game'){fresh(S.game);metric('start')}else{S.screen='game';S.card=null;renderNav();renderStage()}scrollTo(0,0)}
 function go(view){try{history.pushState({nht:view},'')}catch{}show(view)}
 function fresh(game=S.game,resetRound=true){S.game=game;S.screen='game';S.card=null;if(resetRound)S.round=1;S.data=newData(game);S.selected=-1;renderNav();renderStage()}
 function refreshLanguage(){renderNav();if(S.view!=='game')return;if(S.screen==='result'){renderStage();return}if(S.game==='pressure'){S.data.held=false;renderStage();return}S.data=newData(S.game);renderStage()}
 function showResult(reason){
   if(S.screen!=='game')return;
-  S.resultLabel=reason;S.card=S.decks.draw(S.mode,S.seats);S.screen='result';renderStage();scrollTo(0,0);
+  S.resultLabel=reason;S.card=S.decks.draw(S.mode,S.seats);S.screen='result';renderStage();metric('round');metric('show');scrollTo(0,0);
 }
 function lose(reason,delay=650){setMsg(reason);vibrate([75,70,150]);stage.classList.add('shock');later(()=>showResult(reason),delay)}
-function swapCard(){S.card=S.decks.draw(S.mode,S.seats);renderStage();scrollTo(0,0)}
+function swapCard(){metric('swap');S.card=S.decks.draw(S.mode,S.seats);renderStage();metric('show');scrollTo(0,0)}
 /* 揭晓分四类：个人=照片＋粉，指定=黑底粉箭头，全桌=整张粉，幸免=反白天使。破冰的方向从题意来，暧昧和成人看 scope。 */
 const ICE_SELF=['i01','i02','i10','i21','i22'],ICE_TURN={i04:-1,i07:-1,i05:1,i08:1,i14:1};
 function revealKind(card){
@@ -132,7 +152,7 @@ function renderResult(){
   }
   fit();document.fonts.ready.then(fit);
   const observer=new ResizeObserver(fit);observer.observe(slot);cleanups.push(()=>observer.disconnect());
-  listenClick('swap',swapCard);listenClick('next',()=>fresh(S.game));
+  listenClick('swap',swapCard);listenClick('next',()=>{metric('next');fresh(S.game)});
 }
 // Unified pointer/keyboard hold: stable element, pointer capture; no click-to-pump shortcuts.
 function holdInput(el,start,move,end){
