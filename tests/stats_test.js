@@ -21,7 +21,7 @@ const sess={access_token:jwt('g-1'),refresh_token:'rt',expires_in:3600,expires_a
    if(u.pathname.startsWith('/realtime'))return r.abort();return j({})});
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));if(init)await p.addInitScript(init);return {ctx,p,errs}}
  // 用户 A：打开、摇、做、分享、自己写一句
- const A=await ctxNew(()=>{localStorage.setItem('yaoyibei_lang','zh')});
+ const A=await ctxNew(()=>{localStorage.setItem('yaoyibei_lang','zh');localStorage.setItem('yaoyibei_theme','classic');localStorage.setItem('yaoyibei_theme_mig','1')});
  await A.p.goto(SITE);await A.p.waitForTimeout(800);
  await A.p.evaluate(()=>{S.bottles=[{type:'gin',brand:'',size:700,left:700}];S.mixers=['ice','tonic'];save();renderAll()});
  await A.p.click('#shakeBtn');await A.p.waitForTimeout(3500);

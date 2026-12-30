@@ -51,7 +51,7 @@ async function setup(ctx,mode,log){
 const BOTTLE=[{type:'vodka',size:700,left:300,brand:'本机伏特加',photo:'',added:1}];
 async function page(b,mode,init){const ctx=await b.newContext({viewport:{width:390,height:800},serviceWorkers:'block'});const log=[];await setup(ctx,mode,log);
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
- if(init)await p.addInitScript(([k,v])=>{if(!sessionStorage.x){sessionStorage.x=1;for(const [a,c] of Object.entries(v))localStorage.setItem(a,c)}},['',init]);
+ if(init)await p.addInitScript(([k,v])=>{if(!sessionStorage.x){sessionStorage.x=1;for(const [a,c] of Object.entries({yaoyibei_theme:'classic',yaoyibei_theme_mig:'1',...v}))localStorage.setItem(a,c)}},['',init]);
  return {ctx,p,errs,log}}
 const cab=async p=>{await p.click('nav button[data-t="cab"]');await p.waitForTimeout(300)};
 const st=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('yaoyibei')||'{}'));
