@@ -836,23 +836,48 @@ const gName=p=>{const n=p.name||{};return String(n[LANG]||n.en||n.zh||p.brand||"
 const gImg=v=>typeof v==="string"&&/^[\w\-./]+$/.test(v)&&!/^\/|\.\./.test(v);
 const gUrl=v=>typeof v==="string"&&/^https:\/\/[^\s"'<>]+$/.test(v);
 const gNum=v=>typeof v==="number"&&v>0;
+function channelLevel(p){
+ const c=Array.isArray(p.channels)?p.channels:[];
+ if(c.includes("7-Eleven"))return 1;
+ return c.some(x=>["Big C","Lotus’s","Lotus's","GrabMart","Grab"].includes(x))?2:0;
+}
 function guideProducts(k){
- return ((PRODUCTS&&PRODUCTS.products)||[]).filter(p=>p&&p.material===k&&gName(p))
-  .map((p,i)=>[p,i]).sort((x,y)=>(gNum(x[0].rank)?x[0].rank:1e9)-(gNum(y[0].rank)?y[0].rank:1e9)||x[1]-y[1]).map(x=>x[0]);
+ const th=PRODUCTS?.market==="TH";
+ const score=p=>th?channelLevel(p):gNum(p.rank)?p.rank:1e9;
+ return (PRODUCTS?.products||[]).filter(p=>p&&p.material===k&&gName(p)&&(!th||channelLevel(p)))
+  .sort((a,b)=>score(a)-score(b)).slice(0,3);
+}
+const guideText=(zh,en,th)=>({zh,en,th})[LANG]||en;
+function zoomGuide(btn){
+ const dialog=document.createElement("dialog"),img=btn.querySelector("img").cloneNode();
+ dialog.style.cssText="max-width:90vw;border:0;padding:12px;background:white";
+ img.removeAttribute("onerror");img.style.cssText="display:block;width:min(76vw,420px);height:60vh;object-fit:contain";
+ const close=document.createElement("button");close.textContent=guideText("关闭","Close","ปิด");close.className="btn";
+ dialog.append(img,close);dialog.onclick=()=>dialog.close();dialog.onclose=()=>dialog.remove();
+ document.body.append(dialog);dialog.showModal();close.focus();
+}
+async function copyThaiName(id,btn){
+ const p=PRODUCTS.products.find(x=>x.id===id);
+ const name=p?.name?.th;
+ if(!name)return;
+ try{await navigator.clipboard.writeText(name);btn.textContent=guideText("已复制","Copied","คัดลอกแล้ว")}
+ catch{window.prompt(guideText("复制泰文商品名","Copy Thai name","คัดลอกชื่อสินค้า"),name)}
 }
 function guideBody(k){
  const ps=guideProducts(k),tip=gTxt(PRODUCTS&&PRODUCTS.materials&&PRODUCTS.materials[k]&&PRODUCTS.materials[k].tip);
  const more=R.filter(r=>r.ingredients.some(g=>g.item===k)).slice(0,4).map(rname);
  const pr=p=>{const c=p.price||{};return [gNum(c.CN)?t("gCN")+" ¥"+c.CN:"",gNum(c.TH)?t("gTH")+" ฿"+c.TH:""]};
- const fill=p=>isTracked(k)&&/^[\w-]+$/.test(String(p.id||""));
+ const fill=p=>isTracked(k)&&gNum(p.volumeMl)&&/^[\w-]+$/.test(String(p.id||""));
  const row=p=>{const n=gName(p),why=gTxt(p.reason),meta=[gNum(p.volumeMl)?p.volumeMl+" ml":"",...pr(p)].filter(Boolean);
+  const copy=p.name?.th&&/^[a-z0-9-]+$/.test(p.id);
   const br=p.brand&&!n.toLowerCase().includes(String(p.brand).toLowerCase())?String(p.brand):"";
-  return `<div class="gp">${gImg(p.image)?`<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div>
+  return `<div class="gp">${gImg(p.image)?`<button style="background:white;border:none;padding:0" onclick="zoomGuide(this)"><img src="${esc(p.image)}" alt="${esc(n)}" loading="lazy" onerror="this.parentElement.remove()"></button>`:""}<div>
    <b>${esc(n)}</b>${p.sponsored===true?` <span class="gpAd">${t("gAd")}</span>`:""}${br?`<small>${esc(br)}</small>`:""}
    ${meta.length?`<small>${esc(meta.join(" · "))}</small>`:""}${why?`<small class="why">${esc(why)}</small>`:""}
-   ${fill(p)||gUrl(p.url)?`<div class="gpAct">${fill(p)?`<button onclick="addExample('${esc(p.id)}')">${t("gFill")}</button>`:""}${gUrl(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener${p.sponsored===true?" sponsored":""}">${t("gBuy")} ↗</a>`:""}</div>`:""}
+   ${copy||fill(p)||gUrl(p.url)?`<div class="gpAct">${copy?`<button onclick="copyThaiName('${p.id}',this)">${guideText("复制泰文名","Copy Thai name","คัดลอกชื่อไทย")}</button>`:""}${fill(p)?`<button onclick="addExample('${esc(p.id)}')">${t("gFill")}</button>`:""}${gUrl(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener${p.sponsored===true?" sponsored":""}">${t("gBuy")} ↗</a>`:""}</div>`:""}
   </div></div>`};
  return `<b>${t("gTitle")}</b>${tip?`<p>${ps.length?t("gFirst"):""}${esc(tip)}</p>`:""}${ps.map(row).join("")}
+ ${ps.length&&PRODUCTS?.market==="TH"?`<small>${guideText("参考价及库存以门店为准","Prices and stock vary by store","ราคาและสินค้าอาจแตกต่างกันตามสาขา")}</small>`:""}
  ${more.length?`<small>${t("gUsed")} · ${esc(more.join(" / "))}</small>`:""}`;
 }
 function buyGuide(k){return `<section class="buyGuide" data-k="${esc(k)}">${guideBody(k)}</section>`}
