@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>tonight harness</title>
+<style>body{margin:8px;font:13px system-ui;background:#888}#r{white-space:pre-wrap;background:#fff;padding:6px;margin-bottom:8px}.row{display:flex;gap:10px;flex-wrap:wrap}.cell{background:#fff}.cell b{display:block;padding:2px 4px}iframe{border:0;display:block}</style>
+<div id="r">running…</div><div class="row" id="row"></div>
+<script>
+const q=new URLSearchParams(location.search),W=+q.get('w')||320,H=+q.get('h')||620,LS=(q.get('l')||'th,zh,en').split(','),VIEWS=(q.get('v')||'home,menu,pick,duel,result').split(',');
+const out=[];const log=s=>{out.push(s);r.textContent=out.join('\n')};
+localStorage.setItem('nht-prefs-v02',JSON.stringify({langs:LS,mode:'ice',players:6}));
+function noX(w){const d=w.document,iw=w.innerWidth,bad=[];if(d.documentElement.scrollWidth>iw)bad.push('page '+d.documentElement.scrollWidth);
+ for(const b of d.querySelectorAll('button,.back,.reveal-text div,.instructions div,.who,.stage-name,.pick-title,.lang-menu')){if(!b.offsetParent&&!b.classList.contains('lang-menu'))continue;const r=b.getBoundingClientRect();if(!r.width)continue;if(r.left<-1||r.right>iw+1)bad.push((b.id||b.className)+' '+Math.round(r.left)+'..'+Math.round(r.right));
+  for(const x of b.querySelectorAll('.head,.alt')){const g=d.createRange();g.selectNodeContents(x);const k=g.getBoundingClientRect();if(k.left<r.left-1||k.right>r.right+1)bad.push('text '+x.textContent+' '+Math.round(k.left)+'..'+Math.round(k.right)+' in '+Math.round(r.left)+'..'+Math.round(r.right))}}
+ return bad}
+(async()=>{for(const v of VIEWS){const c=document.createElement('div');c.className='cell';c.innerHTML='<b>'+v+' '+W+' '+LS[0]+'</b>';const f=document.createElement('iframe');f.width=W;f.height=H;f.src='../../tonight/index.html';c.appendChild(f);row.appendChild(c);
+ await new Promise(r=>f.onload=r);const w=f.contentWindow;await w.document.fonts.ready;await new Promise(r=>setTimeout(r,300));
+ try{if(v==='menu')w.document.getElementById('mainLang').click();
+  if(v==='pick')w.show('pick');if(['duel','pressure','balance','timing','wheel'].includes(v)){w.S.game=v;w.show('game')}
+  if(v==='result'){w.S.game='duel';w.show('game');w.eval("S.card=DECKS.ice.find(c=>c.id==='"+(q.get('card')||'i03')+"')||DECKS.ice[3];S.screen='result';S.resultLabel=LOSS;renderStage()")}
+  await new Promise(r=>setTimeout(r,400));const b=noX(w);log(v+': langs='+w.S.langs.join()+' lang='+w.document.documentElement.lang+' '+(b.length?'溢出 '+b.join('; '):'ok'))}catch(e){log(v+': ERROR '+e.message)}}
+ log('DONE')})();
+</script>
