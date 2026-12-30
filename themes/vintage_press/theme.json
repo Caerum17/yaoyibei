@@ -21,7 +21,36 @@
       "drinks": [
         "highball",
         "gin_tonic",
-        "brandy_soda"
+        "brandy_soda",
+        "martini",
+        "tom_collins",
+        "gin_fizz",
+        "french75",
+        "moscow_mule",
+        "mojito",
+        "paloma",
+        "aperol_spritz",
+        "americano",
+        "whisky_ginger",
+        "whisky_greentea",
+        "whisky_oolong",
+        "whisky_soda_lime",
+        "bourbon_ginger",
+        "gin_ginger",
+        "vodka_tonic",
+        "rum_coconut",
+        "rum_ginger",
+        "rum_soda",
+        "ranch_water",
+        "brandy_ginger",
+        "brandy_greentea",
+        "campari_soda",
+        "aperol_soda",
+        "coffee_tonic",
+        "orange_liqueur_soda",
+        "vermouth_tonic",
+        "thai_beer_ice",
+        "shandygaff"
       ]
     },
     {
@@ -31,7 +60,27 @@
       "drinks": [
         "screwdriver",
         "rum_pineapple",
-        "gin_sprite"
+        "gin_sprite",
+        "pina_colada",
+        "tequila_sunrise",
+        "whisky_apple",
+        "whisky_sprite",
+        "gin_apple",
+        "gin_lychee",
+        "vodka_sprite",
+        "vodka_energy",
+        "vodka_apple",
+        "vodka_lychee",
+        "vodka_pineapple",
+        "rum_sprite",
+        "rum_orange",
+        "thai_rum_energy",
+        "tequila_sprite",
+        "tequila_pineapple",
+        "amaretto_ginger",
+        "mimosa",
+        "beer_cola",
+        "lychee_beer"
       ]
     },
     {
@@ -41,7 +90,28 @@
       "drinks": [
         "whisky_cola",
         "kahlua_milk",
-        "baileys_milk"
+        "baileys_milk",
+        "negroni",
+        "bloody_mary",
+        "espresso_martini",
+        "black_russian",
+        "white_russian",
+        "cuba_libre",
+        "dark_stormy",
+        "mai_tai",
+        "old_fashioned",
+        "manhattan",
+        "boulevardier",
+        "godfather",
+        "hot_toddy",
+        "irish_coffee_lite",
+        "brandy_alexander",
+        "baileys_coffee",
+        "mudslide",
+        "bourbon_cola",
+        "brandy_cola",
+        "amaretto_cola",
+        "red_eye"
       ]
     },
     {
@@ -51,7 +121,25 @@
       "drinks": [
         "gimlet",
         "daiquiri",
-        "whisky_lemontea"
+        "whisky_lemontea",
+        "bees_knees",
+        "white_lady",
+        "cosmopolitan",
+        "sea_breeze",
+        "margarita",
+        "whisky_sour",
+        "penicillin_lite",
+        "sidecar",
+        "amaretto_sour",
+        "gin_grapefruit",
+        "cape_codder",
+        "greyhound",
+        "vodka_lemontea",
+        "vodka_yakult",
+        "garibaldi",
+        "shandy",
+        "grapefruit_radler",
+        "michelada"
       ]
     }
   ]

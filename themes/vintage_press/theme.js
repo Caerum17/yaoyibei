@@ -75,7 +75,7 @@ function render() { box.innerHTML = view === "home" ? homeHTML() : view === "rec
 function go(v) { view = v; if (v === "home") said = false; document.documentElement.dataset.vp = v; render(); scrollTo(0, 0); }
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/* 同口味换杯：三款洗牌后轮着出，一轮完再洗，不会连着出同一杯。每次打开网页，第一杯先出 theme.json 里排第一的 */
+/* 同口味换杯：按口味洗牌后轮着出，一轮完再洗，不会连着出同一杯。每次打开网页，第一杯先出 theme.json 里排第一的 */
 const bags = {}, lastOf = {};
 function draw(fid) {
   let b = bags[fid];
@@ -97,7 +97,7 @@ const VP = window.VP = {
   home: () => go("home"),
   back() { const f = cur.from; if (view === "recipe" && (f === "cab" || f === "rec")) { go("home"); document.querySelector(`nav button[data-t="${f}"]`).click(); } else go(view === "recipe" && f === "shake" ? "shake" : "home"); },
   flavor(fid, how) { open(draw(fid), fid, how || fid); },
-  any() { const p = ALL.filter(d => d !== cur.id), id = p[Math.floor(Math.random() * p.length)]; open(id, FL.find(f => f.drinks.includes(id)).id, "any"); }, // 12 款里随机，不连续出同一杯
+  any() { const p = ALL.filter(d => d !== cur.id), id = p[Math.floor(Math.random() * p.length)]; open(id, FL.find(f => f.drinks.includes(id)).id, "any"); }, // 全部酒款随机，不连续出同一杯
   open: id => open(id, null),
   fav() { toggleFav(cur.id); $("#vpFav").outerHTML = favBtn(cur.id); },
   joke() { // 只吐槽，不跳转；四句轮完再洗，不连着重复
@@ -109,6 +109,7 @@ const VP = window.VP = {
     const own = tr ? S.bottles.filter(b => b.type === k) : [];
     openSheet(`<div class="vpSheet" id="vpItem"><h3>${ingName(k)}</h3>
      <div class="st">${x("use", amount(g))}<br><b class="${s}">${stText(g)}</b>${own.map(b => `<br>${esc(b.brand) || nm(k)} · ${x("left", Math.round(b.left))}`).join("")}</div>
+     ${buyGuide(k)}
      ${tr || s === "no" ? `<button class="vpGo" id="vpAdd" onclick="${tr ? `addTyped('${k}')` : `VP.mixer('${k}')`}">${tr && own.length ? x("more") : x("add")}</button><p class="mute">${x(tr ? "addHint" : "mixHint")}</p>` : ""}
      <button class="btn ghost" onclick="closeSheet()">${x("close")}</button></div>`);
   },

@@ -71,7 +71,7 @@ nav button.on{color:var(--gold)}nav button.on span{border-bottom:3px solid;paddi
 
 /* 哪一屏：首页 home、酒谱 recipe、酒柜模式 shake（原来的摇一摇） */
 #partyEntry{display:none}
-html:not([data-vp=shake]) :is(#shakeZone,#result,#starter){display:none}
+html:not([data-vp=shake]) :is(#shakeZone,#result){display:none}
 html[data-vp=shake] #vp>:not(.vpTop){display:none}
 
 /* 原有组件换成纸面配色；功能和结构不变 */
@@ -87,7 +87,5 @@ html[data-vp=shake] #vp>:not(.vpTop){display:none}
 .bar{background:#d9c4a0}
 input,select{border-radius:4px}input[type=checkbox]{accent-color:var(--gold)}
 #mood .m1{background:none;color:var(--gold)}
-#stTrack .cap{color:#fff6de}#stTrack .cap .nm .lat,#stTrack .cap .f .ok{color:#e2d3b8}#stTrack .cap .f em{color:#f2b84b}
-#stDots{color:var(--mute)}
 #scan .bar2{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){#shaker.go{animation:none}#shaker,#mood{transition:none}#vp button:active{transform:none}}

@@ -1,0 +1,783 @@
+{
+  "schema": 1,
+  "materials": {
+    "gin": {
+      "tip": {
+        "zh": "蓝色方瓶 · Bombay Sapphire",
+        "en": "Bombay Sapphire"
+      }
+    },
+    "vodka": {
+      "tip": {
+        "zh": "透明磨砂瓶 · Absolut Original",
+        "en": "Absolut Original"
+      }
+    },
+    "white_rum": {
+      "tip": {
+        "zh": "透明酒液 · Carta Blanca",
+        "en": "Carta Blanca"
+      }
+    },
+    "dark_rum": {
+      "tip": {
+        "zh": "深色酒液 · Carta Negra",
+        "en": "Carta Negra"
+      }
+    },
+    "tequila": {
+      "tip": {
+        "zh": "透明酒液 · Patrón Silver",
+        "en": "Patrón Silver"
+      }
+    },
+    "bourbon": {
+      "tip": {
+        "zh": "白标 · Jim Beam Kentucky Straight Bourbon",
+        "en": "Jim Beam Kentucky Straight Bourbon"
+      }
+    },
+    "scotch": {
+      "tip": {
+        "zh": "红色斜标 · Red Label",
+        "en": "Red Label"
+      }
+    },
+    "brandy": {
+      "tip": {
+        "zh": "瓶标 · Hennessy V.S.",
+        "en": "Hennessy V.S."
+      }
+    },
+    "triple_sec": {
+      "tip": {
+        "zh": "琥珀色方瓶 · Cointreau Original",
+        "en": "Cointreau Original"
+      }
+    },
+    "sweet_vermouth": {
+      "tip": {
+        "zh": "甜型 · Rosso",
+        "en": "Rosso"
+      }
+    },
+    "dry_vermouth": {
+      "tip": {
+        "zh": "干型 · Extra Dry",
+        "en": "Extra Dry"
+      }
+    },
+    "campari": {
+      "tip": {
+        "zh": "深红色 · Campari",
+        "en": "Campari"
+      }
+    },
+    "aperol": {
+      "tip": {
+        "zh": "橙红色 · Aperol",
+        "en": "Aperol"
+      }
+    },
+    "coffee_liqueur": {
+      "tip": {
+        "zh": "黄色标签 · Kahlúa Original",
+        "en": "Kahlúa Original"
+      }
+    },
+    "amaretto": {
+      "tip": {
+        "zh": "方形黑盖 · Disaronno Originale",
+        "en": "Disaronno Originale"
+      }
+    },
+    "irish_cream": {
+      "tip": {
+        "zh": "黑瓶 · Original Irish Cream",
+        "en": "Original Irish Cream"
+      }
+    },
+    "sparkling_wine": {
+      "tip": {
+        "zh": "瓶标 · Prosecco",
+        "en": "Prosecco"
+      }
+    },
+    "lime": {
+      "tip": {
+        "zh": "鲜青柠 · Fresh lime",
+        "en": "Fresh lime"
+      }
+    },
+    "lemon": {
+      "tip": {
+        "zh": "鲜黄柠檬 · Fresh lemon",
+        "en": "Fresh lemon"
+      }
+    },
+    "simple_syrup": {
+      "tip": {
+        "zh": "原味糖浆 · MONIN Pure Cane Sugar",
+        "en": "MONIN Pure Cane Sugar"
+      }
+    },
+    "soda": {
+      "tip": {
+        "zh": "无糖苏打水 · Singha Soda Water",
+        "en": "Singha Soda Water"
+      }
+    },
+    "tonic": {
+      "tip": {
+        "zh": "汤力水 · Schweppes Indian Tonic Water",
+        "en": "Schweppes Indian Tonic Water"
+      }
+    },
+    "cola": {
+      "tip": {
+        "zh": "可乐 · Coca-Cola Original",
+        "en": "Coca-Cola Original"
+      }
+    },
+    "ginger_beer": {
+      "tip": {
+        "zh": "姜啤 · Bundaberg Ginger Beer",
+        "en": "Bundaberg Ginger Beer"
+      }
+    },
+    "orange_juice": {
+      "tip": {
+        "zh": "选原汁，留意是否额外加糖"
+      }
+    },
+    "cranberry_juice": {
+      "tip": {
+        "zh": "选原汁，留意是否额外加糖"
+      }
+    },
+    "pineapple_juice": {
+      "tip": {
+        "zh": "选原汁，留意是否额外加糖"
+      }
+    },
+    "grapefruit_juice": {
+      "tip": {
+        "zh": "选原汁，留意是否额外加糖"
+      }
+    },
+    "tomato_juice": {
+      "tip": {
+        "zh": "选原汁，留意是否额外加糖"
+      }
+    },
+    "coconut_cream": {
+      "tip": {
+        "zh": "椰浆 · Coconut Cream",
+        "en": "Coconut Cream"
+      }
+    },
+    "cream": {
+      "tip": {
+        "zh": "无糖淡奶油 · Unsweetened whipping cream",
+        "en": "Unsweetened whipping cream"
+      }
+    },
+    "espresso": {
+      "tip": {
+        "zh": "浓缩咖啡 · Espresso",
+        "en": "Espresso"
+      }
+    },
+    "honey": {
+      "tip": {
+        "zh": "纯蜂蜜 · Pure honey",
+        "en": "Pure honey"
+      }
+    },
+    "grenadine": {
+      "tip": {
+        "zh": "红石榴糖浆 · MONIN Grenadine",
+        "en": "MONIN Grenadine"
+      }
+    },
+    "bitters": {
+      "tip": {
+        "zh": "大白标黄盖 · Angostura Aromatic Bitters",
+        "en": "Angostura Aromatic Bitters"
+      }
+    },
+    "mint": {
+      "tip": {
+        "zh": "新鲜薄荷 · Fresh spearmint",
+        "en": "Fresh spearmint"
+      }
+    },
+    "egg_white": {
+      "tip": {
+        "zh": "巴氏杀菌蛋白液 · Pasteurized egg whites",
+        "en": "Pasteurized egg whites"
+      }
+    },
+    "sugar": {
+      "tip": {
+        "zh": "细砂糖 · Caster sugar",
+        "en": "Caster sugar"
+      }
+    },
+    "salt": {
+      "tip": {
+        "zh": "细盐 · Fine salt",
+        "en": "Fine salt"
+      }
+    },
+    "ice": {
+      "tip": {
+        "zh": "食用冰 · Ice cubes",
+        "en": "Ice cubes"
+      }
+    },
+    "hot_water": {
+      "tip": {
+        "zh": "热饮用水 · Hot drinking water",
+        "en": "Hot drinking water"
+      }
+    },
+    "sprite": {
+      "tip": {
+        "zh": "雪碧 · Sprite",
+        "en": "Sprite"
+      }
+    },
+    "ginger_ale": {
+      "tip": {
+        "zh": "姜味汽水 · Canada Dry Ginger Ale",
+        "en": "Canada Dry Ginger Ale"
+      }
+    },
+    "energy_drink": {
+      "tip": {
+        "zh": "能量饮料 · Red Bull",
+        "en": "Red Bull"
+      }
+    },
+    "green_tea": {
+      "tip": {
+        "zh": "无糖绿茶 · Unsweetened green tea",
+        "en": "Unsweetened green tea"
+      }
+    },
+    "oolong_tea": {
+      "tip": {
+        "zh": "无糖乌龙 · Unsweetened oolong",
+        "en": "Unsweetened oolong"
+      }
+    },
+    "lemon_tea": {
+      "tip": {
+        "zh": "柠檬茶 · Lipton Lemon",
+        "en": "Lipton Lemon"
+      }
+    },
+    "apple_juice": {
+      "tip": {
+        "zh": "选原汁，留意是否额外加糖"
+      }
+    },
+    "coconut_water": {
+      "tip": {
+        "zh": "纯椰子水 · 100% coconut water",
+        "en": "100% coconut water"
+      }
+    },
+    "milk": {
+      "tip": {
+        "zh": "原味全脂奶 · Whole milk",
+        "en": "Whole milk"
+      }
+    },
+    "lychee_juice": {
+      "tip": {
+        "zh": "选原汁，留意是否额外加糖"
+      }
+    },
+    "yogurt_drink": {
+      "tip": {
+        "zh": "乳酸菌饮料 · Yakult",
+        "en": "Yakult"
+      }
+    },
+    "beer": {
+      "tip": {
+        "zh": "双象标 · Chang Classic",
+        "en": "Chang Classic"
+      }
+    }
+  },
+  "products": [
+    {
+      "id": "bombay-sapphire-700",
+      "material": "gin",
+      "brand": "Bombay Sapphire",
+      "name": {
+        "zh": "孟买蓝宝石",
+        "en": "Bombay Sapphire"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "tanqueray-700",
+      "material": "gin",
+      "brand": "Tanqueray",
+      "name": {
+        "zh": "添加利",
+        "en": "Tanqueray"
+      },
+      "volumeMl": 700,
+      "rank": 2
+    },
+    {
+      "id": "beefeater-700",
+      "material": "gin",
+      "brand": "Beefeater",
+      "name": {
+        "zh": "必富达",
+        "en": "Beefeater"
+      },
+      "volumeMl": 700,
+      "rank": 3
+    },
+    {
+      "id": "absolut-700",
+      "material": "vodka",
+      "brand": "Absolut",
+      "name": {
+        "zh": "绝对",
+        "en": "Absolut"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "grey-goose-700",
+      "material": "vodka",
+      "brand": "Grey Goose",
+      "name": {
+        "zh": "灰雁",
+        "en": "Grey Goose"
+      },
+      "volumeMl": 700,
+      "rank": 2
+    },
+    {
+      "id": "smirnoff-700",
+      "material": "vodka",
+      "brand": "Smirnoff",
+      "name": {
+        "zh": "斯米诺",
+        "en": "Smirnoff"
+      },
+      "volumeMl": 700,
+      "rank": 3
+    },
+    {
+      "id": "bacardi-carta-blanca-700",
+      "material": "white_rum",
+      "brand": "Bacardi Carta Blanca",
+      "name": {
+        "zh": "百加得白朗姆",
+        "en": "Bacardi Carta Blanca"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "bacardi-carta-negra-700",
+      "material": "dark_rum",
+      "brand": "Bacardi Carta Negra",
+      "name": {
+        "zh": "百加得黑朗姆",
+        "en": "Bacardi Carta Negra"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "captain-morgan-700",
+      "material": "dark_rum",
+      "brand": "Captain Morgan",
+      "name": {
+        "zh": "摩根船长",
+        "en": "Captain Morgan"
+      },
+      "volumeMl": 700,
+      "rank": 2
+    },
+    {
+      "id": "havana-club-3-700",
+      "material": "white_rum",
+      "brand": "Havana Club 3",
+      "name": {
+        "zh": "哈瓦那俱乐部3年",
+        "en": "Havana Club 3"
+      },
+      "volumeMl": 700,
+      "rank": 2
+    },
+    {
+      "id": "havana-club-7-700",
+      "material": "dark_rum",
+      "brand": "Havana Club 7",
+      "name": {
+        "zh": "哈瓦那俱乐部7年",
+        "en": "Havana Club 7"
+      },
+      "volumeMl": 700,
+      "rank": 3
+    },
+    {
+      "id": "malibu-700",
+      "material": "white_rum",
+      "brand": "Malibu",
+      "name": {
+        "zh": "马利宝",
+        "en": "Malibu"
+      },
+      "volumeMl": 700,
+      "rank": 3
+    },
+    {
+      "id": "patr-n-silver-750",
+      "material": "tequila",
+      "brand": "Patrón Silver",
+      "name": {
+        "zh": "培恩",
+        "en": "Patrón Silver"
+      },
+      "volumeMl": 750,
+      "rank": 1
+    },
+    {
+      "id": "jose-cuervo-700",
+      "material": "tequila",
+      "brand": "Jose Cuervo",
+      "name": {
+        "zh": "豪帅快活",
+        "en": "Jose Cuervo"
+      },
+      "volumeMl": 700,
+      "rank": 2
+    },
+    {
+      "id": "don-julio-750",
+      "material": "tequila",
+      "brand": "Don Julio",
+      "name": {
+        "zh": "唐胡里奥",
+        "en": "Don Julio"
+      },
+      "volumeMl": 750,
+      "rank": 3
+    },
+    {
+      "id": "jim-beam-700",
+      "material": "bourbon",
+      "brand": "Jim Beam",
+      "name": {
+        "zh": "占边",
+        "en": "Jim Beam"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "maker-s-mark-700",
+      "material": "bourbon",
+      "brand": "Maker's Mark",
+      "name": {
+        "zh": "美格",
+        "en": "Maker's Mark"
+      },
+      "volumeMl": 700,
+      "rank": 2
+    },
+    {
+      "id": "wild-turkey-700",
+      "material": "bourbon",
+      "brand": "Wild Turkey",
+      "name": {
+        "zh": "野火鸡",
+        "en": "Wild Turkey"
+      },
+      "volumeMl": 700,
+      "rank": 3
+    },
+    {
+      "id": "johnnie-walker-red-700",
+      "material": "scotch",
+      "brand": "Johnnie Walker Red",
+      "name": {
+        "zh": "尊尼获加红牌",
+        "en": "Johnnie Walker Red"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "johnnie-walker-black-700",
+      "material": "scotch",
+      "brand": "Johnnie Walker Black",
+      "name": {
+        "zh": "尊尼获加黑牌",
+        "en": "Johnnie Walker Black"
+      },
+      "volumeMl": 700,
+      "rank": 2
+    },
+    {
+      "id": "chivas-regal-12-700",
+      "material": "scotch",
+      "brand": "Chivas Regal 12",
+      "name": {
+        "zh": "芝华士12年",
+        "en": "Chivas Regal 12"
+      },
+      "volumeMl": 700,
+      "rank": 3
+    },
+    {
+      "id": "hennessy-vs-700",
+      "material": "brandy",
+      "brand": "Hennessy VS",
+      "name": {
+        "zh": "轩尼诗VS",
+        "en": "Hennessy VS"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "remy-martin-vsop-700",
+      "material": "brandy",
+      "brand": "Rémy Martin VSOP",
+      "name": {
+        "zh": "人头马VSOP",
+        "en": "Rémy Martin VSOP"
+      },
+      "volumeMl": 700,
+      "rank": 2
+    },
+    {
+      "id": "martell-700",
+      "material": "brandy",
+      "brand": "Martell",
+      "name": {
+        "zh": "马爹利",
+        "en": "Martell"
+      },
+      "volumeMl": 700,
+      "rank": 3
+    },
+    {
+      "id": "cointreau-700",
+      "material": "triple_sec",
+      "brand": "Cointreau",
+      "name": {
+        "zh": "君度",
+        "en": "Cointreau"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "grand-marnier-700",
+      "material": "triple_sec",
+      "brand": "Grand Marnier",
+      "name": {
+        "zh": "柑曼怡",
+        "en": "Grand Marnier"
+      },
+      "volumeMl": 700,
+      "rank": 2
+    },
+    {
+      "id": "de-kuyper-triple-sec-700",
+      "material": "triple_sec",
+      "brand": "De Kuyper Triple Sec",
+      "name": {
+        "zh": "迪凯堡橙皮",
+        "en": "De Kuyper Triple Sec"
+      },
+      "volumeMl": 700,
+      "rank": 3
+    },
+    {
+      "id": "cinzano-rosso-750",
+      "material": "sweet_vermouth",
+      "brand": "Cinzano Rosso",
+      "name": {
+        "zh": "仙山露红",
+        "en": "Cinzano Rosso"
+      },
+      "volumeMl": 750,
+      "rank": 1
+    },
+    {
+      "id": "martini-rosso-750",
+      "material": "sweet_vermouth",
+      "brand": "Martini Rosso",
+      "name": {
+        "zh": "马天尼红威末",
+        "en": "Martini Rosso"
+      },
+      "volumeMl": 750,
+      "rank": 2
+    },
+    {
+      "id": "martini-extra-dry-750",
+      "material": "dry_vermouth",
+      "brand": "Martini Extra Dry",
+      "name": {
+        "zh": "马天尼干威末",
+        "en": "Martini Extra Dry"
+      },
+      "volumeMl": 750,
+      "rank": 1
+    },
+    {
+      "id": "noilly-prat-750",
+      "material": "dry_vermouth",
+      "brand": "Noilly Prat",
+      "name": {
+        "zh": "诺丽普拉",
+        "en": "Noilly Prat"
+      },
+      "volumeMl": 750,
+      "rank": 2
+    },
+    {
+      "id": "carpano-antica-1000",
+      "material": "sweet_vermouth",
+      "brand": "Carpano Antica",
+      "name": {
+        "zh": "卡帕诺",
+        "en": "Carpano Antica"
+      },
+      "volumeMl": 1000,
+      "rank": 3
+    },
+    {
+      "id": "campari-700",
+      "material": "campari",
+      "brand": "Campari",
+      "name": {
+        "zh": "金巴利",
+        "en": "Campari"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "aperol-700",
+      "material": "aperol",
+      "brand": "Aperol",
+      "name": {
+        "zh": "阿佩罗",
+        "en": "Aperol"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "kahlua-700",
+      "material": "coffee_liqueur",
+      "brand": "Kahlúa",
+      "name": {
+        "zh": "甘露",
+        "en": "Kahlúa"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "disaronno-700",
+      "material": "amaretto",
+      "brand": "Disaronno",
+      "name": {
+        "zh": "迪莎罗娜",
+        "en": "Disaronno"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "baileys-700",
+      "material": "irish_cream",
+      "brand": "Baileys",
+      "name": {
+        "zh": "百利甜",
+        "en": "Baileys"
+      },
+      "volumeMl": 700,
+      "rank": 1
+    },
+    {
+      "id": "martini-prosecco-750",
+      "material": "sparkling_wine",
+      "brand": "Martini Prosecco",
+      "name": {
+        "zh": "马天尼起泡",
+        "en": "Martini Prosecco"
+      },
+      "volumeMl": 750,
+      "rank": 1
+    },
+    {
+      "id": "moet-chandon-750",
+      "material": "sparkling_wine",
+      "brand": "Moët & Chandon",
+      "name": {
+        "zh": "酩悦香槟",
+        "en": "Moët & Chandon"
+      },
+      "volumeMl": 750,
+      "rank": 2
+    },
+    {
+      "id": "chang-620",
+      "material": "beer",
+      "brand": "Chang",
+      "name": {
+        "zh": "象牌",
+        "en": "Chang",
+        "th": "ช้าง"
+      },
+      "volumeMl": 620,
+      "rank": 1
+    },
+    {
+      "id": "leo-620",
+      "material": "beer",
+      "brand": "Leo",
+      "name": {
+        "zh": "狮牌",
+        "en": "Leo",
+        "th": "ลีโอ"
+      },
+      "volumeMl": 620,
+      "rank": 2
+    },
+    {
+      "id": "singha-630",
+      "material": "beer",
+      "brand": "Singha",
+      "name": {
+        "zh": "胜狮",
+        "en": "Singha",
+        "th": "สิงห์"
+      },
+      "volumeMl": 630,
+      "rank": 3
+    }
+  ]
+}
