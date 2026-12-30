@@ -27,9 +27,11 @@ function animate(fn){const e=epoch;const loop=now=>{if(e!==epoch)return;if(fn(no
 function on(el,event,fn,options){el.addEventListener(event,fn,options);cleanups.push(()=>el.removeEventListener(event,fn,options))}
 function listenClick(id,fn){on($(id),'click',fn)}
 function savePrefs(){try{localStorage.setItem('nht-prefs-v02',JSON.stringify({langs:S.langs,mode:S.mode,players:S.seats}))}catch{}}
-function restorePrefs(){try{const p=JSON.parse(localStorage.getItem('nht-prefs-v02'));if(p?.langs?.length)S.langs=langs.filter(l=>p.langs.includes(l));if(!S.langs.length)S.langs=langs.slice();if(MODES.some(m=>m.id===p?.mode))S.mode=p.mode;if(Number.isInteger(p?.players)&&p.players>=2&&p.players<=12)S.seats=p.players}catch{}}
+/* S.langs 的顺序就是显示顺序：第一位是主语言（大字），其余是小字翻译。存的时候按这个顺序存，读回来也不重排。 */
+function cleanLangs(list){const out=[];for(const l of Array.isArray(list)?list:[])if(langs.includes(l)&&!out.includes(l))out.push(l);return out}
+function restorePrefs(){try{const p=JSON.parse(localStorage.getItem('nht-prefs-v02'));const saved=cleanLangs(p?.langs);if(saved.length)S.langs=saved;if(MODES.some(m=>m.id===p?.mode))S.mode=p.mode;if(Number.isInteger(p?.players)&&p.players>=2&&p.players<=12)S.seats=p.players}catch{}}
 const ROUGH=' style="filter:url(#rough)"';
-function head(title,number=null){return '<div class="stage-top"><h2 class="stage-name torn pink"><span'+ROUGH+'>'+escape(title[S.langs[0]])+'</span>'+S.langs.slice(1).map(l=>'<small lang="'+l+'">'+escape(title[l])+'</small>').join('')+'</h2>'+(number!==null?'<div class="round">'+number+'<small>ROUND</small></div>':'')+'</div>'}
+function head(title,number=null){return '<div class="stage-top"><h2 class="stage-name torn pink"><span lang="'+S.langs[0]+'"'+ROUGH+'>'+escape(title[S.langs[0]])+'</span>'+S.langs.slice(1).map(l=>'<small lang="'+l+'">'+escape(title[l])+'</small>').join('')+'</h2>'+(number!==null?'<div class="round">'+number+'<small>ROUND</small></div>':'')+'</div>'}
 function button(obj,{id='action',extra='',secondary=false}={}){return '<button type="button" class="torn '+(secondary?'secondary paper':'action pink')+(extra?' '+extra:'')+'" id="'+id+'">'+flag(obj)+'</button>'}
 function instructions(obj){return '<div id="message" class="instructions" role="status" aria-live="polite">'+msg(obj)+'</div>'}
 const NEXT=T('下一位','คนต่อไป','Next player'), LOSS=T('挑战时间','ถึงเวลาท้าทาย','Challenge time'), HOLD=T('按住','กดค้าง','Hold'), STOP=T('停！','หยุด!','STOP!');
@@ -49,12 +51,29 @@ function changePlayers(by){
   S.seats=n;savePrefs();renderPlayers();
   if(S.view==='game'&&S.screen==='game'&&S.game==='wheel'&&S.wheelMode==='pick')renderStage();
 }
+/* 语言栏：三个按钮各管开关（至少留一种）；地球按钮打开「主语言」小菜单，选中的语言排到第一位、用大字。
+   主语言按钮是粉色贴纸，其他开着的语言是粉色下划线。新打开的语言排到最后，当小字翻译。 */
+const LANG_SHORT={zh:'中文',th:'ไทย',en:'EN'},LANG_FULL={zh:'中文',th:'ไทย',en:'English'};
+const MAIN_TITLE=T('主语言（大字）','ภาษาหลัก (ตัวใหญ่)','Main language (big text)'),MAIN_NOTE=T('其他语言用小字翻译','ภาษาอื่นเป็นคำแปลตัวเล็ก','Others show as small translations');
+let langMenu=false;
+function renderLangs(){
+  const main=S.langs[0];
+  $('languages').innerHTML='<button type="button" id="mainLang" class="main-lang" aria-haspopup="true" aria-expanded="'+langMenu+'" aria-controls="langMenu" aria-label="'+escape(langs.map(l=>MAIN_TITLE[l]).join(' · ')+': '+LANG_FULL[main])+'"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-6 6-6 13 0 19c6-6 6-13 0-19M4.5 7h15M4.5 17h15"/></svg><svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4l4-4"/></svg></button>'
+    +langs.map(l=>{const on=S.langs.includes(l);return '<button type="button" data-lang="'+l+'" lang="'+l+'" aria-pressed="'+on+'" class="'+(l===main?'active main':on?'active':'')+'">'+LANG_SHORT[l]+'</button>'}).join('')
+    +'<div class="lang-menu torn paper" id="langMenu" role="group" aria-label="'+escape(langs.map(l=>MAIN_TITLE[l]).join(' · '))+'"'+(langMenu?'':' hidden')+'>'
+    +'<div class="lang-menu-title">'+langs.map(l=>'<span lang="'+l+'">'+escape(MAIN_TITLE[l])+'</span>').join('')+'</div>'
+    +'<div class="lang-menu-options">'+langs.map(l=>'<button type="button" data-main="'+l+'" lang="'+l+'" aria-pressed="'+(l===main)+'" class="torn '+(l===main?'pink':'ink')+'">'+LANG_FULL[l]+'</button>').join('')+'</div>'
+    +'<div class="lang-menu-note">'+langs.map(l=>'<span lang="'+l+'">'+escape(MAIN_NOTE[l])+'</span>').join('')+'</div></div>';
+}
+function setMainLang(l){if(!langs.includes(l))return;S.langs=[l,...S.langs.filter(x=>x!==l)]}
+function toggleLang(l){if(S.langs.includes(l)){if(S.langs.length===1)return false;S.langs=S.langs.filter(x=>x!==l)}else S.langs=[...S.langs,l];return true}
+function openLangMenu(open,focus=true){if(langMenu===open)return;langMenu=open;renderLangs();if(!focus)return;if(open)document.querySelector('#langMenu [aria-pressed=true]')?.focus();else $('mainLang')?.focus()}
 function renderNav(){
   document.body.dataset.view=S.view;
-  $('languages').innerHTML='<svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-6 6-6 13 0 19c6-6 6-13 0-19M4.5 7h15M4.5 17h15"/></svg>'+langs.map(l=>'<button type="button" data-lang="'+l+'" lang="'+l+'" aria-pressed="'+S.langs.includes(l)+'" class="'+(S.langs.includes(l)?'active':'')+'">'+({zh:'中文',th:'ไทย',en:'EN'}[l])+'</button>').join('');
+  renderLangs();
   $('modes').innerHTML=MODES.map(m=>'<button type="button" data-mode="'+m.id+'" aria-pressed="'+(S.mode===m.id)+'" class="mode torn '+(S.mode===m.id?'pink active':'paper')+'">'+flag(m.name)+'</button>').join('');
   $('start').innerHTML='<span class="start-text">'+flag(T('开始游戏','เริ่มเกม','Start'))+'</span>'+ARROW;
-  $('pickTitle').innerHTML='<span'+ROUGH+'>'+escape(PICK_TITLE[S.langs[0]])+'</span>'+S.langs.slice(1).map(l=>'<small lang="'+l+'">'+escape(PICK_TITLE[l])+'</small>').join('')+SCRIBBLE;
+  $('pickTitle').innerHTML='<span lang="'+S.langs[0]+'"'+ROUGH+'>'+escape(PICK_TITLE[S.langs[0]])+'</span>'+S.langs.slice(1).map(l=>'<small lang="'+l+'">'+escape(PICK_TITLE[l])+'</small>').join('')+SCRIBBLE;
   $('tools').innerHTML=GAMES.map(g=>'<button type="button" data-game="'+g.id+'" class="tool"><span class="pic pic-'+g.id+'" aria-hidden="true"><i></i></span><span class="tool-name">'+flag(g.title)+'</span>'+ARROW+'</button>').join('');
   $('back').setAttribute('aria-label',phrase(T('返回','กลับ','Back')));
   renderPlayers();
@@ -297,6 +316,8 @@ function timing(){
  }
  listenClick('action',click);listenClick('timing-track',click);
 }
+/* 事件发生的时间，和 performance.now() 同一个时钟。很老的浏览器给的是 1970 年起的毫秒数，或者给 0，那种情况退回到现在的时间。 */
+function eventTime(ev){const now=performance.now(),t=ev?.timeStamp;return typeof t==='number'&&t>0&&t<=now+1&&now-t<10000?t:now}
 function duel(){
  const d=S.data, INIT=T('两人各按住一侧，变粉就松手','สองคนกดค้างคนละฝั่ง พอเป็นสีชมพูให้ปล่อย','Two players hold a side. Release when it turns pink.');
  const WAIT=T('别松手！','อย่าเพิ่งปล่อย!','WAIT…'), GO=T('松手！','ปล่อยเลย!','RELEASE!');
@@ -312,25 +333,26 @@ function duel(){
    lose(reason,750);
  }
  function resetTie(){if(d.ends)return;d.waitToken++;d.finishToken++;d.phase='idle';d.first=-1;d.held=[false,false];d.ids.clear();setMsg(T('平局，再来一次','เสมอ เล่นอีกครั้ง','TIE — TRY AGAIN'));paint()}
- function release(i,cancelled=false){
+ function release(i,cancelled=false,at=performance.now()){
    if(d.ends||!d.held[i])return;d.held[i]=false;paint();
    if(cancelled){if(d.phase!=='idle'){d.waitToken++;d.finishToken++;d.phase='idle';d.held=[false,false];d.first=-1;d.ids.clear();setMsg(INIT);paint()}return}
    if(d.phase==='wait'){finishLoser(i,true);return}
    if(d.phase==='go'){
-     const now=performance.now();
+     // 用松手事件自己的时间戳比先后，不用回调运行的时间：两个手指的事件可能排队、乱序到达。
      // A release inside the initial reaction floor is an anticipatory release, not a valid win.
-     if(now-d.greenAt<70){finishLoser(i,true);return}
-     if(d.first===-1){d.first=i;d.time=now;const token=++d.finishToken;later(()=>{if(d.finishToken===token&&d.phase==='go'&&!d.ends&&d.first===i)finishLoser(1-i,false)},700)}
-     else if(d.first!==i){if(now-d.time<35)resetTie();else finishLoser(i,false)}
+     if(at-d.greenAt<70){finishLoser(i,true);return}
+     if(d.first===-1){d.first=i;d.time=at;const token=++d.finishToken;later(()=>{if(d.finishToken===token&&d.phase==='go'&&!d.ends&&d.first===i)finishLoser(1-i,false)},700)}
+     // 只有时间戳完全相同才算平局重来（同一次触摸采样里松开），否则晚的输；后到的事件时间更早，就是先到的那边输。
+     else if(d.first!==i){if(at===d.time)resetTie();else finishLoser(at>d.time?i:d.first,false)}
    }
  }
  pads.forEach((pad,i)=>{
   on(pad,'pointerdown',ev=>{if(ev.button>0||d.ids.has(ev.pointerId)||d.held[i]||d.ends)return;ev.preventDefault();d.ids.set(ev.pointerId,i);try{pad.setPointerCapture(ev.pointerId)}catch{};press(i)});
-  const up=ev=>{if(d.ids.get(ev.pointerId)!==i)return;d.ids.delete(ev.pointerId);release(i,ev.type!=='pointerup')};
+  const up=ev=>{if(d.ids.get(ev.pointerId)!==i)return;d.ids.delete(ev.pointerId);release(i,ev.type!=='pointerup',eventTime(ev))};
   for(const e of ['pointerup','pointercancel','lostpointercapture'])on(pad,e,up);
  });
  on(window,'keydown',ev=>{const i=ev.code==='KeyA'?0:ev.code==='KeyL'?1:-1;if(i!==-1&&!ev.repeat){ev.preventDefault();press(i)}});
- on(window,'keyup',ev=>{const i=ev.code==='KeyA'?0:ev.code==='KeyL'?1:-1;if(i!==-1){ev.preventDefault();release(i,false)}});
+ on(window,'keyup',ev=>{const i=ev.code==='KeyA'?0:ev.code==='KeyL'?1:-1;if(i!==-1){ev.preventDefault();release(i,false,eventTime(ev))}});
  on(window,'blur',()=>{if(!d.ends){d.waitToken++;d.finishToken++;d.phase='idle';d.held=[false,false];d.first=-1;d.ids.clear();setMsg(INIT);paint()}});
  paint();
 }
@@ -349,7 +371,12 @@ function picker(){
  listenClick('action',()=>{if(running)return;if(S.selected>=0){showResult(T('第 '+(S.selected+1)+' 位','คนที่ '+(S.selected+1),'Seat '+(S.selected+1)));return}running=S.busy=true;renderPlayers();$('action').disabled=true;$('wheel-mode').disabled=true;const end=rint(S.seats);let tick=0;function step(){S.selected=(S.selected+1)%S.seats;if(++tick>=15){S.selected=end;running=S.busy=false;renderPlayers();paint();setMsg(T('第 '+(end+1)+' 位，请抽卡','คนที่ '+(end+1)+' จั่วการ์ดเลย','Seat '+(end+1)+', draw a card'));setButton('action',DRAW);$('action').disabled=false;$('wheel-mode').disabled=false;vibrate(40)}else{paint(true);later(step,45+tick*4)}}step()});
  listenClick('wheel-mode',()=>{S.wheelMode='card';renderStage()});renderPlayers();paint();
 }
-$('languages').addEventListener('click',ev=>{const l=ev.target.closest('button')?.dataset.lang;if(!l)return;if(S.langs.includes(l)){if(S.langs.length===1)return;S.langs=S.langs.filter(x=>x!==l)}else S.langs=langs.filter(x=>S.langs.includes(x)||x===l);savePrefs();refreshLanguage()});
+$('languages').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.id==='mainLang'){openLangMenu(!langMenu);return}
+ const m=b.dataset.main;if(m){langMenu=false;if(m===S.langs[0])renderLangs();else{setMainLang(m);savePrefs();refreshLanguage()}$('mainLang')?.focus();return}
+ const l=b.dataset.lang;if(!l||!toggleLang(l))return;langMenu=false;savePrefs();refreshLanguage()});
+document.addEventListener('pointerdown',ev=>{if(langMenu&&!ev.target.closest('#languages'))openLangMenu(false,false)},true);
+document.addEventListener('keydown',ev=>{if(langMenu&&ev.key==='Escape'){ev.preventDefault();openLangMenu(false)}});
 $('modes').addEventListener('click',ev=>{const m=ev.target.closest('button')?.dataset.mode;if(m&&m!==S.mode){S.mode=m;savePrefs();renderNav()}});
 $('tools').addEventListener('click',ev=>{const g=ev.target.closest('button')?.dataset.game;if(g){S.game=g;S.wheelMode='card';go('game')}});
 $('help').addEventListener('click',()=>{const panel=$('helpPanel');panel.hidden=!panel.hidden;$('help').setAttribute('aria-expanded',String(!panel.hidden))});

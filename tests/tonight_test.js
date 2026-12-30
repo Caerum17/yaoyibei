@@ -28,6 +28,12 @@ for(const lang of ['zh','en','th'])for(const w of [320,390]){const [c,p]=await o
  await p.click('[data-lang=zh]');await p.click('[data-lang=en]');await p.click('[data-lang=th]');
  ok(await p.evaluate(()=>S.langs.join()==='th'&&document.documentElement.lang==='th'),'语言切换');
  await p.reload();ok(await p.evaluate(()=>S.langs.join()==='th'),'语言没有记住');await p.click('[data-lang=zh]');await p.click('[data-lang=en]');
+ // 主语言：地球菜单选泰文 → 排第一、大字；重新打开的语言排最后；刷新后顺序不变
+ ok(await p.evaluate(()=>S.langs.join()==='th,zh,en'),'新打开的语言没有排在后面 '+await p.evaluate(()=>S.langs.join()));
+ await p.click('#mainLang');ok(await p.isVisible('#langMenu'),'主语言菜单没打开');await p.click('[data-main=en]');
+ ok(await p.evaluate(()=>S.langs.join()==='en,th,zh'&&document.querySelector('#start .head').lang==='en'&&document.querySelector('[data-lang=en]').classList.contains('main')),'选主语言没生效');
+ await p.reload();ok(await p.evaluate(()=>S.langs.join()==='en,th,zh'),'刷新后主语言顺序没记住');
+ await p.click('#mainLang');await p.click('[data-main=zh]');ok(await p.evaluate(()=>S.langs.join()==='zh,en,th')&&!await p.isVisible('#langMenu'),'切回中文主语言');
  // 加压：短按松手换人，长按爆瓶
  await play(p,'pressure');
  const hold=async s=>{const x=await (await p.$(s)).boundingBox();await p.mouse.move(x.x+x.width/2,x.y+x.height/2);await p.mouse.down()};
@@ -58,6 +64,11 @@ for(const lang of ['zh','en','th'])for(const w of [320,390]){const [c,p]=await o
  // 对决：键盘 A/L，绿灯后右侧先松，左侧输
  await play(p,'duel');await p.keyboard.down('a');await p.keyboard.down('l');await p.waitForFunction(()=>S.data.phase==='go');await p.waitForTimeout(150);await p.keyboard.up('l');await p.waitForTimeout(100);await p.keyboard.up('a');await card(p);
  ok(await p.evaluate(()=>S.resultLabel.en==='LEFT LOSES!'),'对决判定');
+ // 对决按松手事件的时间戳判：差 1ms 也分胜负，后到但更早的一方赢，完全相同才平局
+ {const duel=(a,b)=>p.evaluate(async([a,b])=>{S.screen='game';fresh('duel');const P=(t,id,ts)=>{const e=new PointerEvent(t,{bubbles:true,pointerId:id,pointerType:'touch',isPrimary:id===1});Object.defineProperty(e,'timeStamp',{value:ts});return e};
+   pad0.dispatchEvent(P('pointerdown',1,performance.now()));pad1.dispatchEvent(P('pointerdown',2,performance.now()));S.data.phase='go';S.data.greenAt=performance.now()-300;const g=S.data.greenAt;
+   pad0.dispatchEvent(P('pointerup',1,g+a));pad1.dispatchEvent(P('pointerup',2,g+b));await new Promise(r=>setTimeout(r,60));return S.data.phase+':'+(document.getElementById('message')?.textContent||'')},[a,b]);
+  ok((await duel(200,201)).includes('RIGHT LOSES'),'对决：差 1ms 没分胜负');ok((await duel(200,190)).includes('LEFT LOSES'),'对决：乱序到达判错');ok(/^idle:.*TIE/.test(await duel(200,200)),'对决：时间戳相同没有平局重来');}
  // 转盘、选座位
  await play(p,'wheel');await p.click('#action');await card(p);await p.screenshot({path:'/tmp/t-card.png'});
  await p.click('#next');await p.click('#picker-mode');await p.click('.seat-picker [data-step="1"]');ok(await p.evaluate(()=>document.querySelectorAll('.seat').length===7&&[...document.querySelectorAll('.players-count')].every(e=>e.textContent==='7')),'选人和人数步进器没有同步');await p.click('#action');await p.waitForFunction(()=>document.querySelector('.seat.selected'),{timeout:8000});const seat=await p.evaluate(()=>S.selected+1);await p.click('#action');await card(p);ok((await p.textContent('.who')).includes('第 '+seat+' 位'),'选中的人没有接上抽卡');await p.click('#next');
@@ -68,9 +79,11 @@ for(const lang of ['zh','en','th'])for(const w of [320,390]){const [c,p]=await o
 for(const mode of ['flirt','adult']){const [c,p]=await open();await p.addInitScript(mode=>localStorage.setItem('nht-prefs-v02',JSON.stringify({langs:['zh','th'],mode})),mode);await p.goto(BASE+'tonight/');ok(await p.evaluate(()=>S.mode==='ice'&&S.langs.length===2),'重开跳过了年龄确认');await c.close()}
 // 62 张牌（含两人说法）× 三种宽度 × 三语同时或单语：不横向溢出，字不压住按钮，按钮固定在屏内，四类样式都对
 await Promise.all([320,390,430].map(async width=>{const [c,p]=await open({viewport:{width,height:width===320?568:844}});await p.goto(BASE+'tonight/');await p.evaluate(()=>document.fonts.ready);
+ for(const ls of [['th','zh','en'],['en','zh','th']]){await p.evaluate(ls=>{S.langs=ls;renderNav();renderStage()},ls);await home(p);ok(await noX(p),width+' 主语言 '+ls[0]+' 首页溢出');await p.click('#mainLang');ok(await noX(p),width+' 主语言菜单溢出');await p.keyboard.press('Escape');await p.click('#start');ok(await noX(p),width+' 主语言 '+ls[0]+' 选游戏溢出');for(const g of ['pressure','duel']){await play(p,g);ok(await noX(p),width+' 主语言 '+ls[0]+' '+g+' 溢出')}}
+ await p.evaluate(()=>{S.langs=['zh','th','en'];renderNav()});await home(p);
  for(const g of ['pressure','balance','timing','duel','wheel']){await play(p,g);ok(await noX(p),width+' '+g+' 溢出');const a=await p.$('#action,#pad0');const r=await a.boundingBox();ok(r.y+r.height<=(width===320?700:844),width+' '+g+' 操作区太靠下 '+Math.round(r.y+r.height))}
  await p.click('#picker-mode');ok(await noX(p),width+' 选座溢出');
- const bad=await p.evaluate(()=>{const o=[],kinds={};S.view='game';for(const ls of [['zh','th','en'],['zh'],['th'],['en']])for(const m of ['ice','flirt','adult'])for(const x of m==='ice'?DECKS.ice.flatMap(x=>x.two?[x,{...x,...x.two}]:[x]):DECKS[m]){S.langs=ls;S.mode=m;S.card=x;S.screen='result';S.resultLabel=LOSS;renderNav();renderStage();
+ const bad=await p.evaluate(()=>{const o=[],kinds={};S.view='game';for(const ls of [['zh','th','en'],['th','zh','en'],['en','th','zh'],['zh'],['th'],['en']])for(const m of ['ice','flirt','adult'])for(const x of m==='ice'?DECKS.ice.flatMap(x=>x.two?[x,{...x,...x.two}]:[x]):DECKS[m]){S.langs=ls;S.mode=m;S.card=x;S.screen='result';S.resultLabel=LOSS;renderNav();renderStage();
    const el=document.querySelector('.card-frame>.reveal'),k=revealKind(x),slot=el.querySelector('.card-copy').getBoundingClientRect(),btn=document.querySelector('.stage>.actions').getBoundingClientRect();(kinds[k]??=new Set).add(m);const tx=el.querySelector('.reveal-text'),t=tx.getBoundingClientRect(),w=el.querySelector('.who').getBoundingClientRect(),end=el.getBoundingClientRect().bottom;
    if(document.documentElement.scrollWidth>innerWidth||[...tx.children].some(d=>d.scrollWidth>d.clientWidth+1||d.getBoundingClientRect().right>innerWidth)||t.bottom>end+1||t.top<slot.top-1||t.bottom>slot.bottom+1||btn.top<end-1||btn.bottom>innerHeight+1||[...tx.querySelectorAll('[lang]')].some(d=>parseFloat(getComputedStyle(d).fontSize)<11)||t.top<w.bottom-1||tx.querySelectorAll('[lang]').length!==ls.length||tx.firstChild.textContent.trim()!==x[ls[0]])o.push(ls.length+x.id);
    if(k==='self'&&!el.querySelector('.solo-mark')||k==='aim'&&!el.querySelector('.aim')||k==='all'&&!el.querySelector('.everyone')||k==='safe'&&!(el.querySelector('.angel')?.getBoundingClientRect().height>40&&parseFloat(el.querySelector('.card-art').style.getPropertyValue('--angel-height'))>40&&el.querySelector('.lucky').getBoundingClientRect().bottom<=t.top+1))o.push('样式 '+x.id)}
