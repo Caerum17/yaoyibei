@@ -12,8 +12,8 @@ function noX(w){const d=w.document,iw=w.innerWidth,bad=[];if(d.documentElement.s
 (async()=>{for(const v of VIEWS){const c=document.createElement('div');c.className='cell';c.innerHTML='<b>'+v+' '+W+' '+LS[0]+'</b>';const f=document.createElement('iframe');f.width=W;f.height=H;f.src='../../tonight/index.html';c.appendChild(f);row.appendChild(c);
  await new Promise(r=>f.onload=r);const w=f.contentWindow;await w.document.fonts.ready;await new Promise(r=>setTimeout(r,300));
  try{if(v==='menu')w.document.getElementById('mainLang').click();
-  if(v==='pick')w.show('pick');if(['duel','pressure','balance','timing','wheel'].includes(v)){w.S.game=v;w.show('game')}
-  if(v==='result'){w.S.game='duel';w.show('game');w.eval("S.card=DECKS.ice.find(c=>c.id==='"+(q.get('card')||'i03')+"')||DECKS.ice[3];S.screen='result';S.resultLabel=LOSS;renderStage()")}
-  await new Promise(r=>setTimeout(r,400));const b=noX(w);log(v+': langs='+w.S.langs.join()+' lang='+w.document.documentElement.lang+' '+(b.length?'溢出 '+b.join('; '):'ok'))}catch(e){log(v+': ERROR '+e.message)}}
+  if(v==='pick')w.show('pick');if(['duel','pressure','balance','timing','wheel'].includes(v)){w.eval("S.game='"+v+"'");w.show('game')}
+  if(v==='result'){w.eval("S.game='duel'");w.show('game');w.eval("S.card=DECKS.ice.find(c=>c.id==='"+(q.get('card')||'i03')+"')||DECKS.ice[3];S.screen='result';S.resultLabel=LOSS;renderStage()")}
+  await new Promise(r=>setTimeout(r,400));const b=noX(w);log(v+': langs='+w.eval('S.langs.join()')+' lang='+w.document.documentElement.lang+' '+(b.length?'溢出 '+b.join('; '):'ok'))}catch(e){log(v+': ERROR '+e.message)}}
  log('DONE')})();
 </script>
