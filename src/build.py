@@ -3,6 +3,7 @@ import json, pathlib, sys
 here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here)); import brands, i18n
 d = json.loads((here/"recipes.json").read_text())
+i18n.P.update(i18n.in_context(d))
 t = (here/"template.html").read_text()
 t = t.replace("__DATA__", json.dumps(d, ensure_ascii=False)).replace("__I18N__", json.dumps({"P":{k:list(v) for k,v in i18n.P.items()},"ING":{k:list(v) for k,v in i18n.ING.items()},"NAME_TH":i18n.NAME_TH}, ensure_ascii=False)).replace("__BRANDS__", json.dumps(list(brands.rows()), ensure_ascii=False))
 # 界面主题：themes/<id>/theme.json（GPT 交付的参数）原样嵌入，颜色只在那里改；name 是切换按钮上的名字
