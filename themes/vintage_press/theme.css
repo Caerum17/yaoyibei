@@ -2,8 +2,6 @@
 :root{--card2:#ecd9b8;--paper:#fff6de;color-scheme:light}
 body{background:var(--bg) url(art/paper.webp);max-width:480px;margin:0 auto;font-weight:500}
 header{margin:0 16px;padding:calc(8px + env(safe-area-inset-top)) 0 6px;border-bottom:2px solid var(--line)}
-header h1{display:none}
-.vpBrand{font:900 25px/1.2 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:.01em}
 #langSel,#themeBtn{background:none;border:1.5px solid var(--line);border-radius:4px;min-height:44px;font-weight:700}
 #sub{margin-top:4px}
 html[data-tab=shake] #sub{display:none}

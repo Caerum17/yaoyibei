@@ -14,10 +14,10 @@
 <meta property="og:title" content="摇一杯 · เขย่าสักแก้ว｜今晚喝什么？">
 <meta property="og:description" content="记下家里的酒，摇一摇抽一杯今晚能做的调酒。บันทึกเหล้าที่บ้าน แล้วเขย่าสุ่มค็อกเทลที่ทำได้คืนนี้">
 <meta property="og:url" content="https://drink.caerum.top/">
-<meta property="og:image" content="https://drink.caerum.top/og.jpg">
+<meta property="og:image" content="https://drink.caerum.top/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="摇一杯 Shake One：鸡尾酒海报">
+<meta property="og:image:alt" content="Shake One · 摇一杯 · เขย่าสักแก้ว">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="th_TH">
 <meta property="og:locale:alternate" content="en_US">
@@ -31,7 +31,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 header{padding:calc(14px + env(safe-area-inset-top)) 18px 6px}
-header h1{margin:0;font-size:22px}
+header h1{margin:0;font-size:22px;min-width:0}
+#brandLogo{display:block;height:38px;max-width:100%;margin:-3px 0 -2px -2px;object-fit:contain;object-position:left}
 header p{margin:2px 0 0;color:var(--mute);font-size:13px}
 main{padding:8px 16px}
 .tab{display:none}.tab.on{display:block}
@@ -205,7 +206,7 @@ if(THEME!=="classic"){themeVars(true);[["style","theme.css"],["script","theme.js
 </script>
 </head>
 <body>
-<header><div class="row" style="justify-content:space-between"><h1>🍸 <span data-i18n="appName"></span></h1><div class="hdBtns"><button id="themeBtn" onclick="openThemes()" data-i18n="themeBtn"></button><select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:4px 8px;font-size:14px"><option value="zh">中文</option><option value="en">English</option><option value="th">ไทย</option></select></div></div><p id="sub"></p></header>
+<header><div class="row" style="justify-content:space-between"><h1><img id="brandLogo" alt=""></h1><div class="hdBtns"><button id="themeBtn" onclick="openThemes()" data-i18n="themeBtn"></button><select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:4px 8px;font-size:14px"><option value="zh">中文</option><option value="en">English</option><option value="th">ไทย</option></select></div></div><p id="sub"></p></header>
 <main>
  <div id="moveBar"></div>
  <section class="tab on" id="t-shake">
@@ -301,7 +302,9 @@ const tp=s=>LANG==="zh"||!TR.P[s]?s:TR.P[s][LI[LANG]];
 const ingName=k=>LANG==="zh"?I[k].name:TR.ING[k][LI[LANG]];
 const rname=r=>LANG==="zh"?r.name:LANG==="en"?r.nameEn:TR.NAME_TH[r.id];
 const rsub=r=>LANG==="zh"?r.nameEn:LANG==="en"?r.name:r.nameEn;
-function applyStatic(){document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
+// 标志（VI 2.0）：深底的经典版用纸白，浅底的主题用黑色；跟着语言换中/英/泰
+function setLogo(){const g=$("#brandLogo");g.alt=t("appName");g.src=`brand/logo-${LANG}-${THEME==="classic"?"cream":"black"}.svg`}
+function applyStatic(){setLogo();document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;
  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
  $("#langSel").value=LANG;$("#nearChk").checked=!!S.shakeNear;}
@@ -442,7 +445,7 @@ function loadTheme(){
  Promise.race([Promise.all([load(css,"href","theme.css"),load(js,"src","theme.js")]),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),5000))])
   .then(()=>{done=true;window.THEME_START(dir);document.documentElement.classList.remove("theme-boot")})
   .catch(e=>{console.warn("theme",e.message);if(done){try{sessionStorage.setItem(THEME_OFF,THEME)}catch(_){}location.reload();return}
-   css.remove();js.remove();themeVars(false);THEME="classic";renderAll()});
+   css.remove();js.remove();themeVars(false);THEME="classic";setLogo();renderAll()});
 }
 /* ---------- render ---------- */
 function renderStats(){
