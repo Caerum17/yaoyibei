@@ -12,4 +12,6 @@ self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 // 只接管本站的 GET 请求：登录、云端酒柜、扫码查询等外部请求不经过缓存；只缓存成功的响应，错误页不进缓存
 self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!=="GET"||u.origin!==location.origin)return;
 const rel=u.pathname.slice(new URL("./",location).pathname.length);
-e.respondWith(fetch(q).then(r=>{if(r.ok&&r.type==="basic"){const cp=r.clone();caches.open(/^art\/posters\/.*\.webp$/.test(rel)?A:/^themes\/.*\.(?:webp|jpg)$/.test(rel)?T:STABLE(rel)?K:C).then(c=>c.put(q,cp)).catch(()=>{})}return r}).catch(()=>caches.match(q,{ignoreSearch:q.mode==="navigate"}).then(r=>r||(q.mode==="navigate"?caches.match("index.html"):undefined)).then(r=>r||Response.error())))});
+// 复古酒谱海报（themes/…/press/x.webp?v=N）：带版本号，内容不变，看过就直接用缓存；换了版本号存新的、删同一张的旧版
+if(u.search&&/^themes\/\w+\/press\/[\w-]+\.webp$/.test(rel))return e.respondWith(caches.open(T).then(async c=>(await c.match(q))||fetch(q).then(async r=>{if(r.ok&&r.type==="basic"){const cp=r.clone();e.waitUntil(c.delete(q,{ignoreSearch:true}).then(()=>c.put(q,cp)).catch(()=>{}))}return r})).catch(()=>fetch(q)).catch(()=>Response.error()));
+e.respondWith(fetch(q).then(r=>{if(r.ok&&r.type==="basic"){const cp=r.clone();caches.open(/^art\/posters\/.*\.webp$/.test(rel)?A:/^themes\/.*\.webp$/.test(rel)?T:STABLE(rel)?K:C).then(c=>c.put(q,cp)).catch(()=>{})}return r}).catch(()=>caches.match(q,{ignoreSearch:q.mode==="navigate"}).then(r=>r||(q.mode==="navigate"?caches.match("index.html"):undefined)).then(r=>r||Response.error())))});

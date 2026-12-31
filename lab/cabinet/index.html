@@ -1058,7 +1058,7 @@ function showMood(r){
   $("#stage").classList.add("mood");
 }
 /* ---------- ui ---------- */
-function openSheet(h){$("#sheet").innerHTML=h;$("#sheet").scrollTop=0;$("#modal").classList.add("on")}
+function openSheet(h){$("#sheet").innerHTML=h;$("#modal").classList.add("on");$("#sheet").scrollTop=0}
 function closeSheet(){if(shareState){if(shareState.url)URL.revokeObjectURL(shareState.url);shareState=null;}$("#modal").classList.remove("on");$("#sheet").classList.remove("land")}
 window.closeSheet=closeSheet;
 $("#modal").onclick=e=>{if(e.target.id==="modal")closeSheet()};
