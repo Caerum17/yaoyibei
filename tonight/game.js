@@ -26,10 +26,14 @@ function clearCycle(){epoch++;cancelAnimationFrame(frameId);frameId=0;timers.for
 function animate(fn){const e=epoch;const loop=now=>{if(e!==epoch)return;if(fn(now)!==false&&e===epoch)frameId=requestAnimationFrame(loop)};cancelAnimationFrame(frameId);frameId=requestAnimationFrame(loop)}
 function on(el,event,fn,options){el.addEventListener(event,fn,options);cleanups.push(()=>el.removeEventListener(event,fn,options))}
 function listenClick(id,fn){on($(id),'click',fn)}
-function savePrefs(){try{localStorage.setItem('nht-prefs-v02',JSON.stringify({langs:S.langs,mode:S.mode,players:S.seats}))}catch{}}
+/* 没在游戏里选过语言时：先用摇一杯里手动选过的，再看手机语言，都不是中、泰、英就用英文。三种语言仍全开，只换主语言。
+   langPicked：只有玩家自己动过语言才存 langs，否则换了手机语言会跟不上。 */
+let langPicked=false;
+function autoLang(){let l=null;try{l=localStorage.getItem('yaoyibei_lang')}catch{}if(langs.includes(l))return l;l=(navigator.language||'').slice(0,2).toLowerCase();return langs.includes(l)?l:'en'}
+function savePrefs(){try{localStorage.setItem('nht-prefs-v02',JSON.stringify({...(langPicked?{langs:S.langs,picked:true}:{}),mode:S.mode,players:S.seats}))}catch{}}
 /* S.langs 的顺序就是显示顺序：第一位是主语言（大字），其余是小字翻译。存的时候按这个顺序存，读回来也不重排。 */
 function cleanLangs(list){const out=[];for(const l of Array.isArray(list)?list:[])if(langs.includes(l)&&!out.includes(l))out.push(l);return out}
-function restorePrefs(){try{const p=JSON.parse(localStorage.getItem('nht-prefs-v02'));const saved=cleanLangs(p?.langs);if(saved.length)S.langs=saved;if(MODES.some(m=>m.id===p?.mode))S.mode=p.mode;if(Number.isInteger(p?.players)&&p.players>=2&&p.players<=12)S.seats=p.players}catch{}}
+function restorePrefs(){setMainLang(autoLang());try{const p=JSON.parse(localStorage.getItem('nht-prefs-v02'));const saved=cleanLangs(p?.langs);/* 旧版本没选过语言也会存下默认的 zh,th,en，没有 picked 标记就当没选过 */if(saved.length&&(p.picked||saved.join()!==langs.join())){S.langs=saved;langPicked=true}if(MODES.some(m=>m.id===p?.mode))S.mode=p.mode;if(Number.isInteger(p?.players)&&p.players>=2&&p.players<=12)S.seats=p.players}catch{}}
 const ROUGH=' style="filter:url(#rough)"';
 function head(title,number=null){return '<div class="stage-top"><h2 class="stage-name torn pink"><span lang="'+S.langs[0]+'"'+ROUGH+'>'+escape(title[S.langs[0]])+'</span>'+S.langs.slice(1).map(l=>'<small lang="'+l+'">'+escape(title[l])+'</small>').join('')+'</h2>'+(number!==null?'<div class="round">'+number+'<small>ROUND</small></div>':'')+'</div>'}
 function button(obj,{id='action',extra='',secondary=false}={}){return '<button type="button" class="torn '+(secondary?'secondary paper':'action pink')+(extra?' '+extra:'')+'" id="'+id+'">'+flag(obj)+'</button>'}
@@ -373,8 +377,8 @@ function picker(){
 }
 $('languages').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
  if(b.id==='mainLang'){openLangMenu(!langMenu);return}
- const m=b.dataset.main;if(m){langMenu=false;if(m===S.langs[0])renderLangs();else{setMainLang(m);savePrefs();refreshLanguage()}$('mainLang')?.focus();return}
- const l=b.dataset.lang;if(!l||!toggleLang(l))return;langMenu=false;savePrefs();refreshLanguage()});
+ const m=b.dataset.main;if(m){langMenu=false;if(m===S.langs[0]){langPicked=true;savePrefs();renderLangs()}else{setMainLang(m);langPicked=true;savePrefs();refreshLanguage()}$('mainLang')?.focus();return}
+ const l=b.dataset.lang;if(!l||!toggleLang(l))return;langMenu=false;langPicked=true;savePrefs();refreshLanguage()});
 document.addEventListener('pointerdown',ev=>{if(langMenu&&!ev.target.closest('#languages'))openLangMenu(false,false)},true);
 document.addEventListener('keydown',ev=>{if(langMenu&&ev.key==='Escape'){ev.preventDefault();openLangMenu(false)}});
 $('modes').addEventListener('click',ev=>{const m=ev.target.closest('button')?.dataset.mode;if(m&&m!==S.mode){S.mode=m;savePrefs();renderNav()}});
