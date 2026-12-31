@@ -106,6 +106,9 @@ input,select{border-radius:4px}input[type=checkbox]{accent-color:var(--gold)}
 #vp .vpCover:not(.noPlate) #vpEgg.said :is(.in,.slip){display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box}
 #vp .vpCover:not(.noPlate) #vpEgg .slip{display:block}
 #vp .vpCover:not(.noPlate) :is(.vpFl button,.vpQ,#vpAny,#vpDoor,#vpEgg:not(.said)){color:transparent;text-shadow:none;overflow:hidden}
+#vp .vpCover.wait .vpPlate{opacity:0}
+#vp .vpCover.wait:not(.noPlate) :is(.vpFl button,.vpQ,#vpAny,#vpDoor){display:flex;align-items:center;justify-content:center;color:var(--ink);text-align:center}
+#vp .vpCover.wait:not(.noPlate) #vpAny{background:var(--gold);color:var(--paper)}
 #vp .vpCover:not(.noPlate) :is(button,a):active{background:#93231520}
 #vp .vpCover :focus-visible{outline:3px solid #104999;outline-offset:-3px}
 #vp .vpCab{margin-top:6px}

@@ -26,7 +26,7 @@ let dir = "", view = "home", cur = { id: null, fl: null, from: "home" }, joke = 
 const byId = id => R.find(r => r.id === id), flOf = id => FL.find(f => f.id === id);
 
 // 首页是一整张按语言印好的主图（1080×1740），真正的按钮透明地叠在上面，位置跟着图走（见 theme.css）。
-// 图打不开、或 4 秒还没到：加 noPlate，换成看得见的文字按钮；图到了再换回来
+// 图还在下载（wait）：原位先显示按钮文字；图打不开（noPlate）：换成普通的文字按钮
 const homeHTML = () => `<div class="vpCover">
  <img class="vpPlate" src="${dir}art/home-${LANG}.webp" alt="Shake One" width="1080" height="1740" onload="VP.plate(this,1)" onerror="VP.plate(this,0)">
  <button id="vpEgg" class="vpEgg${said?' said':''}" onclick="VP.joke()"><span class="in"><span class="slip" aria-live="polite">${said?X[LANG].jokes[order[joke%4]]:x("egg")}</span></span></button>
@@ -120,7 +120,7 @@ function hooks() {
 }
 function render() {
   box.innerHTML = view === "home" ? homeHTML() : view === "recipe" ? recipeView() : top();
-  if (view === "home") { const im = $(".vpPlate"); setTimeout(() => { if (im.isConnected && !im.naturalWidth) VP.plate(im, 0); }, 4000); }
+  if (view === "home") { const im = $(".vpPlate"); setTimeout(() => { if (im.isConnected && !im.complete) im.parentElement.classList.add("wait"); }, 200); }
   else if (view === "recipe") $("#vpPic").replaceWith(print(byId(cur.id), "recipe").el);
   else if (view === "shake") { const e = document.querySelector("#result .vpRc"); if (e) { const r = byId(e.dataset.drink); $("#result").innerHTML = recipeHTML(r, true); if (artFor === r.id) showArt(r); } } // 刚加了酒：库存状态跟着变
 }
@@ -152,7 +152,7 @@ const VP = window.VP = {
   any() { const p = ALL.filter(d => d !== cur.id), id = p[Math.floor(Math.random() * p.length)]; open(id, FL.find(f => f.drinks.includes(id)).id, "any"); }, // 全部酒款随机，不连续出同一杯
   open: id => open(id, null),
   fav(id) { toggleFav(id); document.querySelectorAll(".vpFav").forEach(e => { if (e.dataset.id === id) e.outerHTML = favBtn(id); }); },
-  plate(im, ok) { im.parentElement.classList.toggle("noPlate", !ok); },
+  plate(im, ok) { const c = im.parentElement.classList; c.remove("wait"); c.toggle("noPlate", !ok); },
   joke() { // 只吐槽，不跳转；四句轮完再洗，不连着重复
     joke++; if (joke % 4 === 0) { const l = order[3]; do shuffle(order); while (joke && order[0] === l); }
     const e = $("#vpEgg"); said = true; e.classList.add("said"); e.querySelector(".slip").textContent = X[LANG].jokes[order[joke % 4]];

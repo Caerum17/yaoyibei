@@ -154,6 +154,9 @@ for(const f of ['theme.css','theme.js']){const [c,p]=await open({serviceWorkers:
  await p.unroute('**/themes/vintage_press/theme.js');const q=await c.newPage();await q.goto(BASE);await ready(q);await c.close()}
 // 图片全缺：文字和按钮照样能用
 {const [c,p]=await open();await p.route(/\.webp/,r=>r.abort());await p.goto(LAB);await ready(p);await p.waitForTimeout(300);ok(await p.evaluate(()=>{const c=e=>getComputedStyle(e).color;return document.querySelector('.vpCover').classList.contains('noPlate')&&[...document.querySelectorAll('.vpCover button,.vpCover a,.vpQ')].every(e=>e.offsetHeight>20&&c(e)!=='rgba(0, 0, 0, 0)')}),'缺主图没有文字替代');await p.screenshot({path:OUT+'noimg-home.png'});await p.click('[data-fl=fresh]');await p.waitForTimeout(200);await p.waitForSelector('#vp .vpRc[data-state=bad]');ok(await p.isVisible('.vpPic b')&&await p.isVisible('#vp ol.vpDup li'),'缺酒图没有文字替代');await c.close()}
+// 首页主图下载慢：原位先显示按钮文字、能点；图到了文字收起
+{const [c,p]=await open({serviceWorkers:'block'});let go;const hold=new Promise(r=>go=r);await p.route(/home-\w+\.webp/,async r=>{await hold;await r.continue()});await p.goto(LAB,{waitUntil:'commit'});await ready(p);await p.waitForSelector('.vpCover.wait');
+ const vis=()=>p.evaluate(()=>[...document.querySelectorAll('.vpFl button,.vpQ,#vpAny,#vpDoor')].filter(e=>getComputedStyle(e).color!=='rgba(0, 0, 0, 0)').length);ok(await vis()===7,'主图没到时按钮文字看不见');await p.screenshot({path:OUT+'home-wait.png'});go();await p.waitForSelector('.vpCover:not(.wait)');ok(await vis()===0,'主图到了文字没有收起');await p.click('#vpAny');ok(await p.isVisible('#vp .vpRc'),'首页按钮');await c.close()}
 // 扫分享二维码进来 → 摇一杯
 {const [c,p]=await open();await p.goto(LAB+'?d=highball&l=zh');await p.waitForSelector('#land');await p.waitForTimeout(800);await p.click('#land .btn');await p.waitForSelector('#result .vpRc',{state:'visible',timeout:5000}).catch(()=>ok(false,'落地页摇一杯'));ok(!p.errs.length,'落地页报错 '+p.errs);await c.close()}
 // 三语文字和海报口径一致：泰文步骤写出实际软饮；苏打水少许是 A splash，盐还是 A pinch
