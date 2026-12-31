@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const BASE=process.argv[2]||'http://localhost:8765/';
 const fails=[];const ok=(c,m)=>{if(!c)fails.push(m)};
 (async()=>{const b=await chromium.launch();
-const open=async(o={})=>{const c=await b.newContext({viewport:{width:390,height:844},...o});const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));return [c,p]};
+const open=async(o={})=>{const c=await b.newContext({viewport:{width:390,height:844},locale:'zh-CN',...o});const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));return [c,p]};
 const card=p=>p.waitForSelector('.reveal',{timeout:15000});
 // 进游戏：首页「开始」→ 选游戏；已经在游戏里就先退回选游戏
 const play=async(p,g)=>{if(await p.isVisible('#start'))await p.click('#start');else if(await p.isVisible('#stage'))await p.click('#back');await p.click(`[data-game=${g}]`)};
