@@ -1,5 +1,4 @@
-/* Vintage Press（调酒）首页和酒谱页。海报、文案排版和分享图都用主页面原来的那一套，皮肤不带自己的画。由 src/template.html 的 loadTheme() 加载，直接用主页面的酒谱、酒柜、三语、收藏和文案库。
-   酒柜只通过原来的 editBottle / toggleMix 写入。口味 → 酒见 theme.json 的 flavors[].drinks（第一款每次打开先出）。 */
+/* Vintage Press · localized recipe prints with live cabinet details. */
 (() => {
 const X = {
 zh: { q: "今晚，想喝点什么？", fresh: "清爽一点", sweet: "甜一点", rich: "浓郁一点", sour: "酸一点", any: "随便，听你的",
@@ -48,28 +47,52 @@ function recipeView() {
   const r = byId(cur.id), f = cur.fl && flOf(cur.fl);
   return top(favBtn(r.id)) + `<div class="vpRc" data-drink="${r.id}" style="--fl:${f ? f.ink : TH.text}">
   <div class="vpPic"></div>
+  <div class="vpPrintBar"><button class="vpGo" id="vpShare" onclick="openShare('${r.id}')">${x("share")}</button>
+  ${f ? `<button class="vpOut" id="vpSwap" onclick="VP.flavor('${f.id}','swap')">${x("swap")} ↻</button>` : ""}</div>
+  <details class="vpInventory" open><summary>${LANG==="th"?"วัตถุดิบในตู้":LANG==="en"?"Ingredients & stock":"配料与酒柜"}</summary>
   <div class="vpTx"><div class="fl">${f ? x(f.id) : r.tags.map(tp).join(" · ")}</div><h2>${rname(r)}</h2><div class="mt">${rsub(r)} · ${tp(r.glass)} · ${"★".repeat(r.difficulty)}</div></div>
   ${r.ingredients.map((g, i) => `<button class="vpLine" data-item="${g.item}" onclick="VP.item(${i})" title="${x("tap")}"><span>${ingName(g.item)}${g.optional ? ` <small style="display:inline">${t("optional")}</small>` : ""}<small class="${state(g)}">${stText(g)}</small></span><span class="n">${amount(g)} ›</span></button>`).join("")}
   <ol>${r.steps.map(s => `<li>${tp(s)}</li>`).join("")}</ol>
-  <button class="vpGo" id="vpShare" onclick="openShare('${r.id}')">${x("share")}</button>
-  ${f ? `<button class="vpOut" id="vpSwap" onclick="VP.flavor('${f.id}','swap')">${x("swap")} ↻</button>` : ""}
+  </details>
   ${check(r).length ? "" : `<button class="vpOut" id="vpMade" onclick="makeIt('${r.id}')">${t("makeIt")}</button>`}
   ${f ? `<button class="vpOut" id="vpAgain" onclick="VP.home()">${x("again")} ↩</button>` : ""}</div>`;
 }
-/* 酒谱大图：和经典版同一套海报、文案和排版（loadArt / fillArt），换皮肤不换画。
-   酒柜变了重画页面时，同一张海报原样放回去；换语言时同一句话换成新语言 */
-function poster() {
-  const r = byId(cur.id), old = pic;
-  if (!old || old.id !== r.id || old.lang !== LANG) {
-    const el = document.createElement("div"), p = pic = { id: r.id, lang: LANG, el, ap: null }, cid = old && old.id === r.id && old.ap ? old.ap._cid : null;
-    if (old && old.ap) old.ap.destroy();
-    el.className = "vpPic"; el.innerHTML = `<div class="vpArt"></div><b>${esc(r.nameEn)}</b>`;
-    Promise.all([ART_POSTERS.includes(r.id) ? loadArt(r.id) : Promise.reject(new Error("no poster")), loadLib()]).then(([{ cfg, cp }, lib]) => {
-      if (pic !== p) return;
-      p.ap = new ArtPoster(el.firstChild, cfg); return fillArt(p.ap, r, cp, lib, cid);
-    }).catch(() => { if (p.ap) p.ap.destroy(); p.ap = null; el.classList.add("noimg"); }); // 断网又没看过这张：显示酒名
-  }
-  box.querySelector(".vpPic").replaceWith(pic.el);
+
+const printURL = (id,lang=LANG) => dir+"press/"+id+"-"+lang+".jpg";
+function poster(){
+  const r=byId(cur.id), el=box.querySelector(".vpPic"), img=new Image();
+  img.alt=rname(r); img.width=1080; img.height=1872;
+  img.onload=()=>el.parentElement?.classList.add("vpReady");
+  img.onerror=()=>{el.hidden=true};
+  el.append(img); img.src=printURL(r.id);
+}
+// Use the same JPEG for the visible print, native share and download.
+// Keep the original composer available for photo, text and QR customizations.
+function pressHooks(){
+  const composer=window.openShare, oldArt=window.showArt;
+  window.showArt=function(r){
+    if(!ALL.includes(r.id))return oldArt(r);
+    if(artAP){artAP.destroy();artAP=null}
+    artFor=r.id;
+    const img=new Image();img.alt=rname(r);img.style.cssText="display:block;width:100%;height:auto";
+    img.onerror=()=>{if(artFor===r.id && img.isConnected){hideArt();showMood(r)}};
+    $("#artBox").replaceChildren(img);img.src=printURL(r.id);
+    $("#artHint").textContent=t("tapAgain");$("#shakeZone").classList.add("art");return true;
+  };
+  window.openShare=function(id){
+    if(!ALL.includes(id))return composer(id);
+    const lang=LANG,url=printURL(id,lang);
+    const st=shareState={id,photo:null,blob:null,url:null,ap:null,line:"press",qr:false,n:0};
+    track("share_open",id);
+    openSheet(backButton()+'<div id="vpProof"></div><button class="btn" id="shGo" disabled onclick="shareGo()">'+t("shShare")+'</button><button class="btn ghost" id="vpCompose">'+({zh:"自定义分享图",th:"ปรับแต่งภาพแชร์",en:"Customize share card"})[lang]+'</button>');
+    const target=$("#vpProof"),img=new Image();img.alt=rname(byId(id));img.src=url;target.append(img);
+    $("#vpCompose").onclick=()=>{closeSheet();composer(id)};
+    fetch(url).then(res=>{if(!res.ok)throw Error();return res.blob()}).then(blob=>{
+      if(shareState!==st)return;
+      if(!blob.type.startsWith("image/"))throw Error();
+      st.blob=blob;st.url=URL.createObjectURL(blob);$("#shGo").disabled=false;
+    }).catch(()=>{if(shareState===st){target.textContent=t("shFail")}});
+  };
 }
 function render() { box.innerHTML = view === "home" ? homeHTML() : view === "recipe" ? recipeView() : top(); if (view === "recipe") poster(); }
 function go(v) { view = v; if (v === "home") said = false; document.documentElement.dataset.vp = v; render(); scrollTo(0, 0); }
@@ -117,14 +140,13 @@ const VP = window.VP = {
 };
 
 window.THEME_START = d => {
-  dir = d;
+  dir = d; pressHooks();
   box = document.createElement("div"); box.id = "vp"; $("#t-shake").prepend(box);
   document.documentElement.dataset.tab = "shake";
   // 原来的摇一摇（按钮、晃手机、扫码进来的「摇一杯试试」）都转到酒柜模式那一屏
   const shake = window.doShake; window.doShake = () => { if (view !== "shake") go("shake"); shake(); };
-  // 酒谱列表、收藏、差一样里点开的酒，也用大图酒谱页；分享用原来的分享面板，只告诉它屏幕上是哪张海报
+  // 酒谱列表、收藏、差一样里点开的酒，也用大图酒谱页
   window.showRecipe = id => { closeSheet(); VP.open(id); };
-  const live = window.liveArt; window.liveArt = id => view === "recipe" && pic && pic.id === id && pic.ap || live(id);
   // 酒柜、语言变了，主题页跟着更新
   const all = window.renderAll; window.renderAll = () => { all(); render(); };
   document.querySelectorAll("nav button").forEach(n => n.addEventListener("click", () => { document.documentElement.dataset.tab = n.dataset.t; if (n.dataset.t === "shake") go("home"); }));

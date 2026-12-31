@@ -87,3 +87,14 @@ input,select{border-radius:4px}input[type=checkbox]{accent-color:var(--gold)}
 #mood .m1{background:none;color:var(--gold)}
 #scan .bar2{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){#shaker.go{animation:none}#shaker,#mood{transition:none}#vp button:active{transform:none}}
+
+.vpRc .vpPic{aspect-ratio:1080/1872;border:none;background:#fff6e6}
+.vpRc .vpPic img{display:block;width:100%;height:auto}
+#vp .vpPrintBar{display:flex;gap:10px;margin:10px 0}
+#vp .vpPrintBar button{flex:1;margin:0;padding:11px 4px;font-size:17px;line-height:1.5;min-height:48px;color:#17120f;border:0;background:none;font-weight:900}
+#vp .vpPrintBar #vpSwap{color:#fff6e6;background:#c61d09;transform:skew(-5deg);border-radius:35% 6% 32% 6%}
+.vpInventory{border-block:2px solid #221911;padding:10px 0}
+.vpInventory summary{font-weight:800;cursor:pointer;padding:6px 0}
+.vpReady ol{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+#vpProof img{display:block;max-height:57svh;width:100%;object-fit:contain;margin:8px auto}
+#vpCompose{margin-top:10px}
