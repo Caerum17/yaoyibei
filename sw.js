@@ -1,4 +1,4 @@
-const C="yaoyibei-v57",A="yaoyibei-art",K="yaoyibei-static",T="yaoyibei-theme";
+const C="yaoyibei-v58",A="yaoyibei-art",K="yaoyibei-static",T="yaoyibei-theme";
 // C：随版本更新（页面、脚本、文案库）。A：海报大图，看过一次就存。K：几乎不变的大文件（扫码组件、字体、海报配置），
 // 不随版本清空，安装新版本时只补下载缺的，老用户每次更新不用再下载约 1.5MB；联网时照样先取最新再更新缓存
 // T：界面主题的图片，用过才存，不在安装清单里（缺一张图不会拖垮整次更新）
@@ -12,4 +12,6 @@ self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 // 只接管本站的 GET 请求：登录、云端酒柜、扫码查询等外部请求不经过缓存；只缓存成功的响应，错误页不进缓存
 self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!=="GET"||u.origin!==location.origin)return;
 const rel=u.pathname.slice(new URL("./",location).pathname.length);
+// 复古酒谱海报（themes/…/press/x.webp?v=N）：带版本号，内容不变，看过就直接用缓存；换了版本号存新的、删同一张的旧版
+if(u.search&&/^themes\/\w+\/press\/[\w-]+\.webp$/.test(rel))return e.respondWith(caches.open(T).then(async c=>(await c.match(q))||fetch(q).then(async r=>{if(r.ok&&r.type==="basic"){const cp=r.clone();e.waitUntil(c.delete(q,{ignoreSearch:true}).then(()=>c.put(q,cp)).catch(()=>{}))}return r})).catch(()=>fetch(q)).catch(()=>Response.error()));
 e.respondWith(fetch(q).then(r=>{if(r.ok&&r.type==="basic"){const cp=r.clone();caches.open(/^art\/posters\/.*\.webp$/.test(rel)?A:/^themes\/.*\.webp$/.test(rel)?T:STABLE(rel)?K:C).then(c=>c.put(q,cp)).catch(()=>{})}return r}).catch(()=>caches.match(q,{ignoreSearch:q.mode==="navigate"}).then(r=>r||(q.mode==="navigate"?caches.match("index.html"):undefined)).then(r=>r||Response.error())))});

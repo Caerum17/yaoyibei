@@ -21,7 +21,7 @@ nav button.on{color:var(--gold)}nav button.on span{border-bottom:3px solid;paddi
 .vpFl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #vp .vpFl button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:74px;padding:4px 6px;border:1.5px solid var(--line);border-radius:4px;background:none;font-size:clamp(14px,4.1vw,18px);font-weight:800;line-height:1.35}
 .vpFl img{flex:none;width:clamp(50px,17vw,70px);height:clamp(50px,17vw,70px);object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1) brightness(1.12)}/* 底色提到纯白，叠在纸上看不出方框 */
-#vp .vpGo,.vpSheet .vpGo{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;padding:12px;border:0;border-radius:4px;background:var(--gold);color:var(--paper);font-size:clamp(18px,5.4vw,23px);font-weight:900;line-height:1.35;text-align:center;text-decoration:none;box-sizing:border-box}
+:is(#vp,#result) .vpGo,.vpSheet .vpGo{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;padding:12px;border:0;border-radius:4px;background:var(--gold);color:var(--paper);font-size:clamp(18px,5.4vw,23px);font-weight:900;line-height:1.35;text-align:center;text-decoration:none;box-sizing:border-box}
 #vp .vpGo.tilt{margin:16px 0 14px;transform:rotate(-.6deg)}
 #vp button:active{transform:translateY(2px)}
 /* 彩蛋贴纸：压在主图右下角手腕上，避开壶盖和标题。按钮四周的透明边让点按区不小于 44px */
@@ -44,33 +44,41 @@ nav button.on{color:var(--gold)}nav button.on span{border-bottom:3px solid;paddi
 /* 酒谱页 */
 .vpTop{display:flex;align-items:center;justify-content:space-between}
 #vp .vpBack{min-height:44px;padding:4px 12px 4px 0;border:0;background:none;font-size:16px;font-weight:800}
-#vp .vpFav{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 0 4px 12px;border:0;background:none;font-weight:800;font-size:16px}
-#vp .vpFav[aria-pressed=true]{color:var(--gold)}
-/* 通栏大图：海报引擎按 4:5 排版；加载前先占位 */
-.vpPic{margin:4px -16px 0;border-block:2px solid var(--line);background:var(--card)}
-.vpArt{aspect-ratio:4/5}.vpPic.noimg .vpArt{display:none}
-.vpPic b{display:none}
-.vpPic.noimg{display:grid;place-items:center;aspect-ratio:5/3;padding:16px;text-align:center}
-.vpPic.noimg b{display:block;font:italic 900 clamp(34px,12vw,56px)/1.05 Georgia,serif}
+:is(#vp,#result) .vpFav{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 0 4px 12px;border:0;background:none;font-weight:800;font-size:16px}
+:is(#vp,#result) .vpFav[aria-pressed=true]{color:var(--gold)}
+/* 整张印刷海报：先按 1080×1872 占好位置，图到之前显示酒名，图来了页面不跳 */
+.vpPic{position:relative;display:grid;place-items:center;aspect-ratio:1080/1872;margin:4px -16px 0;background:#fff6e6;overflow:hidden}
+.vpPic img{grid-area:1/1;display:block;width:100%;height:100%;-webkit-touch-callout:default}
+.vpPic b{grid-area:1/1;padding:16px;text-align:center;font:italic 900 clamp(34px,12vw,56px)/1.25 Georgia,"Noto Serif Thai",serif}
+.vpPic[data-state=ok] b{visibility:hidden}
+.vpPic[data-state=bad]{aspect-ratio:5/3;border-block:2px solid var(--line)}
+/* 印在海报上的字（酒名、用量、步骤）下面不再写一遍；读屏软件还能读到。图没来才显示 */
+.vpRc:is([data-state=ok],[data-state=wait]) .vpDup{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;margin:0;padding:0}
+.vpBar{display:flex;gap:10px;margin:12px 0 0}
+#vp .vpBar>*,#result .vpBar>*{flex:1;margin:0;min-width:0}
+.vpStock{margin:16px 0 0;padding-bottom:6px;border-bottom:2px solid;font-size:17px;line-height:1.4}
 .vpTx{padding:14px 0 6px;overflow-wrap:anywhere}.vpTx h2{font-size:clamp(27px,8vw,36px);font-weight:900;line-height:1.3;margin:2px 0}
 .vpTx .fl{font-weight:800;font-size:15px}.vpTx .mt{color:var(--mute);font-size:14px;line-height:1.5}
-.vpRc{color:var(--fl)}
-#vp .vpLine{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:8px 2px;border:0;border-bottom:1px solid;background:none;font-size:17px;font-weight:800;text-align:left}
+.vpRc{position:relative;color:var(--fl,var(--ink))}
+:is(#vp,#result) .vpLine{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:8px 2px;border:0;border-bottom:1px solid;background:none;font-size:17px;font-weight:800;text-align:left}
 .vpLine small{display:block;font-size:13px;font-weight:600;color:var(--mute)}.vpLine small.ok{color:var(--green)}
 .vpLine .n{white-space:nowrap}
 .vpRc ol{color:var(--ink);font-size:16px;margin:14px 0 18px}.vpRc li{margin:8px 0}
-#vp .vpOut{width:100%;min-height:48px;margin-top:10px;padding:10px;border:1.5px solid;border-radius:4px;background:none;font-weight:800;font-size:16px}
+:is(#vp,#result) .vpOut{width:100%;min-height:48px;margin-top:10px;padding:10px;border:1.5px solid;border-radius:4px;background:none;font-weight:800;font-size:16px}
 
 /* 材料详情（装在原来的底部面板里） */
 .vpSheet h3{margin:0;font-size:23px;line-height:1.35}
 .vpSheet .st{border-block:1px solid var(--line);padding:12px 0;margin:12px 0;font-size:16px;line-height:1.6}
 .vpSheet .st b.ok{color:var(--green)}
+.vpSheet .buyGuide button,.vpSheet .buyGuide a{min-height:44px}
 .vpSheet .btn+.btn,.vpSheet .vpGo+.btn{margin-top:10px}
 
 /* 哪一屏：首页 home、酒谱 recipe、酒柜模式 shake（原来的摇一摇） */
 #partyEntry{display:none}
 html:not([data-vp=shake]) :is(#shakeZone,#result){display:none}
 html[data-vp=shake] #vp>:not(.vpTop){display:none}
+/* 酒柜模式摇出来的海报和酒谱页一样通栏 */
+#shakeZone.art{padding:0 0 18px}#artBox{max-width:none;margin:0;overflow:visible;border-radius:0}
 
 /* 原有组件换成纸面配色；功能和结构不变 */
 .card,.sheet{border:1.5px solid var(--line);border-radius:4px}
@@ -87,3 +95,8 @@ input,select{border-radius:4px}input[type=checkbox]{accent-color:var(--gold)}
 #mood .m1{background:none;color:var(--gold)}
 #scan .bar2{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){#shaker.go{animation:none}#shaker,#mood{transition:none}#vp button:active{transform:none}}
+/* 默认分享面板 */
+#vpProof{margin:12px 0}
+#vpProof img{display:block;width:auto;height:auto;max-width:100%;max-height:57vh;max-height:57svh;margin:0 auto;box-shadow:0 2px 14px #20181040;-webkit-touch-callout:default}
+#vpProof .shWait{aspect-ratio:auto;height:57vh;height:57svh;margin:0;background:var(--card2);color:var(--mute)}
+#vpCustom{margin-top:10px}

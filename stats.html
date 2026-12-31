@@ -75,7 +75,7 @@ async function load(){
  const k=(n,l,s)=>`<div class="k"><b>${n??0}</b><span>${l}</span>${s?`<small>${s}</small>`:""}</div>`;
  const maxV=Math.max(1,...D.map(d=>d.visitors));
  const langs=Object.entries(data.langs||{}).map(([l,n])=>[{zh:"中文",th:"泰文",en:"英文"}[l]||l,n]).sort((a,b)=>b[1]-a[1]);
- const how={preset:"默认文案",next:"换过一句",own:"自己写的"};
+ const how={press:"复古酒谱海报",preset:"默认文案",next:"换过一句",own:"自己写的"};
  const shareHow=Object.entries(data.share_how||{}).map(([k,n])=>[k.split("+").map((x,i)=>i?"带照片":how[x]||x).join(" · "),n]).sort((a,b)=>b[1]-a[1]);
  let internal='无法保存排除设置';
  try{localStorage.setItem('caerum-internal','1');internal='本浏览器已排除后续统计'}catch{}
