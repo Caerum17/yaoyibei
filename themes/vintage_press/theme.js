@@ -119,7 +119,6 @@ const VP = window.VP = {
 window.THEME_START = d => {
   dir = d;
   box = document.createElement("div"); box.id = "vp"; $("#t-shake").prepend(box);
-  const b = document.createElement("div"); b.className = "vpBrand"; b.textContent = "CAERUM"; $("header .row").prepend(b);
   document.documentElement.dataset.tab = "shake";
   // 原来的摇一摇（按钮、晃手机、扫码进来的「摇一杯试试」）都转到酒柜模式那一屏
   const shake = window.doShake; window.doShake = () => { if (view !== "shake") go("shake"); shake(); };
