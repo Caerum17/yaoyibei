@@ -26,13 +26,15 @@ let dir = "", view = "home", cur = { id: null, fl: null, from: "home" }, joke = 
 const byId = id => R.find(r => r.id === id), flOf = id => FL.find(f => f.id === id);
 const img = (src, alt) => `<img src="${src}" alt="${alt || ""}" onerror="this.parentNode.classList.add('noimg');this.remove()">`; // 缺图时留下文字
 
-// 彩蛋贴纸：没点过是带英文的图（图加载不了就显示同义的本地文字），点了换成本地化的回复纸片，不叠在英文图上
-const eggHTML = () => `<button class="vpEgg${said ? " said" : ""}" id="vpEgg" ${said ? "" : `aria-label="${esc(x("egg"))}"`} onclick="VP.joke()"><span class="in">${said ? "" : img(dir + "art/egg.webp")}<span class="slip" aria-live="polite">${said ? X[LANG].jokes[order[joke % 4]] : x("egg")}</span></span></button>`;
-const homeHTML = () => `<div class="vpHero">${img(dir + "art/hero.webp", "SHAKE ONE")}<b aria-hidden="true">SHAKE<br><i>ONE</i></b>${eggHTML()}</div>
+// The artwork has a fixed 540 x 870 layout. Controls stay native, with text fallback on image failure.
+const homeHTML = () => `<div class="vpCover">
+ <img class="vpPlate" src="${dir}art/home-${LANG}.webp" alt="Shake One" width="1080" height="1740" onerror="this.parentElement.classList.add('noPlate')">
+ <button id="vpEgg" class="vpEgg${said?' said':''}" onclick="VP.joke()"><span class="in"><span class="slip" aria-live="polite">${said?X[LANG].jokes[order[joke%4]]:x("egg")}</span></span></button>
  <h2 class="vpQ">${x("q")}</h2>
- <div class="vpFl">${FL.map(f => `<button data-fl="${f.id}" onclick="VP.flavor('${f.id}')"><span style="display:contents">${img(dir + "art/" + f.id + ".webp")}</span>${x(f.id)}</button>`).join("")}</div>
- <button class="vpGo tilt" id="vpAny" onclick="VP.any()"><span aria-hidden="true">⚄</span>${x("any")}</button>
- <a class="vpDoor" id="vpDoor" href="tonight/"><span>${x("door")}\u00a0→</span><span class="pic">${img(dir + "art/door.webp")}</span></a>
+ <div class="vpFl">${['fresh','sweet','rich','sour'].map(k=>`<button data-fl="${k}" onclick="VP.flavor('${k}')">${x(k)}</button>`).join('')}</div>
+ <button class="vpGo" id="vpAny" onclick="VP.any()">${x("any")}</button>
+ <a class="vpDoor" id="vpDoor" href="tonight/">${x("door")}</a>
+ </div>
  <button class="vpCab" id="vpCab" onclick="askMotion();doShake()"><span>${x("cab")}</span><span aria-hidden="true">›</span></button>
  <p class="vpSmall">${t("stAge")}</p>`;
 

@@ -100,3 +100,23 @@ input,select{border-radius:4px}input[type=checkbox]{accent-color:var(--gold)}
 #vpProof img{display:block;width:auto;height:auto;max-width:100%;max-height:57vh;max-height:57svh;margin:0 auto;box-shadow:0 2px 14px #20181040;-webkit-touch-callout:default}
 #vpProof .shWait{aspect-ratio:auto;height:57vh;height:57svh;margin:0;background:var(--card2);color:var(--mute)}
 #vpCustom{margin-top:10px}
+
+/* Home art is localized. Hit areas track the plate, including after zoom or rotation. */
+#vp .vpCover{position:relative;margin-inline:-12px}
+#vp .vpPlate{display:block;width:100%;height:auto}
+#vp .noPlate .vpPlate{display:none}
+#vp .noPlate .vpEgg{position:static;width:100%;transform:none}
+#vp .noPlate .vpEgg .slip{display:block}
+#vp .vpCover:not(.noPlate) :is(.vpFl,.vpQ,#vpEgg,#vpAny,#vpDoor){position:absolute;left:0;width:100%;margin:0;padding:0;min-height:0;box-sizing:border-box;border:0;background:none;transform:none}
+#vp .vpCover:not(.noPlate) .vpFl{top:50%;height:23.7%;gap:0;grid-template-rows:1fr 1fr}
+#vp .vpCover:not(.noPlate) .vpFl button{border:0;min-height:0;background:none}
+#vp .vpCover:not(.noPlate) .vpQ{top:39%;height:11%}
+#vp .vpCover:not(.noPlate) #vpAny{top:73.7%;height:13.6%}
+#vp .vpCover:not(.noPlate) #vpDoor{top:87.3%;left:7%;width:86%;height:12.7%}
+#vp .vpCover:not(.noPlate) #vpEgg{top:27%;height:10%;left:64%;width:34%;min-width:0;min-height:44px;transform:rotate(-7deg)}
+#vp .vpCover:not(.noPlate) #vpEgg.said{left:52%;width:46%;top:25%;height:12%}
+#vp .vpCover:not(.noPlate) #vpEgg .slip{display:block}
+#vp .vpCover:not(.noPlate) :is(.vpFl button,.vpQ,#vpAny,#vpDoor,#vpEgg:not(.said)){color:transparent;text-shadow:none;overflow:hidden}
+#vp .vpCover:not(.noPlate) :is(button,a):active{background:#93231520}
+#vp .vpCover :focus-visible{outline:3px solid #104999;outline-offset:-3px}
+#vp .vpCab{margin-top:6px}
