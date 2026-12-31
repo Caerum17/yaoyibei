@@ -39,7 +39,7 @@ const job=async(lang,w)=>{const [c,p]=await open({viewport:{width:w,height:844},
    const im=await poster(p);ok(!artErr(im,id,lang),tag+' 酒谱大图 '+id+JSON.stringify(im));
    if(w===390&&(k===0||lang==='zh'))await shot('r-'+id,{fullPage:true});else if(id==='highball')await shot('r-highball');await p.click('#vpSwap')}
   ok(got.slice().sort().join()===f.drinks.slice().sort().join(),tag+' 同口味没有轮完三款 '+got);await p.click('.vpBack')}
- await p.evaluate(()=>VP.open('highball'));await p.click('[data-item=scotch]');await fit(p,tag+' 材料');await shot('item');await p.click('#vpItem .btn.ghost');
+ await p.evaluate(()=>VP.open('highball'));await p.click('[data-item=scotch]');await fit(p,tag+' 材料');await shot('item');await p.click('.guideBack');
  await posterOK(p);await p.click('#vpShare');await shReady(p);const bx=async()=>{await fit(p,tag+' 分享');const b=await p.evaluate(()=>[...document.querySelectorAll('#sheet .btn,#sheet .shQr')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return [r.left,innerWidth-r.right,r.height,e.scrollWidth-e.clientWidth]}));ok(b.length>=4&&b.every(v=>v[0]>=0&&v[1]>=0&&v[2]>=43&&v[3]<=1),tag+' 分享面板按钮 '+JSON.stringify(b))};
  ok(await p.isChecked('#shQr'),tag+' 二维码不是默认有');await bx();await shot('share-qr');await p.evaluate(()=>document.querySelector('#shQr').scrollIntoView({block:'center'}));await shot('share-panel');await changed(p,()=>p.click('.shQr'));await bx();await shot('share-panel-noqr');await p.mouse.click(5,5);
  await p.click('#themeBtn');await fit(p,tag+' 主题面板');await shot('theme');await p.mouse.click(5,5);
@@ -53,12 +53,12 @@ for(const w of [320,390,430])await Promise.all(['zh','en','th'].map(l=>job(l,w))
 // 2. 高球全流程：看详情不改数据 → 确认后才进酒柜 → 状态更新
 {const [c,p]=await open({acceptDownloads:true});await p.goto(LAB);await ready(p);const S=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('yaoyibei')));const s0=JSON.stringify(await S());
  await p.click('[data-fl=fresh]');ok(await drink(p)==='highball','清爽第一杯不是高球');ok(!await p.$('#vpMade'),'缺材料时不该有“我做了”');
- await p.click('[data-item=scotch]');await p.click('#vpAdd');ok(await p.inputValue('#fType')==='scotch','没有预选苏格兰威士忌');await p.mouse.click(5,5);
+ await p.click('[data-item=scotch]');ok(await p.isVisible('.buyGuide .btn'),'没有“加入酒柜”按钮');await p.click('.guideBack');
  ok(JSON.stringify(await S())===s0,'没确认就改了酒柜');
- await p.click('[data-item=scotch]');await p.click('#vpAdd');await p.fill('#fBrand','Test Scotch');await p.click('#sheet .btn:has-text("保存")');
- let s=await S();ok(s.bottles.length===3&&s.bottles[2].type==='scotch'&&s.bottles[2].brand==='Test Scotch'&&s.bottles[2].left===700,'酒没有放进酒柜');ok(await p.isVisible('[data-item=scotch] small.ok'),'材料状态没更新');
- await p.click('[data-item=soda]');await p.click('#vpAdd');s=await S();ok(s.mixers.includes('soda'),'苏打水没有记到辅料');
- await p.click('[data-item=soda]');ok(!await p.$('#vpAdd'),'已有的辅料不该再出现加入按钮');await p.click('#vpItem .btn.ghost');await p.screenshot({path:OUT+'flow-ready.png',fullPage:true});
+ await p.click('[data-item=scotch]');await p.click('.buyGuide .btn');
+ let s=await S();ok(s.bottles.length===3&&s.bottles[2].type==='scotch'&&s.bottles[2].brand==='Johnnie Walker Red'&&s.bottles[2].left===700,'酒没有放进酒柜');ok(await p.isVisible('[data-item=scotch] small.ok'),'材料状态没更新');
+ await p.click('[data-item=soda]');await p.click('.buyGuide .btn');s=await S();ok(s.mixers.includes('soda'),'苏打水没有记到辅料');
+ await p.click('[data-item=soda]');ok(!await p.$('.buyGuide .btn'),'已有的辅料不该再出现加入按钮');await p.click('.guideBack');await p.screenshot({path:OUT+'flow-ready.png',fullPage:true});
  // 收藏：记住、列表能找到、从列表点开是大图页、返回回到列表、能取消；不进酒柜数据
  const s1=JSON.stringify(await S());await p.click('#vpFav');ok(await p.getAttribute('#vpFav','aria-pressed')==='true','收藏没亮');ok(JSON.stringify(await S())===s1,'收藏写进了酒柜数据');
  await p.reload();await ready(p);await p.click('nav [data-t=rec]');await p.click('#filter .chip:has-text("收藏")');ok(await p.locator('#recList .rc').count()===1,'收藏列表');await p.screenshot({path:OUT+'flow-fav.png'});
@@ -78,7 +78,7 @@ for(const w of [320,390,430])await Promise.all(['zh','en','th'].map(l=>job(l,w))
  // 酒柜变了重画页面时画和话不变；换语言换成新语言的同一句
  {const c0=await p.evaluate(()=>liveArt('highball')._cid),v0=(await poster(p)).txt;await p.evaluate(()=>renderAll());ok((await poster(p)).txt===v0,'重画后文案变了');await p.selectOption('#langSel','th');await posterOK(p);ok((await poster(p)).lang==='th'&&await p.evaluate(async c0=>{const a=liveArt('highball');if(a._cid===c0)return true;/* 原来那句没有泰文或放不下，才允许换别句 */const e=(await loadLib()).find(e=>e.id===c0),x=e&&e.th&&artText(R.find(r=>r.id==='highball'),e);return !!e&&!(x&&a.fits(x))},c0),'换语言');await p.selectOption('#langSel','zh');await posterOK(p)}
  // 做一杯
- await p.click('[data-item=scotch]');await p.click('#vpItem .btn.ghost');await p.click('#vpMade');s=await S();ok(s.bottles[2].left===655&&s.made===1,'“我做了”没有扣酒量');await shReady(p);await p.mouse.click(5,5);
+ await p.click('[data-item=scotch]');await p.click('.guideBack');await p.click('#vpMade');s=await S();ok(s.bottles[2].left===700&&s.made===1,'“我做了”只记次数，不扣酒量');await shReady(p);await p.mouse.click(5,5);
  // 随机与换杯：不连续重复；彩蛋四句轮完不重复、不跳转
  await p.click('.vpBack');const seen=[];for(let i=0;i<150;i++)seen.push(await p.evaluate(()=>{VP.any();return document.querySelector('.vpRc').dataset.drink}));
  ok(new Set(seen).size===12,'随机没有覆盖 12 款 '+new Set(seen).size);ok(seen.every((v,i)=>!i||v!==seen[i-1]),'随机连续出了同一杯');
@@ -87,14 +87,14 @@ for(const w of [320,390,430])await Promise.all(['zh','en','th'].map(l=>job(l,w))
  await p.click('#vpDoor');await p.waitForURL('**/tonight/');ok(await p.isVisible('#start'),'游戏入口');
  ok(!p.errs.length,'流程报错 '+p.errs);ok(!p.ext.length,'流程连了外网 '+p.ext);await c.close()}
 // 换皮肤不换画：12 款 × 三语 × 有无二维码，经典版和 Vintage Press 导出的分享图逐字节相同。存成 share-*.jpg，二维码用 tests/qr_check.py 解
-await Promise.all(['zh','en','th'].map(async l=>{const ps=[];for(const th of ['classic','vintage_press']){const [c,p]=await open({serviceWorkers:'block'},[([l,th])=>{Math.random=()=>.3;localStorage.setItem('yaoyibei_lang',l);localStorage.setItem('yaoyibei_theme',th)},[l,th]]);await p.route('**supabase.co/**',r=>r.abort());await p.goto(BASE);await p.waitForSelector(th==='classic'?'#shakeBtn':'#vpAny');ps.push([c,p])}
+await Promise.all(['zh','en','th'].map(async l=>{const ps=[];for(const th of ['classic','vintage_press']){const [c,p]=await open({serviceWorkers:'block'},[([l,th])=>{Math.random=()=>.3;localStorage.setItem('yaoyibei_lang',l);localStorage.setItem('yaoyibei_theme',th);localStorage.setItem('yaoyibei_theme_mig','1')},[l,th]]);await p.route('**supabase.co/**',r=>r.abort());await p.goto(BASE);await p.waitForSelector(th==='classic'?'#shakeBtn':'#vpAny');ps.push([c,p])}
  for(const id of ALL){const out=await Promise.all(ps.map(async([,p],i)=>{await p.evaluate(id=>openShare(id),id);await shReady(p);const a=await jpg(p,i?`share-${l}-${id}-4x5-qr.jpg`:null);await changed(p,()=>p.click('.shQr'));const b=await jpg(p,i?`share-${l}-${id}-4x5-noqr.jpg`:null);await p.evaluate(()=>closeSheet());return [a,b]}));
   ok(out[0][0].equals(out[1][0])&&out[0][1].equals(out[1][1]),'两个皮肤分享图不同 '+l+id);ok(!out[0][0].equals(out[0][1]),'二维码开关没有变化 '+l+id)}
  for(const [c,p] of ps){ok(!p.errs.length,'分享报错 '+p.errs);await c.close()}}));
 // 3. 预览页不碰真实数据
 {const [c,p]=await open();await p.route('**/seed',r=>r.fulfill({contentType:'text/html',body:'x'}));await p.goto(BASE+'seed');const real='{"bottles":[{"type":"gin","size":700,"left":123,"brand":"REAL","photo":"","added":1}],"mixers":[],"made":7,"log":[]}';
  await p.evaluate(v=>{localStorage.setItem('yaoyibei',v)},real);const keys=()=>p.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));const k0=await keys();
- await p.goto(LAB);await ready(p);ok(!(await p.content()).includes('REAL'),'预览页读到了真实酒柜');await p.click('nav [data-t=cab]');await p.click('#mixers .chip');await p.click('[data-t=shake]');await p.click('[data-fl=fresh]');await p.click('[data-item=soda]');await p.click('#vpAdd');await p.waitForTimeout(500);
+ await p.goto(LAB);await ready(p);ok(!(await p.content()).includes('REAL'),'预览页读到了真实酒柜');await p.click('nav [data-t=cab]');await p.click('#mixers .chip');await p.click('[data-t=shake]');await p.click('[data-fl=fresh]');await p.click('[data-item=soda]');await p.click('.buyGuide .btn');await p.waitForTimeout(500);
  ok(await p.evaluate(async()=>!(await navigator.serviceWorker.getRegistrations()).length),'预览页注册了离线缓存');await p.goto(BASE+'seed');ok(await keys()===k0,'预览页改了真实数据');await c.close()}
 // 4. 正式页：老用户迁移到 Vintage Press；选经典后记住且不下载主题文件；切换、记住、断网可用、换回；不认识的主题按默认显示不改记录；加载失败本次退回经典、不改记录
 const seed=[()=>{if(!localStorage.getItem('yaoyibei')){localStorage.setItem('yaoyibei_lang','zh');localStorage.setItem('yaoyibei',JSON.stringify({bottles:[{type:'scotch',size:700,left:500,brand:'x',photo:'',added:1}],mixers:['soda'],made:0,log:[]}))}}];

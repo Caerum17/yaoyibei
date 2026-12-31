@@ -6,17 +6,17 @@ zh: { q: "今晚，想喝点什么？", fresh: "清爽一点", sweet: "甜一点
   egg: "我戒酒了。明天生效。", jokes: ["上次你也是这么说的。", "我替你的冰箱保密。", "那你收藏酒谱干什么？", "你最好是。"],
   door: "今晚不在家？", cab: "只用我酒柜里的酒摇一杯", back: "返回", swap: "同口味换一杯", again: "换个口味", share: "分享海报", fav: "收藏", faved: "已收藏",
   use: "这一杯要用 {0}", have: "酒柜里有", low: "酒柜里只剩 {0} ml", no: "酒柜里还没有", left: "还剩 {0} ml", add: "我已经有了，放入酒柜",
-  addHint: "下一步填品牌、容量和剩余量，点保存才会放进酒柜。", mixHint: "点了才会记到酒柜的辅料里。", more: "再加一瓶", close: "返回酒谱", tap: "点开看详情" },
+  more: "再加一瓶", close: "返回酒谱", tap: "点开看详情" },
 en: { q: "What are you in the mood for?", fresh: "Fresh", sweet: "Sweet", rich: "Rich", sour: "Sour", any: "Surprise me",
   egg: "I quit drinking. Effective tomorrow.", jokes: ["That's what you said last time.", "Your fridge's secret is safe with me.", "So why are you saving recipes?", "Sure. If you say so."],
   door: "Not home tonight?", cab: "Shake with only what's in my bar", back: "Back", swap: "Another one like this", again: "Try another flavor", share: "Share the poster", fav: "Save", faved: "Saved",
   use: "This drink needs {0}", have: "In your bar", low: "Only {0} ml left in your bar", no: "Not in your bar yet", left: "{0} ml left", add: "I have it, add to my bar",
-  addHint: "Next, fill in brand, size and what's left. Nothing is added until you tap Save.", mixHint: "Added to your mixers only when you tap.", more: "Add another bottle", close: "Back to recipe", tap: "Tap for details" },
+  more: "Add another bottle", close: "Back to recipe", tap: "Tap for details" },
 th: { q: "คืนนี้อยากดื่มอะไรดี?", fresh: "สดชื่น", sweet: "หวาน", rich: "เข้มข้น", sour: "เปรี้ยว", any: "อะไรก็ได้ เลือกให้หน่อย",
   egg: "ฉันเลิกเหล้าแล้ว เริ่มพรุ่งนี้", jokes: ["คราวที่แล้วก็พูดแบบนี้", "เรื่องในตู้เย็นของคุณ ฉันจะเก็บเป็นความลับ", "แล้วเก็บสูตรไว้ทำไมล่ะ?", "จ้า เชื่อก็ได้"],
   door: "คืนนี้ไม่อยู่บ้านเหรอ?", cab: "เขย่าจากของที่มีในบาร์ของฉัน", back: "กลับ", swap: "ขออีกแก้วรสเดียวกัน", again: "เปลี่ยนรสชาติ", share: "แชร์โปสเตอร์", fav: "บันทึก", faved: "บันทึกแล้ว",
   use: "แก้วนี้ใช้ {0}", have: "มีในบาร์แล้ว", low: "ในบาร์เหลือแค่ {0} ml", no: "ยังไม่มีในบาร์", left: "เหลือ {0} ml", add: "มีแล้ว เพิ่มเข้าบาร์",
-  addHint: "ขั้นต่อไปกรอกยี่ห้อ ขนาด และปริมาณที่เหลือ ต้องกดบันทึกก่อนจึงจะเพิ่มเข้าบาร์", mixHint: "จะเพิ่มในมิกเซอร์เมื่อกดเท่านั้น", more: "เพิ่มอีกขวด", close: "กลับไปที่สูตร", tap: "แตะเพื่อดูรายละเอียด" }
+  more: "เพิ่มอีกขวด", close: "กลับไปที่สูตร", tap: "แตะเพื่อดูรายละเอียด" }
 };
 const x = (k, a) => X[LANG][k].replace("{0}", a);
 const TH = THEMES.vintage_press, FL = TH.flavors, ALL = FL.flatMap(f => f.drinks);
@@ -35,12 +35,8 @@ const homeHTML = () => `<div class="vpHero">${img(dir + "art/hero.webp", "SHAKE 
  <p class="vpSmall">${t("stAge")}</p>`;
 
 const top = extra => `<div class="vpTop"><button class="vpBack" onclick="VP.back()">← ${x("back")}</button>${extra || ""}</div>`;
-// 材料在酒柜里的状态：ok 够用 / low 有但不够 / no 没有
-function state(g) {
-  if (!isTracked(g.item)) return ALWAYS.includes(g.item) || S.mixers.includes(g.item) ? "ok" : "no";
-  const n = stock(g.item); return n > 0 ? (n >= (g.ml || 0) ? "ok" : "low") : "no";
-}
-const stText = g => { const s = state(g); return s === "ok" ? "✓ " + x("have") : s === "low" ? x("low", Math.round(stock(g.item))) : x("no"); };
+function state(g){return stocked(g.item)?'ok':'no'}
+const stText=g=>stocked(g.item)?'✓ '+x('have'):x('no');
 const amount = g => g.ml ? g.ml + " ml" : tp(g.qty);
 const favBtn = id => { const on = FAV.includes(id); return `<button class="vpFav" id="vpFav" aria-pressed="${on}" onclick="VP.fav()">${on ? "♥ " + x("faved") : "♡ " + x("fav")}</button>`; };
 
@@ -105,13 +101,8 @@ const VP = window.VP = {
     const e = $("#vpEgg"), im = e.querySelector("img"); said = true; if (im) im.remove(); e.classList.add("said"); e.removeAttribute("aria-label"); e.querySelector(".slip").textContent = X[LANG].jokes[order[joke % 4]];
   },
   item(i) {
-    const g = byId(cur.id).ingredients[i], k = g.item, tr = isTracked(k), s = state(g);
-    const own = tr ? S.bottles.filter(b => b.type === k) : [];
-    openSheet(`<div class="vpSheet" id="vpItem"><h3>${ingName(k)}</h3>
-     <div class="st">${x("use", amount(g))}<br><b class="${s}">${stText(g)}</b>${own.map(b => `<br>${esc(b.brand) || nm(k)} · ${x("left", Math.round(b.left))}`).join("")}</div>
-     ${buyGuide(k)}
-     ${tr || s === "no" ? `<button class="vpGo" id="vpAdd" onclick="${tr ? `addTyped('${k}')` : `VP.mixer('${k}')`}">${tr && own.length ? x("more") : x("add")}</button><p class="mute">${x(tr ? "addHint" : "mixHint")}</p>` : ""}
-     <button class="btn ghost" onclick="closeSheet()">${x("close")}</button></div>`);
+    const g=byId(cur.id).ingredients[i];
+    ingredientInfo(g.item,cur.id);
   },
   mixer(k) { if (!S.mixers.includes(k)) toggleMix(k); closeSheet(); toast(t("saved")); }
 };

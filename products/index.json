@@ -1,317 +1,77 @@
 {
   "schema": 1,
   "materials": {
-    "gin": {
-      "tip": {
-        "zh": "蓝色方瓶 · Bombay Sapphire",
-        "en": "Bombay Sapphire"
-      }
-    },
-    "vodka": {
-      "tip": {
-        "zh": "透明磨砂瓶 · Absolut Original",
-        "en": "Absolut Original"
-      }
-    },
-    "white_rum": {
-      "tip": {
-        "zh": "透明酒液 · Carta Blanca",
-        "en": "Carta Blanca"
-      }
-    },
-    "dark_rum": {
-      "tip": {
-        "zh": "深色酒液 · Carta Negra",
-        "en": "Carta Negra"
-      }
-    },
-    "tequila": {
-      "tip": {
-        "zh": "透明酒液 · Patrón Silver",
-        "en": "Patrón Silver"
-      }
-    },
-    "bourbon": {
-      "tip": {
-        "zh": "白标 · Jim Beam Kentucky Straight Bourbon",
-        "en": "Jim Beam Kentucky Straight Bourbon"
-      }
-    },
-    "scotch": {
-      "tip": {
-        "zh": "红色斜标 · Red Label",
-        "en": "Red Label"
-      }
-    },
-    "brandy": {
-      "tip": {
-        "zh": "瓶标 · Hennessy V.S.",
-        "en": "Hennessy V.S."
-      }
-    },
-    "triple_sec": {
-      "tip": {
-        "zh": "琥珀色方瓶 · Cointreau Original",
-        "en": "Cointreau Original"
-      }
-    },
-    "sweet_vermouth": {
-      "tip": {
-        "zh": "甜型 · Rosso",
-        "en": "Rosso"
-      }
-    },
-    "dry_vermouth": {
-      "tip": {
-        "zh": "干型 · Extra Dry",
-        "en": "Extra Dry"
-      }
-    },
-    "campari": {
-      "tip": {
-        "zh": "深红色 · Campari",
-        "en": "Campari"
-      }
-    },
-    "aperol": {
-      "tip": {
-        "zh": "橙红色 · Aperol",
-        "en": "Aperol"
-      }
-    },
-    "coffee_liqueur": {
-      "tip": {
-        "zh": "黄色标签 · Kahlúa Original",
-        "en": "Kahlúa Original"
-      }
-    },
-    "amaretto": {
-      "tip": {
-        "zh": "方形黑盖 · Disaronno Originale",
-        "en": "Disaronno Originale"
-      }
-    },
-    "irish_cream": {
-      "tip": {
-        "zh": "黑瓶 · Original Irish Cream",
-        "en": "Original Irish Cream"
-      }
-    },
-    "sparkling_wine": {
-      "tip": {
-        "zh": "瓶标 · Prosecco",
-        "en": "Prosecco"
-      }
-    },
-    "lime": {
-      "tip": {
-        "zh": "鲜青柠 · Fresh lime",
-        "en": "Fresh lime"
-      }
-    },
-    "lemon": {
-      "tip": {
-        "zh": "鲜黄柠檬 · Fresh lemon",
-        "en": "Fresh lemon"
-      }
-    },
-    "simple_syrup": {
-      "tip": {
-        "zh": "原味糖浆 · MONIN Pure Cane Sugar",
-        "en": "MONIN Pure Cane Sugar"
-      }
-    },
-    "soda": {
-      "tip": {
-        "zh": "无糖苏打水 · Singha Soda Water",
-        "en": "Singha Soda Water"
-      }
-    },
-    "tonic": {
-      "tip": {
-        "zh": "汤力水 · Schweppes Indian Tonic Water",
-        "en": "Schweppes Indian Tonic Water"
-      }
-    },
-    "cola": {
-      "tip": {
-        "zh": "可乐 · Coca-Cola Original",
-        "en": "Coca-Cola Original"
-      }
-    },
-    "ginger_beer": {
-      "tip": {
-        "zh": "姜啤 · Bundaberg Ginger Beer",
-        "en": "Bundaberg Ginger Beer"
-      }
-    },
-    "orange_juice": {
-      "tip": {
-        "zh": "选原汁，留意是否额外加糖"
-      }
-    },
-    "cranberry_juice": {
-      "tip": {
-        "zh": "选原汁，留意是否额外加糖"
-      }
-    },
-    "pineapple_juice": {
-      "tip": {
-        "zh": "选原汁，留意是否额外加糖"
-      }
-    },
-    "grapefruit_juice": {
-      "tip": {
-        "zh": "选原汁，留意是否额外加糖"
-      }
-    },
-    "tomato_juice": {
-      "tip": {
-        "zh": "选原汁，留意是否额外加糖"
-      }
-    },
-    "coconut_cream": {
-      "tip": {
-        "zh": "椰浆 · Coconut Cream",
-        "en": "Coconut Cream"
-      }
-    },
-    "cream": {
-      "tip": {
-        "zh": "无糖淡奶油 · Unsweetened whipping cream",
-        "en": "Unsweetened whipping cream"
-      }
-    },
-    "espresso": {
-      "tip": {
-        "zh": "浓缩咖啡 · Espresso",
-        "en": "Espresso"
-      }
-    },
-    "honey": {
-      "tip": {
-        "zh": "纯蜂蜜 · Pure honey",
-        "en": "Pure honey"
-      }
-    },
-    "grenadine": {
-      "tip": {
-        "zh": "红石榴糖浆 · MONIN Grenadine",
-        "en": "MONIN Grenadine"
-      }
-    },
-    "bitters": {
-      "tip": {
-        "zh": "大白标黄盖 · Angostura Aromatic Bitters",
-        "en": "Angostura Aromatic Bitters"
-      }
-    },
-    "mint": {
-      "tip": {
-        "zh": "新鲜薄荷 · Fresh spearmint",
-        "en": "Fresh spearmint"
-      }
-    },
+    "gin": {},
+    "vodka": {},
+    "white_rum": {},
+    "dark_rum": {},
+    "tequila": {},
+    "bourbon": {},
+    "scotch": {},
+    "brandy": {},
+    "triple_sec": {},
+    "sweet_vermouth": {},
+    "dry_vermouth": {},
+    "campari": {},
+    "aperol": {},
+    "coffee_liqueur": {},
+    "amaretto": {},
+    "irish_cream": {},
+    "sparkling_wine": {},
+    "lime": {},
+    "lemon": {},
+    "simple_syrup": {},
+    "soda": {},
+    "tonic": {},
+    "cola": {},
+    "ginger_beer": {},
+    "orange_juice": {},
+    "cranberry_juice": {},
+    "pineapple_juice": {},
+    "grapefruit_juice": {},
+    "tomato_juice": {},
+    "coconut_cream": {},
+    "cream": {},
+    "espresso": {},
+    "honey": {},
+    "grenadine": {},
+    "bitters": {},
+    "mint": {},
     "egg_white": {
       "tip": {
-        "zh": "巴氏杀菌蛋白液 · Pasteurized egg whites",
-        "en": "Pasteurized egg whites"
+        "zh": "选巴氏杀菌蛋清",
+        "en": "Pasteurized egg whites",
+        "th": "ไข่ขาวพาสเจอร์ไรซ์"
       }
     },
-    "sugar": {
-      "tip": {
-        "zh": "细砂糖 · Caster sugar",
-        "en": "Caster sugar"
-      }
-    },
-    "salt": {
-      "tip": {
-        "zh": "细盐 · Fine salt",
-        "en": "Fine salt"
-      }
-    },
+    "sugar": {},
+    "salt": {},
     "ice": {
       "tip": {
-        "zh": "食用冰 · Ice cubes",
-        "en": "Ice cubes"
+        "zh": "普通食用冰块",
+        "en": "Ice cubes",
+        "th": "น้ำแข็งก้อน"
       }
     },
     "hot_water": {
       "tip": {
-        "zh": "热饮用水 · Hot drinking water",
-        "en": "Hot drinking water"
+        "zh": "家里的热水即可",
+        "en": "Hot water from home",
+        "th": "ใช้น้ำร้อนที่บ้านได้เลย"
       }
     },
-    "sprite": {
-      "tip": {
-        "zh": "雪碧 · Sprite",
-        "en": "Sprite"
-      }
-    },
-    "ginger_ale": {
-      "tip": {
-        "zh": "姜味汽水 · Canada Dry Ginger Ale",
-        "en": "Canada Dry Ginger Ale"
-      }
-    },
-    "energy_drink": {
-      "tip": {
-        "zh": "能量饮料 · Red Bull",
-        "en": "Red Bull"
-      }
-    },
-    "green_tea": {
-      "tip": {
-        "zh": "无糖绿茶 · Unsweetened green tea",
-        "en": "Unsweetened green tea"
-      }
-    },
-    "oolong_tea": {
-      "tip": {
-        "zh": "无糖乌龙 · Unsweetened oolong",
-        "en": "Unsweetened oolong"
-      }
-    },
-    "lemon_tea": {
-      "tip": {
-        "zh": "柠檬茶 · Lipton Lemon",
-        "en": "Lipton Lemon"
-      }
-    },
-    "apple_juice": {
-      "tip": {
-        "zh": "选原汁，留意是否额外加糖"
-      }
-    },
-    "coconut_water": {
-      "tip": {
-        "zh": "纯椰子水 · 100% coconut water",
-        "en": "100% coconut water"
-      }
-    },
-    "milk": {
-      "tip": {
-        "zh": "原味全脂奶 · Whole milk",
-        "en": "Whole milk"
-      }
-    },
-    "lychee_juice": {
-      "tip": {
-        "zh": "选原汁，留意是否额外加糖"
-      }
-    },
-    "yogurt_drink": {
-      "tip": {
-        "zh": "乳酸菌饮料 · Yakult",
-        "en": "Yakult"
-      }
-    },
-    "beer": {
-      "tip": {
-        "zh": "双象标 · Chang Classic",
-        "en": "Chang Classic"
-      }
-    }
+    "sprite": {},
+    "ginger_ale": {},
+    "energy_drink": {},
+    "green_tea": {},
+    "oolong_tea": {},
+    "lemon_tea": {},
+    "apple_juice": {},
+    "coconut_water": {},
+    "milk": {},
+    "lychee_juice": {},
+    "yogurt_drink": {},
+    "beer": {}
   },
   "products": [
     {
@@ -323,7 +83,14 @@
         "en": "Bombay Sapphire"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/gin.png",
+      "shelf": "บอมเบย์ แซฟไฟร์",
+      "reason": {
+        "zh": "找「London Dry Gin」。蓝色方瓶是其中一种，其他品牌也可以。",
+        "en": "Look for London Dry Gin. Other brands work too.",
+        "th": "มองหาคำว่า London Dry Gin ยี่ห้ออื่นก็ใช้ได้"
+      }
     },
     {
       "id": "tanqueray-700",
@@ -356,7 +123,13 @@
         "en": "Absolut"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-vodka.png",
+      "reason": {
+        "zh": "选原味，瓶身找 Original。",
+        "en": "Choose plain, unflavoured vodka.",
+        "th": "เลือกรสดั้งเดิม ไม่แต่งกลิ่น"
+      }
     },
     {
       "id": "grey-goose-700",
@@ -389,7 +162,13 @@
         "en": "Bacardi Carta Blanca"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-white-rum.png",
+      "reason": {
+        "zh": "找 White Rum 或 Carta Blanca。",
+        "en": "Look for White Rum or Carta Blanca.",
+        "th": "มองหาคำว่า White Rum หรือ Carta Blanca"
+      }
     },
     {
       "id": "bacardi-carta-negra-700",
@@ -400,7 +179,8 @@
         "en": "Bacardi Carta Negra"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-dark-rum.png"
     },
     {
       "id": "captain-morgan-700",
@@ -455,7 +235,8 @@
         "en": "Patrón Silver"
       },
       "volumeMl": 750,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-tequila.png"
     },
     {
       "id": "jose-cuervo-700",
@@ -488,7 +269,8 @@
         "en": "Jim Beam"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-bourbon.png"
     },
     {
       "id": "maker-s-mark-700",
@@ -521,7 +303,8 @@
         "en": "Johnnie Walker Red"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-scotch.png"
     },
     {
       "id": "johnnie-walker-black-700",
@@ -554,7 +337,8 @@
         "en": "Hennessy VS"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-brandy.png"
     },
     {
       "id": "remy-martin-vsop-700",
@@ -587,7 +371,8 @@
         "en": "Cointreau"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-triple-sec.png"
     },
     {
       "id": "grand-marnier-700",
@@ -620,7 +405,8 @@
         "en": "Cinzano Rosso"
       },
       "volumeMl": 750,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-sweet-vermouth.png"
     },
     {
       "id": "martini-rosso-750",
@@ -642,7 +428,8 @@
         "en": "Martini Extra Dry"
       },
       "volumeMl": 750,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-dry-vermouth.png"
     },
     {
       "id": "noilly-prat-750",
@@ -675,7 +462,8 @@
         "en": "Campari"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-campari.png"
     },
     {
       "id": "aperol-700",
@@ -686,7 +474,8 @@
         "en": "Aperol"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-aperol.png"
     },
     {
       "id": "kahlua-700",
@@ -697,7 +486,8 @@
         "en": "Kahlúa"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-coffee-liqueur.png"
     },
     {
       "id": "disaronno-700",
@@ -708,7 +498,8 @@
         "en": "Disaronno"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-amaretto.png"
     },
     {
       "id": "baileys-700",
@@ -719,7 +510,8 @@
         "en": "Baileys"
       },
       "volumeMl": 700,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-irish-cream.png"
     },
     {
       "id": "martini-prosecco-750",
@@ -730,7 +522,8 @@
         "en": "Martini Prosecco"
       },
       "volumeMl": 750,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-sparkling-wine.png"
     },
     {
       "id": "moet-chandon-750",
@@ -753,7 +546,10 @@
         "th": "ช้าง"
       },
       "volumeMl": 620,
-      "rank": 1
+      "rank": 1,
+      "image": "products/img/ref-beer.png",
+      "brandNote": true,
+      "brandSource": "https://www.cktravels.com/thailand-7-11-eleven-what-you-can-buy/"
     },
     {
       "id": "leo-620",
@@ -778,6 +574,486 @@
       },
       "volumeMl": 630,
       "rank": 3
+    },
+    {
+      "id": "th-tonic",
+      "material": "tonic",
+      "rank": 1,
+      "name": {
+        "en": "Schweppes Tonic Water"
+      },
+      "volumeMl": 330,
+      "image": "products/img/tonic.png",
+      "shelf": "ชเวปส์ โทนิค วอเตอร์",
+      "reason": {
+        "zh": "认准「Tonic Water」。它有苦甜味，别拿成原味苏打水。",
+        "en": "Look for Tonic Water, bittersweet and distinct from plain soda.",
+        "th": "เลือกคำว่า Tonic Water รสหวานอมขม ต่างจากโซดา"
+      },
+      "url": "https://www.bigc.co.th/product/schweppes-tonic-water-330-ml-8851959132654.867",
+      "channel": "Big C"
+    },
+    {
+      "id": "th-soda",
+      "material": "soda",
+      "rank": 1,
+      "name": {
+        "en": "Singha Soda Water"
+      },
+      "volumeMl": 325,
+      "image": "products/img/soda.png",
+      "shelf": "โซดาสิงห์",
+      "reason": {
+        "zh": "找「Soda Water」。选无糖原味，别拿成 Tonic Water。",
+        "en": "Look for plain, unsweetened Soda Water, not tonic.",
+        "th": "เลือกโซดาธรรมดา ไม่เติมน้ำตาล ไม่ใช่โทนิค"
+      },
+      "url": "https://www.bigc.co.th/en/product/singha-soda-325-ml.116",
+      "channel": "Big C",
+      "extra": [
+        "GrabMart ×24",
+        "https://mart.grab.com/th/en/merchant/bigc-mini-%E0%B8%97%E0%B8%B5%E0%B8%8B%E0%B8%B5%E0%B8%8B%E0%B8%B5%E0%B9%80%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%A3%E0%B8%B2%E0%B8%8A-%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%AF/3-C3VCSEBKDFUKMA/%E0%B9%82%E0%B8%8B%E0%B8%94%E0%B8%B2%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C-325-%E0%B8%A1%E0%B8%A5-x-24-singha-soda-water-325-ml-x-24/THITE202308300353341087433?departmentID=3-C3VCSEBKDFUKMA-THITEDP20200707085125017977"
+      ]
+    },
+    {
+      "id": "th-apple-juice",
+      "material": "apple_juice",
+      "rank": 1,
+      "name": {
+        "en": "Malee 100% Apple Juice"
+      },
+      "volumeMl": 200,
+      "image": "products/img/apple_juice.png",
+      "shelf": "มาลี น้ำแอปเปิ้ล 100%",
+      "reason": {
+        "zh": "找「100%」和苹果图案，避开苹果味汽水。",
+        "en": "Check for 100% apple juice, not apple soda.",
+        "th": "มองหาน้ำแอปเปิ้ล 100% ไม่ใช่น้ำอัดลมกลิ่นแอปเปิ้ล"
+      },
+      "url": "https://www.bigc.co.th/en/product/malee-100-apple-juice-200-ml.3553163",
+      "channel": "Big C"
+    },
+    {
+      "id": "th-lime",
+      "material": "lime",
+      "rank": 1,
+      "name": {
+        "en": "Fresh lime",
+        "zh": "新鲜青柠",
+        "th": "มะนาวสด"
+      },
+      "image": "products/img/lime.png",
+      "shelf": "มะนาว",
+      "reason": {
+        "zh": "买新鲜青柠，现挤取汁。单颗也可以。",
+        "en": "A single fresh lime works too.",
+        "th": "ซื้อมะนาวสดแค่ลูกเดียวก็ได้"
+      },
+      "url": "https://www.bigc.co.th/product/limes-pack-4.64520",
+      "channel": "Big C"
+    },
+    {
+      "id": "th-coca-cola-original-500",
+      "material": "cola",
+      "image": "products/img/th-coca-cola-original-500.png",
+      "name": {
+        "zh": "可口可乐原味",
+        "en": "Coca-Cola Original",
+        "th": "โค้ก น้ำอัดลม รสออริจินัล 500 มล."
+      },
+      "volumeMl": 500,
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/coca-cola-coke-original-soft-drink-500-ml-8855199141018.13220"
+    },
+    {
+      "id": "th-sprite-500",
+      "material": "sprite",
+      "image": "products/img/th-sprite-500.png",
+      "name": {
+        "zh": "雪碧",
+        "en": "Sprite",
+        "th": "สไปรท์ น้ำอัดลม แบบขวด 500 มล."
+      },
+      "volumeMl": 500,
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/sprite-carbonate-water-500-ml-8851959141366.1926"
+    },
+    {
+      "id": "th-meiji-up-lactose-free-plain-milk-200",
+      "material": "milk",
+      "image": "products/img/th-meiji-up-lactose-free-plain-milk-200.png",
+      "name": {
+        "zh": "明治原味无乳糖牛奶",
+        "en": "Meiji UP Lactose Free Plain Milk",
+        "th": "เมจิ อัพ นมพาสเจอร์ไรส์ปราศจากน้ำตาลแลคโตส รสจืด 200 มล."
+      },
+      "volumeMl": 200,
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/meiji-up-pasteurized-lactose-free-plain-flavoured-milk-product-200-ml.14256695"
+    },
+    {
+      "id": "th-ufc-refresh-coconut-water-1000",
+      "material": "coconut_water",
+      "image": "products/img/th-ufc-refresh-coconut-water-1000.png",
+      "name": {
+        "zh": "UFC纯椰子水",
+        "en": "UFC Refresh Coconut Water",
+        "th": "ยูเอฟซี รีเฟรช น้ำมะพร้าว 100% 1 ล."
+      },
+      "volumeMl": 1000,
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/ufc-refresh-100-coconut-water-1-l.32778",
+      "reason": {
+        "zh": "选清澈的椰子水，别拿成椰浆。",
+        "en": "Choose clear coconut water, not cream.",
+        "th": "เลือกน้ำมะพร้าว ไม่ใช่กะทิ"
+      }
+    },
+    {
+      "id": "th-doi-kham-tomato-juice-99-200",
+      "material": "tomato_juice",
+      "image": "products/img/th-doi-kham-tomato-juice-99-200.png",
+      "name": {
+        "zh": "Doi Kham 番茄汁 99%",
+        "en": "Doi Kham Tomato Juice 99%",
+        "th": "ดอยคำ น้ำมะเขือเทศ 99% เจ 200 มล."
+      },
+      "volumeMl": 200,
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/doikham-99-tomato-juice-200-ml-8850773110169.2462548"
+    },
+    {
+      "id": "th-schweppes-ginger-ale-6-cans-330",
+      "material": "ginger_ale",
+      "image": "products/img/th-schweppes-ginger-ale-6-cans-330.png",
+      "name": {
+        "zh": "怡泉干姜水（6罐装）",
+        "en": "Schweppes Dry Ginger Ale ×6",
+        "th": "ชเวปส์ มิกเซอร์ จิงเจอร์ เอล 330 มล. x 6 ชิ้น"
+      },
+      "volumeMl": 330,
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/schweppes-mixer-dry-ginger-ale-330-ml-pack-6.93659",
+      "reason": {
+        "zh": "看准 Ginger Ale，别拿成 Ginger Beer。",
+        "en": "Look for Ginger Ale, not Ginger Beer.",
+        "th": "เลือก Ginger Ale ไม่ใช่ Ginger Beer"
+      }
+    },
+    {
+      "id": "th-ito-en-jasmine-green-tea-unsweetened-500",
+      "material": "green_tea",
+      "image": "products/img/th-ito-en-jasmine-green-tea-unsweetened-500.png",
+      "name": {
+        "zh": "伊藤园无糖茉莉绿茶",
+        "en": "Ito En Jasmine Green Tea Unsweetened",
+        "th": "อิโตเอ็น โออิ โอฉะ ชาเขียวพร้อมดื่มกลิ่นมะลิ สูตรไม่มีน้ำตาล 500 มล."
+      },
+      "volumeMl": 500,
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/itoen-oi-ocha-unsweetened-jasmin-green-tea-500ml.85333"
+    },
+    {
+      "id": "th-green-garden-orange-juice-with-pulp-1000",
+      "material": "orange_juice",
+      "image": "products/img/th-green-garden-orange-juice-with-pulp-1000.png",
+      "name": {
+        "zh": "Green Garden 含果肉橙汁",
+        "en": "Green Garden Orange Juice with Pulp",
+        "th": "กรีนการ์เด้น น้ำส้มพร้อมเนื้อส้ม 100% 1000 มล."
+      },
+      "volumeMl": 1000,
+      "rank": 1,
+      "channel": "Lotus’s",
+      "url": "https://shopping.lotuss.com/th/product/51460581"
+    },
+    {
+      "id": "th-tipco-homsuwan-pineapple-juice-970",
+      "material": "pineapple_juice",
+      "image": "products/img/th-tipco-homsuwan-pineapple-juice-970.png",
+      "name": {
+        "zh": "Tipco 菠萝汁",
+        "en": "Tipco Homsuwan Pineapple Juice",
+        "th": "ทิปโก้ น้ำสับปะรดหอมสุวรรณ 100% 970 มล."
+      },
+      "volumeMl": 970,
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/tipco-pineapple-juice-homsuwan-100-970-ml.55216"
+    },
+    {
+      "id": "th-lipton-lemon-iced-tea-245",
+      "material": "lemon_tea",
+      "image": "products/img/th-lipton-lemon-iced-tea-245.png",
+      "name": {
+        "zh": "立顿柠檬冰茶",
+        "en": "Lipton Lemon Iced Tea",
+        "th": "ลิปตัน เลมอนไอซ์ที กระป๋อง 245 มล."
+      },
+      "volumeMl": 245,
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/lipton-lemon-iced-tea-can-245-ml-8858998585014.2462004"
+    },
+    {
+      "id": "th-tea-plus-unsweetened-oolong-500",
+      "material": "oolong_tea",
+      "image": "products/img/th-tea-plus-unsweetened-oolong-500.png",
+      "name": {
+        "zh": "三得利无糖乌龙茶",
+        "en": "Tea Plus Unsweetened Oolong",
+        "th": "ทีพลัส ชาอู่หลง สูตรไม่มีน้ำตาล 500 มล."
+      },
+      "volumeMl": 500,
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/tea-plus-oolong-tea-no-sugar-500-ml-8858998589289.12927188"
+    },
+    {
+      "id": "th-simple-syrup-bigc",
+      "material": "simple_syrup",
+      "image": "products/img/th-simple-syrup-bigc.png",
+      "name": {
+        "zh": "Mitr Phol 蔗糖糖浆",
+        "en": "Mitr Phol Cane Syrup",
+        "th": "มิตรผล น้ำเชื่อม 800 มล."
+      },
+      "volumeMl": 800,
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/mitrphol-natural-cane-syrup-800-ml.976",
+      "reason": {
+        "zh": "找原味糖浆。家里有白糖也能做，等重糖和热水搅匀后放凉。",
+        "en": "Plain syrup works. Or dissolve equal weights of sugar and hot water and cool.",
+        "th": "เลือกน้ำเชื่อมธรรมดา หรือผสมน้ำตาลกับน้ำร้อนในน้ำหนักเท่ากันแล้วพักให้เย็น"
+      }
+    },
+    {
+      "id": "th-honey-bigc",
+      "material": "honey",
+      "image": "products/img/th-honey-bigc.jpg",
+      "name": {
+        "zh": "Doi Kham 蜂蜜 230g × 6（需调成糖浆）",
+        "en": "Doi Kham Honey 230g × 6 (make syrup)",
+        "th": "ดอยคำ น้ำผึ้ง 100% 230 ก. แพ็ค 6 ชิ้น"
+      },
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/doikham-honey-100-230-g-pack-6-pcs.4388415",
+      "reason": {
+        "zh": "这是蜂蜜，先加温水调成蜂蜜糖浆再量取。",
+        "en": "Dilute honey with warm water before measuring the syrup.",
+        "th": "ผสมน้ำผึ้งกับน้ำอุ่นให้เป็นน้ำเชื่อมก่อนตวง"
+      }
+    },
+    {
+      "id": "th-sugar-bigc",
+      "material": "sugar",
+      "image": "products/img/th-sugar-bigc.png",
+      "name": {
+        "zh": "Mitr Phol 白砂糖 1kg",
+        "en": "Mitr Phol White Sugar 1kg",
+        "th": "มิตรผล น้ำตาลทรายขาวบริสุทธิ์ 1 กก."
+      },
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/mitrphol-sugar-white-color-1-kg.562"
+    },
+    {
+      "id": "th-salt-bigc",
+      "material": "salt",
+      "image": "products/img/th-salt-bigc.png",
+      "name": {
+        "zh": "Prung Thip 食盐 500g",
+        "en": "Prung Thip Salt 500g",
+        "th": "ปรุงทิพย์ เกลือ 500 ก."
+      },
+      "rank": 1,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/prung-thip-iodized-table-salt-500-g.1757"
+    },
+    {
+      "id": "th-lemon",
+      "rank": 1,
+      "material": "lemon",
+      "name": {
+        "zh": "新鲜黄柠檬",
+        "en": "Yellow lemon",
+        "th": "เลมอนสด"
+      },
+      "image": "products/img/ref-lemon.png",
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/lemons-per-kg.64513",
+      "reason": {
+        "zh": "选黄皮 Lemon，现挤取汁。别拿成青柠。",
+        "en": "Look for yellow lemons, not limes.",
+        "th": "เลือกเลมอนสีเหลือง ไม่ใช่มะนาวเขียว"
+      }
+    },
+    {
+      "id": "th-grapefruit-juice",
+      "rank": 1,
+      "material": "grapefruit_juice",
+      "name": {
+        "zh": "西柚汁",
+        "en": "Florida’s Natural Ruby Red Grapefruit"
+      },
+      "image": "products/img/ref-grapefruit-juice.png",
+      "volumeMl": 414,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/en/product/florida-s-natural-100-ruby-red-grapefruit-juice-414-ml.8957585",
+      "extra": [
+        "Lotus’s",
+        "https://www.lotuss.com/en/product/50729871"
+      ],
+      "reason": {
+        "zh": "找 Grapefruit，别拿成橙汁。",
+        "en": "Look for Grapefruit, not orange.",
+        "th": "มองหาคำว่า Grapefruit ไม่ใช่น้ำส้ม"
+      }
+    },
+    {
+      "id": "th-cream",
+      "rank": 1,
+      "material": "cream",
+      "name": {
+        "zh": "安佳淡奶油",
+        "en": "Anchor Whipping Cream",
+        "th": "แองเคอร์ วิปปิ้งครีม"
+      },
+      "image": "products/img/ref-cream.png",
+      "volumeMl": 200,
+      "channel": "Big C",
+      "url": "https://www.bigc.co.th/product/anchor-whipping-cream-200-ml.53723",
+      "reason": {
+        "zh": "选液态淡奶油，别拿喷罐装饰奶油。",
+        "en": "Choose liquid cream, not aerosol whipped cream.",
+        "th": "เลือกวิปปิ้งครีมชนิดน้ำ ไม่ใช่แบบสเปรย์"
+      }
+    },
+    {
+      "id": "th-lychee-juice",
+      "rank": 1,
+      "material": "lychee_juice",
+      "name": {
+        "zh": "荔枝汁",
+        "en": "Malee Lychee"
+      },
+      "image": "products/img/ref-lychee-juice.png"
+    },
+    {
+      "id": "th-espresso",
+      "rank": 1,
+      "material": "espresso",
+      "name": {
+        "zh": "浓缩咖啡",
+        "en": "Espresso"
+      },
+      "image": "products/img/ref-espresso.png"
+    },
+    {
+      "id": "th-ginger-beer",
+      "rank": 1,
+      "material": "ginger_beer",
+      "name": {
+        "zh": "姜汁啤酒",
+        "en": "Bundaberg Ginger Beer"
+      },
+      "image": "products/img/ref-ginger-beer.png",
+      "volumeMl": 375,
+      "reason": {
+        "zh": "认准 Ginger Beer，想要无酒精款请看标签。",
+        "en": "Check for Ginger Beer and read the alcohol label.",
+        "th": "มองหา Ginger Beer และตรวจปริมาณแอลกอฮอล์บนฉลาก"
+      }
+    },
+    {
+      "id": "th-cranberry-juice",
+      "rank": 1,
+      "material": "cranberry_juice",
+      "name": {
+        "zh": "蔓越莓汁",
+        "en": "Ocean Spray Cranberry"
+      },
+      "image": "products/img/ref-cranberry-juice.png"
+    },
+    {
+      "id": "th-coconut-cream",
+      "rank": 1,
+      "material": "coconut_cream",
+      "name": {
+        "zh": "椰浆",
+        "en": "Kara Coconut Cream"
+      },
+      "image": "products/img/ref-coconut-cream.png",
+      "volumeMl": 200,
+      "reason": {
+        "zh": "选浓稠的椰浆，别拿成椰子水。",
+        "en": "Choose coconut cream, not water.",
+        "th": "เลือกหัวกะทิ ไม่ใช่น้ำมะพร้าว"
+      }
+    },
+    {
+      "id": "th-mint",
+      "rank": 1,
+      "material": "mint",
+      "name": {
+        "zh": "薄荷叶",
+        "en": "Fresh mint"
+      },
+      "image": "products/img/ref-mint.png"
+    },
+    {
+      "id": "th-energy-drink",
+      "rank": 1,
+      "material": "energy_drink",
+      "name": {
+        "zh": "红牛/能量饮料",
+        "en": "Krating Daeng"
+      },
+      "image": "products/img/ref-energy-drink.png",
+      "volumeMl": 150,
+      "channel": "7-Eleven ALL Online ×50",
+      "url": "https://www.allonline.7eleven.co.th/p/%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B4%E0%B8%87%E0%B9%81%E0%B8%94%E0%B8%87-150-%E0%B8%A1%E0%B8%A5-%E0%B8%A2%E0%B8%81%E0%B8%A5%E0%B8%B1%E0%B8%87-50-%E0%B8%82%E0%B8%A7%E0%B8%94/464403/?categoryId=178730951&p=0&q=%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%94%E0%B8%B7%E0%B9%88%E0%B8%A1&requestId=q0c1N4QvTg2C1eE12a2QHw&view=0"
+    },
+    {
+      "id": "th-grenadine",
+      "rank": 1,
+      "material": "grenadine",
+      "name": {
+        "zh": "红石榴糖浆",
+        "en": "Monin Grenadine"
+      },
+      "image": "products/img/ref-grenadine.png"
+    },
+    {
+      "id": "th-yogurt-drink",
+      "rank": 1,
+      "material": "yogurt_drink",
+      "name": {
+        "zh": "养乐多",
+        "en": "Betagen"
+      },
+      "image": "products/img/ref-yogurt-drink.png",
+      "volumeMl": 85
+    },
+    {
+      "id": "th-bitters",
+      "rank": 1,
+      "material": "bitters",
+      "name": {
+        "zh": "苦精 Angostura",
+        "en": "Angostura Aromatic Bitters"
+      },
+      "image": "products/img/ref-bitters.png",
+      "volumeMl": 200
     }
   ]
 }

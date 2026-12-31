@@ -190,6 +190,16 @@ html.theme-boot body>*{visibility:hidden}
 @media(max-width:345px){header h1{font-size:18px}#themeBtn{padding:4px 7px}}
 .filter.many .chip{flex:none}
 .themeRow{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;text-align:left}
+.buyGuide .gp{align-items:center;border:0;padding:0}
+.buyGuide .gp~.btn{margin-top:14px}.packZoom{position:relative;background:white;border:0;border-radius:8px;padding:0;cursor:zoom-in}
+.packZoom span{position:absolute;bottom:1px;right:3px;color:#222}
+.buyGuide .gp img{display:block;width:min(35vw,155px);height:min(41vw,175px)}
+.packTip,.buyGuide summary{font-size:15px;line-height:1.65;margin:15px 0}
+.buyGuide details .gp{margin:18px 0}
+.packDialog{padding:16px;border:0;border-radius:12px}
+.packDialog::backdrop{background:#000b}
+.packDialog img{width:min(76vw,420px);display:block}
+.packDialog button{position:absolute;top:0;right:0;background:white;color:black;font-size:26px;border:none;width:44px;height:44px}
 </style>
 <script>
 /* 界面主题：themes/<id>/theme.json 由 src/build.py 嵌进来。新老用户默认都是 DEFAULT_THEME（Vintage Press），经典版留作可选。
@@ -267,32 +277,32 @@ const I = DATA.ingredients, R = DATA.recipes;
 const ALWAYS = ["ice","hot_water","salt","sugar"];
 const $ = s=>document.querySelector(s);
 const U={
-zh:{gTitle:"选购参考",gFirst:"第一款认准 ",gFill:"预填入库信息 →",gUsed:"可用于",gBuy:"购买链接",gAd:"合作推荐",gCN:"中国参考价",gTH:"泰国参考价",gBack:"返回",gHome:"回首页",partyTitle:"什么？你说你今晚不在家？",partySub:"多国拼桌小游戏，中文、泰文、英文一起显示",shNext:"换一句",shQr:"图上带二维码",shWrite:"自己写一句",shWritePh:"想对朋友说的话…",shUse:"用这句",shTooLong:"太长了，海报上放不下，再短一点。",landKick:"A FRIEND POURED YOU ONE",landValue:"摇一杯：记下家里有的酒，摇一摇，抽一杯今晚就能做的。{0} 款酒谱，便利店就能买齐。",landShake:"摇一杯试试",landRecipe:"先看看{0}怎么做",syncConflict:"家人刚刚改过酒柜，你这次的改动没保存，已换成最新的酒柜，请再改一次。",saveFail:"存储空间满了，这次改动没保存。可以删掉几张酒瓶照片再试。",acctTitle:"👤 账号",acctIntro:"用 Google 登录后，酒柜存在云端：换手机、换网址、清缓存都能找回。",acctLogin:"用 Google 登录",acctAs:"已登录：{0}",acctLogout:"退出登录",logoutQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",loginOk:"已登录，酒柜已保存到账号",loginFail:"登录没成功：",moveTitle:"网站搬家啦 → drink.caerum.top",moveText:"新网址在泰国更快。先用 Google 登录，酒柜会跟着你一起搬过去。",moveGo:"直接去新网址",stAge:"仅限 20 岁以上 · 请适量饮酒",fav:"收藏",themeBtn:"主题",theme:"界面主题",themeHint:"只换这台手机上的样子，酒柜和收藏不变。",theme_classic:"经典版",skin:"酒瓶皮肤",skin_collector:"收藏家",skin_cute:"可爱",tapAgain:"再摇一次，换一杯",shakeNear:"也摇「差一样」的",seeNear:"看看买什么能解锁更多",nearTitle:"差一样就能做的 {0} 款",nearIntro:"按缺的材料分组，买一样能解锁最多的排在前面。",buyUnlock:"缺{0} · 解锁 {1} 款",addIt:"添加这瓶",haveIt:"我家有",homeTitle:"☁️ 家庭共享酒柜",homeIntro:"和室友、对象共用一个酒柜，换手机也不丢。",homeCreate:"创建家庭酒柜",homeJoinPh:"输入邀请码",homeJoin:"加入",homeDefault:"我家酒柜",homeCode:"邀请码（发给要共享的人）",homeCopy:"复制",homeCopied:"已复制邀请码",homeLeave:"退出共享",homeLeaveQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",homeJoinQ:"加入后，这台手机上现有的酒柜会被家庭酒柜替换。确定吗？",synced:"已同步",syncing:"同步中…",syncFail:"同步失败，稍后自动重试",badCode:"邀请码不对，请检查一下",cloudFail:"连接云端失败：",members:"{0} 人共享",appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
+zh:{gTitle:"选购参考",gFirst:"第一款认准 ",gUsed:"可用于",gBuy:"购买链接",gAd:"合作推荐",gCN:"中国参考价",gTH:"泰国参考价",gBack:"返回",gHome:"回首页",partyTitle:"什么？你说你今晚不在家？",partySub:"多国拼桌小游戏，中文、泰文、英文一起显示",shNext:"换一句",shQr:"图上带二维码",shWrite:"自己写一句",shWritePh:"想对朋友说的话…",shUse:"用这句",shTooLong:"太长了，海报上放不下，再短一点。",landKick:"A FRIEND POURED YOU ONE",landValue:"摇一杯：记下家里有的酒，摇一摇，抽一杯今晚就能做的。{0} 款酒谱，便利店就能买齐。",landShake:"摇一杯试试",landRecipe:"先看看{0}怎么做",syncConflict:"家人刚刚改过酒柜，你这次的改动没保存，已换成最新的酒柜，请再改一次。",saveFail:"存储空间满了，这次改动没保存。可以删掉几张酒瓶照片再试。",acctTitle:"👤 账号",acctIntro:"用 Google 登录后，酒柜存在云端：换手机、换网址、清缓存都能找回。",acctLogin:"用 Google 登录",acctAs:"已登录：{0}",acctLogout:"退出登录",logoutQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",loginOk:"已登录，酒柜已保存到账号",loginFail:"登录没成功：",moveTitle:"网站搬家啦 → drink.caerum.top",moveText:"新网址在泰国更快。先用 Google 登录，酒柜会跟着你一起搬过去。",moveGo:"直接去新网址",stAge:"仅限 20 岁以上 · 请适量饮酒",fav:"收藏",themeBtn:"主题",theme:"界面主题",themeHint:"只换这台手机上的样子，酒柜和收藏不变。",theme_classic:"经典版",skin:"酒瓶皮肤",skin_collector:"收藏家",skin_cute:"可爱",tapAgain:"再摇一次，换一杯",shakeNear:"也摇「差一样」的",seeNear:"看看买什么能解锁更多",nearTitle:"差一样就能做的 {0} 款",nearIntro:"按缺的材料分组，买一样能解锁最多的排在前面。",buyUnlock:"缺{0} · 解锁 {1} 款",addIt:"添加这瓶",haveIt:"我家有",homeTitle:"☁️ 家庭共享酒柜",homeIntro:"和室友、对象共用一个酒柜，换手机也不丢。",homeCreate:"创建家庭酒柜",homeJoinPh:"输入邀请码",homeJoin:"加入",homeDefault:"我家酒柜",homeCode:"邀请码（发给要共享的人）",homeCopy:"复制",homeCopied:"已复制邀请码",homeLeave:"退出共享",homeLeaveQ:"退出后这台手机保留一份当前酒柜，但不再同步。确定吗？",homeJoinQ:"加入后，这台手机上现有的酒柜会被家庭酒柜替换。确定吗？",synced:"已同步",syncing:"同步中…",syncFail:"同步失败，稍后自动重试",badCode:"邀请码不对，请检查一下",cloudFail:"连接云端失败：",members:"{0} 人共享",appName:"摇一杯",sub:"打工人宅家调酒手册",can:"现在能做",one:"差一样",made:"已做过",shakeBtn:"摇一摇，今晚喝什么",motion:"也可以直接晃动手机",motionIOS:"iPhone 首次点按钮后会请求「摇一摇」权限",
 cab:"我的酒柜",mixers:"家里有的辅料",mixersHint:"点亮你手边有的，摇一摇只会推荐材料齐全的酒",allRecipes:"全部酒谱",navShake:"摇一摇",navCab:"酒柜",navRec:"酒谱",
 scanAim:"把酒瓶背面的条形码对准黄框",scanManualPh:"扫不出来？手动输入条码数字",query:"查询",cancel:"取消",subCount:"酒柜里有 {0} 瓶酒",subEmpty:"先去酒柜添加你家的酒吧 →",
 addBottle:"添加一瓶酒",all:"全部",stOk:"能做",miss1:"缺{0}",missN:"缺{0}样",noneYet:"还没有，去酒柜添加更多酒和辅料吧",optional:"可选",
-makeIt:"我做了这杯 🥂（自动扣减酒量）",shTitle:"分享这一杯",madeDone:"已记下这一杯：{0} 🥂",fromShare:"朋友分享给你的一杯，配方在这里 👇",fromShareGo:"我也来摇一杯（把家里的酒加进酒柜）",shMaking:"正在生成分享图…",shAddPhoto:"＋ 加一张我的实拍",shChangePhoto:"换一张照片",shNoPhoto:"去掉照片",shShare:"分享到 LINE / 微信 / 存到相册",shSave:"保存图片",shHint:"也可以长按图片保存。微信朋友圈需要先存到相册再发。",shPrivacy:"照片只在你的手机里合成，不会上传。",shBtn:"生成分享图",shFail:"生成失败，请再试一次",another:"换一杯",stillMiss:"还缺：{0}",sep:"、",cantMake:"现在的材料还凑不齐一杯 🥲",near:"差一样就能做的有：",nearItem:"{0}（缺{1}）",
-none:"暂无",emptyHint:"先去「酒柜」添加家里的酒，再点亮手边的辅料。",cheers:"干杯！已从酒柜扣减",cheersLow:"干杯！{0} 快喝完了",editTitle:"编辑一瓶酒",addTitle:"添加一瓶酒",
+makeIt:"我做了这杯 🥂",shTitle:"分享这一杯",madeDone:"已记下这一杯：{0} 🥂",fromShare:"朋友分享给你的一杯，配方在这里 👇",fromShareGo:"我也来摇一杯（把家里的酒加进酒柜）",shMaking:"正在生成分享图…",shAddPhoto:"＋ 加一张我的实拍",shChangePhoto:"换一张照片",shNoPhoto:"去掉照片",shShare:"分享到 LINE / 微信 / 存到相册",shSave:"保存图片",shHint:"也可以长按图片保存。微信朋友圈需要先存到相册再发。",shPrivacy:"照片只在你的手机里合成，不会上传。",shBtn:"生成分享图",shFail:"生成失败，请再试一次",another:"换一杯",stillMiss:"还缺：{0}",sep:"、",cantMake:"现在的材料还凑不齐一杯 🥲",near:"差一样就能做的有：",nearItem:"{0}（缺{1}）",
+none:"暂无",emptyHint:"先去「酒柜」添加家里的酒，再点亮手边的辅料。",cheers:"干杯！已记下这一杯",editTitle:"编辑一瓶酒",addTitle:"添加一瓶酒",
 scanBtn:"📷 扫条形码自动填写",type:"种类",brand:"品牌 / 名字（输入可搜索）",brandPh:"输入品牌搜索，比如：孟买、sangsom、芝华士",size:"瓶子容量",left:"还剩",
 photo:"照片（可选，用你自己那瓶的照片）",noPhoto:"去掉照片，用插画",save:"保存",del:"这瓶喝完了 / 删除",saved:"已放进酒柜",recognized:"✓ 认出来了：{0}",querying:"条码 {0}，正在查询…",
 found:"已找到",typeUnknown:"（种类没认出来，请手动选）",sizeConfirm:"（容量请确认）",netFail:"网络查询失败，请手动填写",notFound:"条码 {0} 没查到。",thaiHint:"泰国和东南亚产的酒在公开库里很少，",
 notFoundHint:"在下面「品牌」框里输入名字搜一下（比如 regency），保存后下次再扫这瓶就会秒认。也可以直接点种类：",camFail:"打不开相机：",camDenied:"请在浏览器设置里允许使用相机",camManual:"可以在下方手动输入条码",mine:"我的"},
-en:{gTitle:"Buying guide",gFirst:"First option · ",gFill:"Fill in bottle details →",gUsed:"Used in",gBuy:"Where to buy",gAd:"Sponsored",gCN:"China ref.",gTH:"Thailand ref.",gBack:"Back",gHome:"Home",partyTitle:"What? You're not home tonight?",partySub:"Table games in Chinese, Thai and English at once",shNext:"Another line",shQr:"Show QR code on the image",shWrite:"Write my own",shWritePh:"What do you want to tell your friend?",shUse:"Use this",shTooLong:"Too long to fit on the poster. Try something shorter.",landKick:"A FRIEND POURED YOU ONE",landValue:"Shake One: note what's in your home bar, shake, and get a drink you can make tonight. {0} recipes, all from the convenience store.",landShake:"Shake one for me",landRecipe:"See how to make {0}",syncConflict:"Someone else just changed the shared bar, so your last change wasn't saved. You're now seeing the latest version. Please make the change again.",saveFail:"Storage is full, so this change wasn't saved. Try removing some bottle photos.",acctTitle:"👤 Account",acctIntro:"Sign in with Google to keep your bar in the cloud. It stays with you on a new phone, a new address or after clearing the cache.",acctLogin:"Sign in with Google",acctAs:"Signed in: {0}",acctLogout:"Sign out",logoutQ:"This phone keeps a copy of the bar but stops syncing. Continue?",loginOk:"Signed in. Your bar is saved to your account",loginFail:"Sign-in failed: ",moveTitle:"We moved → drink.caerum.top",moveText:"The new address is faster in Thailand. Sign in with Google first and your bar moves with you.",moveGo:"Go to the new address",stAge:"Adults 20+ only · Please drink responsibly",fav:"Saved",themeBtn:"Theme",theme:"Theme",themeHint:"Only changes the look on this phone. Your bar and saved drinks stay the same.",theme_classic:"Classic",skin:"Bottle skin",skin_collector:"Collector",skin_cute:"Cute",tapAgain:"Shake again for another",shakeNear:"Also shake drinks missing 1 item",seeNear:"What to buy to unlock more",nearTitle:"{0} drinks just 1 item away",nearIntro:"Grouped by the missing item. Items that unlock the most drinks come first.",buyUnlock:"Need {0} · unlocks {1}",addIt:"Add bottle",haveIt:"I have it",homeTitle:"☁️ Shared home bar",homeIntro:"Share one bar with roommates or your partner, and keep it when you change phones.",homeCreate:"Create a shared bar",homeJoinPh:"Invite code",homeJoin:"Join",homeDefault:"Our bar",homeCode:"Invite code (send it to people you share with)",homeCopy:"Copy",homeCopied:"Invite code copied",homeLeave:"Stop sharing",homeLeaveQ:"This phone keeps a copy of the bar but stops syncing. Continue?",homeJoinQ:"Joining replaces the bar on this phone with the shared one. Continue?",synced:"Synced",syncing:"Syncing…",syncFail:"Sync failed, will retry",badCode:"That invite code is not valid",cloudFail:"Cloud connection failed: ",members:"{0} people sharing",appName:"Shake One",sub:"Home cocktails for busy people",can:"Can make",one:"1 missing",made:"Made",shakeBtn:"Shake! What's tonight's drink?",motion:"Or just shake your phone",motionIOS:"On iPhone, tap the button once to allow shake detection",
+en:{gTitle:"Buying guide",gFirst:"First option · ",gUsed:"Used in",gBuy:"Where to buy",gAd:"Sponsored",gCN:"China ref.",gTH:"Thailand ref.",gBack:"Back",gHome:"Home",partyTitle:"What? You're not home tonight?",partySub:"Table games in Chinese, Thai and English at once",shNext:"Another line",shQr:"Show QR code on the image",shWrite:"Write my own",shWritePh:"What do you want to tell your friend?",shUse:"Use this",shTooLong:"Too long to fit on the poster. Try something shorter.",landKick:"A FRIEND POURED YOU ONE",landValue:"Shake One: note what's in your home bar, shake, and get a drink you can make tonight. {0} recipes, all from the convenience store.",landShake:"Shake one for me",landRecipe:"See how to make {0}",syncConflict:"Someone else just changed the shared bar, so your last change wasn't saved. You're now seeing the latest version. Please make the change again.",saveFail:"Storage is full, so this change wasn't saved. Try removing some bottle photos.",acctTitle:"👤 Account",acctIntro:"Sign in with Google to keep your bar in the cloud. It stays with you on a new phone, a new address or after clearing the cache.",acctLogin:"Sign in with Google",acctAs:"Signed in: {0}",acctLogout:"Sign out",logoutQ:"This phone keeps a copy of the bar but stops syncing. Continue?",loginOk:"Signed in. Your bar is saved to your account",loginFail:"Sign-in failed: ",moveTitle:"We moved → drink.caerum.top",moveText:"The new address is faster in Thailand. Sign in with Google first and your bar moves with you.",moveGo:"Go to the new address",stAge:"Adults 20+ only · Please drink responsibly",fav:"Saved",themeBtn:"Theme",theme:"Theme",themeHint:"Only changes the look on this phone. Your bar and saved drinks stay the same.",theme_classic:"Classic",skin:"Bottle skin",skin_collector:"Collector",skin_cute:"Cute",tapAgain:"Shake again for another",shakeNear:"Also shake drinks missing 1 item",seeNear:"What to buy to unlock more",nearTitle:"{0} drinks just 1 item away",nearIntro:"Grouped by the missing item. Items that unlock the most drinks come first.",buyUnlock:"Need {0} · unlocks {1}",addIt:"Add bottle",haveIt:"I have it",homeTitle:"☁️ Shared home bar",homeIntro:"Share one bar with roommates or your partner, and keep it when you change phones.",homeCreate:"Create a shared bar",homeJoinPh:"Invite code",homeJoin:"Join",homeDefault:"Our bar",homeCode:"Invite code (send it to people you share with)",homeCopy:"Copy",homeCopied:"Invite code copied",homeLeave:"Stop sharing",homeLeaveQ:"This phone keeps a copy of the bar but stops syncing. Continue?",homeJoinQ:"Joining replaces the bar on this phone with the shared one. Continue?",synced:"Synced",syncing:"Syncing…",syncFail:"Sync failed, will retry",badCode:"That invite code is not valid",cloudFail:"Cloud connection failed: ",members:"{0} people sharing",appName:"Shake One",sub:"Home cocktails for busy people",can:"Can make",one:"1 missing",made:"Made",shakeBtn:"Shake! What's tonight's drink?",motion:"Or just shake your phone",motionIOS:"On iPhone, tap the button once to allow shake detection",
 cab:"My bar",mixers:"Mixers at home",mixersHint:"Light up what you have. Shake only picks drinks you can fully make.",allRecipes:"All recipes",navShake:"Shake",navCab:"My bar",navRec:"Recipes",
 scanAim:"Line up the barcode on the back of the bottle inside the frame",scanManualPh:"Can't scan? Type the barcode number",query:"Look up",cancel:"Cancel",subCount:"{0} bottles in your bar",subEmpty:"Add your bottles in My bar first →",
 addBottle:"Add a bottle",all:"All",stOk:"Ready",miss1:"Need {0}",missN:"Need {0}",noneYet:"Nothing yet. Add more bottles and mixers in My bar.",optional:"optional",
-makeIt:"I made this 🥂 (deduct from my bar)",shTitle:"Share this drink",madeDone:"Logged: {0} 🥂",fromShare:"A friend shared this drink with you. Here is the recipe 👇",fromShareGo:"Shake my own (add the bottles I have)",shMaking:"Making your share image…",shAddPhoto:"＋ Add my own photo",shChangePhoto:"Change photo",shNoPhoto:"Remove photo",shShare:"Share to LINE / WeChat / Save to Photos",shSave:"Save image",shHint:"You can also long-press the image to save it.",shPrivacy:"Your photo is combined on this phone only and never uploaded.",shBtn:"Make a share image",shFail:"Could not make the image, please try again",another:"Shake again",stillMiss:"Still missing: {0}",sep:", ",cantMake:"Not enough ingredients for a drink yet 🥲",near:"One ingredient away: ",nearItem:"{0} (need {1})",
-none:"none",emptyHint:"Add your bottles in My bar, then light up the mixers you have.",cheers:"Cheers! Deducted from your bar",cheersLow:"Cheers! {0} is almost empty",editTitle:"Edit bottle",addTitle:"Add a bottle",
+makeIt:"I made this 🥂",shTitle:"Share this drink",madeDone:"Logged: {0} 🥂",fromShare:"A friend shared this drink with you. Here is the recipe 👇",fromShareGo:"Shake my own (add the bottles I have)",shMaking:"Making your share image…",shAddPhoto:"＋ Add my own photo",shChangePhoto:"Change photo",shNoPhoto:"Remove photo",shShare:"Share to LINE / WeChat / Save to Photos",shSave:"Save image",shHint:"You can also long-press the image to save it.",shPrivacy:"Your photo is combined on this phone only and never uploaded.",shBtn:"Make a share image",shFail:"Could not make the image, please try again",another:"Shake again",stillMiss:"Still missing: {0}",sep:", ",cantMake:"Not enough ingredients for a drink yet 🥲",near:"One ingredient away: ",nearItem:"{0} (need {1})",
+none:"none",emptyHint:"Add your bottles in My bar, then light up the mixers you have.",cheers:"Cheers! Drink logged",editTitle:"Edit bottle",addTitle:"Add a bottle",
 scanBtn:"📷 Scan barcode to fill in",type:"Type",brand:"Brand / name (type to search)",brandPh:"Search brands, e.g. Bombay, SangSom, Chivas",size:"Bottle size",left:"Left:",
 photo:"Photo (optional, your own bottle)",noPhoto:"Remove photo, use illustration",save:"Save",del:"Finished / delete",saved:"Added to your bar",recognized:"✓ Recognized: {0}",querying:"Barcode {0}, looking up…",
 found:"Found",typeUnknown:" (type not recognized, please pick)",sizeConfirm:" (please check size)",netFail:"Lookup failed, please fill in manually",notFound:"Barcode {0} not found. ",thaiHint:"Thai / Southeast Asian products are rarely in public databases. ",
 notFoundHint:"Search the name in the Brand box below (e.g. regency). After saving, this bottle will be recognized instantly next time. Or pick a type:",camFail:"Can't open camera: ",camDenied:"please allow camera access in browser settings",camManual:"you can type the barcode below",mine:"mine"},
-th:{gTitle:"เลือกซื้อ",gFirst:"ขวดแรกดูคำว่า ",gFill:"กรอกข้อมูลขวด →",gUsed:"ใช้ทำ",gBuy:"ซื้อที่นี่",gAd:"ได้รับการสนับสนุน",gCN:"ราคาอ้างอิงจีน",gTH:"ราคาอ้างอิงไทย",gBack:"กลับ",gHome:"หน้าหลัก",partyTitle:"อะไรนะ? คืนนี้ไม่อยู่บ้านเหรอ?",partySub:"เกมบนโต๊ะ แสดงจีน ไทย อังกฤษพร้อมกัน",shNext:"เปลี่ยนข้อความ",shQr:"แสดงคิวอาร์โค้ดบนรูป",shWrite:"เขียนเอง",shWritePh:"อยากบอกอะไรเพื่อน…",shUse:"ใช้ข้อความนี้",shTooLong:"ยาวเกินไป ใส่ในโปสเตอร์ไม่พอ ลองให้สั้นลง",landKick:"A FRIEND POURED YOU ONE",landValue:"เขย่าสักแก้ว: บันทึกเหล้าที่มีที่บ้าน เขย่า แล้วสุ่มค็อกเทลที่ทำได้คืนนี้ มี {0} สูตร ของหาซื้อได้ในร้านสะดวกซื้อ",landShake:"ลองเขย่าสักแก้ว",landRecipe:"ดูวิธีทำ{0}ก่อน",syncConflict:"มีคนในบ้านเพิ่งแก้บาร์ การแก้ไขล่าสุดของคุณจึงยังไม่ได้บันทึก ตอนนี้แสดงบาร์เวอร์ชันล่าสุดแล้ว กรุณาแก้ไขอีกครั้ง",saveFail:"พื้นที่เก็บข้อมูลเต็ม การแก้ไขนี้ยังไม่ได้บันทึก ลองลบรูปขวดบางรูปแล้วลองใหม่",acctTitle:"👤 บัญชี",acctIntro:"ลงชื่อเข้าใช้ด้วย Google เพื่อเก็บบาร์ไว้บนคลาวด์ เปลี่ยนโทรศัพท์ เปลี่ยนเว็บ หรือล้างแคชก็ยังอยู่",acctLogin:"ลงชื่อเข้าใช้ด้วย Google",acctAs:"ลงชื่อเข้าใช้แล้ว: {0}",acctLogout:"ออกจากระบบ",logoutQ:"โทรศัพท์นี้จะเก็บสำเนาบาร์ไว้ แต่จะไม่ซิงก์อีก ตกลงไหม?",loginOk:"ลงชื่อเข้าใช้แล้ว บาร์ถูกบันทึกในบัญชี",loginFail:"ลงชื่อเข้าใช้ไม่สำเร็จ: ",moveTitle:"เราย้ายเว็บแล้ว → drink.caerum.top",moveText:"เว็บใหม่เร็วกว่าในไทย ลงชื่อเข้าใช้ด้วย Google ก่อน แล้วบาร์จะย้ายไปด้วย",moveGo:"ไปเว็บใหม่เลย",stAge:"สำหรับผู้ที่มีอายุ 20 ปีขึ้นไป · โปรดดื่มอย่างรับผิดชอบ",fav:"ที่บันทึกไว้",themeBtn:"ธีม",theme:"ธีม",themeHint:"เปลี่ยนเฉพาะหน้าตาบนโทรศัพท์นี้ บาร์และเมนูที่บันทึกไว้ยังเหมือนเดิม",theme_classic:"คลาสสิก",skin:"สกินขวด",skin_collector:"นักสะสม",skin_cute:"น่ารัก",tapAgain:"เขย่าอีกครั้งเพื่อสุ่มใหม่",shakeNear:"สุ่มเมนูที่ขาด 1 อย่างด้วย",seeNear:"ดูว่าควรซื้ออะไรเพิ่ม",nearTitle:"ขาดอีกแค่ 1 อย่าง {0} เมนู",nearIntro:"จัดกลุ่มตามสิ่งที่ขาด สิ่งที่ปลดล็อกได้มากที่สุดอยู่บนสุด",buyUnlock:"ขาด{0} · ปลดล็อก {1} เมนู",addIt:"เพิ่มขวด",haveIt:"มีแล้ว",homeTitle:"☁️ บาร์แชร์ในบ้าน",homeIntro:"ใช้บาร์เดียวกันกับรูมเมทหรือแฟน และข้อมูลไม่หายเมื่อเปลี่ยนโทรศัพท์",homeCreate:"สร้างบาร์แชร์",homeJoinPh:"รหัสเชิญ",homeJoin:"เข้าร่วม",homeDefault:"บาร์ของเรา",homeCode:"รหัสเชิญ (ส่งให้คนที่จะแชร์ด้วย)",homeCopy:"คัดลอก",homeCopied:"คัดลอกรหัสเชิญแล้ว",homeLeave:"เลิกแชร์",homeLeaveQ:"โทรศัพท์นี้จะเก็บสำเนาบาร์ไว้ แต่จะไม่ซิงก์อีก ตกลงไหม?",homeJoinQ:"เมื่อเข้าร่วม บาร์ในโทรศัพท์นี้จะถูกแทนที่ด้วยบาร์ที่แชร์ ตกลงไหม?",synced:"ซิงก์แล้ว",syncing:"กำลังซิงก์…",syncFail:"ซิงก์ไม่สำเร็จ จะลองใหม่",badCode:"รหัสเชิญไม่ถูกต้อง",cloudFail:"เชื่อมต่อคลาวด์ไม่ได้: ",members:"แชร์กัน {0} คน",appName:"เขย่าสักแก้ว",sub:"คู่มือค็อกเทลทำเองที่บ้านสำหรับคนทำงาน",can:"ทำได้เลย",one:"ขาด 1 อย่าง",made:"ทำไปแล้ว",shakeBtn:"เขย่าเลย! คืนนี้ดื่มอะไรดี",motion:"หรือเขย่าโทรศัพท์ได้เลย",motionIOS:"บน iPhone แตะปุ่มครั้งแรกเพื่ออนุญาตการเขย่า",
+th:{gTitle:"เลือกซื้อ",gFirst:"ขวดแรกดูคำว่า ",gUsed:"ใช้ทำ",gBuy:"ซื้อที่นี่",gAd:"ได้รับการสนับสนุน",gCN:"ราคาอ้างอิงจีน",gTH:"ราคาอ้างอิงไทย",gBack:"กลับ",gHome:"หน้าหลัก",partyTitle:"อะไรนะ? คืนนี้ไม่อยู่บ้านเหรอ?",partySub:"เกมบนโต๊ะ แสดงจีน ไทย อังกฤษพร้อมกัน",shNext:"เปลี่ยนข้อความ",shQr:"แสดงคิวอาร์โค้ดบนรูป",shWrite:"เขียนเอง",shWritePh:"อยากบอกอะไรเพื่อน…",shUse:"ใช้ข้อความนี้",shTooLong:"ยาวเกินไป ใส่ในโปสเตอร์ไม่พอ ลองให้สั้นลง",landKick:"A FRIEND POURED YOU ONE",landValue:"เขย่าสักแก้ว: บันทึกเหล้าที่มีที่บ้าน เขย่า แล้วสุ่มค็อกเทลที่ทำได้คืนนี้ มี {0} สูตร ของหาซื้อได้ในร้านสะดวกซื้อ",landShake:"ลองเขย่าสักแก้ว",landRecipe:"ดูวิธีทำ{0}ก่อน",syncConflict:"มีคนในบ้านเพิ่งแก้บาร์ การแก้ไขล่าสุดของคุณจึงยังไม่ได้บันทึก ตอนนี้แสดงบาร์เวอร์ชันล่าสุดแล้ว กรุณาแก้ไขอีกครั้ง",saveFail:"พื้นที่เก็บข้อมูลเต็ม การแก้ไขนี้ยังไม่ได้บันทึก ลองลบรูปขวดบางรูปแล้วลองใหม่",acctTitle:"👤 บัญชี",acctIntro:"ลงชื่อเข้าใช้ด้วย Google เพื่อเก็บบาร์ไว้บนคลาวด์ เปลี่ยนโทรศัพท์ เปลี่ยนเว็บ หรือล้างแคชก็ยังอยู่",acctLogin:"ลงชื่อเข้าใช้ด้วย Google",acctAs:"ลงชื่อเข้าใช้แล้ว: {0}",acctLogout:"ออกจากระบบ",logoutQ:"โทรศัพท์นี้จะเก็บสำเนาบาร์ไว้ แต่จะไม่ซิงก์อีก ตกลงไหม?",loginOk:"ลงชื่อเข้าใช้แล้ว บาร์ถูกบันทึกในบัญชี",loginFail:"ลงชื่อเข้าใช้ไม่สำเร็จ: ",moveTitle:"เราย้ายเว็บแล้ว → drink.caerum.top",moveText:"เว็บใหม่เร็วกว่าในไทย ลงชื่อเข้าใช้ด้วย Google ก่อน แล้วบาร์จะย้ายไปด้วย",moveGo:"ไปเว็บใหม่เลย",stAge:"สำหรับผู้ที่มีอายุ 20 ปีขึ้นไป · โปรดดื่มอย่างรับผิดชอบ",fav:"ที่บันทึกไว้",themeBtn:"ธีม",theme:"ธีม",themeHint:"เปลี่ยนเฉพาะหน้าตาบนโทรศัพท์นี้ บาร์และเมนูที่บันทึกไว้ยังเหมือนเดิม",theme_classic:"คลาสสิก",skin:"สกินขวด",skin_collector:"นักสะสม",skin_cute:"น่ารัก",tapAgain:"เขย่าอีกครั้งเพื่อสุ่มใหม่",shakeNear:"สุ่มเมนูที่ขาด 1 อย่างด้วย",seeNear:"ดูว่าควรซื้ออะไรเพิ่ม",nearTitle:"ขาดอีกแค่ 1 อย่าง {0} เมนู",nearIntro:"จัดกลุ่มตามสิ่งที่ขาด สิ่งที่ปลดล็อกได้มากที่สุดอยู่บนสุด",buyUnlock:"ขาด{0} · ปลดล็อก {1} เมนู",addIt:"เพิ่มขวด",haveIt:"มีแล้ว",homeTitle:"☁️ บาร์แชร์ในบ้าน",homeIntro:"ใช้บาร์เดียวกันกับรูมเมทหรือแฟน และข้อมูลไม่หายเมื่อเปลี่ยนโทรศัพท์",homeCreate:"สร้างบาร์แชร์",homeJoinPh:"รหัสเชิญ",homeJoin:"เข้าร่วม",homeDefault:"บาร์ของเรา",homeCode:"รหัสเชิญ (ส่งให้คนที่จะแชร์ด้วย)",homeCopy:"คัดลอก",homeCopied:"คัดลอกรหัสเชิญแล้ว",homeLeave:"เลิกแชร์",homeLeaveQ:"โทรศัพท์นี้จะเก็บสำเนาบาร์ไว้ แต่จะไม่ซิงก์อีก ตกลงไหม?",homeJoinQ:"เมื่อเข้าร่วม บาร์ในโทรศัพท์นี้จะถูกแทนที่ด้วยบาร์ที่แชร์ ตกลงไหม?",synced:"ซิงก์แล้ว",syncing:"กำลังซิงก์…",syncFail:"ซิงก์ไม่สำเร็จ จะลองใหม่",badCode:"รหัสเชิญไม่ถูกต้อง",cloudFail:"เชื่อมต่อคลาวด์ไม่ได้: ",members:"แชร์กัน {0} คน",appName:"เขย่าสักแก้ว",sub:"คู่มือค็อกเทลทำเองที่บ้านสำหรับคนทำงาน",can:"ทำได้เลย",one:"ขาด 1 อย่าง",made:"ทำไปแล้ว",shakeBtn:"เขย่าเลย! คืนนี้ดื่มอะไรดี",motion:"หรือเขย่าโทรศัพท์ได้เลย",motionIOS:"บน iPhone แตะปุ่มครั้งแรกเพื่ออนุญาตการเขย่า",
 cab:"บาร์ของฉัน",mixers:"มิกเซอร์ที่มีที่บ้าน",mixersHint:"เลือกสิ่งที่คุณมี การเขย่าจะสุ่มเฉพาะเมนูที่ทำได้ครบ",allRecipes:"สูตรทั้งหมด",navShake:"เขย่า",navCab:"บาร์",navRec:"สูตร",
 scanAim:"เล็งบาร์โค้ดด้านหลังขวดให้อยู่ในกรอบ",scanManualPh:"สแกนไม่ได้? พิมพ์เลขบาร์โค้ด",query:"ค้นหา",cancel:"ยกเลิก",subCount:"มี {0} ขวดในบาร์",subEmpty:"เพิ่มขวดเหล้าในบาร์ของคุณก่อน →",
 addBottle:"เพิ่มขวด",all:"ทั้งหมด",stOk:"ทำได้",miss1:"ขาด{0}",missN:"ขาด {0} อย่าง",noneYet:"ยังไม่มี เพิ่มเหล้าและมิกเซอร์ในบาร์ก่อนนะ",optional:"ไม่ใส่ก็ได้",
-makeIt:"ทำแก้วนี้แล้ว 🥂 (หักปริมาณจากบาร์)",shTitle:"แชร์แก้วนี้",madeDone:"บันทึกแล้ว: {0} 🥂",fromShare:"เพื่อนแชร์แก้วนี้ให้คุณ นี่คือสูตร 👇",fromShareGo:"ขอเขย่าบ้าง (เพิ่มขวดที่มีในบ้าน)",shMaking:"กำลังสร้างรูปสำหรับแชร์…",shAddPhoto:"＋ เพิ่มรูปที่ถ่ายเอง",shChangePhoto:"เปลี่ยนรูป",shNoPhoto:"เอารูปออก",shShare:"แชร์ไป LINE / WeChat / บันทึกลงรูปภาพ",shSave:"บันทึกรูป",shHint:"กดค้างที่รูปเพื่อบันทึกได้เช่นกัน",shPrivacy:"รูปของคุณถูกรวมในโทรศัพท์เครื่องนี้เท่านั้น ไม่มีการอัปโหลด",shBtn:"สร้างรูปสำหรับแชร์",shFail:"สร้างรูปไม่สำเร็จ ลองอีกครั้ง",another:"สุ่มใหม่",stillMiss:"ยังขาด: {0}",sep:", ",cantMake:"ส่วนผสมยังไม่พอทำสักแก้ว 🥲",near:"ขาดอีกแค่อย่างเดียว: ",nearItem:"{0} (ขาด{1})",
-none:"ไม่มี",emptyHint:"เพิ่มขวดเหล้าในบาร์ของฉัน แล้วเลือกมิกเซอร์ที่มี",cheers:"ชนแก้ว! หักปริมาณจากบาร์แล้ว",cheersLow:"ชนแก้ว! {0} ใกล้หมดแล้ว",editTitle:"แก้ไขขวด",addTitle:"เพิ่มขวด",
+makeIt:"ทำแก้วนี้แล้ว 🥂",shTitle:"แชร์แก้วนี้",madeDone:"บันทึกแล้ว: {0} 🥂",fromShare:"เพื่อนแชร์แก้วนี้ให้คุณ นี่คือสูตร 👇",fromShareGo:"ขอเขย่าบ้าง (เพิ่มขวดที่มีในบ้าน)",shMaking:"กำลังสร้างรูปสำหรับแชร์…",shAddPhoto:"＋ เพิ่มรูปที่ถ่ายเอง",shChangePhoto:"เปลี่ยนรูป",shNoPhoto:"เอารูปออก",shShare:"แชร์ไป LINE / WeChat / บันทึกลงรูปภาพ",shSave:"บันทึกรูป",shHint:"กดค้างที่รูปเพื่อบันทึกได้เช่นกัน",shPrivacy:"รูปของคุณถูกรวมในโทรศัพท์เครื่องนี้เท่านั้น ไม่มีการอัปโหลด",shBtn:"สร้างรูปสำหรับแชร์",shFail:"สร้างรูปไม่สำเร็จ ลองอีกครั้ง",another:"สุ่มใหม่",stillMiss:"ยังขาด: {0}",sep:", ",cantMake:"ส่วนผสมยังไม่พอทำสักแก้ว 🥲",near:"ขาดอีกแค่อย่างเดียว: ",nearItem:"{0} (ขาด{1})",
+none:"ไม่มี",emptyHint:"เพิ่มขวดเหล้าในบาร์ของฉัน แล้วเลือกมิกเซอร์ที่มี",cheers:"ชนแก้ว! บันทึกแล้ว",editTitle:"แก้ไขขวด",addTitle:"เพิ่มขวด",
 scanBtn:"📷 สแกนบาร์โค้ดเพื่อกรอกอัตโนมัติ",type:"ประเภท",brand:"ยี่ห้อ / ชื่อ (พิมพ์เพื่อค้นหา)",brandPh:"ค้นหายี่ห้อ เช่น แสงโสม, Regency, Chivas",size:"ขนาดขวด",left:"เหลือ",
 photo:"รูปภาพ (ไม่บังคับ ใช้รูปขวดของคุณเอง)",noPhoto:"ลบรูป ใช้ภาพวาดแทน",save:"บันทึก",del:"หมดขวดแล้ว / ลบ",saved:"เพิ่มเข้าบาร์แล้ว",recognized:"✓ จำได้แล้ว: {0}",querying:"บาร์โค้ด {0} กำลังค้นหา…",
 found:"พบแล้ว",typeUnknown:" (ไม่รู้ประเภท กรุณาเลือกเอง)",sizeConfirm:" (กรุณาตรวจสอบขนาด)",netFail:"ค้นหาไม่สำเร็จ กรุณากรอกเอง",notFound:"ไม่พบบาร์โค้ด {0} ",thaiHint:"สินค้าไทยและอาเซียนมักไม่มีในฐานข้อมูลสาธารณะ ",
@@ -331,9 +341,10 @@ const nm=k=>LANG==="zh"?I[k].name.split(" ")[0]:TR.ING[k][LI[LANG]];
 const isTracked=k=>I[k].type!=="mixer";
 const toast=(t,ms)=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",ms||1800)};
 
-function stock(k){return S.bottles.filter(b=>b.type===k).reduce((a,b)=>a+b.left,0)}
+const onShelf=b=>b.left==null||Number(b.left)>0;
+function stocked(k){return isTracked(k)?S.bottles.some(b=>b.type===k&&onShelf(b)):ALWAYS.includes(k)||S.mixers.includes(k)}
 function check(r){ // returns list of missing required items
-  return r.ingredients.filter(g=>!g.optional).filter(g=>isTracked(g.item)? stock(g.item)<(g.ml||0) : !S.mixers.includes(g.item)).map(g=>g.item);
+  return r.ingredients.filter(g=>!g.optional).filter(g=>!stocked(g.item)).map(g=>g.item);
 }
 const BOT={ // shape, glass tint, liquid color, cap color, label bg, label fg, label text
  gin:["tall","#dff1f7","#d6eef6","#1f3b73","#e8f3f8","#1f3b73","GIN"],
@@ -453,14 +464,14 @@ function loadTheme(){
 function renderStats(){
   let can=0,one=0;R.forEach(r=>{const m=check(r).length;if(!m)can++;else if(m===1)one++});
   $("#sCan").textContent=can;$("#sOne").textContent=one;$("#sMade").textContent=S.made;
-  $("#sub").textContent=S.bottles.length?t("subCount",S.bottles.length):t("subEmpty");
+  $("#sub").textContent=S.bottles.some(onShelf)?t("subCount",S.bottles.filter(onShelf).length):t("subEmpty");
 }
 function renderShelf(){
   $("#shelf").className="shelf";
   $("#skins").innerHTML=`<span class="mute" style="align-self:center">${t("skin")}</span>`+SKINS.map(k=>`<button class="chip ${k===SKIN?"on":""}" onclick="setSkin('${k}')">${t("skin_"+k)}</button>`).join("");
-  $("#shelf").innerHTML=S.bottles.map((b,i)=>{const pct=b.left/b.size, low=pct<.15;
+  $("#shelf").innerHTML=S.bottles.map((b,i)=>{const low=!onShelf(b),pct=low?0:1;
    return `<div class="bottle ${low?"low":""}" onclick="editBottle(${i})">${safeImg(b.photo)?`<img src="${safeImg(b.photo)}">`:bottleSVG(b.type,pct)}
-   <div class="nm">${esc(b.brand)||nm(b.type)}</div><div class="ml">${b.brand?nm(b.type)+" · ":""}${Math.round(b.left)}/${b.size}ml</div><div class="bar"><i style="width:${pct*100}%"></i></div></div>`}).join("")
+   <div class="nm">${esc(b.brand)||nm(b.type)}</div><div class="ml">${b.brand?nm(b.type)+" · ":""}${low?shelfText('已喝完','Finished','หมดแล้ว'):b.size+' ml'}</div></div>`}).join("")
    +`<button class="add" onclick="editBottle(-1)">＋<br>${t("addBottle")}</button>`;
   const mix=Object.keys(I).filter(k=>I[k].type==="mixer"&&!ALWAYS.includes(k));
   $("#mixers").innerHTML=mix.map(k=>`<button class="chip ${S.mixers.includes(k)?"on":""}" onclick="toggleMix('${k}')">${ingName(k)}</button>`).join("");
@@ -473,12 +484,14 @@ function renderRecipes(){
   $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${rname(r)}</b> <span class="mute">${rsub(r)}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.map(tp).join(" · ")}</div></div>
    <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?t("stOk"):m.length===1?t("miss1",nm(m[0])):t("missN",m.length)}</span></div>`).join("")||`<p class="mute">${t("noneYet")}</p>`;
 }
-function renderAll(){renderStats();renderShelf();renderRecipes();renderHome()}
+function renderAll(){renderStats();renderShelf();renderRecipes();renderHome();
+ if(typeof last!=="undefined"&&last&&$("#result").querySelector(".result"))$("#result").innerHTML=recipeHTML(R.find(r=>r.id===last),true)
+}
 function recipeHTML(r,withMake,noCheck){
   const m=noCheck?[]:check(r);
   return `<div class="card result"><h3>${rname(r)}</h3><div class="mute">${rsub(r)} · ${tp(r.glass)} · ${"⭐".repeat(r.difficulty)}</div>
   <div class="tags" style="margin:8px 0">${r.tags.map(x=>`<span>${tp(x)}</span>`).join("")}</div>
-  ${r.ingredients.map(g=>`<div class="ing ${m.includes(g.item)?"miss":""}"><span><button class="guideLink" onclick="ingredientInfo('${g.item}')">${ingName(g.item)} ↗</button>${g.optional?` <span class="mute">${t('optional')}</span>`:""}</span><span>${g.ml?g.ml+" ml":tp(g.qty)}</span></div>`).join("")}
+  ${r.ingredients.map(g=>`<div class="ing ${m.includes(g.item)?"miss":""}"><span><button class="guideLink" onclick="ingredientInfo('${g.item}','${r.id}')">${ingName(g.item)} ↗</button>${g.optional?` <span class="mute">${t('optional')}</span>`:""}</span><span>${g.ml?g.ml+" ml":tp(g.qty)}</span></div>`).join("")}
   <ol>${r.steps.map(s=>`<li>${tp(s)}</li>`).join("")}</ol>
   ${withMake&&!m.length?`<button class="btn" onclick="makeIt('${r.id}')">${t("makeIt")}</button><div style="height:8px"></div><button class="btn ghost" onclick="doShake()">${t("another")}</button>`:""}
   ${m.length?`<p class="mute">${t("stillMiss",m.map(nm).join(t("sep")))}</p>`:""}</div>`;
@@ -492,13 +505,13 @@ window.doShake=function(){
   const okR=r=>{const n=check(r).length;return n===0||(S.shakeNear&&n===1)};
   let pool=R.filter(r=>okR(r)&&r.id!==last);if(!pool.length)pool=R.filter(okR);
 
-  const trial=!pool.length && THEME==="classic" && !S.bottles.length;if(trial)pool=R.filter(r=>r.id!==last);
+  const trial=!pool.length && THEME==="classic" && !S.bottles.some(onShelf);if(trial)pool=R.filter(r=>r.id!==last);
   hideArt();$("#stage").classList.remove("mood");const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
   if(navigator.vibrate)navigator.vibrate([60,40,60]);
   setTimeout(()=>{busy=false;
     if(!pool.length){
       const near=R.map(r=>({r,m:check(r)})).filter(x=>x.m.length===1);
-      $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.length?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p>${near.length?`<button class="btn ghost" onclick="openNear()">${t("seeNear")}</button>`:""}</div>`;return}
+      $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.some(onShelf)?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p>${near.length?`<button class="btn ghost" onclick="openNear()">${t("seeNear")}</button>`:""}</div>`;return}
     const r=pool[Math.floor(Math.random()*pool.length)];
     last=r.id;track("shake",r.id,trial?{trial:1}:null);if(!showArt(r))showMood(r);$("#result").innerHTML=recipeHTML(r,true);scrollTo({top:0,behavior:"smooth"});
   },1000);
@@ -514,11 +527,8 @@ if(!(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission
 else $("#motionHint").dataset.i18n="motionIOS";
 window.makeIt=function(id){
   const r=R.find(x=>x.id===id);track("make",id);
-  r.ingredients.filter(g=>g.ml&&isTracked(g.item)).forEach(g=>{let need=g.ml;
-    S.bottles.filter(b=>b.type===g.item&&b.left>0).sort((a,b)=>a.left-b.left).forEach(b=>{const t=Math.min(need,b.left);b.left-=t;need-=t})});
   S.made++;S.log.unshift({id,t:Date.now()});S.log=S.log.slice(0,200);save();
-  const low=S.bottles.filter(b=>b.left/b.size<.15).map(b=>b.brand||nm(b.type));
-  toast(low.length?t("cheersLow",low[0]):t("cheers"));
+  toast(t("cheers"));
   closeSheet();renderAll();
   // 做完：配方收起，留一张「已记录」卡片，分享随时可以再打开
   const canShare=ART_POSTERS.includes(id)&&window.ShareCard;
@@ -537,7 +547,7 @@ window.editBottle=function(i){
   <label>${t("brand")}</label><input id="fBrand" value="${esc(b.brand)}" placeholder="${t("brandPh")}" autocomplete="off" oninput="brandSearch(this.value)"><div class="sugg" id="sugg" style="display:none"></div>
   <label>${t("size")}</label><div class="chips">${SIZES.map(s=>`<button class="chip ${s==b.size?"on":""}" onclick="setSize(${s})">${s}ml</button>`).join("")}</div>
   <input id="fSize" type="number" min="1" value="${b.size}" style="margin-top:8px" oninput="sizeTyped(this.value)">
-  <label>${t("left")} <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="5" value="${b.left}" oninput="fLeftV.textContent=this.value">
+  ${i>=0?`<button class="chip" style="margin-top:10px" onclick="toggleBottle(${i})">${onShelf(b)?shelfText('喝完了','Finished','หมดแล้ว'):shelfText('重新加入','Restock','มีอีกแล้ว')}</button>`:""}
   <label>${t("photo")}</label><input id="fPhoto" type="file" accept="image/*">
   ${b.photo?`<label><input type="checkbox" id="fNoPhoto" style="width:auto"> ${t("noPhoto")}</label>`:""}
   <div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">${t("save")}</button>
@@ -545,13 +555,14 @@ window.editBottle=function(i){
   window._photo=b.photo||"";window._code="";
   $("#fPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),k=240/Math.max(img.width,img.height);c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);window._photo=c.toDataURL("image/jpeg",.8)};img.src=URL.createObjectURL(f)};
 };
-window.sizeTyped=v=>{const s=Math.round(+v);if(!(s>0))return;const l=$("#fLeft"),full=+l.value>=+l.max;l.max=s;if(full||+l.value>s)l.value=s;$("#fLeftV").textContent=l.value;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
-window.setSize=s=>{$("#fSize").value=s;const l=$("#fLeft");l.max=s;l.value=s;$("#fLeftV").textContent=s;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
+window.sizeTyped=v=>{const s=Math.round(+v);if(!(s>0))return;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
+window.setSize=s=>{$("#fSize").value=s;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
 window.saveBottle=function(i){
   const size=Math.max(1,+$("#fSize").value||700);
-  const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:Math.min(size,+$("#fLeft").value),photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,barcode:i>=0?S.bottles[i].barcode:window._code,added:i>=0?S.bottles[i].added:Date.now()};
+  const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:i>=0?Math.min(size,S.bottles[i].left??size):size,photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,barcode:i>=0?S.bottles[i].barcode:window._code,added:i>=0?S.bottles[i].added:Date.now()};
   if(i>=0)S.bottles[i]=b;else{S.bottles.push(b);track("add_bottle",null,{type:b.type,scan:b.barcode?1:0})}if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}save();closeSheet();renderAll();toast(t("saved"));
 };
+window.toggleBottle=i=>{const b=S.bottles[i];b.left=onShelf(b)?0:b.size;save();closeSheet();renderAll()};
 window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
 
 /* ---------- barcode scan ---------- */
@@ -817,7 +828,7 @@ window.openNear=function(){
   if(!keys.length){openSheet(`<h3 style="margin:0 0 8px">${t("nearTitle",0)}</h3><p class="mute">${t("noneYet")}</p>`);return}
   openSheet(`<h3 style="margin:0">${t("nearTitle",keys.reduce((a,k)=>a+groups[k].length,0))}</h3><p class="mute" style="margin:4px 0 12px">${t("nearIntro")}</p>`+
    keys.map(k=>`<div class="card" style="background:var(--card2)"><div class="row" style="justify-content:space-between"><b>${t("buyUnlock",nm(k),groups[k].length)}</b>
-    ${isTracked(k)?`<button class="btn small" onclick="closeSheet();addTyped('${k}')">${t("addIt")}</button>`:`<button class="btn small" onclick="toggleMix('${k}');openNear()">${t("haveIt")}</button>`}</div>
+    <button class="btn small" onclick="ingredientInfo('${k}')">${t("gTitle")}</button></div>
     <div class="chips" style="margin-top:8px">${groups[k].map(r=>`<button class="chip" onclick="showRecipe('${r.id}')">${rname(r)}</button>`).join("")}</div></div>`).join(""));
 };
 window.addTyped=function(k){editBottle(-1);$("#fType").value=k};
@@ -846,33 +857,52 @@ function guideProducts(k){
  return ((PRODUCTS&&PRODUCTS.products)||[]).filter(p=>p&&p.material===k&&gName(p))
   .map((p,i)=>[p,i]).sort((x,y)=>(gNum(x[0].rank)?x[0].rank:1e9)-(gNum(y[0].rank)?y[0].rank:1e9)||x[1]-y[1]).map(x=>x[0]);
 }
+function shelfText(zh,en,th){return ({zh,en,th})[LANG]}
 function guideBody(k){
- const ps=guideProducts(k),tip=gTxt(PRODUCTS&&PRODUCTS.materials&&PRODUCTS.materials[k]&&PRODUCTS.materials[k].tip);
- const more=R.filter(r=>r.ingredients.some(g=>g.item===k)).slice(0,4).map(rname);
- const pr=p=>{const c=p.price||{};return [gNum(c.CN)?t("gCN")+" ¥"+c.CN:"",gNum(c.TH)?t("gTH")+" ฿"+c.TH:""]};
- const fill=p=>isTracked(k)&&/^[\w-]+$/.test(String(p.id||""));
- const row=p=>{const n=gName(p),why=gTxt(p.reason),meta=[gNum(p.volumeMl)?p.volumeMl+" ml":"",...pr(p)].filter(Boolean);
-  const br=p.brand&&!n.toLowerCase().includes(String(p.brand).toLowerCase())?String(p.brand):"";
-  return `<div class="gp">${gImg(p.image)?`<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div>
-   <b>${esc(n)}</b>${p.sponsored===true?` <span class="gpAd">${t("gAd")}</span>`:""}${br?`<small>${esc(br)}</small>`:""}
-   ${meta.length?`<small>${esc(meta.join(" · "))}</small>`:""}${why?`<small class="why">${esc(why)}</small>`:""}
-   ${fill(p)||gUrl(p.url)?`<div class="gpAct">${fill(p)?`<button onclick="addExample('${esc(p.id)}')">${t("gFill")}</button>`:""}${gUrl(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener${p.sponsored===true?" sponsored":""}">${t("gBuy")} ↗</a>`:""}</div>`:""}
-  </div></div>`};
- return `<b>${t("gTitle")}</b>${tip?`<p>${ps.length?t("gFirst"):""}${esc(tip)}</p>`:""}${ps.map(row).join("")}
- ${more.length?`<small>${t("gUsed")} · ${esc(more.join(" / "))}</small>`:""}`;
+ const ps=guideProducts(k),tracked=isTracked(k);
+ const have=stocked(k);
+ function row(p){
+ const name=gName(p),image=gImg(p.image),qty=p.volumeMl?p.volumeMl+' ml':k==='lime'?shelfText('4 颗装','4 pcs','4 ลูก'):'';
+ return `<div class="gp">
+ ${image?`<button class="packZoom" aria-label="${esc(name)}" onclick="zoomPack(this)"><img alt="${esc(name)}" src="${p.image}" onerror="this.parentElement.hidden=true"><span aria-hidden="true">＋</span></button>`:''}
+ <div><b>${esc(name)}</b> ${p.sponsored?esc(t('gAd')):''}
+ <small>${esc([p.name.en!==name?p.name.en:'',LANG==='th'?'':p.shelf||p.name.th||TR.ING[k]?.[1]].filter(Boolean).join(' · '))}</small><small>${qty}</small>
+ ${gUrl(p.url)?`<div class="gpAct"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.channel||t('gBuy'))} ↗</a>${p.extra&&gUrl(p.extra[1])?`<a href="${esc(p.extra[1])}" target="_blank" rel="noopener noreferrer">${esc(p.extra[0])} ↗</a>`:''}</div>`:''}</div></div>
+ ${p.brandNote?`<small>${shelfText('部分 7-Eleven 有这个品牌，规格以门店为准','Some 7-Eleven stores carry this brand. Sizes vary.','บางสาขาของ 7-Eleven มีแบรนด์นี้ ขนาดแตกต่างกันไป')}</small>`:''}
+ ${gTxt(p.reason)?`<p class="packTip">${esc(gTxt(p.reason))}</p>`:''}
+ ${tracked&&!have?`<button class="btn" data-id="${esc(p.id)}" onclick="keepItem(this)">${shelfText('我有这瓶，加入酒柜','Add this bottle','เพิ่มขวดนี้เข้าตู้')}</button>`:''}`
+ }
+ return (ps.length?row(ps[0]):esc(gTxt(PRODUCTS?.materials?.[k]?.tip)))+
+ (have?`<p>✓ ${shelfText('已拥有','On hand','มีแล้ว')}</p>`:!tracked?`<button class="btn" onclick="keepItem(this)">${shelfText('我有这个','I have this','มีแล้ว')}</button>`:!ps.length?`<button class="btn" onclick="addTyped(this.closest('.buyGuide').dataset.k)">${shelfText('添加一瓶','Add a bottle','เพิ่มขวด')}</button>`:'')+
+ (ps.length>1?`<details><summary>${shelfText('看看其他选择','Other options','ดูตัวเลือกอื่น')}</summary>${ps.slice(1).map(row).join('')}</details>`:'')
 }
-function buyGuide(k){return `<section class="buyGuide" data-k="${esc(k)}">${guideBody(k)}</section>`}
-// 酒库预填：按商品资料打开「添加一瓶酒」，品牌写成品牌库的格式（中文名 英文名），有容量就填容量
-function addExample(id){
- const p=((PRODUCTS&&PRODUCTS.products)||[]).find(x=>x&&x.id===id&&gName(x));if(!p)return;
- const n=p.name||{};addTyped(p.material);$("#fBrand").value=n.zh&&n.en?n.zh+" "+n.en:gName(p);if(gNum(p.volumeMl))setSize(p.volumeMl);
+function zoomPack(btn){
+ const d=document.createElement('dialog');d.className='packDialog';d.append(btn.querySelector('img').cloneNode());const x=document.createElement('button');x.textContent='×';d.append(x);document.body.append(d);d.onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()
 }
-function ingredientInfo(k){
+function keepItem(btn){
+ if(!btn.isConnected)return;
+ const k=btn.closest('.buyGuide').dataset.k;
+ if(isTracked(k)){
+ const p=guideProducts(k).find(x=>x.id===btn.dataset.id);
+ if(!p||stocked(k))return;
+ const size=p.volumeMl||700;
+ const brand=p.name.en||gName(p);
+ const old=S.bottles.find(b=>b.type===k&&!onShelf(b)&&b.size===size&&b.brand===brand);
+ if(old)old.left=size;
+ else S.bottles.push({type:k,brand,size,left:size,photo:'',barcode:'',added:Date.now()})
+ }else if(!S.mixers.includes(k))S.mixers.push(k);
+ save();renderAll();
+
+ $('#sheet .guideBack').click();toast(t('saved'))
+}
+function ingredientInfo(k,id){
  const sheet=$("#sheet"),nested=$("#modal").classList.contains("on"),pos=sheet.scrollTop;
- const prev=nested?Array.from(sheet.childNodes):[];
- openSheet(backButton()+'<h3>'+esc(ingName(k))+'</h3>'+buyGuide(k));
- if(nested)sheet.querySelector(".guideBack").onclick=()=>{sheet.replaceChildren(...prev);sheet.scrollTop=pos};
+ const prev=nested?Array.from(sheet.childNodes):[],r=R.find(x=>x.id===id),g=r?.ingredients.find(x=>x.item===k);
+ openSheet(backButton()+'<h3>'+esc(ingName(k))+'</h3>'+(g?`<small>${esc(rname(r))} · ${g.ml?g.ml+' ml':esc(tp(g.qty||''))} ${g.optional?t('optional'):''}</small>`:'')+`<section class="buyGuide" data-k="${esc(k)}">${guideBody(k)}</section>`);
+ if(nested&&!id){sheet.querySelector('.guideBack').onclick=()=>{openNear();sheet.scrollTop=pos};return}
+ if(nested)sheet.querySelector(".guideBack").onclick=()=>{sheet.replaceChildren(...prev);if(r&&!sheet.classList.contains('land'))sheet.innerHTML=recipeHTML(r,true);sheet.scrollTop=pos}
 }
+
 
 
 
