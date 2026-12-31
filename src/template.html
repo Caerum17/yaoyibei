@@ -297,7 +297,7 @@ const TR=__I18N__, LI={en:0,th:1};
 const QS=new URLSearchParams(location.search),QL=QS.get("l");
 let LANG=localStorage.getItem("yaoyibei_lang")||(["zh","en","th"].includes(QL)?QL:null)||((navigator.language||"").startsWith("th")?"th":(navigator.language||"").startsWith("zh")?"zh":"en");
 const t=(k,...a)=>(U[LANG][k]??U.zh[k]).replace(/\{(\d)\}/g,(_,i)=>a[i]);
-const tp=s=>LANG==="zh"||!TR.P[s]?s:TR.P[s][LI[LANG]];
+const tp=(s,at)=>{const v=TR.P[s+"@"+at]||TR.P[s];return LANG==="zh"||!v?s:v[LI[LANG]]};
 const ingName=k=>LANG==="zh"?I[k].name:TR.ING[k][LI[LANG]];
 const rname=r=>LANG==="zh"?r.name:LANG==="en"?r.nameEn:TR.NAME_TH[r.id];
 const rsub=r=>LANG==="zh"?r.nameEn:LANG==="en"?r.name:r.nameEn;
@@ -475,8 +475,8 @@ function recipeHTML(r,withMake,noCheck){
   const m=noCheck?[]:check(r);
   return `<div class="card result"><h3>${rname(r)}</h3><div class="mute">${rsub(r)} · ${tp(r.glass)} · ${"⭐".repeat(r.difficulty)}</div>
   <div class="tags" style="margin:8px 0">${r.tags.map(x=>`<span>${tp(x)}</span>`).join("")}</div>
-  ${r.ingredients.map(g=>`<div class="ing ${m.includes(g.item)?"miss":""}"><span><button class="guideLink" onclick="ingredientInfo('${g.item}')">${ingName(g.item)} ↗</button>${g.optional?` <span class="mute">${t('optional')}</span>`:""}</span><span>${g.ml?g.ml+" ml":tp(g.qty)}</span></div>`).join("")}
-  <ol>${r.steps.map(s=>`<li>${tp(s)}</li>`).join("")}</ol>
+  ${r.ingredients.map(g=>`<div class="ing ${m.includes(g.item)?"miss":""}"><span><button class="guideLink" onclick="ingredientInfo('${g.item}')">${ingName(g.item)} ↗</button>${g.optional?` <span class="mute">${t('optional')}</span>`:""}</span><span>${g.ml?g.ml+" ml":tp(g.qty,g.item)}</span></div>`).join("")}
+  <ol>${r.steps.map(s=>`<li>${tp(s,r.id)}</li>`).join("")}</ol>
   ${withMake&&!m.length?`<button class="btn" onclick="makeIt('${r.id}')">${t("makeIt")}</button><div style="height:8px"></div><button class="btn ghost" onclick="doShake()">${t("another")}</button>`:""}
   ${m.length?`<p class="mute">${t("stillMiss",m.map(nm).join(t("sep")))}</p>`:""}</div>`;
 }

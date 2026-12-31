@@ -24,11 +24,11 @@ const x = (k, a) => X[LANG][k].replace("{0}", a);
 const TH = THEMES.vintage_press, FL = TH.flavors, ALL = FL.flatMap(f => f.drinks);
 let dir = "", view = "home", cur = { id: null, fl: null, from: "home" }, joke = -1, said = false, order = [0, 1, 2, 3], box = null;
 const byId = id => R.find(r => r.id === id), flOf = id => FL.find(f => f.id === id);
-const img = (src, alt) => `<img src="${src}" alt="${alt || ""}" onerror="this.parentNode.classList.add('noimg');this.remove()">`; // 缺图时留下文字
 
-// The artwork has a fixed 540 x 870 layout. Controls stay native, with text fallback on image failure.
+// 首页是一整张按语言印好的主图（1080×1740），真正的按钮透明地叠在上面，位置跟着图走（见 theme.css）。
+// 图打不开、或 4 秒还没到：加 noPlate，换成看得见的文字按钮；图到了再换回来
 const homeHTML = () => `<div class="vpCover">
- <img class="vpPlate" src="${dir}art/home-${LANG}.webp" alt="Shake One" width="1080" height="1740" onerror="this.parentElement.classList.add('noPlate')">
+ <img class="vpPlate" src="${dir}art/home-${LANG}.webp" alt="Shake One" width="1080" height="1740" onload="VP.plate(this,1)" onerror="VP.plate(this,0)">
  <button id="vpEgg" class="vpEgg${said?' said':''}" onclick="VP.joke()"><span class="in"><span class="slip" aria-live="polite">${said?X[LANG].jokes[order[joke%4]]:x("egg")}</span></span></button>
  <h2 class="vpQ">${x("q")}</h2>
  <div class="vpFl">${['fresh','sweet','rich','sour'].map(k=>`<button data-fl="${k}" onclick="VP.flavor('${k}')">${x(k)}</button>`).join('')}</div>
@@ -45,11 +45,11 @@ function state(g) {
   const n = stock(g.item); return n > 0 ? (n >= (g.ml || 0) ? "ok" : "low") : "no";
 }
 const stText = g => { const s = state(g); return s === "ok" ? "✓ " + x("have") : s === "low" ? x("low", Math.round(stock(g.item))) : x("no"); };
-const amount = g => g.ml ? g.ml + " ml" : tp(g.qty);
+const amount = g => g.ml ? g.ml + " ml" : tp(g.qty, g.item);
 const favBtn = id => { const on = FAV.includes(id); return `<button class="vpFav" data-id="${id}" aria-pressed="${on}" onclick="VP.fav('${id}')">${on ? "♥ " + x("faved") : "♡ " + x("fav")}</button>`; };
 
 /* 酒谱海报。换过图就把 PRESS_V 加一（见 tools/press_sync.py）：带版本号的图 sw.js 直接用缓存，不用每次等网络 */
-const PRESS_V = 1, W = 1080, H = 1872, prints = {};
+const PRESS_V = 2, W = 1080, H = 1872, prints = {};
 const printURL = id => `${dir}press/${id}-${LANG}.webp?v=${PRESS_V}`;
 // 同一张海报只建一次：酒柜变了重画页面时原样放回去，不闪、不重新下载。at：recipe 酒谱页 / shake 酒柜模式，各用各的，不互相抢
 function print(r, at) {
@@ -73,7 +73,7 @@ function panel(r, at, fl) {
   <div class="vpTx vpDup"><h2>${rname(r)}</h2><div class="mt">${rsub(r)} · ${tp(r.glass)} · ${"★".repeat(r.difficulty)}</div></div>
   <h3 class="vpStock">${x("stock")}</h3>
   ${r.ingredients.map((g, i) => `<button class="vpLine" data-item="${g.item}" onclick="VP.item(${i},'${r.id}')" title="${x("tap")}"><span>${ingName(g.item)}${g.optional ? ` <small style="display:inline">${t("optional")}</small>` : ""}<small class="${state(g)}">${stText(g)}</small></span><span class="n"><span class="vpDup">${amount(g)} </span>›</span></button>`).join("")}
-  <ol class="vpDup">${r.steps.map(s => `<li>${tp(s)}</li>`).join("")}</ol>
+  <ol class="vpDup">${r.steps.map(s => `<li>${tp(s, r.id)}</li>`).join("")}</ol>
   ${check(r).length ? "" : `<button class="vpOut vpMade" onclick="makeIt('${r.id}')">${t("makeIt")}</button>`}</div>`;
 }
 function recipeView() {
@@ -120,7 +120,8 @@ function hooks() {
 }
 function render() {
   box.innerHTML = view === "home" ? homeHTML() : view === "recipe" ? recipeView() : top();
-  if (view === "recipe") $("#vpPic").replaceWith(print(byId(cur.id), "recipe").el);
+  if (view === "home") { const im = $(".vpPlate"); setTimeout(() => { if (im.isConnected && !im.naturalWidth) VP.plate(im, 0); }, 4000); }
+  else if (view === "recipe") $("#vpPic").replaceWith(print(byId(cur.id), "recipe").el);
   else if (view === "shake") { const e = document.querySelector("#result .vpRc"); if (e) { const r = byId(e.dataset.drink); $("#result").innerHTML = recipeHTML(r, true); if (artFor === r.id) showArt(r); } } // 刚加了酒：库存状态跟着变
 }
 function go(v) { view = v; if (v === "home") said = false; document.documentElement.dataset.vp = v; render(); scrollTo(0, 0); }
@@ -151,9 +152,10 @@ const VP = window.VP = {
   any() { const p = ALL.filter(d => d !== cur.id), id = p[Math.floor(Math.random() * p.length)]; open(id, FL.find(f => f.drinks.includes(id)).id, "any"); }, // 全部酒款随机，不连续出同一杯
   open: id => open(id, null),
   fav(id) { toggleFav(id); document.querySelectorAll(".vpFav").forEach(e => { if (e.dataset.id === id) e.outerHTML = favBtn(id); }); },
+  plate(im, ok) { im.parentElement.classList.toggle("noPlate", !ok); },
   joke() { // 只吐槽，不跳转；四句轮完再洗，不连着重复
     joke++; if (joke % 4 === 0) { const l = order[3]; do shuffle(order); while (joke && order[0] === l); }
-    const e = $("#vpEgg"), im = e.querySelector("img"); said = true; if (im) im.remove(); e.classList.add("said"); e.removeAttribute("aria-label"); e.querySelector(".slip").textContent = X[LANG].jokes[order[joke % 4]];
+    const e = $("#vpEgg"); said = true; e.classList.add("said"); e.querySelector(".slip").textContent = X[LANG].jokes[order[joke % 4]];
   },
   item(i, id) {
     const g = byId(id).ingredients[i], k = g.item, tr = isTracked(k), s = state(g);
