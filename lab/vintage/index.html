@@ -212,6 +212,154 @@ if(THEME!=="classic"){themeVars(true);[["style","theme.css"],["script","theme.js
 </head>
 <body>
 <header><div class="row" style="justify-content:space-between"><h1><img id="brandLogo" alt=""></h1><div class="hdBtns"><button id="themeBtn" onclick="openThemes()" data-i18n="themeBtn"></button><select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:4px 8px;font-size:14px"><option value="zh">中文</option><option value="en">English</option><option value="th">ไทย</option></select></div></div><p id="sub"></p></header>
+<script type="text/plain" id="albumStyle">/* Classic / photo album. Loaded only when the classic theme starts. */
+:root{--bg:#161713;--card:#21221d;--card2:#30312a;--ink:#faf3e7;--mute:#b9b6a9;--gold:#eed7a5;--green:#a0caa6;--pink:#efa08c;--line:#41423a;--serif:Georgia,"Songti SC","Noto Serif SC","Noto Serif Thai",serif;color-scheme:dark}
+body,nav,.sheet{max-width:500px;margin-inline:auto}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+header{padding:calc(12px + env(safe-area-inset-top)) 19px 12px}
+#brandLogo{height:33px}
+#sub,#artHint,#shakeZone.art #artHint{display:none}
+#themeBtn,#langSel{background:transparent;border:1px solid var(--line);padding:6px 11px!important;min-height:36px;border-radius:40px;font-size:13px!important}
+#langSel option{background:var(--bg)}
+main{padding:0 18px}
+#shakeZone{padding:0;display:flex;flex-direction:column;text-align:left}
+#plate{width:min(100%,max(245px,calc((100svh - 286px) * .8)));margin:0 auto;position:relative;touch-action:pan-y pinch-zoom}
+#plate #artBox,#plate #stage{width:100%;margin:0;max-width:none;aspect-ratio:4/5;height:auto;background:#22231e;border-radius:3px;overflow:hidden}
+#plate #stage{text-align:center;background:radial-gradient(ellipse,#39392e,#20211c);color:var(--gold)}
+#plate #shaker{font:italic 28px var(--serif)}
+#plate #mood .m1{background:none;-webkit-text-fill-color:var(--ink);font:500 23px/1.55 var(--serif)}
+#album{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:13px 0 15px}
+#album small{color:var(--gold);font:500 10px/1.6 system-ui;letter-spacing:.17em}
+#album h2{margin:3px 0 0;font:500 clamp(23px,6.1vw,30px)/1.22 var(--serif);text-wrap:balance}
+:lang(th) #album h2{line-height:1.5}
+#album .turn{display:flex;gap:7px}
+#album button{display:grid;place-items:center;background:none;border:1px solid #54554a;width:44px;height:44px;color:var(--ink);border-radius:50%}
+#album button:active,.albumActions button:active{transform:scale(.95)}
+.albumActions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.albumActions .btn{display:flex;justify-content:center;gap:8px;align-items:center;padding:11px 5px;min-height:50px;border-radius:4px;font-size:16px;line-height:1.45}
+#albumShare{background:none;border:1px solid #777466;color:var(--ink)}
+.albumActions svg,nav svg,#album svg{width:21px;height:21px;flex:none;display:block}
+#result{margin-top:18px;scroll-margin-top:14px}
+#result .result{padding:0 0 14px;border:0;background:none}
+#result .result>h3{display:none}
+#result .result>.mute:first-of-type{font:italic 16px/1.5 var(--serif);padding-top:12px;border-top:1px solid var(--line)}
+.ing{padding:10px 0;border-bottom:1px solid var(--line)}
+.ing>span:last-child{font-variant-numeric:tabular-nums}
+.result ol{margin:16px 0 18px;font-size:16px;line-height:1.7}
+.result li{padding:3px 0 3px 5px}
+.result li::marker{color:var(--gold);font:italic 18px Georgia}
+.card,.btn,.bottle{border-radius:6px}
+.bottle{background:linear-gradient(140deg,#303128,var(--card))}
+.rc{background:none;border-bottom:1px solid var(--line);padding:15px 1px;margin:0;border-radius:0}
+.rc b{display:block;font:500 20px/1.48 var(--serif)}
+#albumBar{text-align:center;border-block:1px solid var(--line);padding:4px 0}
+#albumBar .stat{justify-content:space-around;gap:4px}
+#albumBar .stat b{font:italic 24px Georgia}
+#albumBar label{font-size:14px}
+#albumBar #motionHint{font-size:12px}
+nav{background:#1b1c18;border-top:1px solid var(--line)}
+nav button{font-size:13px;padding:10px 0 8px}
+nav button b{display:flex;justify-content:center;margin-bottom:4px}
+.party{background:none;border-color:var(--line);border-width:0 0 1px;padding:14px 0}
+.party b{color:var(--gold)}
+.sheet{border-radius:14px 14px 0 0}
+@media(min-width:460px){#plate{width:min(100%,max(318px,calc((100svh - 286px) * .8)))}}
+@media(prefers-reduced-motion:reduce){#shaker.go{animation:none}}
+:root{--bg:#130f0d;--ink:#fff1de;--line:#ffffff30;--card:#241e19;--card2:#382b21;--face:Didot,"Bodoni 72","Times New Roman",serif;--serif:"Songti SC","STSong","Noto Serif SC","Noto Serif Thai",Georgia,serif;--w:min(100vw,500px,55svh);--foot:calc(8.3svh + env(safe-area-inset-bottom))}
+body,nav,.sheet{max-width:var(--w)}
+@media(max-height:590px){:root{--w:min(100vw,345px);--foot:50px}}
+body{position:relative;min-height:100svh}
+body:has(#t-shake.on) header{position:absolute;top:0;width:100%;z-index:3}
+header{padding:calc(env(safe-area-inset-top) + 1.35svh) 5.4% 0}
+#brandLogo{display:none}
+header h1:after{content:"Shake One";font:italic calc(.066 * var(--w))/1 var(--face);letter-spacing:-.045em}
+.hdBtns{align-items:center;font:400 12px var(--serif);gap:10px}
+#langSel{border:none!important;padding:0!important;font:inherit!important;color:inherit;min-height:30px}
+#shakeZone{position:relative;height:max(590px,100svh);margin:0 -18px;container-type:inline-size;isolation:isolate;font-family:var(--serif);overflow:hidden}
+#plate{width:100%;height:100%;position:absolute;inset:0;user-select:none;cursor:grab;-webkit-user-select:none}
+#plate #stage{display:none}
+#plate #artBox{opacity:0;position:absolute;pointer-events:none;top:0}
+.frame,.frame img,.frame:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.frame{opacity:0;transition:opacity .55s}
+.frame.active{opacity:1}
+.frame:after{content:"";background:linear-gradient(#0b050266,transparent 12%,transparent 62%,#09030155 77%,#0c0604b0 95%,var(--bg))}
+#plate:has(.go):not(.art) .frame.active{animation:breathe 1s ease-in-out}
+@keyframes breathe{50%{transform:scale(1.045);filter:blur(4px)}}
+#inscription{position:absolute;z-index:1;line-height:1.32;font-weight:600;white-space:nowrap}
+#inscription em{display:block;font:500 .81em/1.6 var(--serif);letter-spacing:.05em}
+#issue{position:absolute;top:9%;left:5.5%;right:4%;font-size:3cqw;letter-spacing:.18em;display:flex;align-items:center;gap:2cqw}
+#issue:after{content:"";height:1px;background:#fff9;width:9%}
+#issue span{order:2;margin-left:auto;letter-spacing:.4em}
+#album,.albumActions{position:absolute;left:5.5%;right:5.5%;padding:0}
+#album{bottom:calc(var(--foot) + 9.25%);text-shadow:0 1px 8px #14090080}
+#album h2{font-size:min(7.3cqw,3.5svh);letter-spacing:.05em;margin:0 0 .3svh}
+#album small{font-size:3.2cqw;color:var(--ink);letter-spacing:.12em;white-space:pre}
+#album .turn{gap:0;align-items:center;margin-right:-3cqw}
+#album button{border:0;width:13cqw;padding:0}
+#album svg{width:5.2cqw;height:auto}
+#album svg path{stroke-width:1.15}
+#bookmark[aria-pressed=true] svg{fill:currentColor}
+#album .turn i{height:4.5cqw;width:1px;background:#fff8}
+#albumPrev,#albumNext{display:none!important}
+.albumActions{display:block;bottom:var(--foot);height:7.7%;border-block:1px solid #ffefdbab}
+#shakeBtn{background:none;height:100%;min-height:0;color:inherit;justify-content:flex-start;padding:0;font:400 6.1cqw var(--serif);letter-spacing:.1em}
+#shakeBtn em{font:italic min(13.8cqw,6.65svh)/1 var(--face);letter-spacing:-.06em;margin-right:1.3cqw}
+#shakeBtn svg{margin-left:auto;width:20%;height:auto;stroke:currentColor}
+nav{height:var(--foot);border:0;background:linear-gradient(transparent,#100904e6);transition:background .3s}
+body.away nav,body:not(:has(#t-shake.on)) nav{background:var(--bg)}
+nav button{color:var(--ink);font:400 14px var(--serif);letter-spacing:.1em;padding:0}
+nav button.on{color:var(--ink)}
+nav button.on span{border-bottom:1px solid;padding-bottom:6px}
+nav button b{display:none}
+nav [data-t=cab]{order:3}
+@media(prefers-reduced-motion:reduce){.frame{transition:none;animation:none!important}}
+#album>div:first-child{display:flex;flex-direction:column-reverse}
+#inscription[data-drink=negroni]{top:34.4%;left:57%;font-size:5.5cqw;color:#241510}
+#inscription[data-drink=negroni] em{color:#a52210}
+#inscription[data-drink=mojito]{top:47.4%;left:51%;font-size:6.2cqw;color:#173313}
+#inscription[data-drink=mojito] em{color:#496118}
+#inscription[data-drink=whisky_sour]{top:50%;right:8%;font-size:6cqw;line-height:1.6;text-align:right}
+#inscription[data-lang=en]:not([data-drink=whisky_sour]){font:italic 3.5cqw/1.32 Georgia,serif;white-space:normal;width:41%}
+#inscription[data-lang=th]:not([data-drink=whisky_sour]){font-size:4.65cqw;line-height:1.55}
+#inscription[data-drink=whisky_sour]:not([data-lang=zh]){font-size:4.8cqw}
+#issue{top:8.65%;font-size:2.9cqw;line-height:1}
+#shakeZone:has(#scene-mojito.active) #issue{top:7.8%}
+#shakeZone:has(#scene-mojito.active) .frame:after{background:linear-gradient(#05090266,transparent 15%,transparent 62%,#090e0375 76%,#090e03c0 95%,var(--bg))}
+#album:lang(th) h2{font-size:5.6cqw}
+#album:lang(en) h2{font-size:6.4cqw}
+#plate:has(#shaker.go) .frame.active{animation:breathe .65s ease-in-out}
+@media(max-width:500px) and (orientation:portrait){:root{--w:100vw}}
+@media(prefers-reduced-motion:reduce){#plate .frame.active{animation:none!important}}
+
+#themeBtn{border:none;padding:0!important;font:inherit!important;min-height:30px}
+#themeBtn:after{content:"　·"}
+#plate .wash{position:absolute;inset:-8%;background:center/cover no-repeat;filter:blur(26px) brightness(.62);opacity:.85;pointer-events:none}
+#plate{overflow:hidden}
+#plate:not(.wide) #artBox{opacity:1;top:40%;transform:translateY(-50%);width:min(100%,51svh);left:0;right:0;border-radius:0;mask-image:linear-gradient(transparent,#000 3%,#000 97%,transparent)}
+#plate:not(.wide) #issue,#plate:not(.wide) #inscription,#plate.wide .wash{display:none}
+#plate #stage.mood{display:grid;position:absolute;top:12%;align-content:center}
+#album{grid-template-columns:minmax(0,1fr) auto}
+#album h2{font-size:var(--titleSize,7.3cqw);line-height:1.18}
+#album small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#plate:not(.wide):after{content:'';position:absolute;inset:72% 0 0;background:linear-gradient(transparent,#100a0790 19%,var(--bg));pointer-events:none}
+#plate:not(.wide) #artBox{z-index:1}
+#plate:has(#shaker.go):not(.wide) .wash{animation:breathe 1s ease-in-out}
+@media(prefers-reduced-motion:reduce){#plate:has(#shaker.go):not(.wide) .wash{animation:none}}
+#t-shake.choosing>:not(#classicOpening){display:none}
+#classicOpening{position:relative;container-type:inline-size;height:max(590px,100svh - env(safe-area-inset-bottom));margin:0 -18px;background:#210604 url("themes/classic/art/home-roast.webp") center/100% 100% no-repeat;color:var(--ink);font-family:var(--serif)}
+#classicOpening h2{position:absolute;left:5.4%;top:18%;margin:0;font:400 9.45cqw/1.32 var(--serif);letter-spacing:-.025em;text-shadow:0 1px 8px #160501}
+#classicOpening:lang(en) h2{font:italic 7.5cqw/1.13 var(--face)}
+#classicOpening:lang(th) h2{font-size:8cqw;line-height:1.5}
+.tasteGrid{position:absolute;top:61.5%;height:17%;inset-inline:0;display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr 1fr}
+#classicOpening button{color:inherit;background:none;border:0;cursor:pointer;white-space:nowrap;transition:background .2s}
+#classicOpening button:active{background:#ffffff16}
+#classicOpening .tasteGrid button{padding:0 0 0 25cqw;text-align:left;font:400 4.85cqw/1.45 var(--serif)}
+#classicOpening .roll{position:absolute;top:79%;left:5.5%;width:89%;height:7%;padding:0;border-block:1px solid #ffefdb99;display:flex;align-items:center;font:400 5.15cqw var(--serif);gap:3cqw}
+#classicOpening .roll em{font:italic 12cqw/1 var(--face);letter-spacing:-.06em}
+#classicOpening .roll svg{width:15%;margin-left:auto}
+#classicOpening a{position:absolute;top:86%;height:5.6%;width:100%;display:grid;place-items:center;text-decoration:none;color:inherit;letter-spacing:.08em;font-size:3.7cqw}
+body:has(#t-shake.on.choosing){padding-bottom:0}
+</script>
 <main>
  <div id="moveBar"></div>
  <section class="tab on" id="t-shake">
@@ -314,6 +462,8 @@ function applyStatic(){setLogo();document.documentElement.lang=LANG==="zh"?"zh-C
  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
  $("#langSel").value=LANG;$("#nearChk").checked=!!S.shakeNear;}
 window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();renderAll();
+ if(classicPage){classicPage.language();if(!$('#classicOpening').hidden)return}
+ if(classicPage&&last){classicPage(R.find(r=>r.id===last),true);return}
  if(last&&$("#result").innerHTML){const r=R.find(x=>x.id===last);$("#result").innerHTML=recipeHTML(r,true);if($("#shakeZone").classList.contains("art"))showArt(r);else if($("#stage").classList.contains("mood"))showMood(r)}};
 
 // 存档读不出来（损坏）时：原文另存一份，用空酒柜启动，不让整个页面白屏
@@ -441,16 +591,16 @@ window.openThemes=()=>openSheet(`<h3 style="margin:0">${t("theme")}</h3><p class
 /* ---------- 收藏：只存在这台手机上（yaoyibei_fav），不进酒柜数据、不同步。目前只有 Vintage Press 能点收藏；有收藏时酒谱页多一个筛选 ---------- */
 let FAV=(()=>{try{const v=JSON.parse(localStorage.getItem("yaoyibei_fav")||"[]");return Array.isArray(v)?v.filter(id=>R.some(r=>r.id===id)):[]}catch(e){return []}})();
 window.toggleFav=id=>{const old=FAV;FAV=FAV.includes(id)?FAV.filter(x=>x!==id):[id,...FAV];try{localStorage.setItem("yaoyibei_fav",JSON.stringify(FAV))}catch(e){FAV=old;toast(t("saveFail"))}
- if(!FAV.length&&filt==="fav")filt="all";renderRecipes()};
+ if($("#bookmark"))$("#bookmark").setAttribute("aria-pressed",String(FAV.includes(last)));if(!FAV.length&&filt==="fav")filt="all";renderRecipes()};
 // 主题的样式和脚本只在选用时才下载。themes/<id>/theme.js 要定义 window.THEME_START
 function loadTheme(){
- if(THEME==="classic")return;
+ if(THEME==="classic")return startClassic();
  const dir="themes/"+THEME+"/",css=document.createElement("link"),js=document.createElement("script");let done=false;
  const load=(e,k,v)=>new Promise((ok,no)=>{e.onload=ok;e.onerror=()=>no(new Error(v));e[k]=dir+v;document.head.appendChild(e)});css.rel="stylesheet";
  Promise.race([Promise.all([load(css,"href","theme.css"),load(js,"src","theme.js")]),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),5000))])
   .then(()=>{done=true;window.THEME_START(dir);document.documentElement.classList.remove("theme-boot")})
   .catch(e=>{console.warn("theme",e.message);if(done){try{sessionStorage.setItem(THEME_OFF,THEME)}catch(_){}location.reload();return}
-   css.remove();js.remove();themeVars(false);THEME="classic";setLogo();renderAll()});
+   css.remove();js.remove();themeVars(false);THEME="classic";setLogo();renderAll();startClassic()});
 }
 /* ---------- render ---------- */
 function renderStats(){
@@ -476,7 +626,10 @@ function renderRecipes(){
   $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${rname(r)}</b> <span class="mute">${rsub(r)}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.map(tp).join(" · ")}</div></div>
    <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?t("stOk"):m.length===1?t("miss1",nm(m[0])):t("missN",m.length)}</span></div>`).join("")||`<p class="mute">${t("noneYet")}</p>`;
 }
-function renderAll(){renderStats();renderShelf();renderRecipes();renderHome()}
+function renderAll(){
+ renderStats();renderShelf();renderRecipes();renderHome();
+ if(classicPage&&last&&$("#result .result"))$("#result").innerHTML=recipeHTML(R.find(r=>r.id===last),true);
+}
 function recipeHTML(r,withMake,noCheck){
   const m=noCheck?[]:check(r);
   return `<div class="card result"><h3>${rname(r)}</h3><div class="mute">${rsub(r)} · ${tp(r.glass)} · ${"⭐".repeat(r.difficulty)}</div>
@@ -491,19 +644,21 @@ window.showRecipe=id=>{const r=R.find(x=>x.id===id);openSheet(recipeHTML(r,true)
 let last=null,busy=false;
 window.doShake=function(){
   closeSheet();
-  if(busy)return;busy=true;
+  if(busy)return;
+  if(classicPage&&!$('#classicOpening').hidden){classicPage.pick('any');return}
+  busy=true;
   const okR=r=>{const n=check(r).length;return n===0||(S.shakeNear&&n===1)};
   let pool=R.filter(r=>okR(r)&&r.id!==last);if(!pool.length)pool=R.filter(okR);
 
   const trial=!pool.length && THEME==="classic" && !S.bottles.length;if(trial)pool=R.filter(r=>r.id!==last);
-  hideArt();$("#stage").classList.remove("mood");const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
+  if(!classicPage||pool.length){hideArt();if(classicPage)$("#albumShare").disabled=true;}$("#stage").classList.remove("mood");const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
   if(navigator.vibrate)navigator.vibrate([60,40,60]);
-  setTimeout(()=>{busy=false;
+  setTimeout(()=>{busy=false;if(classicPage&&!$('#classicOpening').hidden)return;
     if(!pool.length){
       const near=R.map(r=>({r,m:check(r)})).filter(x=>x.m.length===1);
-      $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.length?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p>${near.length?`<button class="btn ghost" onclick="openNear()">${t("seeNear")}</button>`:""}</div>`;return}
+      $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.length?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p>${near.length?`<button class="btn ghost" onclick="openNear()">${t("seeNear")}</button>`:""}</div>`;if(classicPage)$("#result").scrollIntoView({block:"nearest"});return}
     const r=pool[Math.floor(Math.random()*pool.length)];
-    last=r.id;track("shake",r.id,trial?{trial:1}:null);if(!showArt(r))showMood(r);$("#result").innerHTML=recipeHTML(r,true);scrollTo({top:0,behavior:"smooth"});
+    last=r.id;track("shake",r.id,trial?{trial:1}:null);if(classicPage)classicPage(r);else{if(!showArt(r))showMood(r);$("#result").innerHTML=recipeHTML(r,true);}scrollTo({top:0,behavior:"smooth"});
   },1000);
 };
 $("#shakeBtn").onclick=()=>{askMotion();doShake()};
@@ -957,19 +1112,26 @@ function fillArt(ap,r,cp,lib,cid){
   });
 }
 // 屏幕上正显示的这款酒的海报：分享图用同一句文案。界面主题有自己的酒谱页时会接管这个函数
-function liveArt(id){return artFor===id?artAP:null}
-function showArt(r){
+function liveArt(id){return artFor===id&&artAP?._drink===id?artAP:null}
+let artEpoch=0;
+function showArt(r,cid){
   if(!ART_POSTERS.includes(r.id)||!window.ArtPoster)return false;
-  artFor=r.id;
+  const epoch=++artEpoch;artFor=r.id;
+  if(classicPage)$("#albumShare").disabled=true;
   Promise.all([loadArt(r.id),loadLib()]).then(([{cfg,cp},lib])=>{
-    if(artFor!==r.id)return;
+    if(epoch!==artEpoch||artFor!==r.id)return;
     if(!artText(r,cp)){hideArt();showMood(r);return}
     if(artAP)artAP.destroy();
-    artAP=new ArtPoster($("#artBox"),cfg);
+    artAP=new ArtPoster($("#artBox"),cfg);artAP._drink=r.id;
     $("#artHint").textContent=t("tapAgain");
     $("#shakeZone").classList.add("art");
-    return fillArt(artAP,r,cp,lib);
-  }).catch(()=>{if(artFor===r.id){hideArt();showMood(r)}});
+    if(classicPage){
+      $(".wash").style.backgroundImage='url("'+artAP.img.src+'")';
+      if($("#plate").classList.contains("wide"))lib=[];
+    }
+    return fillArt(artAP,r,cp,lib,cid);
+  }).catch(()=>{if(epoch===artEpoch&&artFor===r.id){hideArt();if(!classicPage||!$("#plate").classList.contains("wide"))showMood(r)}})
+    .finally(()=>{if(classicPage&&epoch===artEpoch)$("#albumShare").disabled=false});
   return true;
 }
 /* ---------- 社交分享图（GPT 版式 A 纯海报 / B 海报+实拍） ---------- */
@@ -1007,7 +1169,7 @@ window.openShare=function(id){
   <label class="shQr"><input type="checkbox" id="shQr" checked onchange="shareQR(this.checked)">${t("shQr")}</label>
   <button class="btn" id="shGo" onclick="shareGo()" disabled>${t("shShare")}</button>
   <p class="mute" style="font-size:13px;margin:10px 0 0">${t("shHint")}<br>${t("shPrivacy")}</p>`);
-  shareAP(id).then(ap=>{if(shareState!==st)return;st.ap=ap;return shareDraw(st)}).catch(()=>{if(shareState===st)$("#shBox").innerHTML=`<div class="shWait">${t("shFail")}</div>`});
+  shareAP(id).then(ap=>{if(shareState!==st){ap.destroy();return}st.ap=ap;return shareDraw(st)}).catch(()=>{if(shareState===st)$("#shBox").innerHTML=`<div class="shWait">${t("shFail")}</div>`});
 };
 function shareDraw(st){
   if(shareState!==st)return Promise.resolve();
@@ -1064,10 +1226,11 @@ function showMood(r){
 }
 /* ---------- ui ---------- */
 function openSheet(h){$("#sheet").innerHTML=h;$("#modal").classList.add("on");$("#sheet").scrollTop=0}
-function closeSheet(){if(shareState){if(shareState.url)URL.revokeObjectURL(shareState.url);shareState=null;}$("#modal").classList.remove("on");$("#sheet").classList.remove("land")}
+function closeSheet(){if(shareState){if(shareState.ap)shareState.ap.destroy();if(shareState.url)URL.revokeObjectURL(shareState.url);shareState=null;}$("#modal").classList.remove("on");$("#sheet").classList.remove("land")}
 window.closeSheet=closeSheet;
 $("#modal").onclick=e=>{if(e.target.id==="modal")closeSheet()};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  if(classicPage&&b.dataset.t==="shake")classicPage.home();
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));scrollTo(0,0)});
 // 进《今晚不在家》的撕纸转场，两套皮肤的入口共用；从游戏返回时清掉盖着的纸
@@ -1076,6 +1239,126 @@ document.addEventListener("click",e=>{const a=e.target.closest?.('a[href="tonigh
  try{sessionStorage.setItem("nht-rip","1")}catch{}setTimeout(()=>{location.href=a.href},320);setTimeout(()=>r.remove(),4000)});
 addEventListener("pageshow",()=>{document.querySelector(".rip")?.remove();try{sessionStorage.removeItem("nht-rip")}catch{}});
 if(false&&"serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* Classic uses the original art renderer and share composer, independently of Vintage Press. */
+let classicPage=null;
+function startClassic(){
+ if(classicPage)return;
+ const style=document.createElement("style");style.textContent=document.querySelector("#albumStyle").textContent;document.head.append(style);
+ document.querySelector('meta[name="theme-color"]').content="#161713";
+ const zone=$("#shakeZone"),stage=$("#stage"),result=$("#result"),shake=$("#shakeBtn");
+ const svg=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+ const icons=["M3 4h18L12 14 3 4M12 14v7m-5 0h10M7 8h10","M5 3h4v5l2 3v10H3V11l2-3V3zm11 1h3v6l2 3v8h-7v-8l2-3V4M3 14h8m3 1h7","M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5Q16 3 12 6v14"];
+ document.querySelectorAll("nav button b").forEach((el,i)=>el.innerHTML=svg(icons[i]));
+ const plate=document.createElement("div");plate.id="plate";zone.prepend(plate);const featured={"negroni":{"line_breaks":{"zh":["不必讨好","所有人的口味。"],"th":["ไม่จำเป็นต้อง","ถูกปากทุกคน"],"en":["Not everything has to suit","everyone's taste."]},"sub":{"zh":"生活也是。","th":"ชีวิตก็เช่นกัน","en":"Neither does life."}},"mojito":{"line_breaks":{"zh":["风没有形状，"],"en":["The wind has no shape."],"th":["สายลมไม่มีรูปร่าง"]},"sub":{"zh":"自由也没有。","en":"Neither does freedom.","th":"อิสรภาพก็เช่นกัน"}},"whisky_sour":{"recommended_lines":{"zh":["划过铜面的，","是柠檬的锋利。"],"th":["สิ่งที่กรีดผ่านผิวทองแดง","คือความคมของเลมอน"],"en":["Across the copper,","lemon leaves a sharp edge."]}}};
+ plate.innerHTML='<div class="wash"></div><div id="scene-negroni" class="frame"><img alt="" draggable="false" src="themes/classic/art/negroni.webp"></div><div id="scene-mojito" class="frame"><img alt="" draggable="false" src="themes/classic/art/mojito.webp"></div><div id="scene-whisky_sour" class="frame"><img alt="" draggable="false" src="themes/classic/art/whisky_sour.webp"></div><div id="issue"></div><div id="inscription"></div>';
+ plate.append(stage,$("#artBox"));
+ $("#shaker").textContent="Shake One";
+ const bar=document.createElement("div");bar.id="albumBar";result.after(bar);bar.append(zone.querySelector(".stat"),$("#nearChk").parentElement,$("#motionHint"));
+ const info=document.createElement("div");info.id="album";
+ info.innerHTML='<div aria-live="polite"><small id="albumNumber"></small><h2 id="albumName"></h2></div><div class="turn"><button id="albumPrev">'+svg("M15 5l-7 7 7 7")+'</button><button id="albumNext">'+svg("M9 5l7 7-7 7")+'</button></div>';
+ const actions=document.createElement("div");actions.className="albumActions";
+ const share=document.createElement("button");share.id="albumShare";share.className="btn";
+ zone.append(info,actions);actions.append(shake,share);shake.removeAttribute("data-i18n");
+ const all=ART_POSTERS.map(id=>R.find(r=>r.id===id)).filter(Boolean),step=d=>{if(!busy)classicPage(all[(all.findIndex(r=>r.id===last)+d+all.length)%all.length])};
+ $("#albumPrev").onclick=()=>step(-1);$("#albumNext").onclick=()=>step(1);
+ let point=null;
+ plate.addEventListener("touchstart",e=>{point=e.touches.length===1?e.touches[0]:null},{passive:true});
+ plate.addEventListener("touchend",e=>{if(!point||e.touches.length)return;const p=e.changedTouches[0],dx=p.clientX-point.clientX,dy=p.clientY-point.clientY;point=null;if(Math.abs(dx)>55&&Math.abs(dx)>1.6*Math.abs(dy))step(dx<0?1:-1)},{passive:true});
+ const markBtn=document.createElement('button'),turn=info.querySelector('.turn');
+markBtn.id="bookmark";markBtn.innerHTML=svg("M5 3h14v18l-7-5-7 5z");
+turn.append(markBtn,document.createElement('i'),share);
+const refreshMark=()=>markBtn.setAttribute("aria-pressed",String(FAV.includes(last)));
+markBtn.onclick=()=>{toggleFav(last);refreshMark()};
+addEventListener("scroll",()=>document.body.classList.toggle("away",scrollY>20),{passive:true});
+addEventListener('keydown',e=>{if(!opening.hidden||!$('#t-shake').classList.contains('on')||e.target.closest('select,input,textarea')||document.querySelector('.modal.on'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let down;
+plate.onpointerdown=e=>{if(e.pointerType==='mouse'){down=e.clientX;plate.setPointerCapture(e.pointerId)}};
+plate.onpointerup=e=>{if(down!=null&&Math.abs(e.clientX-down)>40)step(e.clientX<down?1:-1);down=null};
+
+ for(const key of Object.keys(featured)){
+   const img=$('#scene-'+key+' img');
+   img.onerror=()=>{delete featured[key];if(last===key){plate.classList.remove("wide");$('#scene-'+key).classList.remove("active")}};
+   if(img.complete&&!img.naturalWidth)img.onerror();
+ }
+ share.onclick=()=>{if(!busy&&last)openShare(last)};
+ const labels={zh:["摇一杯","分享海报","上一杯","下一杯"],en:["Shake","Share poster","Previous drink","Next drink"],th:["เขย่าเลย","แชร์โปสเตอร์","แก้วก่อนหน้า","แก้วถัดไป"]};
+ classicPage=(r,translate=false)=>{
+   opening.hidden=true;$('#t-shake').classList.remove('choosing');
+   const same=translate&&last===r.id, cid=same?liveArt(r.id)?._cid:null;
+   last=r.id;
+   const [a,b,prev,next]=labels[LANG];
+   shake.innerHTML=svg(icons[0])+a;
+   share.innerHTML=svg("M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9")+b;
+   $("#albumPrev").setAttribute("aria-label",prev);$("#albumNext").setAttribute("aria-label",next);
+   $("#albumName").textContent=rname(r);
+   $("#albumNumber").textContent="Nº "+String(all.indexOf(r)+1).padStart(3,"0")+"  /  "+all.length;
+   const id=r.id,k=['negroni','mojito','whisky_sour'].indexOf(id),cp=featured[id];
+for(const item of ["negroni","mojito","whisky_sour"])$('#scene-'+item).classList.toggle('active',!!cp&&item===id);
+
+ plate.classList.toggle('wide',!!cp);
+ $('.wash').style.backgroundImage='';
+ $('nav [data-t="shake"] span').textContent=({zh:'首页',en:'Home',th:'หน้าแรก'})[LANG];
+ const name=rname(r),units=Array.from(name).reduce((n,c)=>n+(c.charCodeAt(0)<128?.56:LANG==='th'?.6:1),0);
+ info.style.setProperty('--titleSize',Math.min(7.3,Math.max(4.3,55/units))+'cqw');
+ if(cp){
+ const inscription=$('#inscription');inscription.dataset.drink=id;inscription.dataset.lang=LANG;
+const lines=cp.line_breaks?.[LANG]||cp.recommended_lines[LANG];
+inscription.innerHTML=lines.join('<br>')+(cp.sub?.[LANG]?'<em>'+cp.sub[LANG]+'</em>':'');
+$('#issue').innerHTML=({zh:'摇一杯',th:'เขย่าสักแก้ว',en:'Shake One'})[LANG]+'<span>'+String(ART_POSTERS.indexOf(id)+1).padStart(3,'0')+'</span>';
+$('#albumNumber').textContent=({zh:['苦甜   /   金酒','清爽   /   朗姆酒','酸甜   /   威士忌'],th:['ขมหวาน   /   จิน','สดชื่น   /   รัม','เปรี้ยวหวาน   /   วิสกี้'],en:['Bittersweet   /   Gin','Fresh   /   Rum','Sweet & sour   /   Whisky']})[LANG][k];
+ }else{
+   $('#albumNumber').textContent=[tp(r.tags[0]),nm(r.ingredients[0].item)].join('   /   ');
+ }
+ share.innerHTML=svg("M7 11l10-6M7 13l10 6M7 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M23 4a3 3 0 1 1-6 0 3 3 0 1 1 6 0M23 20a3 3 0 1 1-6 0 3 3 0 1 1 6 0");
+share.setAttribute('aria-label',b);markBtn.setAttribute('aria-label',t('fav'));refreshMark();
+shake.innerHTML='<em>Shake</em>'+(LANG==='en'?'':a)+'<svg viewBox="0 0 80 26" fill="none"><path d="M0 13H78M66 1L78 13 66 25"/></svg>';
+
+   result.innerHTML=recipeHTML(r,true);
+   stage.classList.remove("mood");hideArt();
+   if(!showArt(r,cid)){share.disabled=false;showMood(r)}
+ };
+ window.showRecipe=id=>{
+   const r=R.find(r=>r.id===id);if(!r||busy)return;
+   closeSheet();document.querySelector('nav button[data-t="shake"]').click();classicPage(r);
+ };
+ const opening=document.createElement('div');opening.id='classicOpening';
+ $('#t-shake').prepend(opening);
+ const homeWords={
+   zh:['今晚，<br>想喝点什么？','清爽一点','甜一点','浓郁一点','酸一点','随便，听你的','今晚不在家？','首页'],
+   en:['What are you<br>in the mood for?','Fresh','Sweet','Rich','Sour','Surprise me','Not home tonight?','Home'],
+   th:['คืนนี้อยากดื่ม<br>อะไรดี?','สดชื่น','หวาน','เข้มข้น','เปรี้ยว','สุ่มให้หน่อย','คืนนี้ไม่อยู่บ้าน?','หน้าแรก']
+ };
+ const choices=['fresh','sweet','rich','sour'],previous={};
+ function chooseTaste(pick){
+   if(busy||opening.hidden)return;
+   const ids=THEMES.vintage_press.flavors.find(f=>f.id===pick)?.drinks;
+   const pool=ids?all.filter(r=>ids.includes(r.id)):all;
+   const options=pool.filter(r=>r.id!==previous[pick]&&r.id!==last);
+   const bag=options.length?options:pool.length?pool:all;
+   const r=bag[Math.floor(Math.random()*bag.length)];
+   previous[pick]=r.id;
+   track('shake',r.id,{theme:'classic',pick});
+   classicPage(r);scrollTo(0,0);
+ }
+ function paintOpening(){
+   const w=homeWords[LANG];
+   $('nav [data-t="shake"] span').textContent=w[7];
+   opening.innerHTML='<h2>'+w[0]+'</h2><div class="tasteGrid">'+choices.map((key,i)=>'<button data-taste="'+key+'">'+w[i+1]+'</button>').join('')+'</div><button class="roll" data-taste="any"><em>Shake</em>'+w[5]+'<svg viewBox="0 0 80 26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button><a href="tonight/">'+w[6]+' ↗</a>';
+ }
+ opening.onclick=e=>{const btn=e.target.closest('[data-taste]');if(btn)chooseTaste(btn.dataset.taste)};
+ function classicHome(){
+   opening.hidden=false;
+   $('#t-shake').classList.add('choosing');
+   artEpoch++;hideArt();$('#albumShare').disabled=false;
+   paintOpening();
+ }
+ classicPage.home=classicHome;
+ classicPage.language=paintOpening;
+ classicPage.pick=chooseTaste;
+ classicHome();
+
+}
+
 applyStatic();renderAll();loadTheme();startCloud();authReturn().then(oldSiteMove);
 if(QS.get('via')==='qr'&&R.some(r=>r.id===QS.get('d')))track('qr_open',QS.get('d'));
 track("open",QS.get("d")||null,{src:QS.get("d")?"share":"direct",pwa:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0,bottles:S.bottles.length});
