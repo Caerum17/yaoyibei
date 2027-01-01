@@ -22,7 +22,7 @@ iso = """<head>
 <script>
 (()=>{const P="vp_preview:",s=sessionStorage,ls={getItem:k=>s.getItem(P+k),setItem:(k,v)=>s.setItem(P+k,v),removeItem:k=>s.removeItem(P+k)};
 Object.defineProperty(window,"localStorage",{value:ls,configurable:true});
-if(ls.getItem("yaoyibei")===null){ls.setItem("yaoyibei",JSON.stringify({bottles:[{type:"gin",brand:"",size:700,left:420,photo:"",added:1},{type:"vodka",brand:"",size:700,left:560,photo:"",added:2}],mixers:["ice","hot_water","salt","sugar","orange_juice"],made:0,log:[]}));ls.setItem("yaoyibei_theme","vintage_press")}})();
+if(ls.getItem("yaoyibei")===null){ls.setItem("yaoyibei",JSON.stringify({bottles:[{type:"gin",brand:"",size:700,left:420,photo:"",added:1},{type:"vodka",brand:"",size:700,left:560,photo:"",added:2}],mixers:["ice","hot_water","salt","sugar","orange_juice"],made:0,log:[]}));ls.setItem("yaoyibei_theme","vintage_press");ls.setItem("yaoyibei_theme_mig","1")}})();
 </script>"""
 def sub(s, a, b_):
     assert s.count(a) == 1, a

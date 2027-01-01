@@ -188,7 +188,8 @@ html.theme-boot body>*{visibility:hidden}
 .themeRow{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;text-align:left}
 </style>
 <script>
-/* 界面主题：themes/<id>/theme.json 由 src/build.py 嵌进来。新老用户默认都是 DEFAULT_THEME（Vintage Press），经典版留作可选。
+/* 界面主题：themes/<id>/theme.json 由 src/build.py 嵌进来。2027-01-01 起 DEFAULT_THEME 是经典版，Vintage Press 留作可选。
+   已经有 THEME_MIG 记号的手机（12/30 迁移过或自己选过）保留现有选择；新访客和从没来过的旧记录按默认经典版。
    2026-12-30 一次性迁移：没有 THEME_MIG 记号的手机（包括以前被自动设成经典版的老用户），主题记录统一换成默认主题，再记下记号。
    之后只认用户在主题面板里的选择，永久保留；以后加新主题也不要改 THEME_MIG，不会再重置。
    存的主题不认识（比如以后下线的主题）就先按默认显示，但不改记录；文件加载失败时这一次退回经典版，也不改记录 */
