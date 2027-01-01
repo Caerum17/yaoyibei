@@ -345,6 +345,20 @@ nav [data-t=cab]{order:3}
 #plate:not(.wide) #artBox{z-index:1}
 #plate:has(#shaker.go):not(.wide) .wash{animation:breathe 1s ease-in-out}
 @media(prefers-reduced-motion:reduce){#plate:has(#shaker.go):not(.wide) .wash{animation:none}}
+#t-shake.choosing>:not(#classicOpening){display:none}
+#classicOpening{position:relative;container-type:inline-size;height:max(590px,100svh - env(safe-area-inset-bottom));margin:0 -18px;background:#210604 url("themes/classic/art/home-roast.webp") center/100% 100% no-repeat;color:var(--ink);font-family:var(--serif)}
+#classicOpening h2{position:absolute;left:5.4%;top:18%;margin:0;font:400 9.45cqw/1.32 var(--serif);letter-spacing:-.025em;text-shadow:0 1px 8px #160501}
+#classicOpening:lang(en) h2{font:italic 7.5cqw/1.13 var(--face)}
+#classicOpening:lang(th) h2{font-size:8cqw;line-height:1.5}
+.tasteGrid{position:absolute;top:61.5%;height:17%;inset-inline:0;display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr 1fr}
+#classicOpening button{color:inherit;background:none;border:0;cursor:pointer;white-space:nowrap;transition:background .2s}
+#classicOpening button:active{background:#ffffff16}
+#classicOpening .tasteGrid button{padding:0 0 0 25cqw;text-align:left;font:400 4.85cqw/1.45 var(--serif)}
+#classicOpening .roll{position:absolute;top:79%;left:5.5%;width:89%;height:7%;padding:0;border-block:1px solid #ffefdb99;display:flex;align-items:center;font:400 5.15cqw var(--serif);gap:3cqw}
+#classicOpening .roll em{font:italic 12cqw/1 var(--face);letter-spacing:-.06em}
+#classicOpening .roll svg{width:15%;margin-left:auto}
+#classicOpening a{position:absolute;top:86%;height:5.6%;width:100%;display:grid;place-items:center;text-decoration:none;color:inherit;letter-spacing:.08em;font-size:3.7cqw}
+body:has(#t-shake.on.choosing){padding-bottom:0}
 </script>
 <main>
  <div id="moveBar"></div>
@@ -448,6 +462,7 @@ function applyStatic(){setLogo();document.documentElement.lang=LANG==="zh"?"zh-C
  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
  $("#langSel").value=LANG;$("#nearChk").checked=!!S.shakeNear;}
 window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();renderAll();
+ if(classicPage){classicPage.language();if(!$('#classicOpening').hidden)return}
  if(classicPage&&last){classicPage(R.find(r=>r.id===last),true);return}
  if(last&&$("#result").innerHTML){const r=R.find(x=>x.id===last);$("#result").innerHTML=recipeHTML(r,true);if($("#shakeZone").classList.contains("art"))showArt(r);else if($("#stage").classList.contains("mood"))showMood(r)}};
 
@@ -629,14 +644,16 @@ window.showRecipe=id=>{const r=R.find(x=>x.id===id);openSheet(recipeHTML(r,true)
 let last=null,busy=false;
 window.doShake=function(){
   closeSheet();
-  if(busy)return;busy=true;
+  if(busy)return;
+  if(classicPage&&!$('#classicOpening').hidden){classicPage.pick('any');return}
+  busy=true;
   const okR=r=>{const n=check(r).length;return n===0||(S.shakeNear&&n===1)};
   let pool=R.filter(r=>okR(r)&&r.id!==last);if(!pool.length)pool=R.filter(okR);
 
   const trial=!pool.length && THEME==="classic" && !S.bottles.length;if(trial)pool=R.filter(r=>r.id!==last);
   if(!classicPage||pool.length){hideArt();if(classicPage)$("#albumShare").disabled=true;}$("#stage").classList.remove("mood");const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
   if(navigator.vibrate)navigator.vibrate([60,40,60]);
-  setTimeout(()=>{busy=false;
+  setTimeout(()=>{busy=false;if(classicPage&&!$('#classicOpening').hidden)return;
     if(!pool.length){
       const near=R.map(r=>({r,m:check(r)})).filter(x=>x.m.length===1);
       $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.length?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p>${near.length?`<button class="btn ghost" onclick="openNear()">${t("seeNear")}</button>`:""}</div>`;if(classicPage)$("#result").scrollIntoView({block:"nearest"});return}
@@ -1213,6 +1230,7 @@ function closeSheet(){if(shareState){if(shareState.ap)shareState.ap.destroy();if
 window.closeSheet=closeSheet;
 $("#modal").onclick=e=>{if(e.target.id==="modal")closeSheet()};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  if(classicPage&&b.dataset.t==="shake")classicPage.home();
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));scrollTo(0,0)});
 // 进《今晚不在家》的撕纸转场，两套皮肤的入口共用；从游戏返回时清掉盖着的纸
@@ -1252,7 +1270,7 @@ turn.append(markBtn,document.createElement('i'),share);
 const refreshMark=()=>markBtn.setAttribute("aria-pressed",String(FAV.includes(last)));
 markBtn.onclick=()=>{toggleFav(last);refreshMark()};
 addEventListener("scroll",()=>document.body.classList.toggle("away",scrollY>20),{passive:true});
-addEventListener('keydown',e=>{if(!$('#t-shake').classList.contains('on')||e.target.closest('select,input,textarea')||document.querySelector('.modal.on'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+addEventListener('keydown',e=>{if(!opening.hidden||!$('#t-shake').classList.contains('on')||e.target.closest('select,input,textarea')||document.querySelector('.modal.on'))return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 let down;
 plate.onpointerdown=e=>{if(e.pointerType==='mouse'){down=e.clientX;plate.setPointerCapture(e.pointerId)}};
 plate.onpointerup=e=>{if(down!=null&&Math.abs(e.clientX-down)>40)step(e.clientX<down?1:-1);down=null};
@@ -1265,6 +1283,7 @@ plate.onpointerup=e=>{if(down!=null&&Math.abs(e.clientX-down)>40)step(e.clientX<
  share.onclick=()=>{if(!busy&&last)openShare(last)};
  const labels={zh:["摇一杯","分享海报","上一杯","下一杯"],en:["Shake","Share poster","Previous drink","Next drink"],th:["เขย่าเลย","แชร์โปสเตอร์","แก้วก่อนหน้า","แก้วถัดไป"]};
  classicPage=(r,translate=false)=>{
+   opening.hidden=true;$('#t-shake').classList.remove('choosing');
    const same=translate&&last===r.id, cid=same?liveArt(r.id)?._cid:null;
    last=r.id;
    const [a,b,prev,next]=labels[LANG];
@@ -1302,7 +1321,42 @@ shake.innerHTML='<em>Shake</em>'+(LANG==='en'?'':a)+'<svg viewBox="0 0 80 26" fi
    const r=R.find(r=>r.id===id);if(!r||busy)return;
    closeSheet();document.querySelector('nav button[data-t="shake"]').click();classicPage(r);
  };
- classicPage(all.find(r=>r.id==="negroni")||all[0]);
+ const opening=document.createElement('div');opening.id='classicOpening';
+ $('#t-shake').prepend(opening);
+ const homeWords={
+   zh:['今晚，<br>想喝点什么？','清爽一点','甜一点','浓郁一点','酸一点','随便，听你的','今晚不在家？','首页'],
+   en:['What are you<br>in the mood for?','Fresh','Sweet','Rich','Sour','Surprise me','Not home tonight?','Home'],
+   th:['คืนนี้อยากดื่ม<br>อะไรดี?','สดชื่น','หวาน','เข้มข้น','เปรี้ยว','สุ่มให้หน่อย','คืนนี้ไม่อยู่บ้าน?','หน้าแรก']
+ };
+ const choices=['fresh','sweet','rich','sour'],previous={};
+ function chooseTaste(pick){
+   if(busy||opening.hidden)return;
+   const ids=THEMES.vintage_press.flavors.find(f=>f.id===pick)?.drinks;
+   const pool=ids?all.filter(r=>ids.includes(r.id)):all;
+   const options=pool.filter(r=>r.id!==previous[pick]&&r.id!==last);
+   const bag=options.length?options:pool.length?pool:all;
+   const r=bag[Math.floor(Math.random()*bag.length)];
+   previous[pick]=r.id;
+   track('shake',r.id,{theme:'classic',pick});
+   classicPage(r);scrollTo(0,0);
+ }
+ function paintOpening(){
+   const w=homeWords[LANG];
+   $('nav [data-t="shake"] span').textContent=w[7];
+   opening.innerHTML='<h2>'+w[0]+'</h2><div class="tasteGrid">'+choices.map((key,i)=>'<button data-taste="'+key+'">'+w[i+1]+'</button>').join('')+'</div><button class="roll" data-taste="any"><em>Shake</em>'+w[5]+'<svg viewBox="0 0 80 26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button><a href="tonight/">'+w[6]+' ↗</a>';
+ }
+ opening.onclick=e=>{const btn=e.target.closest('[data-taste]');if(btn)chooseTaste(btn.dataset.taste)};
+ function classicHome(){
+   opening.hidden=false;
+   $('#t-shake').classList.add('choosing');
+   artEpoch++;hideArt();$('#albumShare').disabled=false;
+   paintOpening();
+ }
+ classicPage.home=classicHome;
+ classicPage.language=paintOpening;
+ classicPage.pick=chooseTaste;
+ classicHome();
+
 }
 
 applyStatic();renderAll();loadTheme();startCloud();authReturn().then(oldSiteMove);
