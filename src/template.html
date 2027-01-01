@@ -188,14 +188,16 @@ html.theme-boot body>*{visibility:hidden}
 </style>
 <script>
 /* 界面主题：themes/<id>/theme.json 由 src/build.py 嵌进来。2027-01-01 起 DEFAULT_THEME 是经典版，Vintage Press 留作可选。
-   已经有 THEME_MIG 记号的手机（12/30 迁移过或自己选过）保留现有选择；新访客和从没来过的旧记录按默认经典版。
+   2027-01-01 第二次一次性迁移（THEME_MIG2）：没有这个记号、正在用 Vintage Press 的手机切到经典版（12/30 迁移和之后自选分不出来，一起切）；
+   用经典版的不变。之后只认主题面板里的选择（setTheme 同时写两个记号），以后加新主题也不要改 THEME_MIG2。
    2026-12-30 一次性迁移：没有 THEME_MIG 记号的手机（包括以前被自动设成经典版的老用户），主题记录统一换成默认主题，再记下记号。
    之后只认用户在主题面板里的选择，永久保留；以后加新主题也不要改 THEME_MIG，不会再重置。
    存的主题不认识（比如以后下线的主题）就先按默认显示，但不改记录；文件加载失败时这一次退回经典版，也不改记录 */
-const THEMES=__THEMES__,THEME_KEY="yaoyibei_theme",THEME_MIG=THEME_KEY+"_mig",THEME_OFF=THEME_KEY+"_off",DEFAULT_THEME="classic",hasTheme=k=>Object.prototype.hasOwnProperty.call(THEMES,k);
+const THEMES=__THEMES__,THEME_KEY="yaoyibei_theme",THEME_MIG=THEME_KEY+"_mig",THEME_MIG2=THEME_KEY+"_mig2",THEME_OFF=THEME_KEY+"_off",DEFAULT_THEME="classic",hasTheme=k=>Object.prototype.hasOwnProperty.call(THEMES,k);
 let THEME="classic";
 try{const ls=localStorage,def=hasTheme(DEFAULT_THEME)?DEFAULT_THEME:"classic";let v=ls.getItem(THEME_KEY);
- if(ls.getItem(THEME_MIG)===null||v===null){v=def;try{ls.setItem(THEME_KEY,v);ls.setItem(THEME_MIG,"1")}catch(e){}}
+ if(ls.getItem(THEME_MIG)===null||v===null){v=def;try{ls.setItem(THEME_KEY,v);ls.setItem(THEME_MIG,"1");ls.setItem(THEME_MIG2,"1")}catch(e){}}
+ else if(ls.getItem(THEME_MIG2)===null){if(v==="vintage_press")v="classic";try{ls.setItem(THEME_KEY,v);ls.setItem(THEME_MIG2,"1")}catch(e){}}
  THEME=v==="classic"||hasTheme(v)?v:def;
  if(THEME!=="classic"&&sessionStorage.getItem(THEME_OFF)===THEME)THEME="classic"}catch(e){}
 const THEME_VARS={background:"--bg",panel:"--card",text:"--ink",secondary:"--mute",accent:"--gold",border:"--line",success:"--green",danger:"--pink"};
@@ -580,7 +582,7 @@ let SKIN=localStorage.getItem("yaoyibei_skin")||"collector";if(!SKINS.includes(S
 function bottleSVG(type,pct){if(PACK_OF[SKIN]){loadPack();return S_pack(SKIN,type,pct)}return S_now(type,pct)}
 window.setSkin=k=>{SKIN=k;localStorage.setItem("yaoyibei_skin",k);renderShelf()};
 // 界面主题只存在这台手机上，不写进酒柜数据，也不跟家庭酒柜同步；和酒瓶皮肤互不影响
-window.setTheme=k=>{if(k===THEME)return;try{localStorage.setItem(THEME_KEY,k);localStorage.setItem(THEME_MIG,"1");sessionStorage.removeItem(THEME_OFF)}catch(e){toast(t("saveFail"));return}location.reload()};
+window.setTheme=k=>{if(k===THEME)return;try{localStorage.setItem(THEME_KEY,k);localStorage.setItem(THEME_MIG,"1");localStorage.setItem(THEME_MIG2,"1");sessionStorage.removeItem(THEME_OFF)}catch(e){toast(t("saveFail"));return}location.reload()};
 window.openThemes=()=>openSheet(`<h3 style="margin:0">${t("theme")}</h3><p class="mute" style="margin:4px 0 6px">${t("themeHint")}</p>`+
  ["classic",...Object.keys(THEMES)].map(k=>`<button class="btn themeRow ${k===THEME?"":"ghost"}" data-theme-id="${k}" onclick="${k===THEME?"closeSheet()":`setTheme('${k}')`}"><span>${k==="classic"?t("theme_classic"):THEMES[k].name}</span><span>${k===THEME?"✓":""}</span></button>`).join(""));
 /* ---------- 收藏：只存在这台手机上（yaoyibei_fav），不进酒柜数据、不同步。目前只有 Vintage Press 能点收藏；有收藏时酒谱页多一个筛选 ---------- */
