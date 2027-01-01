@@ -383,6 +383,64 @@ nav [data-t=cab]{order:3}
 #classicOpening .roll svg{width:15%;margin-left:auto}
 #classicOpening a{position:absolute;top:86%;height:5.6%;width:100%;display:grid;place-items:center;text-decoration:none;color:inherit;letter-spacing:.08em;font-size:3.7cqw}
 body:has(#t-shake.on.choosing){padding-bottom:0}
+body:has(#t-cab.on) header{position:absolute;inset:0 0 auto;z-index:3}
+body:has(#t-cab.on){padding-bottom:0;background:#130706}
+body:has(#t-cab.on) nav{background:linear-gradient(transparent,#100504 60%)}
+#t-cab{--ch:max(670px,100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));position:relative;container-type:inline-size;margin:env(safe-area-inset-top) -18px 0;min-height:var(--ch);padding:calc(.067 * var(--ch)) 0 calc(var(--foot) + 16px);font-family:var(--serif);background:#130706 url("themes/classic/art/cellar.webp") center top/100% var(--ch) no-repeat}
+#t-cab button{appearance:none;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer}
+#t-cab button:disabled{cursor:default}
+#t-cab button:active:not(:disabled){opacity:.7}
+#t-cab .cabHead{margin:0 4% 0 5.5%;height:calc(.061 * var(--ch));justify-content:start;gap:2cqw}
+#t-cab h2{font:400 7.4cqw/1.2 var(--serif);letter-spacing:.04em}
+#cabCount{font-size:3.3cqw;color:#edd5bb;align-self:center}
+#t-cab #cabAdd{margin-left:auto;font-size:3.7cqw;min-height:42px}
+#t-cab #barAccount{width:36px;flex:none;display:grid}
+#typeRail{position:relative;margin-inline:5.5%;display:flex;gap:7cqw;overflow:auto;scrollbar-width:none;white-space:nowrap;height:calc(.058 * var(--ch));align-items:center}
+#typeRail::-webkit-scrollbar,.barGallery::-webkit-scrollbar{display:none}
+#t-cab #typeRail button{font-size:3.9cqw;min-height:38px;color:#e2c8b5}
+#t-cab #typeRail [aria-pressed=true]{color:#fff5e2;text-decoration:underline;text-underline-offset:8px}
+#shelf.barGallery{position:absolute;top:calc(.188 * var(--ch));width:100%;height:calc(.409 * var(--ch));display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.barShelf,.emptyBar{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;justify-content:center;padding-inline:1.5%;align-items:end}
+#t-cab .emptyBar{align-items:center}
+#t-cab .emptyBar button{background:#1a070590;border:1px solid #fae7cc99;padding:15px 24px;font-size:5cqw}
+#t-cab .bottle.poured{position:relative;overflow:visible;background:none;padding:0;display:block;width:33.33%;height:100%;border-radius:0}
+#t-cab .size2 .poured{width:42%}
+#t-cab .size1 .poured{width:64%}
+#t-cab .pickGlass{display:block;width:100%;height:89%;position:relative}
+.glassArt{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);height:min(98%,63cqw);max-height:87%;aspect-ratio:400/560;pointer-events:none;filter:drop-shadow(0 4px 5px #130401aa) sepia(.16) saturate(1.2) contrast(1.04);-webkit-box-reflect:below 0 linear-gradient(transparent 87%,#0005)}
+.wideGlass .glassArt{height:min(87%,49cqw)}
+.size1 .glassArt,.size2 .glassArt{height:min(87%,65cqw)}
+#t-cab .poured .cbw,#t-cab .poured .cb,.glassArt>svg,.glassArt>img{display:block;width:100%!important;height:100%!important;object-fit:contain;object-position:center bottom}
+#t-cab .poured .cb img{width:100%!important;height:114.286%!important;top:-3.571%!important}
+#t-cab .poured .hl{display:none}
+.glassTitle{position:absolute;left:2%;width:96%;bottom:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 6px black;font-size:4.2cqw;line-height:1.5}
+#t-cab .editGlass{font:italic 3.6cqw Georgia,serif;width:100%;height:11%;color:#ebd1b8}
+#t-cab .low .editGlass{color:#ff997e}
+.editGlass svg{opacity:.7}
+#pager{position:absolute;top:calc(.601 * var(--ch));width:89%;left:5.5%;height:calc(.055 * var(--ch));align-items:center;justify-content:center;gap:1cqw}
+#pager:not([hidden]){display:flex}
+#pager:before,#pager:after{content:'';height:1px;background:#fbe4ca66;flex:1}
+#layerNo{font:3.45cqw Georgia;letter-spacing:.17em;white-space:pre}
+#t-cab #pager button{font:5.6cqw Georgia;width:44px;height:40px}
+#pager button:disabled{opacity:.3}
+#t-cab #barPanel{border:0;padding:0;margin:calc(.477 * var(--ch)) 5.5% 0}
+#t-cab .tonightCount,#t-cab .cellarNear,#t-cab .cellarRoll,#t-cab #cellarMixPreview button{display:flex;align-items:center;width:100%;text-align:left}
+#t-cab .tonightCount{font-size:6.35cqw;min-height:calc(.051 * var(--ch));white-space:pre}
+.tonightCount span,.cellarRoll svg,#cellarMixPreview small{margin-left:auto}
+.tonightCount em{font:italic 8.4cqw var(--face)}
+#t-cab .cellarNear{font-size:3.55cqw;min-height:calc(.048 * var(--ch));color:#f2d9be;gap:8px;justify-content:space-between}
+.cellarNear small{font-size:3.12cqw;flex:none}
+#t-cab .cellarRoll{margin:1.2svh 0;border-block:1px solid #fff0d899;gap:3cqw;font-size:5.4cqw;min-height:calc(.077 * var(--ch))}
+.cellarRoll em{font:italic 12.6cqw/1 var(--face);letter-spacing:-.055em}
+.cellarRoll svg{width:17%}
+.cellarRoll:disabled{opacity:.5}
+#cellarMixPreview{margin:0 5.5%;font-size:4.2cqw}
+#cellarMixPreview button{min-height:37px}
+#cellarMixPreview div{font-size:3.55cqw;line-height:1.65;color:#ebd1b8;max-height:3.3em;overflow:hidden}
+#cellarMix{margin:16px 0 24px}
+#t-cab:lang(th) .cellarRoll{font-size:4.7cqw}
+#t-cab:lang(en) .glassTitle{font-size:3.6cqw}
+
 </script>
 <main>
  <div id="moveBar"></div>
@@ -401,17 +459,20 @@ body:has(#t-shake.on.choosing){padding-bottom:0}
   <p class="mute classicAge" style="text-align:center;font-size:12px" data-i18n="stAge"></p>
  </section>
  <section class="tab" id="t-cab">
-  <div class="cabHead"><h2 data-i18n="cab"></h2>
+  <div class="cabHead"><h2 data-i18n="cab"></h2><span id="cabCount" hidden></span><button id="cabAdd" hidden onclick="editBottle(-1)"></button>
    <button id="barAccount" aria-haspopup="dialog" onclick="openBarAccount()">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
    </button>
   </div>
+  <div id="typeRail" hidden></div>
+  <div id="pager" hidden><button id="layerPrev" onclick="scrollLayer(-1)">‹</button><span id="layerNo" aria-live="polite"></span><button id="layerNext" onclick="scrollLayer(1)">›</button></div>
   <div id="barPanel"></div>
+  <div id="cellarMixPreview" hidden></div>
 
   <div class="shelf" id="shelf"></div>
-  <h2 data-i18n="mixers"></h2>
+  <div id="classicMixersOld"><h2 data-i18n="mixers"></h2>
   <p class="mute" style="margin-top:-6px" data-i18n="mixersHint"></p>
-  <div class="chips" id="mixers"></div>
+  <div class="chips" id="mixers"></div></div>
  </section>
  <section class="tab" id="t-rec">
   <h2 data-i18n="allRecipes"></h2>
@@ -676,9 +737,9 @@ function barList(fresh=false){
 }
 function selectBarType(i){
  const type=S.bottles[i]?.type;
- barType=type&&type!==barType?type:null;
+ shelfIndex=0;barType=type&&type!==barType?type:null;
  renderShelf();
- $('#barPanel').scrollIntoView({block:'nearest'});
+ if(THEME!=='classic')$('#barPanel').scrollIntoView({block:'nearest'});
 }
 function barDraw(){
  if(busy)return;
@@ -692,9 +753,102 @@ function barDraw(){
  showRecipe(r.id);
  barRun=!!classicPage;
 }
+// Personal bar. Shelf navigation is independent of the recipe filter.
+let shelfIndex=0, shelfCount=1, pressedBottle=null, blockTap=false;
+const cellarText={
+ zh:['瓶','添加酒瓶','全部','今晚能调 {0} 款','用酒柜摇一杯','手边的辅料','管理','上一层','下一层','添加第一瓶酒','轻点酒瓶筛选，长按编辑','选择家里的辅料','完成','只差一样 · {0} 款','选择酒种'],
+ en:['bottles','Add bottle','All','{0} ready tonight','From my bar','Mixers','Manage','Previous shelf','Next shelf','Add your first bottle','Tap to filter · Hold to edit','Choose your mixers','Done','One away · {0}','Bottle types'],
+ th:['ขวด','เพิ่มขวด','ทั้งหมด','คืนนี้ทำได้ {0} เมนู','จากบาร์ของฉัน','มิกเซอร์','จัดการ','ชั้นก่อนหน้า','ชั้นถัดไป','เพิ่มขวดแรก','แตะเพื่อกรอง กดค้างเพื่อแก้ไข','เลือกมิกเซอร์','เสร็จ','ขาดอีกอย่าง · {0} เมนู','ชนิดเหล้า']
+};
+const ct=(i,n)=>cellarText[LANG][i].replace('{0}',n);
+function cellarPanel(ready,near,best){
+ const row=ct(3,'#').split('#');
+ $('#barPanel').innerHTML=`<button class="tonightCount" onclick="barList()" ${ready?'':'disabled'}>${row[0]}<em>${ready}</em>${row[1]}<span>⟶</span></button>
+ <button class="cellarNear" onclick="openNear(true)" ${near?'':'disabled'}>${best?esc(bw('add',nm(best[0]),best[1].length))+' ↗':esc(!S.bottles.length?bw('empty'):ready?ct(10):bw('more'))}${near?`<small>${ct(13,near)}</small>`:''}</button>
+ <button class="cellarRoll" onclick="barDraw()" ${ready?'':'disabled'}><em>Shake</em>${ct(4)}<svg viewBox="0 0 80 26" stroke="currentColor" fill="none"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button>`;
+}
+function shelfGroups(){
+ const groups=[];
+ S.bottles.forEach((b,i)=>{
+   if(barType&&b.type!==barType)return;
+   if(!groups.length||groups[groups.length-1].length===3)groups.push([]);
+   groups[groups.length-1].push(i);
+ });
+ return groups;
+}
+function shelfCard(i){
+ const b=S.bottles[i],pct=Math.max(0,Math.min(1,b.left/b.size)),label=esc(b.brand||nm(b.type));
+ const art=safeImg(b.photo)?`<img class="userBottle" src="${safeImg(b.photo)}" alt="">`:bottleSVG(b.type,pct);
+ const wide=['brandy','aperol','coffee_liqueur','irish_cream','tequila'].includes(b.type);
+ return `<div class="bottle poured ${wide?'wideGlass':''} ${pct<.15?'low':''}">
+ <button class="pickGlass" data-slot="${i}" aria-label="${esc(bw('choose',nm(b.type)))}" aria-pressed="${barType===b.type}" onclick="pickGlass(${i},event)">
+ <span class="glassArt">${art}</span><span class="glassTitle">${label}</span></button>
+ <button class="editGlass" aria-label="${bw('edit')} ${label}" onclick="editBottle(${i})">${Math.round(b.left)} ml <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 14l1-4L12 1l3 3-9 9zM10 3l3 3"/></svg></button></div>`
+}
+function pickGlass(i,e){
+ if(e.detail&&blockTap)return;
+ selectBarType(i);
+}
+function updatePager(n){
+ shelfIndex=Math.min(shelfCount-1,Math.max(0,n));
+ const fmt=x=>String(x).padStart(2,'0');
+ $('#layerNo').textContent=fmt(shelfIndex+1)+'  /  '+fmt(shelfCount);
+ $('#layerPrev').disabled=shelfIndex===0;
+ $('#layerNext').disabled=shelfIndex===shelfCount-1;
+}
+function scrollLayer(delta){
+ const el=$('#shelf');
+ updatePager(shelfIndex+delta);
+ el.scrollTo({left:el.clientWidth*shelfIndex,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+function restoreLayer(){
+ const el=$('#shelf');
+ if(THEME==='classic'&&el.clientWidth)el.scrollLeft=el.clientWidth*shelfIndex;
+}
+function editMixers(){
+ openSheet(`<div class="acctHeading"><h3>${ct(5)}</h3><button onclick="closeSheet()" aria-label="${ct(12)}">×</button></div>
+ <div id="cellarMix" class="chips"></div><button class="btn ghost" onclick="closeSheet()">${ct(12)}</button>`);
+ renderCellarMix();
+}
+function renderCellarMix(){
+ const mix=Object.keys(I).filter(k=>I[k].type==='mixer'&&!ALWAYS.includes(k)),own=mix.filter(k=>S.mixers.includes(k));
+ $('#cellarMixPreview').innerHTML=`<button onclick="editMixers()"><span>${ct(5)}</span><small>${ct(6)} ↗</small></button><div>${own.length?own.map(k=>esc(nm(k))).join('　/　'):ct(11)}</div>`;
+ const panel=$('#cellarMix');
+ if(panel)panel.innerHTML=mix.map(k=>`<button class="chip ${own.includes(k)?'on':''}" aria-pressed="${own.includes(k)}" onclick="toggleMix('${k}')">${ingName(k)}</button>`).join('');
+}
+function renderCellar(){
+ const groups=shelfGroups(),el=$('#shelf'),types=[...new Set(S.bottles.map(b=>b.type))];
+ shelfCount=Math.max(1,groups.length);
+ $('#cabCount').textContent=S.bottles.length+' '+(LANG==='en'&&S.bottles.length===1?'bottle':ct(0));
+ $('#cabAdd').textContent='＋ '+ct(1);
+ const rail=$('#typeRail');
+ rail.setAttribute('aria-label',ct(14));
+ rail.innerHTML=[null,...types].map(k=>`<button aria-pressed="${barType===k}" onclick="selectBarType(${k===null?-1:S.bottles.findIndex(b=>b.type===k)})">${k===null?ct(2):esc(nm(k))}${k&&barType===k?' ×':''}</button>`).join('');
+ const active=rail.querySelector('[aria-pressed="true"]');
+ if(active)rail.scrollLeft=Math.max(0,active.offsetLeft-rail.clientWidth/3);
+ el.className='barGallery';
+ el.innerHTML=groups.map(g=>`<div class="barShelf size${g.length}">${g.map(shelfCard).join('')}</div>`).join('')||`<div class="emptyBar"><button onclick="editBottle(-1)">＋ ${ct(9)}</button></div>`;
+ $('#pager').hidden=!groups.length;
+ $('#layerPrev').setAttribute('aria-label',ct(7));$('#layerNext').setAttribute('aria-label',ct(8));
+ updatePager(shelfIndex);restoreLayer();
+ el.onscroll=()=>{if(el.clientWidth)updatePager(Math.round(el.scrollLeft/el.clientWidth))};
+ const cancel=()=>{clearTimeout(pressedBottle?.timer);pressedBottle=null};
+ el.onpointerdown=e=>{
+   cancel();blockTap=false;
+   const btn=e.target.closest('[data-slot]');if(!btn||e.button!==0)return;
+   pressedBottle={x:e.clientX,y:e.clientY,timer:setTimeout(()=>{blockTap=true;editBottle(Number(btn.dataset.slot))},550)};
+ };
+ el.onpointermove=e=>{if(pressedBottle&&Math.hypot(e.clientX-pressedBottle.x,e.clientY-pressedBottle.y)>8)cancel()};
+ el.onpointerup=el.onpointercancel=el.onpointerleave=cancel;
+ el.oncontextmenu=e=>{if(e.target.closest('[data-slot]'))e.preventDefault()};
+ renderCellarMix();
+}
+addEventListener('resize',restoreLayer);
+
 function renderBar(){
  if(barType&&!S.bottles.some(b=>b.type===barType))barType=null;
  const {ready,near,groups}=barMatches(barType),best=groups[0];
+ if(THEME==="classic")return cellarPanel(ready.length,near,best);
  const count=(key,n,action)=>`<button onclick="${action}" ${n?'':'disabled'}><span>${bw(key)}</span><strong>${n}</strong> ${bw('unit')}${n?' ↗':''}</button>`;
  $('#barPanel').innerHTML=`${barType?`<button class="chip on" onclick="selectBarType(-1)" aria-label="${bw('all')}">${esc(nm(barType))} ×</button>`:''}
  <div class="barCounts">${count('ready',ready.length,'barList()')}${count('near',near,'openNear(true)')}</div>
@@ -707,6 +861,10 @@ function renderShelf(){
   renderBar();
   $("#shelf").className="shelf";
   renderSkins();
+  const gallery=THEME==="classic";
+  for(const id of ["typeRail","cabCount","cabAdd","cellarMixPreview"])$("#"+id).hidden=!gallery;
+  $("#classicMixersOld").hidden=gallery;
+  if(gallery)return renderCellar();
   $("#shelf").innerHTML=S.bottles.map((b,i)=>{const pct=b.left/b.size, low=pct<.15;
    return `<div class="bottle ${low?"low":""} ${barType===b.type?"chosen":""}"><button class="bottlePick" aria-label="${esc(bw("choose",nm(b.type)))}" aria-pressed="${barType===b.type}" onclick="selectBarType(${i})"></button>${safeImg(b.photo)?`<img src="${safeImg(b.photo)}">`:bottleSVG(b.type,pct)}
    <div class="nm">${esc(b.brand)||nm(b.type)}</div><div class="ml">${b.brand?nm(b.type)+" · ":""}${Math.round(b.left)}/${b.size}ml</div><div class="bar"><i style="width:${pct*100}%"></i></div><button class="bottleEdit" onclick="editBottle(${i})">${bw("edit")}</button></div>`}).join("")
@@ -813,7 +971,7 @@ window.saveBottle=function(i){
   const before=readyIds();
   const size=Math.max(1,+$("#fSize").value||700);
   const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:Math.min(size,+$("#fLeft").value),photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,barcode:i>=0?S.bottles[i].barcode:window._code,added:i>=0?S.bottles[i].added:Date.now()};
-  if(i>=0)S.bottles[i]=b;else{S.bottles.push(b);track("add_bottle",null,{type:b.type,scan:b.barcode?1:0})}if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}const ok=save();closeSheet();renderAll();if(ok)barFeedback(before,i>=0);
+  if(i>=0)S.bottles[i]=b;else{S.bottles.push(b);barType=null;shelfIndex=Math.floor((S.bottles.length-1)/3);track("add_bottle",null,{type:b.type,scan:b.barcode?1:0})}if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}const ok=save();closeSheet();renderAll();if(ok)barFeedback(before,i>=0);
 };
 window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
 
@@ -1338,7 +1496,7 @@ $("#modal").onclick=e=>{if(e.target.id==="modal")closeSheet()};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   if(classicPage&&b.dataset.t==="shake")classicPage.home();
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
-  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));scrollTo(0,0)});
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));if(b.dataset.t==="cab")restoreLayer();scrollTo(0,0)});
 // 进《今晚不在家》的撕纸转场，两套皮肤的入口共用；从游戏返回时清掉盖着的纸
 document.addEventListener("click",e=>{const a=e.target.closest?.('a[href="tonight/"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
  e.preventDefault();if(document.querySelector(".rip"))return;const r=document.createElement("div");r.className="rip";r.innerHTML="<i></i><i></i>";document.body.append(r);r.offsetWidth;r.classList.add("on");

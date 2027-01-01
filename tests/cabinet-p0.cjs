@@ -67,6 +67,25 @@ for(const r of ctx.recipes){
  assert(!result.ready.includes(r));assert(result.groups.some(([key,list])=>key===k&&list.includes(r)))
  if(mixer)stock.mixers.push(k);else b.left=750
  }}
+if(!vintage){
+ const shelf=q('#shelf');shelf.clientWidth=390;shelf.scrollTo=({left})=>shelf.scrollLeft=left
+ const all=stock.bottles.slice()
+ for(const n of [0,1,2,3,4,12,13,18]){
+  stock.bottles=all.slice(0,n);ctx.renderShelf()
+  assert.equal(ctx.shelfGroups().length,Math.ceil(n/3))
+  assert.equal((shelf.innerHTML.match(/class="pickGlass"/g)||[]).length,n)
+  if(!n)assert(shelf.innerHTML.includes("editBottle(-1)"))
+ }
+ stock.bottles=all.slice(0,12);ctx.renderShelf()
+ ctx.scrollLayer(3);assert.equal(shelf.scrollLeft,1170);assert.equal(run("barType"),null)
+ assert.equal(q('#layerNo').textContent.trim(),'04  /  04')
+ stock.bottles.splice(9);ctx.renderShelf();assert.equal(shelf.scrollLeft,780)
+ stock.bottles.push({...stock.bottles[0]})
+ ctx.selectBarType(9);assert.equal(ctx.shelfGroups()[0].join(','),'0,9')
+ assert.equal(shelf.scrollLeft,0)
+ ctx.selectBarType(-1);assert.equal(ctx.shelfGroups().length,4)
+ ctx.editMixers();assert(q('#cellarMix').innerHTML.includes('toggleMix'))
+}
 console.log('Cabinet tests passed',vintage?'Vintage Press':'Classic')
 }
 for(const vintage of [false,true]) test('index.html',vintage)
