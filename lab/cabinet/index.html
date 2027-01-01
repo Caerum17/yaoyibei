@@ -387,60 +387,89 @@ body:has(#t-shake.on.choosing){padding-bottom:0}
 body:has(#t-cab.on) header{position:absolute;inset:0 0 auto;z-index:3}
 body:has(#t-cab.on){padding-bottom:0;background:#130706}
 body:has(#t-cab.on) nav{background:linear-gradient(transparent,#100504 60%)}
-#t-cab{--ch:max(670px,100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));position:relative;container-type:inline-size;margin:env(safe-area-inset-top) -18px 0;min-height:var(--ch);padding:calc(.067 * var(--ch)) 0 calc(var(--foot) + 16px);font-family:var(--serif);background:#130706 url("themes/classic/art/cellar.webp") center top/100% var(--ch) no-repeat}
+#t-cab{--ch:max(670px,100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));position:relative;container-type:inline-size;margin:env(safe-area-inset-top) -18px 0;min-height:var(--ch);padding:calc(.062 * var(--ch)) 0 calc(var(--foot) + 16px);font-family:var(--serif);background:#130706 url("themes/classic/art/lounge.webp") center top/100% calc(.963 * var(--ch)) no-repeat}
 #t-cab button{appearance:none;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer}
 #t-cab button:disabled{cursor:default}
 #t-cab button:active:not(:disabled){opacity:.7}
-#t-cab .cabHead{margin:0 4% 0 5.5%;height:calc(.061 * var(--ch));justify-content:start;gap:2cqw}
-#t-cab h2{font:400 7.4cqw/1.2 var(--serif);letter-spacing:.04em}
+#t-cab .cabHead{margin:0 4% 0 5.5%;height:calc(.058 * var(--ch));justify-content:start;gap:2cqw}
+#t-cab h2{font:400 8.2cqw/1.2 var(--serif);letter-spacing:.04em}
 #cabCount{font-size:3.3cqw;color:#edd5bb;align-self:center}
-#t-cab #cabAdd{margin-left:auto;font-size:3.7cqw;min-height:42px}
+#t-cab #cabAdd{margin-left:auto;font-size:3.3cqw;min-height:42px}
 #t-cab #barAccount{width:36px;flex:none;display:grid}
-#typeRail{position:relative;margin-inline:5.5%;display:flex;gap:7cqw;overflow:auto;scrollbar-width:none;white-space:nowrap;height:calc(.058 * var(--ch));align-items:center}
+#typeRail{position:relative;margin-inline:5.5%;display:flex;justify-content:space-between;gap:2cqw;z-index:1;overflow:auto;scrollbar-width:none;white-space:nowrap;height:calc(.036 * var(--ch));align-items:center}
 #typeRail::-webkit-scrollbar,.barGallery::-webkit-scrollbar{display:none}
-#t-cab #typeRail button{font-size:3.9cqw;min-height:38px;color:#e2c8b5}
-#t-cab #typeRail [aria-pressed=true]{color:#fff5e2;text-decoration:underline;text-underline-offset:8px}
-#shelf.barGallery{position:absolute;top:calc(.188 * var(--ch));width:100%;height:calc(.409 * var(--ch));display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.barShelf,.emptyBar{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;justify-content:center;padding-inline:1.5%;align-items:end}
+#t-cab #typeRail button{font-size:3.4cqw;min-height:32px;max-width:32%;overflow:hidden;text-overflow:ellipsis;color:#e2c8b5}
+#t-cab #typeRail [aria-pressed=true]{color:#fff5e2;text-decoration:underline;text-underline-offset:5px}
+#shelf.barGallery{position:absolute;top:calc(.156 * var(--ch));width:100%;height:calc(.421 * var(--ch));display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.barShelf,.emptyBar{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;justify-content:center;padding-inline:6.8% 1.7%;align-items:end}
 #t-cab .emptyBar{align-items:center}
 #t-cab .emptyBar button{background:#1a070590;border:1px solid #fae7cc99;padding:15px 24px;font-size:5cqw}
 #t-cab .bottle.poured{position:relative;overflow:visible;background:none;padding:0;display:block;width:33.33%;height:100%;border-radius:0}
 #t-cab .size2 .poured{width:42%}
 #t-cab .size1 .poured{width:64%}
-#t-cab .pickGlass{display:block;width:100%;height:89%;position:relative}
-.glassArt{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);height:min(98%,63cqw);max-height:87%;aspect-ratio:400/560;pointer-events:none;filter:drop-shadow(0 4px 5px #130401aa) sepia(.16) saturate(1.2) contrast(1.04);-webkit-box-reflect:below 0 linear-gradient(transparent 87%,#0005)}
+#t-cab .pickGlass{display:block;width:100%;height:calc(.398 * var(--ch));position:relative}
+.glassArt{position:absolute;bottom:calc(.058 * var(--ch));left:50%;transform:translateX(-50%);height:min(98%,63cqw);max-height:87%;aspect-ratio:400/560;pointer-events:none;filter:drop-shadow(0 4px 5px #130401aa) sepia(.16) saturate(1.2) contrast(1.04);-webkit-box-reflect:below 0 linear-gradient(transparent 87%,#0005)}
 .wideGlass .glassArt{height:min(87%,49cqw)}
 .size1 .glassArt,.size2 .glassArt{height:min(87%,65cqw)}
 #t-cab .poured .cbw,#t-cab .poured .cb,.glassArt>svg,.glassArt>img{display:block;width:100%!important;height:100%!important;object-fit:contain;object-position:center bottom}
 #t-cab .poured .cb img{width:100%!important;height:114.286%!important;top:-3.571%!important}
 #t-cab .poured .hl{display:none}
-.glassTitle{position:absolute;left:2%;width:96%;bottom:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 6px black;font-size:4.2cqw;line-height:1.5}
-#t-cab .editGlass{font:italic 3.6cqw Georgia,serif;width:100%;height:11%;color:#ebd1b8}
+.glassTitle{position:absolute;left:2%;width:96%;bottom:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 6px black;font-size:3.97cqw;line-height:1.5}
+#t-cab .editGlass{font:italic 3.05cqw Georgia,serif;width:100%;height:calc(.025 * var(--ch));color:#ebd1b8}
 #t-cab .low .editGlass{color:#ff997e}
 .editGlass svg{opacity:.7}
-#pager{position:absolute;top:calc(.601 * var(--ch));width:89%;left:5.5%;height:calc(.055 * var(--ch));align-items:center;justify-content:center;gap:1cqw}
+#pager{position:absolute;top:calc(.575 * var(--ch));width:89%;left:5.5%;height:calc(.044 * var(--ch));align-items:center;justify-content:center;gap:1cqw}
 #pager:not([hidden]){display:flex}
 #pager:before,#pager:after{content:'';height:1px;background:#fbe4ca66;flex:1}
-#layerNo{font:3.45cqw Georgia;letter-spacing:.17em;white-space:pre}
+#layerNo{font:3.05cqw Georgia;letter-spacing:.17em;white-space:pre}
 #t-cab #pager button{font:5.6cqw Georgia;width:44px;height:40px}
 #pager button:disabled{opacity:.3}
-#t-cab #barPanel{border:0;padding:0;margin:calc(.477 * var(--ch)) 5.5% 0}
+#t-cab #barPanel{border:0;padding:0;margin:calc(.464 * var(--ch)) 5.5% 0}
 #t-cab .tonightCount,#t-cab .cellarNear,#t-cab .cellarRoll,#t-cab #cellarMixPreview button{display:flex;align-items:center;width:100%;text-align:left}
 #t-cab .tonightCount{font-size:6.35cqw;min-height:calc(.051 * var(--ch));white-space:pre}
 .tonightCount span,.cellarRoll svg,#cellarMixPreview small{margin-left:auto}
 .tonightCount em{font:italic 8.4cqw var(--face)}
-#t-cab .cellarNear{font-size:3.55cqw;min-height:calc(.048 * var(--ch));color:#f2d9be;gap:8px;justify-content:space-between}
+#t-cab .cellarNear{font-size:3.25cqw;min-height:calc(.034 * var(--ch));color:#f2d9be;gap:8px;justify-content:space-between}
 .cellarNear small{font-size:3.12cqw;flex:none}
-#t-cab .cellarRoll{margin:1.2svh 0;border-block:1px solid #fff0d899;gap:3cqw;font-size:5.4cqw;min-height:calc(.077 * var(--ch))}
+#t-cab .cellarRoll{margin:calc(.013 * var(--ch)) 0 calc(.022 * var(--ch));border-block:1px solid #fff0d899;gap:3cqw;font-size:5.4cqw;min-height:calc(.072 * var(--ch))}
 .cellarRoll em{font:italic 12.6cqw/1 var(--face);letter-spacing:-.055em}
 .cellarRoll svg{width:17%}
 .cellarRoll:disabled{opacity:.5}
-#cellarMixPreview{margin:0 5.5%;font-size:4.2cqw}
+#cellarMixPreview{margin:0 5.5%;font-size:3.97cqw}
 #cellarMixPreview button{min-height:37px}
-#cellarMixPreview div{font-size:3.55cqw;line-height:1.65;color:#ebd1b8;max-height:3.3em;overflow:hidden}
+#cellarMixPreview div{font-size:3.25cqw;line-height:1.65;color:#ebd1b8;max-height:3.3em;overflow:hidden}
 #cellarMix{margin:16px 0 24px}
 #t-cab:lang(th) .cellarRoll{font-size:4.7cqw}
 #t-cab:lang(en) .glassTitle{font-size:3.6cqw}
+
+#t-cab{
+ --decanters:url("themes/classic/art/decanters.webp");
+ --flight0:url("themes/classic/art/flight0.webp");
+ --flight1:url("themes/classic/art/flight1.webp");
+ --flight2:url("themes/classic/art/flight2.webp");
+}
+#t-cab .still{position:absolute;left:50%;bottom:calc(.058 * var(--ch));transform:translateX(-50%);height:calc(var(--bh) * var(--ch));width:var(--bw);pointer-events:none;filter:drop-shadow(0 3px 3px #240700);-webkit-box-reflect:below 0 linear-gradient(transparent 84%,#0006)}
+.still i{display:block;width:100%;height:100%;background-repeat:no-repeat}
+#t-cab .low .still{opacity:.65}
+#t-cab .nearTotal{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#t-cab .tonightCount{letter-spacing:.045em}
+#t-cab .tonightCount em{margin-inline:.13em}
+#t-cab .cellarRoll em{font-size:13.3cqw}
+#t-cab #barAccount{position:absolute;right:1.7%;top:calc(.026 * var(--ch) - 21px);z-index:5;opacity:.85}
+body:has(#t-cab.on) .hdBtns{margin-right:29px}
+#t-cab:lang(th) h2,#t-cab:lang(en) h2{font-size:6.4cqw}
+#t-cab:lang(th) .tonightCount{font-size:5.1cqw}
+#t-cab:lang(th) .cellarRoll em{font-size:11cqw}
+#t-cab #typeRail{padding:0 1%}
+#t-cab .editGlass{position:relative;z-index:1}
+#t-cab .editGlass:after{content:'';position:absolute;inset:-3px 0}
+body:has(#t-cab.on) header{pointer-events:none}
+body:has(#t-cab.on) .hdBtns{pointer-events:auto}
+#t-cab .barShelf{box-sizing:border-box}
+#t-cab .still i{font-style:normal}
+#t-cab .cabHead{white-space:nowrap}
+#t-cab .cellarRoll svg{stroke-width:.85}
+#t-cab .glassTitle{pointer-events:none}
 
 </script>
 <main>
@@ -754,6 +783,35 @@ function barDraw(){
  showRecipe(r.id);
  barRun=!!classicPage;
 }
+// The original still is an atlas. Only each glass silhouette is visible.
+let liquidView=localStorage.getItem('yaoyibei_liquid')==='1';
+function switchLiquid(){liquidView=!liquidView;localStorage.setItem('yaoyibei_liquid',liquidView?'1':'0');renderShelf()}
+const cuts={
+ dark_rum:[60,504,260,414,'29 1,46 0,69 1,73 2,73 12,68 13,68 16,64 18,64 28,68 31,94 37,99 39,100 94,98 99,89 100,8 100,1 98,0 40,3 37,33 31,36 29,36 18,32 16,32 13,28 12,28 3'],
+ brandy:[329,362,261,556,'31 1,45 0,60 1,62 11,66 12,66 14,62 16,62 21,60 22,61 31,65 37,74 43,94 54,99 60,100 74,93 89,84 98,77 100,21 100,15 98,5 88,0 73,1 61,5 55,24 43,30 39,33 35,34 22,31 21,31 16,26 14,26 12,32 11'],
+ tequila:[603,320,208,598,'25 3,36 1,51 0,67 1,75 3,77 8,65 13,65 17,73 18,73 20,64 22,64 30,68 33,95 41,99 45,90 60,90 87,100 93,99 98,92 100,7 100,0 98,0 94,10 87,10 60,2 45,7 41,32 34,36 31,36 22,28 20,28 18,37 17,37 14,23 8,23 5']
+};
+const studioNames={dark_rum:'朗姆酒',scotch:'威士忌',brandy:'白兰地',tequila:'龙舌兰'};
+function glassName(k){
+ return LANG==='zh'&&studioNames[k]?studioNames[k]:nm(k);
+}
+function studioArt(type){
+ const cut=cuts[type];
+ if(!cut&&!studioSheets[type])return '';
+ const [x,y,w,h,points]=cut||studioSheets[type];
+ const [sheet,W,H,height]=cut?['decanters',852,1846,h/1846]:[points,...studioSheets[type].slice(5)];
+ const clip=cut?'clip-path:polygon('+points.split(',').map(p=>p.replace(' ','% ')+'%').join(',')+');':'';
+ const width=Math.min(.303,height*1846/852*w/h);
+ return '<span class="still" style="--bh:'+height+';--bw:'+width*100+'cqw"><i style="'+clip+'background-image:var(--'+sheet+');background-size:'+W/w*100+'% '+H/h*100+'%;background-position:'+x/(W-w)*100+'% '+y/(H-h)*100+'%"></i></span>';
+}
+function typeChoice(k,full){
+ const idx=S.bottles.findIndex(b=>b.type===k);
+ return '<button class="'+(full?'chip':'')+'" aria-pressed="'+(barType===k)+'" onclick="'+(full?'closeSheet();':'')+'selectBarType('+idx+')">'+(k===null?ct(2):esc(full?nm(k):glassName(k)))+(k&&barType===k?' ×':'')+'</button>';
+}
+function allBarTypes(){
+ openSheet('<h3>'+ct(14)+'</h3><div class="chips">'+[null,...new Set(S.bottles.map(b=>b.type))].map(k=>typeChoice(k,true)).join('')+'</div>');
+}
+const studioSheets={"gin":[68,39,309,710,"flight0",1983,793,0.318],"scotch":[430,80,353,669,"flight0",1983,793,0.263],"vodka":[843,22,294,727,"flight0",1983,793,0.318],"aperol":[1183,56,375,693,"flight0",1983,793,0.257],"white_rum":[1601,93,320,655,"flight0",1983,793,0.285],"bourbon":[55,70,379,665,"flight1",1983,793,0.244],"amaretto":[459,46,374,691,"flight1",1983,793,0.257],"coffee_liqueur":[858,67,306,669,"flight1",1983,793,0.304],"sweet_vermouth":[1201,33,346,704,"flight1",1983,793,0.283],"triple_sec":[1566,38,384,698,"flight1",1983,793,0.252],"dry_vermouth":[48,45,323,731,"flight2",1923,818,0.315],"campari":[417,79,288,695,"flight2",1923,818,0.318],"irish_cream":[735,110,377,666,"flight2",1923,818,0.245],"sparkling_wine":[1145,25,300,751,"flight2",1923,818,0.318],"beer":[1495,97,401,680,"flight2",1923,818,0.235]};
 // Personal bar. Shelf navigation is independent of the recipe filter.
 let shelfIndex=0, shelfCount=1, pressedBottle=null, blockTap=false;
 const cellarText={
@@ -765,7 +823,7 @@ const ct=(i,n)=>cellarText[LANG][i].replace('{0}',n);
 function cellarPanel(ready,near,best){
  const row=ct(3,'#').split('#');
  $('#barPanel').innerHTML=`<button class="tonightCount" onclick="barList()" ${ready?'':'disabled'}>${row[0]}<em>${ready}</em>${row[1]}<span>⟶</span></button>
- <button class="cellarNear" onclick="openNear(true)" ${near?'':'disabled'}>${best?esc(bw('add',nm(best[0]),best[1].length))+' ↗':esc(!S.bottles.length?bw('empty'):ready?ct(10):bw('more'))}${near?`<small>${ct(13,near)}</small>`:''}</button>
+ <button class="cellarNear" onclick="openNear(true)" ${near?'':'disabled'}>${best?esc(bw('add',nm(best[0]),best[1].length))+' ↗':esc(!S.bottles.length?bw('empty'):ready?ct(10):bw('more'))}${near?`<small class="nearTotal">${ct(13,near)}</small>`:''}</button>
  <button class="cellarRoll" onclick="barDraw()" ${ready?'':'disabled'}><em>Shake</em>${ct(4)}<svg viewBox="0 0 80 26" stroke="currentColor" fill="none"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button>`;
 }
 function shelfGroups(){
@@ -778,13 +836,13 @@ function shelfGroups(){
  return groups;
 }
 function shelfCard(i){
- const b=S.bottles[i],pct=Math.max(0,Math.min(1,b.left/b.size)),label=esc(b.brand||nm(b.type));
- const art=safeImg(b.photo)?`<img class="userBottle" src="${safeImg(b.photo)}" alt="">`:bottleSVG(b.type,pct);
+ const b=S.bottles[i],pct=Math.max(0,Math.min(1,b.left/b.size)),label=esc(b.brand||glassName(b.type));
+ const art=safeImg(b.photo)?`<img class="userBottle" src="${safeImg(b.photo)}" alt="">`:(SKIN==='collector'&&!liquidView&&studioArt(b.type))||bottleSVG(b.type,pct);
  const wide=['brandy','aperol','coffee_liqueur','irish_cream','tequila'].includes(b.type);
  return `<div class="bottle poured ${wide?'wideGlass':''} ${pct<.15?'low':''}">
  <button class="pickGlass" data-slot="${i}" aria-label="${esc(bw('choose',nm(b.type)))}" aria-pressed="${barType===b.type}" onclick="pickGlass(${i},event)">
- <span class="glassArt">${art}</span><span class="glassTitle">${label}</span></button>
- <button class="editGlass" aria-label="${bw('edit')} ${label}" onclick="editBottle(${i})">${Math.round(b.left)} ml <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 14l1-4L12 1l3 3-9 9zM10 3l3 3"/></svg></button></div>`
+ ${art.startsWith('<span class="still')?art:'<span class="glassArt">'+art+'</span>'}<span class="glassTitle">${label}</span></button>
+ <button class="editGlass" aria-label="${bw('edit')} ${label}" onclick="editBottle(${i})">${Math.round(b.left)} ml</button></div>`
 }
 function pickGlass(i,e){
  if(e.detail&&blockTap)return;
@@ -824,7 +882,10 @@ function renderCellar(){
  $('#cabAdd').textContent='＋ '+ct(1);
  const rail=$('#typeRail');
  rail.setAttribute('aria-label',ct(14));
- rail.innerHTML=[null,...types].map(k=>`<button aria-pressed="${barType===k}" onclick="selectBarType(${k===null?-1:S.bottles.findIndex(b=>b.type===k)})">${k===null?ct(2):esc(nm(k))}${k&&barType===k?' ×':''}</button>`).join('');
+ const limit=LANG==='zh'?3:2,first=['gin','scotch','dark_rum'].filter(k=>types.includes(k));
+ const shown=[...new Set([...first,...types])].slice(0,limit);
+ if(barType&&!shown.includes(barType))shown[limit-1]=barType;
+ rail.innerHTML=[null,...shown].map(k=>typeChoice(k,false)).join('')+(types.length>limit?'<button onclick="allBarTypes()">'+({zh:'更多',en:'More',th:'เพิ่มเติม'})[LANG]+' ﹀</button>':'');
  const active=rail.querySelector('[aria-pressed="true"]');
  if(active)rail.scrollLeft=Math.max(0,active.offsetLeft-rail.clientWidth/3);
  el.className='barGallery';
@@ -1208,6 +1269,7 @@ const accountTitle=()=>({zh:"酒柜设置",en:"Bar settings",th:"ตั้งค
 function renderSkins(){
  const holder=$("#skins");if(!holder)return;
   holder.innerHTML=`<span class="mute" style="align-self:center">${t("skin")}</span>`+SKINS.map(k=>`<button class="chip ${k===SKIN?"on":""}" onclick="setSkin('${k}')">${t("skin_"+k)}</button>`).join("");
+  if(THEME==="classic"&&SKIN==="collector")holder.innerHTML+=`<button class="chip ${liquidView?'on':''}" aria-pressed="${liquidView}" onclick="switchLiquid()">${({zh:'动态液位',th:'แสดงระดับเหล้า',en:'Live fill level'})[LANG]}</button>`;
 }
 function accountBody(){
  const signed=isGoogle(sbUser);
