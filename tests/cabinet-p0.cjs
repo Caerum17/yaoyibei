@@ -18,6 +18,24 @@ if(vintage){
  ctx.shown=()=>ctx.route.at(-1)??null
 }
 const run=x=>vm.runInContext(x,ctx),stock=run("S"),ready=()=>run("barMatches(null).ready.map(r=>r.id)"),gains=()=>run('barGains')
+for(const lang of ['zh','en','th']){
+ ctx.setLang(lang)
+ run("openBarAccount()")
+ const guest=run('accountBody()')
+ assert(guest.includes('googleLogin()')&&guest.includes('id="skins"'))
+ assert(!/createHome|joinHome|homeJoinCode|copyCode|leaveHome/.test(guest))
+ run('sbUser={email:"preview@example.org"}; S.home={id:"test",code:"SECRET"};memberCount=1;setSync("syncFail")')
+ assert.equal(q('#barAccount').dataset.status,'syncFail')
+ const personal=run('accountBody()')
+ assert(personal.includes('logout()')&&!personal.includes('leaveHome()')&&!personal.includes('SECRET'))
+ run('memberCount=2;setSync("synced")')
+ assert(run('accountBody()').includes('leaveHome()'))
+ assert(!run('accountBody()').includes('SECRET'))
+ run('memberCount=0;sbUser=null')
+ assert(run('accountBody()').includes('leaveHome()'))
+ run('delete S.home;setSync("");closeSheet()')
+}
+ctx.setLang('zh')
 function bottle(type,ml,i=-1){
  q('#fType').value=type;q('#fBrand').value='test';q('#fSize').value='700';q('#fLeft').value=String(ml);ctx.saveBottle(i)
 }

@@ -105,6 +105,15 @@ label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 input,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
 input[type=range]{padding:0;accent-color:var(--gold)}
 .code{font:700 22px ui-monospace,Menlo,monospace;letter-spacing:3px;color:var(--gold)}
+.cabHead,.acctHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cabHead h2,.acctHeading h3{margin:0}
+.cabHead{margin-top:12px}
+#barAccount,.acctHeading button{display:grid;place-items:center;position:relative;color:var(--ink);background:none;border:0;width:44px;height:44px;padding:0;font-size:24px;cursor:pointer}
+#barAccount[data-status="syncFail"]::after{content:"";position:absolute;right:4px;top:6px;border-radius:50%;width:8px;height:8px;background:#ec5842}
+#barSettings{overflow-wrap:anywhere}
+#barSettings .acctRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;flex-wrap:wrap}
+#barSettings .acctRow button{flex:none}
+#barSettings .chips{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
 #barPanel{border-block:1px solid var(--line);margin:12px 0 16px;padding:12px 0;scroll-margin-top:14px}
 .barCounts{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 14px}
 .barCounts button,.barLine,.bottleEdit,.bottlePick{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -206,14 +215,16 @@ html.theme-boot body>*{visibility:hidden}
 </style>
 <script>
 /* 界面主题：themes/<id>/theme.json 由 src/build.py 嵌进来。2027-01-01 起 DEFAULT_THEME 是经典版，Vintage Press 留作可选。
-   已经有 THEME_MIG 记号的手机（12/30 迁移过或自己选过）保留现有选择；新访客和从没来过的旧记录按默认经典版。
+   2027-01-01 第二次一次性迁移（THEME_MIG2）：没有这个记号、正在用 Vintage Press 的手机切到经典版（12/30 迁移和之后自选分不出来，一起切）；
+   用经典版的不变。之后只认主题面板里的选择（setTheme 同时写两个记号），以后加新主题也不要改 THEME_MIG2。
    2026-12-30 一次性迁移：没有 THEME_MIG 记号的手机（包括以前被自动设成经典版的老用户），主题记录统一换成默认主题，再记下记号。
    之后只认用户在主题面板里的选择，永久保留；以后加新主题也不要改 THEME_MIG，不会再重置。
    存的主题不认识（比如以后下线的主题）就先按默认显示，但不改记录；文件加载失败时这一次退回经典版，也不改记录 */
-const THEMES={"vintage_press": {"id": "vintage_press", "version": 1, "scope": "drink", "background": "#f7e7cf", "panel": "#fff2dc", "text": "#201810", "secondary": "#594630", "accent": "#bb2815", "border": "#241b15", "success": "#245d37", "danger": "#a81910", "radius": 4, "shadow": "none", "font": "system-ui,sans-serif", "flavors": [{"id": "fresh", "sample": "highball", "ink": "#133f5d", "drinks": ["highball", "gin_tonic", "brandy_soda", "martini", "tom_collins", "gin_fizz", "french75", "moscow_mule", "mojito", "paloma", "aperol_spritz", "americano", "whisky_ginger", "whisky_greentea", "whisky_oolong", "whisky_soda_lime", "bourbon_ginger", "gin_ginger", "vodka_tonic", "rum_coconut", "rum_ginger", "rum_soda", "ranch_water", "brandy_ginger", "brandy_greentea", "campari_soda", "aperol_soda", "coffee_tonic", "orange_liqueur_soda", "vermouth_tonic", "thai_beer_ice", "shandygaff"]}, {"id": "sweet", "sample": "screwdriver", "ink": "#78153c", "drinks": ["screwdriver", "rum_pineapple", "gin_sprite", "pina_colada", "tequila_sunrise", "whisky_apple", "whisky_sprite", "gin_apple", "gin_lychee", "vodka_sprite", "vodka_energy", "vodka_apple", "vodka_lychee", "vodka_pineapple", "rum_sprite", "rum_orange", "thai_rum_energy", "tequila_sprite", "tequila_pineapple", "amaretto_ginger", "mimosa", "beer_cola", "lychee_beer"]}, {"id": "rich", "sample": "whisky_cola", "ink": "#603217", "drinks": ["whisky_cola", "kahlua_milk", "baileys_milk", "negroni", "bloody_mary", "espresso_martini", "black_russian", "white_russian", "cuba_libre", "dark_stormy", "mai_tai", "old_fashioned", "manhattan", "boulevardier", "godfather", "hot_toddy", "irish_coffee_lite", "brandy_alexander", "baileys_coffee", "mudslide", "bourbon_cola", "brandy_cola", "amaretto_cola", "red_eye"]}, {"id": "sour", "sample": "gimlet", "ink": "#254b19", "drinks": ["gimlet", "daiquiri", "whisky_lemontea", "bees_knees", "white_lady", "cosmopolitan", "sea_breeze", "margarita", "whisky_sour", "penicillin_lite", "sidecar", "amaretto_sour", "gin_grapefruit", "cape_codder", "greyhound", "vodka_lemontea", "vodka_yakult", "garibaldi", "shandy", "grapefruit_radler", "michelada"]}], "name": "Vintage Press"}},THEME_KEY="yaoyibei_theme",THEME_MIG=THEME_KEY+"_mig",THEME_OFF=THEME_KEY+"_off",DEFAULT_THEME="classic",hasTheme=k=>Object.prototype.hasOwnProperty.call(THEMES,k);
+const THEMES={"vintage_press": {"id": "vintage_press", "version": 1, "scope": "drink", "background": "#f7e7cf", "panel": "#fff2dc", "text": "#201810", "secondary": "#594630", "accent": "#bb2815", "border": "#241b15", "success": "#245d37", "danger": "#a81910", "radius": 4, "shadow": "none", "font": "system-ui,sans-serif", "flavors": [{"id": "fresh", "sample": "highball", "ink": "#133f5d", "drinks": ["highball", "gin_tonic", "brandy_soda", "martini", "tom_collins", "gin_fizz", "french75", "moscow_mule", "mojito", "paloma", "aperol_spritz", "americano", "whisky_ginger", "whisky_greentea", "whisky_oolong", "whisky_soda_lime", "bourbon_ginger", "gin_ginger", "vodka_tonic", "rum_coconut", "rum_ginger", "rum_soda", "ranch_water", "brandy_ginger", "brandy_greentea", "campari_soda", "aperol_soda", "coffee_tonic", "orange_liqueur_soda", "vermouth_tonic", "thai_beer_ice", "shandygaff"]}, {"id": "sweet", "sample": "screwdriver", "ink": "#78153c", "drinks": ["screwdriver", "rum_pineapple", "gin_sprite", "pina_colada", "tequila_sunrise", "whisky_apple", "whisky_sprite", "gin_apple", "gin_lychee", "vodka_sprite", "vodka_energy", "vodka_apple", "vodka_lychee", "vodka_pineapple", "rum_sprite", "rum_orange", "thai_rum_energy", "tequila_sprite", "tequila_pineapple", "amaretto_ginger", "mimosa", "beer_cola", "lychee_beer"]}, {"id": "rich", "sample": "whisky_cola", "ink": "#603217", "drinks": ["whisky_cola", "kahlua_milk", "baileys_milk", "negroni", "bloody_mary", "espresso_martini", "black_russian", "white_russian", "cuba_libre", "dark_stormy", "mai_tai", "old_fashioned", "manhattan", "boulevardier", "godfather", "hot_toddy", "irish_coffee_lite", "brandy_alexander", "baileys_coffee", "mudslide", "bourbon_cola", "brandy_cola", "amaretto_cola", "red_eye"]}, {"id": "sour", "sample": "gimlet", "ink": "#254b19", "drinks": ["gimlet", "daiquiri", "whisky_lemontea", "bees_knees", "white_lady", "cosmopolitan", "sea_breeze", "margarita", "whisky_sour", "penicillin_lite", "sidecar", "amaretto_sour", "gin_grapefruit", "cape_codder", "greyhound", "vodka_lemontea", "vodka_yakult", "garibaldi", "shandy", "grapefruit_radler", "michelada"]}], "name": "Vintage Press"}},THEME_KEY="yaoyibei_theme",THEME_MIG=THEME_KEY+"_mig",THEME_MIG2=THEME_KEY+"_mig2",THEME_OFF=THEME_KEY+"_off",DEFAULT_THEME="classic",hasTheme=k=>Object.prototype.hasOwnProperty.call(THEMES,k);
 let THEME="classic";
 try{const ls=localStorage,def=hasTheme(DEFAULT_THEME)?DEFAULT_THEME:"classic";let v=ls.getItem(THEME_KEY);
- if(ls.getItem(THEME_MIG)===null||v===null){v=def;try{ls.setItem(THEME_KEY,v);ls.setItem(THEME_MIG,"1")}catch(e){}}
+ if(ls.getItem(THEME_MIG)===null||v===null){v=def;try{ls.setItem(THEME_KEY,v);ls.setItem(THEME_MIG,"1");ls.setItem(THEME_MIG2,"1")}catch(e){}}
+ else if(ls.getItem(THEME_MIG2)===null){if(v==="vintage_press")v="classic";try{ls.setItem(THEME_KEY,v);ls.setItem(THEME_MIG2,"1")}catch(e){}}
  THEME=v==="classic"||hasTheme(v)?v:def;
  if(THEME!=="classic"&&sessionStorage.getItem(THEME_OFF)===THEME)THEME="classic"}catch(e){}
 const THEME_VARS={background:"--bg",panel:"--card",text:"--ink",secondary:"--mute",accent:"--gold",border:"--line",success:"--green",danger:"--pink"};
@@ -390,10 +401,13 @@ body:has(#t-shake.on.choosing){padding-bottom:0}
   <p class="mute classicAge" style="text-align:center;font-size:12px" data-i18n="stAge"></p>
  </section>
  <section class="tab" id="t-cab">
-  <h2 data-i18n="cab"></h2>
+  <div class="cabHead"><h2 data-i18n="cab"></h2>
+   <button id="barAccount" aria-haspopup="dialog" onclick="openBarAccount()">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+   </button>
+  </div>
   <div id="barPanel"></div>
-  <div class="card" id="homeCard"></div>
-  <div class="chips" id="skins" style="margin-bottom:10px"></div>
+
   <div class="shelf" id="shelf"></div>
   <h2 data-i18n="mixers"></h2>
   <p class="mute" style="margin-top:-6px" data-i18n="mixersHint"></p>
@@ -599,7 +613,7 @@ let SKIN=localStorage.getItem("yaoyibei_skin")||"collector";if(!SKINS.includes(S
 function bottleSVG(type,pct){if(PACK_OF[SKIN]){loadPack();return S_pack(SKIN,type,pct)}return S_now(type,pct)}
 window.setSkin=k=>{SKIN=k;localStorage.setItem("yaoyibei_skin",k);renderShelf()};
 // 界面主题只存在这台手机上，不写进酒柜数据，也不跟家庭酒柜同步；和酒瓶皮肤互不影响
-window.setTheme=k=>{if(k===THEME)return;try{localStorage.setItem(THEME_KEY,k);localStorage.setItem(THEME_MIG,"1");sessionStorage.removeItem(THEME_OFF)}catch(e){toast(t("saveFail"));return}location.reload()};
+window.setTheme=k=>{if(k===THEME)return;try{localStorage.setItem(THEME_KEY,k);localStorage.setItem(THEME_MIG,"1");localStorage.setItem(THEME_MIG2,"1");sessionStorage.removeItem(THEME_OFF)}catch(e){toast(t("saveFail"));return}location.reload()};
 window.openThemes=()=>openSheet(`<h3 style="margin:0">${t("theme")}</h3><p class="mute" style="margin:4px 0 6px">${t("themeHint")}</p>`+
  ["classic",...Object.keys(THEMES)].map(k=>`<button class="btn themeRow ${k===THEME?"":"ghost"}" data-theme-id="${k}" onclick="${k===THEME?"closeSheet()":`setTheme('${k}')`}"><span>${k==="classic"?t("theme_classic"):THEMES[k].name}</span><span>${k===THEME?"✓":""}</span></button>`).join(""));
 /* ---------- 收藏：只存在这台手机上（yaoyibei_fav），不进酒柜数据、不同步。目前只有 Vintage Press 能点收藏；有收藏时酒谱页多一个筛选 ---------- */
@@ -692,7 +706,7 @@ function renderBar(){
 function renderShelf(){
   renderBar();
   $("#shelf").className="shelf";
-  $("#skins").innerHTML=`<span class="mute" style="align-self:center">${t("skin")}</span>`+SKINS.map(k=>`<button class="chip ${k===SKIN?"on":""}" onclick="setSkin('${k}')">${t("skin_"+k)}</button>`).join("");
+  renderSkins();
   $("#shelf").innerHTML=S.bottles.map((b,i)=>{const pct=b.left/b.size, low=pct<.15;
    return `<div class="bottle ${low?"low":""} ${barType===b.type?"chosen":""}"><button class="bottlePick" aria-label="${esc(bw("choose",nm(b.type)))}" aria-pressed="${barType===b.type}" onclick="selectBarType(${i})"></button>${safeImg(b.photo)?`<img src="${safeImg(b.photo)}">`:bottleSVG(b.type,pct)}
    <div class="nm">${esc(b.brand)||nm(b.type)}</div><div class="ml">${b.brand?nm(b.type)+" · ":""}${Math.round(b.left)}/${b.size}ml</div><div class="bar"><i style="width:${pct*100}%"></i></div><button class="bottleEdit" onclick="editBottle(${i})">${bw("edit")}</button></div>`}).join("")
@@ -979,7 +993,7 @@ async function authReturn(){
 window.logout=async function(){
  if(!confirm(t("logoutQ")))return;
  try{await sbClient();if(chan){sb.removeChannel(chan);chan=null}await sb.auth.signOut()}catch(e){}
- sbUser=null;delete S.home;delete S.cloudAt;save();renderAll();
+ sbUser=null;memberCount=0;syncState="";delete S.home;delete S.cloudAt;save();renderAll();
 };
 // 旧网址 github.io：登录了就带着登录状态跳到新网址；没数据直接跳；有数据但没登录，先提示登录
 async function oldSiteMove(){
@@ -995,7 +1009,7 @@ function applyRemote(row){
  if(!row||row.updated_at===S.cloudAt)return;
  window._applying=true;Object.assign(S,row.data||{});S.cloudAt=row.updated_at;save();window._applying=false;if(fixKnownCodes())save();renderAll();
 }
-function setSync(s){syncState=s;const e=$("#syncState");if(e)e.textContent=s?t(s):""}
+function setSync(s){syncState=s;$("#barAccount").dataset.status=S.home?s:"";const e=$("#syncState");if(e)e.textContent=s?t(s):""}
 function schedulePush(){clearTimeout(pushTimer);setSync("syncing");pushTimer=setTimeout(push,800)}
 // 冲突检测（Yip 2026-12-23 选 A）：只在云端还是我们上次看到的那一版时才写入；
 // 别人在这期间改过（updated_at 变了），就不覆盖，改为取回云端最新版并提示这次改动没保存
@@ -1025,37 +1039,38 @@ function subscribe(){
   p=>{if(syncState!=="syncing")applyRemote(p.new)}).subscribe();
 }
 async function startCloud(){if(!S.home)return;try{await pull();subscribe()}catch(e){}}
-window.createHome=async function(){
- try{await sbReady();const {data,error}=await sb.rpc("create_household",{p_name:t("homeDefault"),p_data:cabData()});if(error)throw error;
-  S.home={id:data.id,name:data.name,code:data.invite_code};save();setSync("synced");startCloud();renderHome();track("home_create")}
- catch(e){toast(t("cloudFail")+(e.message||e))}
-};
-window.joinHome=async function(){
- const code=($("#homeJoinCode").value||"").trim();if(code.length<4)return;
- if(S.bottles.length&&!confirm(t("homeJoinQ")))return;
- try{await sbReady();const {data,error}=await sb.rpc("join_household",{p_code:code});if(error)throw error;
-  S.home={id:data.id,name:data.name,code:data.invite_code};S.cloudAt=null;localStorage.setItem("yaoyibei",JSON.stringify(S));track("home_join");await startCloud();renderAll()}
- catch(e){toast(/invalid code/.test(e.message||"")?t("badCode"):t("cloudFail")+(e.message||e))}
-};
 window.leaveHome=async function(){
  if(!confirm(t("homeLeaveQ")))return;
  try{await sbReady();await sb.rpc("leave_household",{p_id:S.home.id})}catch(e){}
  if(chan){sb.removeChannel(chan);chan=null}
- delete S.home;delete S.cloudAt;save();renderAll();
+ memberCount=0;syncState="";delete S.home;delete S.cloudAt;save();renderAll();
 };
-window.copyCode=()=>{navigator.clipboard&&navigator.clipboard.writeText(S.home.code);toast(t("homeCopied"))};
-function acctHTML(){
- return isGoogle(sbUser)?`<div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="mute">${esc(t("acctAs",sbUser.email))}</span><button class="btn small ghost" onclick="logout()">${t("acctLogout")}</button></div>`
-  :`<b>${t("acctTitle")}</b><p class="mute" style="margin:4px 0 10px">${t("acctIntro")}</p><button class="btn" onclick="googleLogin()">${t("acctLogin")}</button><hr style="border:0;border-top:1px solid var(--card2);margin:14px 0">`}
+const accountTitle=()=>({zh:"酒柜设置",en:"Bar settings",th:"ตั้งค่าบาร์"})[LANG];
+function renderSkins(){
+ const holder=$("#skins");if(!holder)return;
+  holder.innerHTML=`<span class="mute" style="align-self:center">${t("skin")}</span>`+SKINS.map(k=>`<button class="chip ${k===SKIN?"on":""}" onclick="setSkin('${k}')">${t("skin_"+k)}</button>`).join("");
+}
+function accountBody(){
+ const signed=isGoogle(sbUser);
+ const login=signed
+  ? `<div class="acctRow"><span>${esc(t("acctAs",sbUser.email))}</span><button class="btn small ghost" onclick="logout()">${t("acctLogout")}</button></div>`
+  : `<p class="mute">${t("acctIntro")}</p><button class="btn" onclick="googleLogin()">${t("acctLogin")}</button>`;
+ const status=S.home?`<p id="syncState" class="mute" role="status">${syncState?t(syncState):""}</p>`:"";
+ // Keep an exit for existing shared cabinets, including legacy anonymous sessions.
+ const shared=S.home&&(memberCount>1||!signed)
+  ? `<div class="acctRow"><span>${esc(S.home.name||t("homeDefault"))}${memberCount?" · "+t("members",memberCount):""}</span><button class="btn ghost small" onclick="leaveHome()">${t("homeLeave")}</button></div>`:"";
+ return `<div class="acctHeading"><h3 id="acctHeading">${accountTitle()}</h3><button onclick="closeSheet()" aria-label="${t("gBack")}">×</button></div>${login}${status}${shared}<div class="chips" id="skins"></div>`;
+}
+function openBarAccount(){
+ openSheet('<div id="barSettings" role="dialog" aria-modal="true" aria-labelledby="acctHeading">'+accountBody()+'</div>');
+ renderSkins();
+}
 function renderHome(){
- const e=$("#homeCard");if(!e)return;
- if(!S.home){e.innerHTML=acctHTML()+`<b>${t("homeTitle")}</b><p class="mute" style="margin:4px 0 10px">${t("homeIntro")}</p>
-  <button class="btn" onclick="createHome()">${t("homeCreate")}</button>
-  <div class="row" style="margin-top:8px"><input id="homeJoinCode" placeholder="${t("homeJoinPh")}" autocapitalize="characters" style="text-transform:uppercase"><button class="btn small ghost" onclick="joinHome()">${t("homeJoin")}</button></div>`;return}
-e.innerHTML=acctHTML()+`<div class="row" style="justify-content:space-between"><b>☁️ ${["我家酒柜","Our bar","บาร์ของเรา"].includes(S.home.name)?t("homeDefault"):esc(S.home.name)}</b><span class="mute" id="syncState">${syncState?t(syncState):""}</span></div>
-  <p class="mute" style="margin:6px 0 2px">${t("homeCode")}${memberCount?" · "+t("members",memberCount):""}</p>
-  <div class="row" style="justify-content:space-between"><span class="code">${esc(S.home.code)}</span><button class="btn small ghost" onclick="copyCode()">${t("homeCopy")}</button></div>
-  <button class="btn ghost small" style="margin-top:10px" onclick="leaveHome()">${t("homeLeave")}</button>`;
+ const btn=$("#barAccount");
+ btn.dataset.status=S.home?syncState:"";
+ btn.setAttribute("aria-label",accountTitle()+(S.home&&syncState==="syncFail"?" · "+t("syncFail"):""));
+ const panel=$("#barSettings");
+ if(panel&&$("#modal").classList.contains("on")){panel.innerHTML=accountBody();renderSkins()}
 }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
 
