@@ -106,6 +106,24 @@ label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 input,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
 input[type=range]{padding:0;accent-color:var(--gold)}
 .code{font:700 22px ui-monospace,Menlo,monospace;letter-spacing:3px;color:var(--gold)}
+#barPanel{border-block:1px solid var(--line);margin:12px 0 16px;padding:12px 0;scroll-margin-top:14px}
+.barCounts{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 14px}
+.barCounts button,.barLine,.bottleEdit,.bottlePick{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.barCounts button+button{border-left:1px solid var(--line)}
+.barCounts span{display:block;font-size:14px}
+.barCounts strong{font:italic 34px/1.25 Georgia,serif;color:var(--gold)}
+#barPanel .btn{min-height:46px}
+#barPanel .btn:disabled{opacity:.48;cursor:default}
+#barPanel .mute{font-size:13px;margin-top:9px;text-align:center}
+.barLine{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:10px 2px;min-height:46px;border-bottom:1px solid var(--line);gap:8px}
+.barLine span{color:var(--gold)}
+.barLine+.btn{margin-top:12px}
+.bottlePick{position:absolute;inset:0 0 42px;width:100%;z-index:2}
+.bottle.chosen{box-shadow:inset 0 0 0 2px var(--gold)}
+.bottleEdit{border-top:1px solid var(--line);margin:14px 0 -7px;min-height:40px;font-size:13px;position:relative}
+#toast{width:max-content;max-width:92vw;text-align:center;top:calc(16px + env(safe-area-inset-top))}
+#toast button{display:block;background:none;border:0;color:inherit;margin:3px auto 0;padding:6px 10px;font:inherit;font-size:14px;text-decoration:underline}
+
 .toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--green);color:#0d2a1c;padding:9px 16px;border-radius:20px;font-weight:600;display:none;z-index:30}
 /* scanner */
 #scan{position:fixed;inset:0;background:#000;z-index:40;display:none;flex-direction:column}
@@ -374,6 +392,7 @@ body:has(#t-shake.on.choosing){padding-bottom:0}
  </section>
  <section class="tab" id="t-cab">
   <h2 data-i18n="cab"></h2>
+  <div id="barPanel"></div>
   <div class="card" id="homeCard"></div>
   <div class="chips" id="skins" style="margin-bottom:10px"></div>
   <div class="shelf" id="shelf"></div>
@@ -397,7 +416,7 @@ body:has(#t-shake.on.choosing){padding-bottom:0}
  <div class="bar2"><p style="margin:0 0 8px" data-i18n="scanAim"></p>
  <div class="row"><input id="scanManual" inputmode="numeric" data-i18n-ph="scanManualPh"><button class="btn small" onclick="manualCode()" data-i18n="query"></button></div>
  <div style="height:8px"></div><button class="btn ghost" onclick="stopScan()" data-i18n="cancel"></button></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="art/art-poster.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="art/share-card.js"></script>
@@ -469,7 +488,7 @@ let S=(()=>{let raw=null;try{raw=localStorage.getItem("yaoyibei");const v=JSON.p
 // 2. 用户或外部数据（品牌名、扫码结果、家庭名）写进网页前一律转义
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const safeImg=v=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v||"")?v:"";
-const save=()=>{try{localStorage.setItem("yaoyibei",JSON.stringify(S))}catch(e){toast(t("saveFail"))}if(S.home&&!window._applying)schedulePush()};
+const save=()=>{let ok=true;try{localStorage.setItem("yaoyibei",JSON.stringify(S))}catch(e){ok=false;toast(t("saveFail"))}if(S.home&&!window._applying)schedulePush();return ok};
 // 2026-12-13 修正：4802306689110 曾被内置成 Gilbey's 金酒，其实是 Gilbey's 伏特加 1L。只改仍是旧错误值的记录，用户自己改过的不动
 function fixKnownCodes(){let ch=false;const C="4802306689110",bad="Gilbey's 金酒 Gilbey's Special Dry Gin",good="Gilbey's 伏特加 Gilbey's Vodka";
  const bc=(S.barcodes||{})[C];if(bc&&bc.brand===bad){bc.brand=good;bc.type="vodka";ch=true}
@@ -604,12 +623,80 @@ function renderStats(){
   $("#sCan").textContent=can;$("#sOne").textContent=one;$("#sMade").textContent=S.made;
   $("#sub").textContent=S.bottles.length?t("subCount",S.bottles.length):t("subEmpty");
 }
+// Cabinet counts are recipe counts. The selection is temporary and never changes inventory.
+const barWords={
+ zh:{ready:"现在能做",near:"只差一样",unit:"款",roll:"只用酒柜里的材料摇一杯",hint:"点酒瓶，只看用它调的酒",empty:"先添加一瓶酒，再点亮手边的辅料。",short:"材料还不够，看看补哪一样最划算。",more:"还缺几样材料，试试添加酒或辅料。",gain:"已加入酒柜，又多了 {0} 款可以调",see:"查看新解锁的酒谱",new:"新解锁",add:"补上{0}，可多调 {1} 款",all:"全部酒种",edit:"编辑",choose:"只看含{0}的酒",changed:"库存已更新"},
+ en:{ready:"Ready now",near:"One item away",unit:"",roll:"Shake with what I have",hint:"Tap a bottle to filter recipes",empty:"Add a bottle and select the mixers you have.",short:"See which one ingredient would help most.",more:"Add more bottles or mixers to get started.",gain:"Added to your bar · {0} more ready",see:"View newly available recipes",new:"Newly available",add:"Add {0} for {1} more",all:"All types",edit:"Edit",choose:"Show recipes with {0}",changed:"Stock updated"},
+ th:{ready:"ทำได้ตอนนี้",near:"ขาดอีกอย่างเดียว",unit:"เมนู",roll:"สุ่มจากของที่มีในบาร์",hint:"แตะขวดเพื่อดูสูตรที่ใช้เหล้าชนิดนี้",empty:"เพิ่มขวดแล้วเลือกมิกเซอร์ที่มี",short:"ดูว่าเพิ่มอะไรแล้วทำได้อีกหลายเมนู",more:"ลองเพิ่มเหล้าหรือมิกเซอร์ในบาร์",gain:"เพิ่มเข้าบาร์แล้ว ทำได้อีก {0} เมนู",see:"ดูสูตรที่เพิ่งทำได้",new:"สูตรที่เพิ่งทำได้",add:"เพิ่ม{0} ทำได้อีก {1} เมนู",all:"ทุกชนิด",edit:"แก้ไข",choose:"ดูสูตรที่ใช้{0}",changed:"อัปเดตปริมาณแล้ว"}
+};
+const bw=(key,...args)=>barWords[LANG][key].replace(/\{(\d)\}/g,(_,i)=>args[i]);
+let barType=null,barLast=null,barGains=[],barRun=false;
+function barMatches(type){
+ const ready=[],groups=new Map();
+ let near=0;
+ for(const r of R){
+   if(type&&!r.ingredients.some(g=>g.item===type&&!g.optional))continue;
+   const missing=check(r);
+   if(!missing.length)ready.push(r);
+   else if(missing.length===1){
+     near++;
+     const k=missing[0];
+     if(!groups.has(k))groups.set(k,[]);
+     groups.get(k).push(r);
+   }
+ }
+ return {ready,near,groups:[...groups].sort((a,b)=>b[1].length-a[1].length)};
+}
+function readyIds(){return new Set(barMatches(null).ready.map(r=>r.id))}
+function barFeedback(before,updated=false){
+ barGains=barMatches(null).ready.filter(r=>!before.has(r.id)).map(r=>r.id);
+ if(!barGains.length){toast(updated?bw('changed'):t('saved'));return}
+ toast(bw('gain',barGains.length),5500);
+ const link=document.createElement('button');
+ link.textContent=bw('see')+' →';
+ link.onclick=()=>{ $('#toast').style.display='none';barList(true) };
+ $('#toast').append(link);
+}
+function barList(fresh=false){
+ const list=fresh?barMatches(null).ready.filter(r=>barGains.includes(r.id)):barMatches(barType).ready;
+ openSheet(`<h3>${bw(fresh?'new':'ready')} · ${list.length}</h3>${list.map(r=>`<button class="barLine" onclick="showRecipe('${r.id}')">${esc(rname(r))}<span>↗</span></button>`).join('')}<button class="btn ghost" onclick="closeSheet()">${t("gBack")}</button>`);
+}
+function selectBarType(i){
+ const type=S.bottles[i]?.type;
+ barType=type&&type!==barType?type:null;
+ renderShelf();
+ $('#barPanel').scrollIntoView({block:'nearest'});
+}
+function barDraw(){
+ if(busy)return;
+ const {ready}=barMatches(barType);
+ if(!ready.length){renderBar();document.querySelector('nav button[data-t="cab"]').click();return}
+ const pool=ready.filter(r=>r.id!==barLast);
+ const choices=pool.length?pool:ready;
+ const r=choices[Math.floor(Math.random()*choices.length)];
+ barLast=r.id;
+ track('shake',r.id,{pick:'cabinet'});
+ showRecipe(r.id);
+ barRun=!!classicPage;
+}
+function renderBar(){
+ if(barType&&!S.bottles.some(b=>b.type===barType))barType=null;
+ const {ready,near,groups}=barMatches(barType),best=groups[0];
+ const count=(key,n,action)=>`<button onclick="${action}" ${n?'':'disabled'}><span>${bw(key)}</span><strong>${n}</strong> ${bw('unit')}${n?' ↗':''}</button>`;
+ $('#barPanel').innerHTML=`${barType?`<button class="chip on" onclick="selectBarType(-1)" aria-label="${bw('all')}">${esc(nm(barType))} ×</button>`:''}
+ <div class="barCounts">${count('ready',ready.length,'barList()')}${count('near',near,'openNear(true)')}</div>
+ <button class="btn" onclick="barDraw()" ${ready.length?'':'disabled'}>${bw('roll')}</button>
+ ${best?`<button class="barLine" onclick="openNear(true)">${bw('add',esc(nm(best[0])),best[1].length)}<span>→</span></button>`:''}
+ <div class="mute">${!S.bottles.length?bw('empty'):!ready.length&&!near?bw('more'):bw('hint')}</div>`;
+}
+
 function renderShelf(){
+  renderBar();
   $("#shelf").className="shelf";
   $("#skins").innerHTML=`<span class="mute" style="align-self:center">${t("skin")}</span>`+SKINS.map(k=>`<button class="chip ${k===SKIN?"on":""}" onclick="setSkin('${k}')">${t("skin_"+k)}</button>`).join("");
   $("#shelf").innerHTML=S.bottles.map((b,i)=>{const pct=b.left/b.size, low=pct<.15;
-   return `<div class="bottle ${low?"low":""}" onclick="editBottle(${i})">${safeImg(b.photo)?`<img src="${safeImg(b.photo)}">`:bottleSVG(b.type,pct)}
-   <div class="nm">${esc(b.brand)||nm(b.type)}</div><div class="ml">${b.brand?nm(b.type)+" · ":""}${Math.round(b.left)}/${b.size}ml</div><div class="bar"><i style="width:${pct*100}%"></i></div></div>`}).join("")
+   return `<div class="bottle ${low?"low":""} ${barType===b.type?"chosen":""}"><button class="bottlePick" aria-label="${esc(bw("choose",nm(b.type)))}" aria-pressed="${barType===b.type}" onclick="selectBarType(${i})"></button>${safeImg(b.photo)?`<img src="${safeImg(b.photo)}">`:bottleSVG(b.type,pct)}
+   <div class="nm">${esc(b.brand)||nm(b.type)}</div><div class="ml">${b.brand?nm(b.type)+" · ":""}${Math.round(b.left)}/${b.size}ml</div><div class="bar"><i style="width:${pct*100}%"></i></div><button class="bottleEdit" onclick="editBottle(${i})">${bw("edit")}</button></div>`}).join("")
    +`<button class="add" onclick="editBottle(-1)">＋<br>${t("addBottle")}</button>`;
   const mix=Object.keys(I).filter(k=>I[k].type==="mixer"&&!ALWAYS.includes(k));
   $("#mixers").innerHTML=mix.map(k=>`<button class="chip ${S.mixers.includes(k)?"on":""}" onclick="toggleMix('${k}')">${ingName(k)}</button>`).join("");
@@ -643,6 +730,7 @@ window.doShake=function(){
   closeSheet();
   if(busy)return;
   if(classicPage&&!$('#classicOpening').hidden){classicPage.pick('any');return}
+  if(classicPage&&barRun){barDraw();return}
   busy=true;
   const okR=r=>{const n=check(r).length;return n===0||(S.shakeNear&&n===1)};
   let pool=R.filter(r=>okR(r)&&r.id!==last);if(!pool.length)pool=R.filter(okR);
@@ -681,7 +769,13 @@ window.makeIt=function(id){
   if(canShare)openShare(id);
 };
 /* ---------- cabinet editing ---------- */
-window.toggleMix=k=>{S.mixers.includes(k)?S.mixers=S.mixers.filter(x=>x!==k):S.mixers.push(k);save();renderAll()};
+window.toggleMix=k=>{
+ const adding=!S.mixers.includes(k),before=adding?readyIds():null;
+ if(adding)S.mixers.push(k);else S.mixers=S.mixers.filter(x=>x!==k);
+ const ok=save();renderAll();
+ if(adding&&ok)barFeedback(before);
+ else if(!adding)$("#toast").style.display="none";
+};
 const SIZES=[200,330,350,500,620,700,750,1000];
 window.editBottle=function(i){
   const b=i>=0?S.bottles[i]:{type:"gin",brand:"",size:700,left:700,photo:""};
@@ -703,9 +797,10 @@ window.editBottle=function(i){
 window.sizeTyped=v=>{const s=Math.round(+v);if(!(s>0))return;const l=$("#fLeft"),full=+l.value>=+l.max;l.max=s;if(full||+l.value>s)l.value=s;$("#fLeftV").textContent=l.value;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
 window.setSize=s=>{$("#fSize").value=s;const l=$("#fLeft");l.max=s;l.value=s;$("#fLeftV").textContent=s;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
 window.saveBottle=function(i){
+  const before=readyIds();
   const size=Math.max(1,+$("#fSize").value||700);
   const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:Math.min(size,+$("#fLeft").value),photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,barcode:i>=0?S.bottles[i].barcode:window._code,added:i>=0?S.bottles[i].added:Date.now()};
-  if(i>=0)S.bottles[i]=b;else{S.bottles.push(b);track("add_bottle",null,{type:b.type,scan:b.barcode?1:0})}if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}save();closeSheet();renderAll();toast(t("saved"));
+  if(i>=0)S.bottles[i]=b;else{S.bottles.push(b);track("add_bottle",null,{type:b.type,scan:b.barcode?1:0})}if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}const ok=save();closeSheet();renderAll();if(ok)barFeedback(before,i>=0);
 };
 window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
 
@@ -966,13 +1061,12 @@ e.innerHTML=acctHTML()+`<div class="row" style="justify-content:space-between"><
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
 
 /* ---------- near misses: what to buy ---------- */
-window.openNear=function(){
-  const groups={};R.forEach(r=>{const m=check(r);if(m.length===1)(groups[m[0]]=groups[m[0]]||[]).push(r)});
-  const keys=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length);
+window.openNear=function(scoped=false){
+  const entries=barMatches(scoped?barType:null).groups,groups=Object.fromEntries(entries),keys=entries.map(([k])=>k);
   if(!keys.length){openSheet(`<h3 style="margin:0 0 8px">${t("nearTitle",0)}</h3><p class="mute">${t("noneYet")}</p>`);return}
   openSheet(`<h3 style="margin:0">${t("nearTitle",keys.reduce((a,k)=>a+groups[k].length,0))}</h3><p class="mute" style="margin:4px 0 12px">${t("nearIntro")}</p>`+
    keys.map(k=>`<div class="card" style="background:var(--card2)"><div class="row" style="justify-content:space-between"><b>${t("buyUnlock",nm(k),groups[k].length)}</b>
-    ${isTracked(k)?`<button class="btn small" onclick="closeSheet();addTyped('${k}')">${t("addIt")}</button>`:`<button class="btn small" onclick="toggleMix('${k}');openNear()">${t("haveIt")}</button>`}</div>
+    ${isTracked(k)?`<button class="btn small" onclick="closeSheet();addTyped('${k}')">${t("addIt")}</button>`:`<button class="btn small" onclick="toggleMix('${k}');openNear(${!!scoped})">${t("haveIt")}</button>`}</div>
     <div class="chips" style="margin-top:8px">${groups[k].map(r=>`<button class="chip" onclick="showRecipe('${r.id}')">${rname(r)}</button>`).join("")}</div></div>`).join(""));
 };
 window.addTyped=function(k){editBottle(-1);$("#fType").value=k};
@@ -1281,6 +1375,7 @@ plate.onpointerup=e=>{if(down!=null&&Math.abs(e.clientX-down)>40)step(e.clientX<
  share.onclick=()=>{if(!busy&&last)openShare(last)};
  const labels={zh:["摇一杯","分享海报","上一杯","下一杯"],en:["Shake","Share poster","Previous drink","Next drink"],th:["เขย่าเลย","แชร์โปสเตอร์","แก้วก่อนหน้า","แก้วถัดไป"]};
  classicPage=(r,translate=false)=>{
+   if(!translate)barRun=false;
    opening.hidden=true;$('#t-shake').classList.remove('choosing');
    const same=translate&&last===r.id, cid=same?liveArt(r.id)?._cid:null;
    last=r.id;
@@ -1345,7 +1440,7 @@ shake.innerHTML='<em>Shake</em>'+(LANG==='en'?'':a)+'<svg viewBox="0 0 80 26" fi
  }
  opening.onclick=e=>{const btn=e.target.closest('[data-taste]');if(btn)chooseTaste(btn.dataset.taste)};
  function classicHome(){
-   opening.hidden=false;
+   barRun=false;opening.hidden=false;
    $('#t-shake').classList.add('choosing');
    artEpoch++;hideArt();$('#albumShare').disabled=false;
    paintOpening();
