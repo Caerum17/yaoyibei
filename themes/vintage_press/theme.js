@@ -8,17 +8,17 @@ zh: { q: "今晚，想喝点什么？", fresh: "清爽一点", sweet: "甜一点
   egg: "我戒酒了。明天生效。", jokes: ["上次你也是这么说的。", "我替你的冰箱保密。", "那你收藏酒谱干什么？", "你最好是。"],
   door: "今晚不在家？", cab: "只用我酒柜里的酒摇一杯", back: "返回", swap: "同口味换一杯", again: "换个口味", share: "分享海报", fav: "收藏", faved: "已收藏",
   use: "这一杯要用 {0}", have: "酒柜里有", low: "酒柜里只剩 {0} ml", no: "酒柜里还没有", left: "还剩 {0} ml", add: "我已经有了，放入酒柜",
-  addHint: "下一步填品牌、容量和剩余量，点保存才会放进酒柜。", mixHint: "点了才会记到酒柜的辅料里。", more: "再加一瓶", close: "返回酒谱", tap: "点开看详情", stock: "材料与库存", custom: "自定义分享图" },
+  addHint: "下一步填品牌、容量和剩余量，点保存才会放进酒柜。", mixHint: "点了才会记到酒柜的辅料里。", more: "再加一瓶", close: "返回酒谱", tap: "点开看详情", stock: "材料与库存" },
 en: { q: "What are you in the mood for?", fresh: "Fresh", sweet: "Sweet", rich: "Rich", sour: "Sour", any: "Surprise me",
   egg: "I quit drinking. Effective tomorrow.", jokes: ["That's what you said last time.", "Your fridge's secret is safe with me.", "So why are you saving recipes?", "Sure. If you say so."],
   door: "Not home tonight?", cab: "Shake with only what's in my bar", back: "Back", swap: "Another one like this", again: "Try another flavor", share: "Share the poster", fav: "Save", faved: "Saved",
   use: "This drink needs {0}", have: "In your bar", low: "Only {0} ml left in your bar", no: "Not in your bar yet", left: "{0} ml left", add: "I have it, add to my bar",
-  addHint: "Next, fill in brand, size and what's left. Nothing is added until you tap Save.", mixHint: "Added to your mixers only when you tap.", more: "Add another bottle", close: "Back to recipe", tap: "Tap for details", stock: "Ingredients & stock", custom: "Customize the image" },
+  addHint: "Next, fill in brand, size and what's left. Nothing is added until you tap Save.", mixHint: "Added to your mixers only when you tap.", more: "Add another bottle", close: "Back to recipe", tap: "Tap for details", stock: "Ingredients & stock" },
 th: { q: "คืนนี้อยากดื่มอะไรดี?", fresh: "สดชื่น", sweet: "หวาน", rich: "เข้มข้น", sour: "เปรี้ยว", any: "อะไรก็ได้ เลือกให้หน่อย",
   egg: "ฉันเลิกเหล้าแล้ว เริ่มพรุ่งนี้", jokes: ["คราวที่แล้วก็พูดแบบนี้", "เรื่องในตู้เย็นของคุณ ฉันจะเก็บเป็นความลับ", "แล้วเก็บสูตรไว้ทำไมล่ะ?", "จ้า เชื่อก็ได้"],
   door: "คืนนี้ไม่อยู่บ้านเหรอ?", cab: "เขย่าจากของที่มีในบาร์ของฉัน", back: "กลับ", swap: "ขออีกแก้วรสเดียวกัน", again: "เปลี่ยนรสชาติ", share: "แชร์โปสเตอร์", fav: "บันทึก", faved: "บันทึกแล้ว",
   use: "แก้วนี้ใช้ {0}", have: "มีในบาร์แล้ว", low: "ในบาร์เหลือแค่ {0} ml", no: "ยังไม่มีในบาร์", left: "เหลือ {0} ml", add: "มีแล้ว เพิ่มเข้าบาร์",
-  addHint: "ขั้นต่อไปกรอกยี่ห้อ ขนาด และปริมาณที่เหลือ ต้องกดบันทึกก่อนจึงจะเพิ่มเข้าบาร์", mixHint: "จะเพิ่มในมิกเซอร์เมื่อกดเท่านั้น", more: "เพิ่มอีกขวด", close: "กลับไปที่สูตร", tap: "แตะเพื่อดูรายละเอียด", stock: "วัตถุดิบและของในบาร์", custom: "ปรับแต่งรูปเอง" }
+  addHint: "ขั้นต่อไปกรอกยี่ห้อ ขนาด และปริมาณที่เหลือ ต้องกดบันทึกก่อนจึงจะเพิ่มเข้าบาร์", mixHint: "จะเพิ่มในมิกเซอร์เมื่อกดเท่านั้น", more: "เพิ่มอีกขวด", close: "กลับไปที่สูตร", tap: "แตะเพื่อดูรายละเอียด", stock: "วัตถุดิบและของในบาร์" }
 };
 const x = (k, a) => X[LANG][k].replace("{0}", a);
 const TH = THEMES.vintage_press, FL = TH.flavors, ALL = FL.flatMap(f => f.drinks);
@@ -94,16 +94,28 @@ function hooks() {
   const html = window.recipeHTML;
   window.recipeHTML = (r, withMake, noCheck) => noCheck ? html(r, withMake, noCheck)
     : `<div class="vpBar"><button class="vpGo" onclick="openShare('${r.id}')">${x("share")}</button>${favBtn(r.id)}</div>` + panel(r, "shake");
-  // 默认分享屏幕上这张完整海报；原来的分享面板（换文案、加照片、二维码）从「自定义分享图」进
-  const custom = window.openShare;
-  window.openShare = id => {
+  // 只切换本次分享的格式，不换界面主题，不写酒柜。
+  const original = window.openShare;
+  window.openShare = (id, mode = "press") => {
+    const picker = '<div class="shRow" style="margin-top:10px">' +
+      ["press", "original"].map(key => '<button type="button" data-format="'+key+'" aria-pressed="'+(key===mode)+'" class="btn '+(key===mode?'':'ghost')+'">'+t(key==="press"?"shRecipe":"shOriginal")+'</button>').join("") + '</div>';
+    function bindPicker(){
+      document.querySelectorAll("#sheet [data-format]").forEach(btn => {
+        btn.onclick = () => {
+          if (btn.dataset.format === mode) return;
+          closeSheet();
+          window.openShare(id,btn.dataset.format);
+        };
+      });
+    }
+    if (mode === "original") { original(id,picker); bindPicker(); return; }
     const r = byId(id), st = shareState = { id, photo: null, blob: null, url: null, ap: null, line: "press", qr: false, n: 0 }; track("share_open", id);
     openSheet(`${backButton()}<h3 style="margin:0">${t("shTitle")}</h3>
+    ${picker}
     <div id="vpProof"><div class="shWait">${t("shMaking")}</div></div>
     <button class="btn" id="shGo" onclick="shareGo()" disabled>${t("shShare")}</button>
-    <button class="btn ghost" id="vpCustom">${x("custom")}</button>
     <p class="mute">${t("shHint")}</p>`);
-    $("#vpCustom").onclick = () => { closeSheet(); custom(id); };
+    bindPicker();
     const im = new Image(); im.alt = rname(r); im.width = W; im.height = H; im.src = printURL(id);
     // 网页里是 WebP（小），发出去的转成 JPEG：LINE、微信和各家相册都认
     im.decode().then(() => {
