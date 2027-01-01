@@ -207,6 +207,60 @@ if(THEME!=="classic"){themeVars(true);[["style","theme.css"],["script","theme.js
 </head>
 <body>
 <header><div class="row" style="justify-content:space-between"><h1><img id="brandLogo" alt=""></h1><div class="hdBtns"><button id="themeBtn" onclick="openThemes()" data-i18n="themeBtn"></button><select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:4px 8px;font-size:14px"><option value="zh">中文</option><option value="en">English</option><option value="th">ไทย</option></select></div></div><p id="sub"></p></header>
+<script type="text/plain" id="albumStyle">/* Classic / photo album. Loaded only when the classic theme starts. */
+:root{--bg:#161713;--card:#21221d;--card2:#30312a;--ink:#faf3e7;--mute:#b9b6a9;--gold:#eed7a5;--green:#a0caa6;--pink:#efa08c;--line:#41423a;--serif:Georgia,"Songti SC","Noto Serif SC","Noto Serif Thai",serif;color-scheme:dark}
+body,nav,.sheet{max-width:500px;margin-inline:auto}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+header{padding:calc(12px + env(safe-area-inset-top)) 19px 12px}
+#brandLogo{height:33px}
+#sub,#artHint,#shakeZone.art #artHint{display:none}
+#themeBtn,#langSel{background:transparent;border:1px solid var(--line);padding:6px 11px!important;min-height:36px;border-radius:40px;font-size:13px!important}
+#langSel option{background:var(--bg)}
+main{padding:0 18px}
+#shakeZone{padding:0;display:flex;flex-direction:column;text-align:left}
+#plate{width:min(100%,max(245px,calc((100svh - 286px) * .8)));margin:0 auto;position:relative;touch-action:pan-y pinch-zoom}
+#plate #artBox,#plate #stage{width:100%;margin:0;max-width:none;aspect-ratio:4/5;height:auto;background:#22231e;border-radius:3px;overflow:hidden}
+#plate #stage{text-align:center;background:radial-gradient(ellipse,#39392e,#20211c);color:var(--gold)}
+#plate #shaker{font:italic 28px var(--serif)}
+#plate #mood .m1{background:none;-webkit-text-fill-color:var(--ink);font:500 23px/1.55 var(--serif)}
+#album{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:13px 0 15px}
+#album small{color:var(--gold);font:500 10px/1.6 system-ui;letter-spacing:.17em}
+#album h2{margin:3px 0 0;font:500 clamp(23px,6.1vw,30px)/1.22 var(--serif);text-wrap:balance}
+:lang(th) #album h2{line-height:1.5}
+#album .turn{display:flex;gap:7px}
+#album button{display:grid;place-items:center;background:none;border:1px solid #54554a;width:44px;height:44px;color:var(--ink);border-radius:50%}
+#album button:active,.albumActions button:active{transform:scale(.95)}
+.albumActions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.albumActions .btn{display:flex;justify-content:center;gap:8px;align-items:center;padding:11px 5px;min-height:50px;border-radius:4px;font-size:16px;line-height:1.45}
+#albumShare{background:none;border:1px solid #777466;color:var(--ink)}
+.albumActions svg,nav svg,#album svg{width:21px;height:21px;flex:none;display:block}
+#result{margin-top:18px;scroll-margin-top:14px}
+#result .result{padding:0 0 14px;border:0;background:none}
+#result .result>h3{display:none}
+#result .result>.mute:first-of-type{font:italic 16px/1.5 var(--serif);padding-top:12px;border-top:1px solid var(--line)}
+.ing{padding:10px 0;border-bottom:1px solid var(--line)}
+.ing>span:last-child{font-variant-numeric:tabular-nums}
+.result ol{margin:16px 0 18px;font-size:16px;line-height:1.7}
+.result li{padding:3px 0 3px 5px}
+.result li::marker{color:var(--gold);font:italic 18px Georgia}
+.card,.btn,.bottle{border-radius:6px}
+.bottle{background:linear-gradient(140deg,#303128,var(--card))}
+.rc{background:none;border-bottom:1px solid var(--line);padding:15px 1px;margin:0;border-radius:0}
+.rc b{display:block;font:500 20px/1.48 var(--serif)}
+#albumBar{text-align:center;border-block:1px solid var(--line);padding:4px 0}
+#albumBar .stat{justify-content:space-around;gap:4px}
+#albumBar .stat b{font:italic 24px Georgia}
+#albumBar label{font-size:14px}
+#albumBar #motionHint{font-size:12px}
+nav{background:#1b1c18;border-top:1px solid var(--line)}
+nav button{font-size:13px;padding:10px 0 8px}
+nav button b{display:flex;justify-content:center;margin-bottom:4px}
+.party{background:none;border-color:var(--line);border-width:0 0 1px;padding:14px 0}
+.party b{color:var(--gold)}
+.sheet{border-radius:14px 14px 0 0}
+@media(min-width:460px){#plate{width:min(100%,max(318px,calc((100svh - 286px) * .8)))}}
+@media(prefers-reduced-motion:reduce){#shaker.go{animation:none}}
+</script>
 <main>
  <div id="moveBar"></div>
  <section class="tab on" id="t-shake">
@@ -309,6 +363,7 @@ function applyStatic(){setLogo();document.documentElement.lang=LANG==="zh"?"zh-C
  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
  $("#langSel").value=LANG;$("#nearChk").checked=!!S.shakeNear;}
 window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();renderAll();
+ if(classicPage&&last){classicPage(R.find(r=>r.id===last),true);return}
  if(last&&$("#result").innerHTML){const r=R.find(x=>x.id===last);$("#result").innerHTML=recipeHTML(r,true);if($("#shakeZone").classList.contains("art"))showArt(r);else if($("#stage").classList.contains("mood"))showMood(r)}};
 
 // 存档读不出来（损坏）时：原文另存一份，用空酒柜启动，不让整个页面白屏
@@ -439,13 +494,13 @@ window.toggleFav=id=>{const old=FAV;FAV=FAV.includes(id)?FAV.filter(x=>x!==id):[
  if(!FAV.length&&filt==="fav")filt="all";renderRecipes()};
 // 主题的样式和脚本只在选用时才下载。themes/<id>/theme.js 要定义 window.THEME_START
 function loadTheme(){
- if(THEME==="classic")return;
+ if(THEME==="classic")return startClassic();
  const dir="themes/"+THEME+"/",css=document.createElement("link"),js=document.createElement("script");let done=false;
  const load=(e,k,v)=>new Promise((ok,no)=>{e.onload=ok;e.onerror=()=>no(new Error(v));e[k]=dir+v;document.head.appendChild(e)});css.rel="stylesheet";
  Promise.race([Promise.all([load(css,"href","theme.css"),load(js,"src","theme.js")]),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),5000))])
   .then(()=>{done=true;window.THEME_START(dir);document.documentElement.classList.remove("theme-boot")})
   .catch(e=>{console.warn("theme",e.message);if(done){try{sessionStorage.setItem(THEME_OFF,THEME)}catch(_){}location.reload();return}
-   css.remove();js.remove();themeVars(false);THEME="classic";setLogo();renderAll()});
+   css.remove();js.remove();themeVars(false);THEME="classic";setLogo();renderAll();startClassic()});
 }
 /* ---------- render ---------- */
 function renderStats(){
@@ -471,7 +526,10 @@ function renderRecipes(){
   $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${rname(r)}</b> <span class="mute">${rsub(r)}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.map(tp).join(" · ")}</div></div>
    <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?t("stOk"):m.length===1?t("miss1",nm(m[0])):t("missN",m.length)}</span></div>`).join("")||`<p class="mute">${t("noneYet")}</p>`;
 }
-function renderAll(){renderStats();renderShelf();renderRecipes();renderHome()}
+function renderAll(){
+ renderStats();renderShelf();renderRecipes();renderHome();
+ if(classicPage&&last&&$("#result .result"))$("#result").innerHTML=recipeHTML(R.find(r=>r.id===last),true);
+}
 function recipeHTML(r,withMake,noCheck){
   const m=noCheck?[]:check(r);
   return `<div class="card result"><h3>${rname(r)}</h3><div class="mute">${rsub(r)} · ${tp(r.glass)} · ${"⭐".repeat(r.difficulty)}</div>
@@ -491,14 +549,14 @@ window.doShake=function(){
   let pool=R.filter(r=>okR(r)&&r.id!==last);if(!pool.length)pool=R.filter(okR);
 
   const trial=!pool.length && THEME==="classic" && !S.bottles.length;if(trial)pool=R.filter(r=>r.id!==last);
-  hideArt();$("#stage").classList.remove("mood");const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
+  if(!classicPage||pool.length){hideArt();if(classicPage)$("#albumShare").disabled=true;}$("#stage").classList.remove("mood");const sh=$("#shaker");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
   if(navigator.vibrate)navigator.vibrate([60,40,60]);
   setTimeout(()=>{busy=false;
     if(!pool.length){
       const near=R.map(r=>({r,m:check(r)})).filter(x=>x.m.length===1);
-      $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.length?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p>${near.length?`<button class="btn ghost" onclick="openNear()">${t("seeNear")}</button>`:""}</div>`;return}
+      $("#result").innerHTML=`<div class="card"><b>${t("cantMake")}</b><p class="mute">${S.bottles.length?t("near")+(near.slice(0,5).map(x=>t("nearItem",rname(x.r),nm(x.m[0]))).join(t("sep"))||t("none")):t("emptyHint")}</p>${near.length?`<button class="btn ghost" onclick="openNear()">${t("seeNear")}</button>`:""}</div>`;if(classicPage)$("#result").scrollIntoView({block:"nearest"});return}
     const r=pool[Math.floor(Math.random()*pool.length)];
-    last=r.id;track("shake",r.id,trial?{trial:1}:null);if(!showArt(r))showMood(r);$("#result").innerHTML=recipeHTML(r,true);scrollTo({top:0,behavior:"smooth"});
+    last=r.id;track("shake",r.id,trial?{trial:1}:null);if(classicPage)classicPage(r);else{if(!showArt(r))showMood(r);$("#result").innerHTML=recipeHTML(r,true);}scrollTo({top:0,behavior:"smooth"});
   },1000);
 };
 $("#shakeBtn").onclick=()=>{askMotion();doShake()};
@@ -952,19 +1010,22 @@ function fillArt(ap,r,cp,lib,cid){
   });
 }
 // 屏幕上正显示的这款酒的海报：分享图用同一句文案。界面主题有自己的酒谱页时会接管这个函数
-function liveArt(id){return artFor===id?artAP:null}
-function showArt(r){
+function liveArt(id){return artFor===id&&artAP?._drink===id?artAP:null}
+let artEpoch=0;
+function showArt(r,cid){
   if(!ART_POSTERS.includes(r.id)||!window.ArtPoster)return false;
-  artFor=r.id;
+  const epoch=++artEpoch;artFor=r.id;
+  if(classicPage)$("#albumShare").disabled=true;
   Promise.all([loadArt(r.id),loadLib()]).then(([{cfg,cp},lib])=>{
-    if(artFor!==r.id)return;
+    if(epoch!==artEpoch||artFor!==r.id)return;
     if(!artText(r,cp)){hideArt();showMood(r);return}
     if(artAP)artAP.destroy();
-    artAP=new ArtPoster($("#artBox"),cfg);
+    artAP=new ArtPoster($("#artBox"),cfg);artAP._drink=r.id;
     $("#artHint").textContent=t("tapAgain");
     $("#shakeZone").classList.add("art");
-    return fillArt(artAP,r,cp,lib);
-  }).catch(()=>{if(artFor===r.id){hideArt();showMood(r)}});
+    return fillArt(artAP,r,cp,lib,cid);
+  }).catch(()=>{if(epoch===artEpoch&&artFor===r.id){hideArt();showMood(r)}})
+    .finally(()=>{if(classicPage&&epoch===artEpoch)$("#albumShare").disabled=false});
   return true;
 }
 /* ---------- 社交分享图（GPT 版式 A 纯海报 / B 海报+实拍） ---------- */
@@ -1002,7 +1063,7 @@ window.openShare=function(id){
   <label class="shQr"><input type="checkbox" id="shQr" checked onchange="shareQR(this.checked)">${t("shQr")}</label>
   <button class="btn" id="shGo" onclick="shareGo()" disabled>${t("shShare")}</button>
   <p class="mute" style="font-size:13px;margin:10px 0 0">${t("shHint")}<br>${t("shPrivacy")}</p>`);
-  shareAP(id).then(ap=>{if(shareState!==st)return;st.ap=ap;return shareDraw(st)}).catch(()=>{if(shareState===st)$("#shBox").innerHTML=`<div class="shWait">${t("shFail")}</div>`});
+  shareAP(id).then(ap=>{if(shareState!==st){ap.destroy();return}st.ap=ap;return shareDraw(st)}).catch(()=>{if(shareState===st)$("#shBox").innerHTML=`<div class="shWait">${t("shFail")}</div>`});
 };
 function shareDraw(st){
   if(shareState!==st)return Promise.resolve();
@@ -1059,7 +1120,7 @@ function showMood(r){
 }
 /* ---------- ui ---------- */
 function openSheet(h){$("#sheet").innerHTML=h;$("#modal").classList.add("on");$("#sheet").scrollTop=0}
-function closeSheet(){if(shareState){if(shareState.url)URL.revokeObjectURL(shareState.url);shareState=null;}$("#modal").classList.remove("on");$("#sheet").classList.remove("land")}
+function closeSheet(){if(shareState){if(shareState.ap)shareState.ap.destroy();if(shareState.url)URL.revokeObjectURL(shareState.url);shareState=null;}$("#modal").classList.remove("on");$("#sheet").classList.remove("land")}
 window.closeSheet=closeSheet;
 $("#modal").onclick=e=>{if(e.target.id==="modal")closeSheet()};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
@@ -1071,6 +1132,51 @@ document.addEventListener("click",e=>{const a=e.target.closest?.('a[href="tonigh
  try{sessionStorage.setItem("nht-rip","1")}catch{}setTimeout(()=>{location.href=a.href},320);setTimeout(()=>r.remove(),4000)});
 addEventListener("pageshow",()=>{document.querySelector(".rip")?.remove();try{sessionStorage.removeItem("nht-rip")}catch{}});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* Classic uses the original art renderer and share composer, independently of Vintage Press. */
+let classicPage=null;
+function startClassic(){
+ if(classicPage)return;
+ const style=document.createElement("style");style.textContent=document.querySelector("#albumStyle").textContent;document.head.append(style);
+ document.querySelector('meta[name="theme-color"]').content="#161713";
+ const zone=$("#shakeZone"),stage=$("#stage"),result=$("#result"),shake=$("#shakeBtn");
+ const svg=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+ const icons=["M3 4h18L12 14 3 4M12 14v7m-5 0h10M7 8h10","M5 3h4v5l2 3v10H3V11l2-3V3zm11 1h3v6l2 3v8h-7v-8l2-3V4M3 14h8m3 1h7","M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5Q16 3 12 6v14"];
+ document.querySelectorAll("nav button b").forEach((el,i)=>el.innerHTML=svg(icons[i]));
+ const plate=document.createElement("div");plate.id="plate";zone.prepend(plate);plate.append(stage,$("#artBox"));
+ $("#shaker").textContent="Shake One";
+ const bar=document.createElement("div");bar.id="albumBar";result.after(bar);bar.append(zone.querySelector(".stat"),$("#nearChk").parentElement,$("#motionHint"));
+ const info=document.createElement("div");info.id="album";
+ info.innerHTML='<div aria-live="polite"><small id="albumNumber"></small><h2 id="albumName"></h2></div><div class="turn"><button id="albumPrev">'+svg("M15 5l-7 7 7 7")+'</button><button id="albumNext">'+svg("M9 5l7 7-7 7")+'</button></div>';
+ const actions=document.createElement("div");actions.className="albumActions";
+ const share=document.createElement("button");share.id="albumShare";share.className="btn";
+ zone.append(info,actions);actions.append(shake,share);shake.removeAttribute("data-i18n");
+ const all=ART_POSTERS.map(id=>R.find(r=>r.id===id)).filter(Boolean),step=d=>{if(!busy)classicPage(all[(all.findIndex(r=>r.id===last)+d+all.length)%all.length])};
+ $("#albumPrev").onclick=()=>step(-1);$("#albumNext").onclick=()=>step(1);
+ let point=null;
+ plate.addEventListener("touchstart",e=>{point=e.touches.length===1?e.touches[0]:null},{passive:true});
+ plate.addEventListener("touchend",e=>{if(!point||e.touches.length)return;const p=e.changedTouches[0],dx=p.clientX-point.clientX,dy=p.clientY-point.clientY;point=null;if(Math.abs(dx)>55&&Math.abs(dx)>1.6*Math.abs(dy))step(dx<0?1:-1)},{passive:true});
+ share.onclick=()=>{if(!busy&&last)openShare(last)};
+ const labels={zh:["摇一杯","分享海报","上一杯","下一杯"],en:["Shake","Share poster","Previous drink","Next drink"],th:["เขย่าเลย","แชร์โปสเตอร์","แก้วก่อนหน้า","แก้วถัดไป"]};
+ classicPage=(r,translate=false)=>{
+   const same=translate&&last===r.id, cid=same?liveArt(r.id)?._cid:null;
+   last=r.id;
+   const [a,b,prev,next]=labels[LANG];
+   shake.innerHTML=svg(icons[0])+a;
+   share.innerHTML=svg("M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9")+b;
+   $("#albumPrev").setAttribute("aria-label",prev);$("#albumNext").setAttribute("aria-label",next);
+   $("#albumName").textContent=rname(r);
+   $("#albumNumber").textContent="Nº "+String(all.indexOf(r)+1).padStart(3,"0")+"  /  "+all.length;
+   result.innerHTML=recipeHTML(r,true);
+   stage.classList.remove("mood");hideArt();
+   if(!showArt(r,cid)){share.disabled=false;showMood(r)}
+ };
+ window.showRecipe=id=>{
+   const r=R.find(r=>r.id===id);if(!r||busy)return;
+   closeSheet();document.querySelector('nav button[data-t="shake"]').click();classicPage(r);
+ };
+ classicPage(all.find(r=>r.id==="negroni")||all[0]);
+}
+
 applyStatic();renderAll();loadTheme();startCloud();authReturn().then(oldSiteMove);
 if(QS.get('via')==='qr'&&R.some(r=>r.id===QS.get('d')))track('qr_open',QS.get('d'));
 track("open",QS.get("d")||null,{src:QS.get("d")?"share":"direct",pwa:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0,bottles:S.bottles.length});
