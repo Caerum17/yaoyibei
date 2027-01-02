@@ -17,7 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      DEPLOY_HOST: ${{ vars.DEPLOY_HOST || '47.87.82.130' }}
+      # 服务器地址不写进公开仓库：默认用域名（DNS 直接指向服务器），需要时可在仓库 Variables 里设 DEPLOY_HOST 覆盖
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST || 'drink.caerum.top' }}
       SITE_URL: ${{ vars.SITE_URL || 'https://drink.caerum.top/' }}
       HAS_KEY: ${{ secrets.DEPLOY_SSH_KEY != '' }}
     steps:
@@ -32,12 +33,16 @@ jobs:
         if: env.HAS_KEY == 'true'
         env:
           KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -T 15 -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # 可选：在仓库 Secrets 里放 DEPLOY_KNOWN_HOSTS（服务器的主机公钥），就固定只信这台服务器；没放时照旧现场读取
+          if [ -n "$KNOWN" ]; then printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts; else ssh-keyscan -T 15 -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null; fi
+          # lab/ 是素材和审阅用的工作区（约 80MB），只上传两个预览页 lab/vintage/、lab/cabinet/；审阅页照常在 GitHub Pages 上看
           rsync -rlcz --delete --chmod=D755,F644 \
+            --include='lab/' --include='lab/vintage/***' --include='lab/cabinet/***' --exclude='lab/*' \
             --exclude='.git/' --exclude='.github/' --exclude='src/' --exclude='tools/' \
             --exclude='tests/' --exclude='docs/' --exclude='supabase/' --exclude='deploy/' \
             --exclude='assets-inbox/' --exclude='__pycache__/' --exclude='README.md' \

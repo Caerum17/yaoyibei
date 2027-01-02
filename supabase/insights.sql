@@ -53,17 +53,5 @@ begin
 end $$;
 revoke all on function public.usage_report(int) from public,anon;
 grant execute on function public.usage_report(int) to authenticated;
-create or replace function public.log_events(p jsonb) returns void
-language plpgsql security definer set search_path = public as $$
-declare e jsonb;
-begin
-  if jsonb_typeof(p) <> 'array' then return; end if;
-  for e in select * from jsonb_array_elements(p) limit 50 loop
-    continue when coalesce(e->>'vid','') !~ '^[a-z0-9]{8,24}$';
-    continue when coalesce(e->>'ev','') not in ('open','shake','make','share_open','share_done','line_next','line_own','land_shake','land_recipe','scan','add_bottle','login','home_create','home_join','send_try','send_ok','send_cancel','send_error','download_try','qr_open');
-    insert into events(vid, ev, drink, lang, props)
-    values (e->>'vid', e->>'ev', left(nullif(e->>'drink',''), 40), left(nullif(e->>'lang',''), 5),
-            case when jsonb_typeof(e->'props') = 'object' and length((e->'props')::text) <= 500 then e->'props' else '{}'::jsonb end);
-  end loop;
-end $$;
+-- log_events 只在 stats.sql 里定义一次（已包含 send_try 等分享事件），这里不再重复，免得两份互相覆盖
 commit;

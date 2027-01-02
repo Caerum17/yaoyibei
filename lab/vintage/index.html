@@ -463,7 +463,8 @@ nav [data-t=cab]{order:3}
 #plate:has(#shaker.go):not(.wide) .wash{animation:breathe 1s ease-in-out}
 @media(prefers-reduced-motion:reduce){#plate:has(#shaker.go):not(.wide) .wash{animation:none}}
 #t-shake.choosing>:not(#classicOpening){display:none}
-#classicOpening{position:relative;container-type:inline-size;height:max(590px,100svh - env(safe-area-inset-bottom));margin:0 -18px;background:#210604 url("themes/classic/art/home-roast.webp") center/100% 100% no-repeat;color:var(--ink);font-family:var(--serif)}
+/* 首页底图按原图比例 852:1846 显示，不再被拉伸：屏幕更宽或更矮时底图按高度缩放居中，文字和按钮跟着底图走 */
+#classicOpening{--ow:min(100% + 36px,max(590px,100svh - env(safe-area-inset-bottom)) * 852 / 1846);position:relative;container-type:inline-size;width:var(--ow);aspect-ratio:852/1846;margin:0 calc((100% - var(--ow)) / 2);background:#210604 url("themes/classic/art/home-roast.webp") center/100% 100% no-repeat;color:var(--ink);font-family:var(--serif)}
 #classicOpening h2{position:absolute;left:5.4%;top:18%;margin:0;font:400 9.45cqw/1.32 var(--serif);letter-spacing:-.025em;text-shadow:0 1px 8px #160501}
 #classicOpening:lang(en) h2{font:italic 7.5cqw/1.13 var(--face)}
 #classicOpening:lang(th) h2{font-size:8cqw;line-height:1.5}
@@ -714,7 +715,19 @@ window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();
 
 // 存档读不出来（损坏）时：原文另存一份，用空酒柜启动，不让整个页面白屏
 const S0=()=>({bottles:[],mixers:ALWAYS.slice(),made:0,log:[]});
-let S=(()=>{let raw=null;try{raw=localStorage.getItem("yaoyibei");const v=JSON.parse(raw||"null");if(v&&typeof v==="object")return Object.assign(S0(),v,{bottles:Array.isArray(v.bottles)?v.bottles:[],mixers:Array.isArray(v.mixers)?v.mixers:ALWAYS.slice(),log:Array.isArray(v.log)?v.log:[]})}
+// 存档格式检查：本地读出来的和云端取回的都过一遍，缺的、类型不对的字段换成安全的默认值，避免一条坏数据让页面白屏。
+// 认不出的酒种照样保留（可能是新版本加的），不在这里删数据
+const num=(v,d)=>Number.isFinite(+v)&&v!==null&&v!==""?+v:d;
+function normState(v){
+ const o=v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+ o.bottles=(Array.isArray(o.bottles)?o.bottles:[]).filter(b=>b&&typeof b==="object"&&typeof b.type==="string");
+ o.bottles.forEach(b=>{b.size=num(b.size,700);b.left=Math.max(0,num(b.left,0));if(typeof b.brand!=="string")b.brand="";if(typeof b.photo!=="string")b.photo=""});
+ o.mixers=Array.isArray(o.mixers)?o.mixers.filter(m=>typeof m==="string"):ALWAYS.slice();
+ o.log=Array.isArray(o.log)?o.log:[];
+ o.made=Math.max(0,num(o.made,0));
+ if(o.barcodes!=null&&(typeof o.barcodes!=="object"||Array.isArray(o.barcodes)))delete o.barcodes;
+ return o}
+let S=(()=>{let raw=null;try{raw=localStorage.getItem("yaoyibei");const v=JSON.parse(raw||"null");if(v&&typeof v==="object"&&!Array.isArray(v))return normState(Object.assign(S0(),v))}
  catch(e){try{if(raw)localStorage.setItem("yaoyibei_corrupt",raw)}catch(_){}}return S0()})();
 // 2. 用户或外部数据（品牌名、扫码结果、家庭名）写进网页前一律转义
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -1578,7 +1591,8 @@ async function oldSiteMove(){
 const cabData=()=>({bottles:S.bottles,mixers:S.mixers,barcodes:S.barcodes||{},made:S.made,log:S.log});
 function applyRemote(row){
  if(!row||row.updated_at===S.cloudAt)return;
- window._applying=true;Object.assign(S,row.data||{});S.cloudAt=row.updated_at;save();window._applying=false;if(fixKnownCodes())save();renderAll();
+ window._applying=true;const d=row.data&&typeof row.data==="object"&&!Array.isArray(row.data)?row.data:{};
+ for(const k of ["bottles","mixers","barcodes","made","log"])if(k in d)S[k]=d[k];normState(S);S.cloudAt=row.updated_at;save();window._applying=false;if(fixKnownCodes())save();renderAll();
 }
 function setSync(s){syncState=s;$("#barAccount").dataset.status=S.home?s:"";const e=$("#syncState");if(e)e.textContent=s?t(s):""}
 function schedulePush(){clearTimeout(pushTimer);setSync("syncing");pushTimer=setTimeout(push,800)}
@@ -1986,7 +2000,8 @@ document.addEventListener("click",e=>{const a=e.target.closest?.('a[href="tonigh
  e.preventDefault();if(document.querySelector(".rip"))return;const r=document.createElement("div");r.className="rip";r.innerHTML="<i></i><i></i>";document.body.append(r);r.offsetWidth;r.classList.add("on");
  try{sessionStorage.setItem("nht-rip","1")}catch{}setTimeout(()=>{location.href=a.href},320);setTimeout(()=>r.remove(),4000)});
 addEventListener("pageshow",()=>{document.querySelector(".rip")?.remove();try{sessionStorage.removeItem("nht-rip")}catch{}});
-if(false&&"serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+// 离线缓存等页面（含首屏图片）加载完再装，不跟首屏抢网速
+if(false&&"serviceWorker" in navigator&&location.protocol.startsWith("http")){const regSW=()=>navigator.serviceWorker.register("sw.js").catch(()=>{});document.readyState==="complete"?regSW():addEventListener("load",regSW,{once:true})}
 /* Classic uses the original art renderer and share composer, independently of Vintage Press. */
 let classicPage=null;
 function startClassic(){
@@ -1998,7 +2013,7 @@ function startClassic(){
  const icons=["M3 4h18L12 14 3 4M12 14v7m-5 0h10M7 8h10","M5 3h4v5l2 3v10H3V11l2-3V3zm11 1h3v6l2 3v8h-7v-8l2-3V4M3 14h8m3 1h7","M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5Q16 3 12 6v14"];
  document.querySelectorAll("nav button b").forEach((el,i)=>el.innerHTML=svg(icons[i]));
  const plate=document.createElement("div");plate.id="plate";zone.prepend(plate);const featured={"negroni":{"line_breaks":{"zh":["不必讨好","所有人的口味。"],"th":["ไม่จำเป็นต้อง","ถูกปากทุกคน"],"en":["Not everything has to suit","everyone's taste."]},"sub":{"zh":"生活也是。","th":"ชีวิตก็เช่นกัน","en":"Neither does life."}},"mojito":{"line_breaks":{"zh":["风没有形状，"],"en":["The wind has no shape."],"th":["สายลมไม่มีรูปร่าง"]},"sub":{"zh":"自由也没有。","en":"Neither does freedom.","th":"อิสรภาพก็เช่นกัน"}},"whisky_sour":{"recommended_lines":{"zh":["划过铜面的，","是柠檬的锋利。"],"th":["สิ่งที่กรีดผ่านผิวทองแดง","คือความคมของเลมอน"],"en":["Across the copper,","lemon leaves a sharp edge."]}}};
- plate.innerHTML='<div class="wash"></div><div id="scene-negroni" class="frame"><img alt="" draggable="false" src="themes/classic/art/negroni.webp"></div><div id="scene-mojito" class="frame"><img alt="" draggable="false" src="themes/classic/art/mojito.webp"></div><div id="scene-whisky_sour" class="frame"><img alt="" draggable="false" src="themes/classic/art/whisky_sour.webp"></div><div id="issue"></div><div id="inscription"></div>';
+ plate.innerHTML='<div class="wash"></div><div id="scene-negroni" class="frame"><img alt="" draggable="false" data-src="themes/classic/art/negroni.webp"></div><div id="scene-mojito" class="frame"><img alt="" draggable="false" data-src="themes/classic/art/mojito.webp"></div><div id="scene-whisky_sour" class="frame"><img alt="" draggable="false" data-src="themes/classic/art/whisky_sour.webp"></div><div id="issue"></div><div id="inscription"></div>';
  plate.append(stage,$("#artBox"));
  $("#shaker").textContent="Shake One";
  const bar=document.createElement("div");bar.id="albumBar";result.after(bar);bar.append(zone.querySelector(".stat"),$("#nearChk").parentElement,$("#motionHint"));
@@ -2023,11 +2038,13 @@ let down;
 plate.onpointerdown=e=>{if(e.pointerType==='mouse'){down=e.clientX;plate.setPointerCapture(e.pointerId)}};
 plate.onpointerup=e=>{if(down!=null&&Math.abs(e.clientX-down)>40)step(e.clientX<down?1:-1);down=null};
 
+ // 三张主图不在首屏：用到哪张才下载哪张，页面加载完后再空闲时补下其余两张
+ const sceneImg=key=>{const img=$('#scene-'+key+' img');if(img&&!img.src&&img.dataset.src)img.src=img.dataset.src};
  for(const key of Object.keys(featured)){
    const img=$('#scene-'+key+' img');
    img.onerror=()=>{delete featured[key];if(last===key){plate.classList.remove("wide");$('#scene-'+key).classList.remove("active")}};
-   if(img.complete&&!img.naturalWidth)img.onerror();
  }
+ {const warm=()=>setTimeout(()=>Object.keys(featured).forEach(sceneImg),1500);document.readyState==="complete"?warm():addEventListener("load",warm,{once:true})}
  share.onclick=()=>{if(!busy&&last)openShare(last)};
  const labels={zh:["摇一杯","分享海报","上一杯","下一杯"],en:["Shake","Share poster","Previous drink","Next drink"],th:["เขย่าเลย","แชร์โปสเตอร์","แก้วก่อนหน้า","แก้วถัดไป"]};
  classicPage=(r,translate=false)=>{
@@ -2041,7 +2058,7 @@ plate.onpointerup=e=>{if(down!=null&&Math.abs(e.clientX-down)>40)step(e.clientX<
    $("#albumPrev").setAttribute("aria-label",prev);$("#albumNext").setAttribute("aria-label",next);
    $("#albumName").textContent=rname(r);
    $("#albumNumber").textContent="Nº "+String(all.indexOf(r)+1).padStart(3,"0")+"  /  "+all.length;
-   const id=r.id,k=['negroni','mojito','whisky_sour'].indexOf(id),cp=featured[id];
+   const id=r.id,k=['negroni','mojito','whisky_sour'].indexOf(id),cp=featured[id];if(cp)sceneImg(id);
 for(const item of ["negroni","mojito","whisky_sour"])$('#scene-'+item).classList.toggle('active',!!cp&&item===id);
 
  plate.classList.toggle('wide',!!cp);

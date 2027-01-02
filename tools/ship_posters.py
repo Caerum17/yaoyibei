@@ -3,7 +3,7 @@
     python3 -I tools/ship_posters.py
 - 每款酒取测试页里最新的版本（<id>-vN 中 N 最大，否则 <id>），复制 poster.webp/config.json/copy.json 到 art/posters/<id>/。
 - 字体子集 lab/poster/fonts → art/fonts（子集只增不减）；引擎 art-poster.js 同步。
-- 更新 src/template.html 的 ART_POSTERS、sw.js 预缓存清单并升级缓存版本，然后 build。
+- 更新 src/template.html 的 ART_POSTERS，然后 build（build 会重新生成 sw.js 的离线清单和缓存版本）。
 - 没有变化就什么都不改。打印上线清单。"""
 import filecmp, glob, json, os, re, shutil, subprocess, sys
 LAB = 'lab/poster/posters'
@@ -39,14 +39,6 @@ if ids != cur:
     open('src/template.html', 'w', encoding='utf8').write(t); changed.append('ART_POSTERS')
 if not changed:
     print('正式网页已是最新，没有要上线的海报'); sys.exit(0)
-sw = open('sw.js', encoding='utf8').read()
-if '"art/copy-library.json"' not in sw: sw = sw.replace('"art/art-poster.js"', '"art/art-poster.js","art/copy-library.json"', 1)
-for i in ids:
-    for f in ('config.json', 'copy.json'):  # poster.webp 按需缓存（sw.js 的 yaoyibei-art），不进安装预缓存
-        p = '"art/posters/%s/%s"' % (i, f)
-        if p not in sw: sw = sw.replace('"bottles/index.json"', p + ',"bottles/index.json"', 1) if '"bottles/index.json"' in sw else sw.replace('"art/art-poster.js"', '"art/art-poster.js",' + p, 1)
-m = re.search(r'const C="yaoyibei-v(\d+)"', sw)
-sw = sw.replace(m.group(0), 'const C="yaoyibei-v%d"' % (int(m.group(1)) + 1))
-open('sw.js', 'w', encoding='utf8').write(sw)
+# sw.js 的离线清单和缓存版本由 src/build.py 按 ART_POSTERS 自动生成
 subprocess.run([sys.executable, 'src/build.py'], check=True)
-print('上线海报：' + '、'.join(ids)); print('改动：' + '，'.join(changed)); print('缓存版本 v%d' % (int(m.group(1)) + 1))
+print('上线海报：' + '、'.join(ids)); print('改动：' + '，'.join(changed)); print('sw.js 离线清单已由 build 重新生成')

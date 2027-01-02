@@ -6,7 +6,7 @@
   - 只接已经有正式海报的酒（art/posters/<id>/ 存在）；同一款取最高版本
   - 校验：config.json 可解析、底图 1080×1350、字体文件都在 art/fonts/
   - 写入 art/posters/<id>/share/{poster.webp,config.json,copy.json}
-  - 更新 src/template.html 的 SHARE_EDITIONS 和 sw.js 预缓存（只缓存 config/copy，底图按需）
+  - 更新 src/template.html 的 SHARE_EDITIONS，再 build 重新生成 sw.js（只预存 config/copy，底图按需）
   - 记录 lab/share-index.json（来源 Drive ID、sha256、版本）
 之后照常 python3 src/build.py。
 """
@@ -87,17 +87,9 @@ if ids != cur:
     t = t.replace(m.group(0), 'const SHARE_EDITIONS=[' + ','.join('"%s"' % i for i in ids) + '];')
     open('src/template.html', 'w', encoding='utf8').write(t)
 
-sw = open('sw.js', encoding='utf8').read()
-changed_sw = False
-for i in ids:
-    for f in ('config.json', 'copy.json'):
-        p = '"art/posters/%s/share/%s"' % (i, f)
-        if p not in sw and os.path.exists('art/posters/%s/share/%s' % (i, f)):
-            sw = sw.replace('"bottles/index.json"', p + ',"bottles/index.json"', 1); changed_sw = True
-if changed_sw:
-    mv = re.search(r'const C="yaoyibei-v(\d+)"', sw)
-    sw = sw.replace(mv.group(0), 'const C="yaoyibei-v%d"' % (int(mv.group(1)) + 1))
-    open('sw.js', 'w', encoding='utf8').write(sw)
+# sw.js 的离线清单由 src/build.py 按 SHARE_EDITIONS 自动生成
+import subprocess, sys
+subprocess.run([sys.executable, 'src/build.py'], check=True)
 
 for rid, msg in log:
     print('%-18s %s' % (rid, msg))

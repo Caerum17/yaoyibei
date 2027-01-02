@@ -1,5 +1,5 @@
 # 用法: python3 src/build.py  —— 把酒谱和品牌库嵌入 src/template.html，生成根目录 index.html
-import json, pathlib, sys
+import json, pathlib, sys, re, hashlib
 here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here)); import brands, i18n
 d = json.loads((here/"recipes.json").read_text())
@@ -10,6 +10,30 @@ t = t.replace("__DATA__", json.dumps(d, ensure_ascii=False)).replace("__I18N__",
 THEME_NAMES = {"vintage_press": "Vintage Press"}
 t = t.replace("__THEMES__", json.dumps({k: {**json.loads((here.parent/"themes"/k/"theme.json").read_text()), "name": n} for k, n in THEME_NAMES.items()}, ensure_ascii=False))
 (here.parent/"index.html").write_text(t)
+root=here.parent
+# 离线缓存 sw.js：由 src/sw.template.js 生成。海报清单只认 template.html 里的 ART_POSTERS（和 SHARE_EDITIONS），不用再手动同步 sw.js
+def js_list(name):
+    m=re.search(r"const %s=\[(.*?)\];"%name,t,re.S); assert m, name
+    return re.findall(r'"([a-z0-9_]+)"', m.group(1))
+ART=js_list("ART_POSTERS"); SHARE=js_list("SHARE_EDITIONS")
+assert len(ART)==len(set(ART)), "ART_POSTERS 有重复"
+shipped=sorted(d.name for d in (root/"art"/"posters").iterdir() if d.is_dir())
+assert sorted(ART)==shipped, "ART_POSTERS 和 art/posters/ 目录对不上：少 %s，多 %s"%(sorted(set(shipped)-set(ART)),sorted(set(ART)-set(shipped)))
+CORE=["./","index.html","manifest.json","icon.svg"]+["brand/logo-%s-%s.svg"%(l,c) for l in ("zh","en","th") for c in ("black","cream")]
+CORE+=["art/art-poster.js","art/share-card.js","vendor/qrcode.js","art/copy-library.json"]
+CORE+=sorted("art/fonts/"+f.name for f in (root/"art"/"fonts").glob("*.woff2"))
+for i in ART:
+    for f in ("poster.webp","config.json","copy.json"): assert (root/"art"/"posters"/i/f).exists(), "缺 art/posters/%s/%s"%(i,f)
+    CORE+=["art/posters/%s/config.json"%i,"art/posters/%s/copy.json"%i]
+for i in SHARE: CORE+=["art/posters/%s/share/config.json"%i,"art/posters/%s/share/copy.json"%i]
+CORE+=["bottles/index.json","products/index.json","themes/vintage_press/theme.css","themes/vintage_press/theme.js"]
+# 《今晚不在家》整套预存：聚会时常没信号，看过首页就能断网打开游戏（tests/tonight_test.js 会检查）
+CORE+=["tonight/","tonight/style.css","tonight/cards.js","tonight/deck.js","tonight/game.js"]+sorted("tonight/%s/%s"%(d,f.name) for d in ("art","fonts") for f in (root/"tonight"/d).iterdir() if f.suffix in (".webp",".woff2"))
+for u in CORE: assert u in ("./","tonight/") or (root/u).exists(), "离线清单里的文件不存在："+u
+swt=(here/"sw.template.js").read_text()
+h=hashlib.sha256(swt.encode())
+for u in CORE: h.update(u.encode()); h.update((root/{"./":"index.html","tonight/":"tonight/index.html"}.get(u,u)).read_bytes())
+(root/"sw.js").write_text(swt.replace("__VERSION__","yaoyibei-"+h.hexdigest()[:12]).replace("__CORE__",json.dumps(CORE,ensure_ascii=False,separators=(",",":"))))
 # 酒柜皮肤测试页：lab/cabinet/index.html（同一份代码，资源路径指回根目录；皮肤选择单独存，不影响正式页）
 lab = t.replace("<head>", '<head>\n<base href="../../">', 1).replace('"yaoyibei_skin"', '"yaoyibei_skin_lab"').replace('"yaoyibei_theme"', '"yaoyibei_theme_lab"').replace('DEFAULT_THEME="vintage_press"', 'DEFAULT_THEME="classic"').replace("<title>摇一杯 · 打工人宅家调酒</title>", "<title>摇一杯 · 酒柜皮肤测试</title>")
 (here.parent/"lab"/"cabinet").mkdir(parents=True, exist_ok=True)
