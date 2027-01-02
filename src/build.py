@@ -37,7 +37,7 @@ vp = sub(t, "<head>", iso)
 vp = sub(vp, "window.THEME_START(dir);", """window.THEME_START(dir);
 if(QS.get("bar")==="1"){
  document.querySelector('nav button[data-t="cab"]').click();
- updatePager(1);restoreLayer();requestAnimationFrame(restoreLayer)
+ updatePager(3);restoreLayer();requestAnimationFrame(restoreLayer)
 }
 """)
 vp = sub(vp, "https://ctbzixfcdxqmldoalztd.supabase.co", "https://preview.invalid")

@@ -91,7 +91,7 @@ for(const r of ctx.recipes){
  }
  for(const n of [0,1,2,3,4,12,13,18]){
   stock.bottles=all.slice(0,n);ctx.renderShelf()
-  assert.equal(ctx.shelfGroups().length,Math.ceil(n/3))
+  assert.equal(ctx.shelfSlots().length,n)
   assert.equal((shelf.innerHTML.match(/class="pickGlass"/g)||[]).length,n)
   if(!n)assert(shelf.innerHTML.includes("editBottle(-1)"))
  }
@@ -111,15 +111,15 @@ for(const r of ctx.recipes){
    shelf.onpointerup(point(315+dx,100+dy,end))
    return moved
  }
- assert.equal(drag(-240,3,700,750),240)
- assert.equal(shelf.scrollLeft,390)
+ assert.equal(drag(-95,3,700,750),95)
+ assert.equal(shelf.scrollLeft,130)
  let prevented=false
  clickGuard({detail:1,preventDefault:()=>prevented=true,stopImmediatePropagation:noop})
  assert(prevented)
- drag(-60,0,55,70);assert.equal(shelf.scrollLeft,780)
- drag(70,1,300,450);assert.equal(shelf.scrollLeft,780)
- drag(40,105,80,110);assert.equal(shelf.scrollLeft,780)
- drag(65,0,50,56);assert.equal(shelf.scrollLeft,390)
+ drag(-60,0,30,55);assert.equal(shelf.scrollLeft,520)
+ drag(40,1,300,450);assert.equal(shelf.scrollLeft,520)
+ drag(40,105,80,110);assert.equal(shelf.scrollLeft,520)
+ drag(65,0,50,56);assert.equal(shelf.scrollLeft,260)
  drag(2,1,60,70);assert(!run('blockTap'))
  let hold
  ctx.setTimeout=(fn,ms)=>{if(ms===550)hold=fn}
@@ -130,13 +130,15 @@ for(const r of ctx.recipes){
  assert.equal(edited,0);assert(run('blockTap'))
  ctx.editBottle=edit;ctx.setTimeout=noop
  ctx.scrollLayer(-1)
- ctx.scrollLayer(3);assert.equal(shelf.scrollLeft,1170);assert.equal(run("barType"),null)
- assert.equal(q('#layerNo').textContent.trim(),'04  /  04')
+ ctx.browseBottles();assert(q('#sheet').innerHTML.includes('locateBottle(11)'))
+ ctx.locateBottle(5);assert.equal(shelf.scrollLeft,520)
+ ctx.locateBottle(11);assert.equal(shelf.scrollLeft,1170);assert.equal(run("barType"),null)
+ assert.equal(q('#layerNo').textContent.trim(),'10–12 / 12')
  stock.bottles.splice(9);ctx.renderShelf();assert.equal(shelf.scrollLeft,780)
  stock.bottles.push({...stock.bottles[0]})
- ctx.selectBarType(9);assert.equal(ctx.shelfGroups()[0].join(','),'0,9')
+ ctx.selectBarType(9);assert.equal(ctx.shelfSlots().join(','),'0,9')
  assert.equal(shelf.scrollLeft,0)
- ctx.selectBarType(-1);assert.equal(ctx.shelfGroups().length,4)
+ ctx.selectBarType(-1);assert.equal(ctx.shelfSlots().length,10)
  ctx.editMixers();assert(q('#cellarMix').innerHTML.includes('toggleMix'))
 }
 console.log('Cabinet tests passed',vintage?'Vintage Press':'Classic')
