@@ -461,7 +461,7 @@ body:has(#t-cab.on) nav{background:linear-gradient(transparent,#100504 60%)}
 #pager:before,#pager:after{content:'';height:1px;background:#fbe4ca66;flex:1}
 #layerNo{font:3.05cqw Georgia;letter-spacing:.17em;white-space:pre}
 #t-cab #pager button{font:5.6cqw Georgia;width:44px;height:40px}
-#shelf.barGallery[data-paged=true]{touch-action:pan-y pinch-zoom;cursor:grab}
+#shelf.barGallery[data-paged=true]{touch-action:pan-x pan-y pinch-zoom;cursor:grab}
 #t-cab #shelf[data-paged=true] button{cursor:inherit}
 #t-cab #pager button:not(:focus-visible){opacity:.45;font-size:4.3cqw}
 #t-cab #pager button:disabled{opacity:.16}
@@ -1076,8 +1076,9 @@ function bindShelfDrag(el){
    if(e.isPrimary===false||e.button!==0)return;
    reset();blockTap=false;
    const btn=e.target.closest('[data-slot]');
+   // Fingers scroll the shelf natively (iOS Safari does not hand a horizontal touch drag to the script reliably); scroll-snap keeps the one-bottle stops.
    const p=pressedBottle={id:e.pointerId,x:e.clientX,y:e.clientY,left:el.scrollLeft,
-     lastX:e.clientX,lastTime:e.timeStamp,speed:0};
+     lastX:e.clientX,lastTime:e.timeStamp,speed:0,touch:e.pointerType==='touch'};
    if(btn)p.timer=setTimeout(()=>{
      if(pressedBottle!==p||p.drag)return;
      blockTap=true;reset();editBottle(Number(btn.dataset.slot));
@@ -1090,6 +1091,7 @@ function bindShelfDrag(el){
    if(!p.drag){
      if(Math.hypot(dx,dy)<8)return;
      clearTimeout(p.timer);blockTap=true;
+     if(p.touch)return;
      if(Math.abs(dx)<=Math.abs(dy)||shelfCount<2){reset();return}
      p.drag=true;
      el.setPointerCapture(e.pointerId);
@@ -1108,7 +1110,7 @@ function bindShelfDrag(el){
    if(!p||p.id!==e.pointerId)return;
    const w=el.clientWidth/3,left=el.scrollLeft;
    reset();
-   if(!p.drag||!w)return;
+   if(p.touch||!p.drag||!w)return;
    const flick=e.type==='pointerup'&&e.timeStamp-p.lastTime<90&&Math.abs(p.speed)>.45&&Math.abs(left-p.left)>18;
    // Project a short flick, capped at three extra bottles.
    const coast=flick?Math.sign(p.speed)*Math.min(3,Math.max(.55,Math.abs(p.speed)*150/w)):0;
