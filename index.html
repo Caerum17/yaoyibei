@@ -394,7 +394,8 @@ nav [data-t=cab]{order:3}
 #plate:has(#shaker.go):not(.wide) .wash{animation:breathe 1s ease-in-out}
 @media(prefers-reduced-motion:reduce){#plate:has(#shaker.go):not(.wide) .wash{animation:none}}
 #t-shake.choosing>:not(#classicOpening){display:none}
-#classicOpening{position:relative;container-type:inline-size;height:max(590px,100svh - env(safe-area-inset-bottom));margin:0 -18px;background:#210604 url("themes/classic/art/home-roast.webp") center/100% 100% no-repeat;color:var(--ink);font-family:var(--serif)}
+/* 首页底图按原图比例 852:1846 显示，不再被拉伸：屏幕更宽或更矮时底图按高度缩放居中，文字和按钮跟着底图走 */
+#classicOpening{--ow:min(100% + 36px,max(590px,100svh - env(safe-area-inset-bottom)) * 852 / 1846);position:relative;container-type:inline-size;width:var(--ow);aspect-ratio:852/1846;margin:0 calc((100% - var(--ow)) / 2);background:#210604 url("themes/classic/art/home-roast.webp") center/100% 100% no-repeat;color:var(--ink);font-family:var(--serif)}
 #classicOpening h2{position:absolute;left:5.4%;top:18%;margin:0;font:400 9.45cqw/1.32 var(--serif);letter-spacing:-.025em;text-shadow:0 1px 8px #160501}
 #classicOpening:lang(en) h2{font:italic 7.5cqw/1.13 var(--face)}
 #classicOpening:lang(th) h2{font-size:8cqw;line-height:1.5}
