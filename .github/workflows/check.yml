@@ -7,6 +7,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: 要检查的提交或分支（留空就是当前分支最新）
+        required: false
+        default: ''
 
 concurrency:
   group: check-${{ github.ref }}
@@ -19,6 +24,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -58,11 +65,26 @@ jobs:
         run: python3 tools/contrast_check.py
 
   browser:
-    name: 浏览器测试
+    name: 浏览器测试 · ${{ matrix.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: 经典版首页与离线缓存, run: node tests/home_test.js}
+          - {name: 家庭酒柜同步冲突, run: node tests/sync_test.js}
+          - {name: Google 登录与旧网址搬家, run: node tests/account_test.js}
+          - {name: 使用统计与自己写的一句, run: node tests/stats_test.js}
+          - {name: 酒柜皮肤, run: node tests/cabinet_test.js}
+          - {name: Vintage Press 主题, run: node tests/vintage_test.js}
+          - {name: 今晚不在家, run: node tests/tonight_test.js}
+          - {name: 今晚不在家首次打开的语言, run: node tests/tonight_lang_test.js}
+          - {name: 艺术海报, run: node tools/test_posters.cjs /tmp/posters}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -75,41 +97,18 @@ jobs:
           python3 -m http.server 8765 >/dev/null 2>&1 &
           python3 -m http.server 8766 >/dev/null 2>&1 &
           sleep 2
-      - name: 经典版首页与离线缓存
-        if: always()
-        run: node tests/home_test.js
-      - name: 家庭酒柜同步冲突
-        if: always()
-        run: node tests/sync_test.js
-      - name: Google 登录与旧网址搬家
-        if: always()
-        run: node tests/account_test.js
-      - name: 使用统计与自己写的一句
-        if: always()
-        run: node tests/stats_test.js
-      - name: 酒柜皮肤
-        if: always()
-        run: node tests/cabinet_test.js
-      - name: Vintage Press 主题
-        if: always()
-        run: node tests/vintage_test.js
-      - name: 今晚不在家
-        if: always()
-        run: node tests/tonight_test.js
-      - name: 今晚不在家首次打开的语言
-        if: always()
-        run: node tests/tonight_lang_test.js
-      - name: 艺术海报
-        if: always()
-        run: node tools/test_posters.cjs /tmp/posters
+      - name: ${{ matrix.name }}
+        timeout-minutes: 15
+        run: ${{ matrix.run }}
       - name: 保存截图
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: screenshots
+          name: screenshots-${{ strategy.job-index }}
           path: |
             /tmp/home/
             /tmp/vintage/
             /tmp/posters/
+            /tmp/*.png
           if-no-files-found: ignore
           retention-days: 7
