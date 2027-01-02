@@ -92,6 +92,7 @@ for(const r of ctx.recipes){
  for(const n of [0,1,2,3,4,12,13,18]){
   stock.bottles=all.slice(0,n);ctx.renderShelf()
   assert.equal(ctx.shelfSlots().length,n)
+  assert.equal(q("#pager").hidden,n<=3)
   assert.equal((shelf.innerHTML.match(/class="pickGlass"/g)||[]).length,n)
   if(!n)assert(shelf.innerHTML.includes("editBottle(-1)"))
  }
@@ -138,6 +139,7 @@ for(const r of ctx.recipes){
  stock.bottles.push({...stock.bottles[0]})
  ctx.selectBarType(9);assert.equal(ctx.shelfSlots().join(','),'0,9')
  assert.equal(shelf.scrollLeft,0)
+ assert(q("#layerNext").hidden && q("#layerNo").hidden && !q("#pager").hidden)
  ctx.selectBarType(-1);assert.equal(ctx.shelfSlots().length,10)
  ctx.editMixers();assert(q('#cellarMix').innerHTML.includes('toggleMix'))
 }
