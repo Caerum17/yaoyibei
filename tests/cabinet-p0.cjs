@@ -44,7 +44,12 @@ for(const lang of ['zh','en','th']){
  assert(q('#barPanel').innerHTML.includes('starterBar()'))
  const plans=ctx.firstBottles()
  assert(plans.length>0)
+ assert.equal(q('#shelf').innerHTML.includes('ink-glass'),vintage)
+ assert.equal(q('#shelf').innerHTML.includes('ink-add'),vintage&&lang==='zh')
+ assert(q('#cabCount').disabled)
  ctx.starterBar()
+ assert.equal(q('#sheet').innerHTML.includes('ink-first'),vintage&&lang==='zh')
+ assert.equal(q('#sheet').innerHTML.includes('starterText'),vintage)
  for(const {base,extra,list} of plans){
    assert(extra.length<=2)
    ctx.starterPlan(base)
@@ -186,6 +191,15 @@ for(const r of ctx.recipes){
  ctx.editBottle=edit;ctx.setTimeout=noop
  ctx.scrollLayer(-1)
  ctx.browseBottles();assert(q('#sheet').innerHTML.includes('locateBottle(11)'))
+ if(vintage){
+   assert(!q('#cabCount').disabled)
+   assert.equal((ctx.bottleRows().match(/class="stockRow"/g)||[]).length,12)
+   stock.bottles[5].brand='<brandXYZ>'
+   const filtered=ctx.bottleRows('xyz')
+   assert(filtered.includes('locateBottle(5)')&&filtered.includes('&lt;brandXYZ&gt;')&&!filtered.includes('<brandXYZ>'))
+   assert(!ctx.bottleRows('no-match-4321').includes('locateBottle('))
+   stock.bottles[5].brand=''
+ }
  ctx.locateBottle(5);assert.equal(shelf.scrollLeft,520)
  ctx.selectBarType(5);ctx.selectBarType(5);assert.equal(shelf.scrollLeft,520)
  ctx.locateBottle(11);assert.equal(shelf.scrollLeft,1170);assert.equal(run("barType"),null)
@@ -197,6 +211,11 @@ for(const r of ctx.recipes){
  assert(q("#layerNext").hidden && q("#layerNo").hidden && !q("#pager").hidden)
  ctx.selectBarType(-1);assert.equal(ctx.shelfSlots().length,10)
  ctx.editMixers();assert(q('#cellarMix').innerHTML.includes('toggleMix'))
+ if(vintage){
+   const ids=Array.from(q('#cellarMix').innerHTML.matchAll(/toggleMix\('([a-z_]+)'\)/g),m=>m[1])
+   assert.equal(new Set(ids).size,ids.length)
+   assert.equal(ids.sort().join(','),run("Object.keys(I).filter(k=>!isTracked(k)&&!ALWAYS.includes(k)).sort().join(',')"))
+ }
 }
 console.log('Cabinet tests passed',vintage?'Vintage Press':'Classic')
 }

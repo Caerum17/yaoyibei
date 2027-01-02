@@ -216,3 +216,60 @@ body:has(#t-cab.on) nav button{
 
 #t-cab:lang(zh) :is(.cellarRoll,.tonightCount,.cellarNear,#cellarMixPreview,#typeRail button){font-style:normal;font-weight:700;font-synthesis:none;letter-spacing:normal}
 #sheet:lang(zh) .barLine span{line-height:1.65}
+
+/* Graphic titles retain their real text for screen readers and offline fallback. */
+.inkMark{display:inline-block;position:relative;vertical-align:middle;overflow:hidden;max-width:100%;mix-blend-mode:multiply}
+.inkMark>img{display:block;position:absolute;max-width:none!important;height:auto!important;pointer-events:none;visibility:hidden}
+.inkMark.printed>img{visibility:visible}
+.inkMark.printed>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.inkMark.noInk{aspect-ratio:auto!important}
+.inkMark.noInk img{display:none}
+.ink-cab{width:100%}
+.ink-first{width:min(100%,340px)}
+.ink-titleAll,.ink-titleMore{width:132px}
+.ink-titleMix{width:158px}
+.ink-titleRoll{width:50%;filter:invert(1);mix-blend-mode:screen}
+.ink-titleRoll.noInk{filter:none}
+#t-cab .ink-titleMix{width:34cqw}
+#t-cab:has(.emptyBar) #typeRail{display:none}
+#t-cab #shelf:has(.emptyBar){background:none;overflow:visible}
+#t-cab .emptyBar{flex-direction:column;min-height:0}
+#t-cab .ink-glass{width:100%}
+#t-cab .ink-glass.noInk{display:none}
+#t-cab:lang(zh) .emptyBar button{width:100%;transform:none;border:none;box-shadow:none;background:transparent;padding:0}
+#t-cab:lang(zh) .ink-add{width:100%}
+#t-cab .ink-add.noInk{background:var(--red);color:var(--paper);padding:14px 0}
+#t-cab:not(:lang(zh)) .emptyBar button{margin:12px auto;max-width:94%}
+#t-cab #barPanel .firstChoice{margin-top:3cqw}
+#t-cab #barPanel .firstChoice .ink-first{width:100%;max-width:none}
+#t-cab #barPanel .firstChoice:has(.ink-first) > span:last-child:not(.inkMark){display:none}
+#t-cab #cellarMixPreview{border-top:2px solid;padding-top:6px}
+#t-cab .cellarRoll:has(.ink-titleRoll){background-color:#bc2312}
+#sheet .inkCatalog{--print0:url(art/print0.webp);--print1:url(art/print1.webp);--print2:url(art/print2.webp);--print3:url(art/print3.webp)}
+.inkCatalog h4,#cellarMix h4{margin:16px 0 8px;padding:7px 0;border-block:2px solid var(--ink);font-size:16px}
+.inkCatalog .stockRow{display:flex;align-items:center;border-bottom:1px solid #20181040}
+.inkCatalog button{background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.inkCatalog .stockRow button:first-child{flex:1;min-width:0;display:flex;gap:13px;align-items:center;padding:9px 0;overflow-wrap:anywhere;font-weight:700}
+.inkCatalog .stockRow button+button{color:var(--gold);font-size:14px;font-weight:700;max-width:36%}
+.inkCatalog small,.starterText small{display:block;font-weight:500;color:var(--mute);margin-top:3px}
+.inkBottle{flex:0 0 44px;height:68px;display:grid;place-items:center}
+.inkBottle .still{display:block;width:calc(66px * var(--aspect));max-width:44px;aspect-ratio:var(--ratio)}
+.inkBottle .still i{display:block;height:100%;background-repeat:no-repeat}
+.inkBottle img{width:44px;height:66px;object-fit:contain}
+#sheet .starterText{flex:1;min-width:0;overflow-wrap:anywhere}
+#sheet .starterText strong{font-size:18px}
+#sheet .barLine:has(.starterText) b{color:var(--ink)}
+#sheet #cellarMix{display:block}
+#sheet #cellarMix .chip{min-height:40px;border-radius:4px}
+#sheet #cellarMix .chip.on{background:var(--gold);color:var(--paper)}
+#sheet .drinkStrip button:only-child{flex:0 0 100%;display:flex;gap:14px;align-items:center;font-size:20px;font-weight:800}
+#sheet .drinkStrip button:only-child img{width:46%}
+#sheet .drinkStrip button:only-child::after{content:'›';margin-left:auto}
+#t-cab button#cabCount{font:italic 800 4.4cqw/1.4 system-ui;min-height:36px;border-bottom:3px solid var(--red)}
+#t-cab button#cabCount:disabled{opacity:1}
+#t-cab:not(:lang(zh)) button#cabCount{font-size:3.2cqw}
+#t-cab .ink-cab{vertical-align:middle}
+#t-cab .emptyBar .ink-add:not(.printed){min-height:44px}
+#sheet .starterText small{line-height:1.45}
+#sheet .ingredientDeal .btn{overflow-wrap:anywhere}
+#t-cab .inkMark img,#sheet .inkMark img{border:0;padding:0;margin:0}
