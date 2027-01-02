@@ -20,6 +20,7 @@ create table if not exists public.stats_admins (email text primary key);
 alter table public.stats_admins enable row level security;
 
 -- 网页批量上报：最多 50 条；事件名、长度都做检查，不合格的直接丢掉
+-- 这是 log_events 唯一的定义（insights.sql 不再重复定义）。加新事件名只改这里，改完在 SQL Editor 里重新运行本文件
 create or replace function public.log_events(p jsonb) returns void
 language plpgsql security definer set search_path = public as $$
 declare e jsonb;
@@ -27,7 +28,7 @@ begin
   if jsonb_typeof(p) <> 'array' then return; end if;
   for e in select * from jsonb_array_elements(p) limit 50 loop
     continue when coalesce(e->>'vid','') !~ '^[a-z0-9]{8,24}$';
-    continue when coalesce(e->>'ev','') not in ('open','shake','make','share_open','share_done','line_next','line_own','land_shake','land_recipe','scan','add_bottle','login','home_create','home_join');
+    continue when coalesce(e->>'ev','') not in ('open','shake','make','share_open','share_done','line_next','line_own','land_shake','land_recipe','scan','add_bottle','login','home_create','home_join','send_try','send_ok','send_cancel','send_error','download_try','qr_open');
     insert into events(vid, ev, drink, lang, props)
     values (e->>'vid', e->>'ev', left(nullif(e->>'drink',''), 40), left(nullif(e->>'lang',''), 5),
             case when jsonb_typeof(e->'props') = 'object' and length((e->'props')::text) <= 500 then e->'props' else '{}'::jsonb end);
