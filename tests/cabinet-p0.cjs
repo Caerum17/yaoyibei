@@ -39,6 +39,14 @@ ctx.setLang('zh')
 function bottle(type,ml,i=-1){
  q('#fType').value=type;q('#fBrand').value='test';q('#fSize').value='700';q('#fLeft').value=String(ml);ctx.saveBottle(i)
 }
+ctx.editBottle(-1)
+assert(q('#sheet').innerHTML.includes('quickFill(1)'))
+ctx.setSize(700)
+for(const [mode,left] of [[1,70],[2,0],[0,700]]){
+ ctx.quickFill(mode)
+ assert.equal(+q('#fLeft').value,left)
+ assert(q('#fillHint').textContent.includes(left+' / 700 ml'))
+}
 assert.equal(ready().length,0);ctx.barDraw();assert.equal(ctx.shown(),null)
 if(vintage)ctx.VP.mixer('tonic');else ctx.toggleMix('tonic');bottle('gin',20)
 assert(!ready().includes('gin_tonic'))
@@ -49,6 +57,13 @@ bottle('gin',700);bottle('gin',700);assert(!gains().length)
 bottle('scotch',700);if(vintage)ctx.VP.mixer('soda');else ctx.toggleMix('soda');assert(gains().includes('highball'));assert(q('#toast').textContent.includes(String(gains().length)))
 ctx.toggleMix('soda');assert(!ready().includes('highball'))
 ctx.toggleMix('soda');ctx.selectBarType(0);assert.equal(run("barType"),'gin')
+for(const lang of ['zh','en','th']){
+ ctx.setLang(lang)
+ const detail=q('#barPanel').innerHTML
+ assert(detail.includes('editBottle(0)')&&detail.includes('gin_tonic')&&detail.includes('selectedRoll'))
+ assert(!detail.includes('undefined'))
+}
+ctx.setLang('zh')
 stock.shakeNear=true
 for(let i=0;i<10;i++){ctx.barDraw();assert(ready().includes(ctx.shown()));assert(run("barMatches('gin').ready.some(r=>r.id===shown())"))}
 ctx.selectBarType(0);assert.equal(run("barType"),null)
@@ -133,6 +148,7 @@ for(const r of ctx.recipes){
  ctx.scrollLayer(-1)
  ctx.browseBottles();assert(q('#sheet').innerHTML.includes('locateBottle(11)'))
  ctx.locateBottle(5);assert.equal(shelf.scrollLeft,520)
+ ctx.selectBarType(5);ctx.selectBarType(5);assert.equal(shelf.scrollLeft,520)
  ctx.locateBottle(11);assert.equal(shelf.scrollLeft,1170);assert.equal(run("barType"),null)
  assert.equal(q('#layerNo').textContent.trim(),'10–12 / 12')
  stock.bottles.splice(9);ctx.renderShelf();assert.equal(shelf.scrollLeft,780)

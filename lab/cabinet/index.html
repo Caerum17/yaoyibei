@@ -221,6 +221,15 @@ html.theme-boot body>*{visibility:hidden}
 .bottleIndex span{overflow-wrap:anywhere}
 .bottleIndex b{white-space:nowrap}
 #t-cab .pickGlass:focus .glassTitle{text-decoration:underline;text-underline-offset:3px}
+#t-cab #barPanel .bottleDetails{font-size:15px;padding:8px 0;border-block:1px solid var(--line);margin:6px 0}
+#t-cab #barPanel .bottleDetails div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#t-cab #barPanel .bottleDetails button{display:inline-block;width:auto;min-height:38px;overflow-wrap:anywhere;text-align:left}
+#t-cab #barPanel .bottleDetails .sampleDrink{font-size:14px;margin-right:14px}
+#t-cab #barPanel button.selectedRoll.cellarRoll{font-size:clamp(16px,4.9cqw,23px);padding:10px 6%;line-height:1.45;white-space:normal}
+.quickStock,.exactStock{margin-top:14px}
+.quickStock div{display:flex;gap:6px;margin-top:8px}
+.quickStock button{flex:1;border:1px solid var(--line);background:none;color:inherit;border-radius:6px;font:inherit;min-height:42px}
+.exactStock summary{cursor:pointer;padding:10px 0;font-weight:600}
 </style>
 <script>
 /* 界面主题：themes/<id>/theme.json 由 src/build.py 嵌进来。2027-01-01 起 DEFAULT_THEME 是经典版，Vintage Press 留作可选。
@@ -778,10 +787,73 @@ function barMatches(type){
  return {ready,near,groups:[...groups].sort((a,b)=>b[1].length-a[1].length)};
 }
 function readyIds(){return new Set(barMatches(null).ready.map(r=>r.id))}
-function barFeedback(before,updated=false){
+const cabinetWords={
+ zh:['用{0}摇一杯','编辑酒瓶','容量、余量和照片','满瓶','快喝完','已喝完','今晚，又多了 {0} 种可能。','暂时没有能调的酒款','剩余'],
+ en:['Shake with {0}','Edit bottle','Size, remaining amount & photo','Full','Almost empty','Empty','{0} more to try tonight','No drinks ready yet','Left'],
+ th:['เขย่าด้วย{0}','แก้ไขขวด','ขนาด ปริมาณคงเหลือ และรูป','เต็มขวด','ใกล้หมด','หมดแล้ว','คืนนี้ทำเพิ่มได้อีก {0} เมนู','ยังไม่มีเมนูที่ทำได้','เหลือ']
+};
+const cw=(i,x)=>cabinetWords[LANG][i].replace('{0}',x);
+let focusBottle=null,returnSlot=0;
+function bottleDetails(list){
+ if(!barType)return '';
+ const i=S.bottles.indexOf(focusBottle);
+ const edit=i>=0&&focusBottle.type===barType?`<button onclick="editBottle(${i})">${cw(1)} ${barArrow}</button>`:'';
+ return `<div class="bottleDetails"><div><button onclick="selectBarType(-1)">${esc(nm(barType))} ×</button>${edit}</div>
+ ${list.length?list.slice(0,3).map(r=>`<button class="sampleDrink" onclick="showRecipe('${r.id}')">${esc(rname(r))} ›</button>`).join(''):cw(7)}</div>`;
+}
+function updateFillHint(){
+ const size=Number($('#fSize').value)||700,left=Number($('#fLeft').value);
+ $('#fillHint').textContent=cw(8)+' '+left+' / '+size+' ml';
+}
+function quickFill(mark){
+ const left=$('#fLeft'),size=Number(left.max);
+ left.value=mark===0?size:mark===1?Math.min(size,Math.max(1,Math.round(size*.1))):0;
+ $('#fLeftV').textContent=left.value;updateFillHint();
+}
+let shelfAudio;
+function landingSound(){
+ try{
+   const Audio=window.AudioContext||window.webkitAudioContext;
+   if(!Audio)return;
+   const audio=shelfAudio||(shelfAudio=new Audio());
+   if(audio.state==='suspended')audio.resume().catch(()=>{});
+   const start=audio.currentTime+.26;
+   // Brief wooden impact with two glass resonances.
+   for(const [hz,volume,decay] of [[138,.055,.08],[1680,.014,.18],[2825,.006,.12]]){
+     const tone=audio.createOscillator(),gain=audio.createGain();
+     tone.frequency.value=hz;
+     gain.gain.setValueAtTime(.00001,start);
+     gain.gain.exponentialRampToValueAtTime(volume,start+.004);
+     gain.gain.exponentialRampToValueAtTime(.00001,start+decay);
+     tone.connect(gain);gain.connect(audio.destination);
+     tone.start(start);tone.stop(start+decay);
+   }
+ }catch{/* Audio is optional. */}
+}
+function celebrate(before,newBottle){
+ if(!galleryTheme()||!$('#t-cab').classList.contains('on')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(newBottle){
+   landingSound();
+   const bottle=$('#shelf').querySelector('[data-slot="'+(S.bottles.length-1)+'"]');
+   bottle?.animate?.([{transform:'translateY(-10px)',opacity:0},{transform:'translateY(1px)',opacity:1,offset:.8},{transform:'translateY(0)'}],{duration:420,easing:'ease-out'});
+ }
+ const count=$('#barPanel').querySelector('.tonightCount em');
+ const total=barMatches(null).ready.length;
+ if(!count||barType||total<=before.size||typeof requestAnimationFrame!=='function')return;
+ const start=performance.now();
+ function tick(now){
+   if(!count.isConnected)return;
+   const progress=Math.max(0,Math.min(1,(now-start)/550));
+   count.textContent=Math.round(before.size+(total-before.size)*progress);
+   if(progress<1)requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+}
+function barFeedback(before,updated=false,newBottle=false){
+ celebrate(before,newBottle);
  barGains=barMatches(null).ready.filter(r=>!before.has(r.id)).map(r=>r.id);
  if(!barGains.length){toast(updated?bw('changed'):t('saved'));return}
- toast(bw('gain',barGains.length),5500);
+ toast(cw(6,barGains.length),5500);
  const link=document.createElement('button');
  link.textContent=bw('see')+' →';
  link.onclick=()=>{ $('#toast').style.display='none';barList(true) };
@@ -793,7 +865,10 @@ function barList(fresh=false){
 }
 function selectBarType(i){
  const type=S.bottles[i]?.type;
- shelfIndex=0;barType=type&&type!==barType?type:null;
+ if(!barType)returnSlot=shelfIndex;
+ barType=type&&type!==barType?type:null;
+ focusBottle=barType?S.bottles[i]:null;
+ shelfIndex=barType?0:returnSlot;
  renderShelf();
  if(!galleryTheme())$('#barPanel').scrollIntoView({block:'nearest'});
 }
@@ -856,11 +931,12 @@ const cellarText={
 };
 const ct=(i,n)=>cellarText[LANG][i].replace('{0}',n);
 const barArrow='<svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16L16 4M5 4H16V15"/></svg>';
-function cellarPanel(ready,near,best){
+function cellarPanel(list,near,best){
+ const ready=list.length;
  const row=ct(3,'#').split('#');
  $('#barPanel').innerHTML=`<button class="tonightCount" onclick="barList()" ${ready?'':'disabled'}>${row[0]}<em>${ready}</em>${row[1]}<span>⟶</span></button>
- <button class="cellarNear" onclick="openNear(true)" ${near?'':'disabled'}>${best?esc(bw('add',nm(best[0]),best[1].length))+' '+barArrow:esc(!S.bottles.length?bw('empty'):ready?ct(10):bw('more'))}${near?`<small class="nearTotal">${ct(13,near)}</small>`:''}</button>
- <button class="cellarRoll" onclick="barDraw()" ${ready?'':'disabled'}><em>Shake</em>${ct(4)}<svg viewBox="0 0 80 26" stroke="currentColor" fill="none"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button>`;
+ ${bottleDetails(list)}<button class="cellarNear" onclick="openNear(true)" ${near?'':'disabled'}>${best?esc(bw('add',nm(best[0]),best[1].length))+' '+barArrow:esc(!S.bottles.length?bw('empty'):ready?ct(10):bw('more'))}${near?`<small class="nearTotal">${ct(13,near)}</small>`:''}</button>
+ <button class="cellarRoll ${barType?'selectedRoll':''}" onclick="barDraw()" ${ready?'':'disabled'}>${barType?esc(cw(0,glassName(barType))):'<em>Shake</em>'+ct(4)}<svg viewBox="0 0 80 26" stroke="currentColor" fill="none"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button>`;
 }
 function shelfSlots(){
  return S.bottles.flatMap((b,i)=>!barType||b.type===barType?[i]:[]);
@@ -1014,7 +1090,7 @@ addEventListener('resize',restoreLayer);
 function renderBar(){
  if(barType&&!S.bottles.some(b=>b.type===barType))barType=null;
  const {ready,near,groups}=barMatches(barType),best=groups[0];
- if(galleryTheme())return cellarPanel(ready.length,near,best);
+ if(galleryTheme())return cellarPanel(ready,near,best);
  const count=(key,n,action)=>`<button onclick="${action}" ${n?'':'disabled'}><span>${bw(key)}</span><strong>${n}</strong> ${bw('unit')}${n?' ↗':''}</button>`;
  $('#barPanel').innerHTML=`${barType?`<button class="chip on" onclick="selectBarType(-1)" aria-label="${bw('all')}">${esc(nm(barType))} ×</button>`:''}
  <div class="barCounts">${count('ready',ready.length,'barList()')}${count('near',near,'openNear(true)')}</div>
@@ -1121,23 +1197,26 @@ window.editBottle=function(i){
   ${i<0?`<button class="btn ghost" onclick="startScan()">${t("scanBtn")}</button><p class="scanMsg" id="scanMsg"></p>`:""}
   <label>${t("type")}</label><select id="fType">${types.map(k=>`<option value="${k}" ${k===b.type?"selected":""}>${ingName(k)}</option>`).join("")}</select>
   <label>${t("brand")}</label><input id="fBrand" value="${esc(b.brand)}" placeholder="${t("brandPh")}" autocomplete="off" oninput="brandSearch(this.value)"><div class="sugg" id="sugg" style="display:none"></div>
+  <div class="quickStock"><b id="fillHint">${cw(8)} ${b.left} / ${b.size} ml</b>
+  <div>${[0,1,2].map(n=>`<button onclick="quickFill(${n})">${cw(3+n)}</button>`).join('')}</div></div>
+  <details class="exactStock" ${i>=0?'open':''}><summary>${cw(2)}</summary>
   <label>${t("size")}</label><div class="chips">${SIZES.map(s=>`<button class="chip ${s==b.size?"on":""}" onclick="setSize(${s})">${s}ml</button>`).join("")}</div>
   <input id="fSize" type="number" min="1" value="${b.size}" style="margin-top:8px" oninput="sizeTyped(this.value)">
-  <label>${t("left")} <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="5" value="${b.left}" oninput="fLeftV.textContent=this.value">
+  <label>${t("left")} <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="1" value="${b.left}" oninput="fLeftV.textContent=this.value;updateFillHint()">
   <label>${t("photo")}</label><input id="fPhoto" type="file" accept="image/*">
   ${b.photo?`<label><input type="checkbox" id="fNoPhoto" style="width:auto"> ${t("noPhoto")}</label>`:""}
-  <div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">${t("save")}</button>
+  </details><div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">${t("save")}</button>
   ${i>=0?`<div style="height:8px"></div><button class="btn ghost" onclick="delBottle(${i})">${t("del")}</button>`:""}`);
   window._photo=b.photo||"";window._code="";
   $("#fPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),k=240/Math.max(img.width,img.height);c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);window._photo=c.toDataURL("image/jpeg",.8)};img.src=URL.createObjectURL(f)};
 };
-window.sizeTyped=v=>{const s=Math.round(+v);if(!(s>0))return;const l=$("#fLeft"),full=+l.value>=+l.max;l.max=s;if(full||+l.value>s)l.value=s;$("#fLeftV").textContent=l.value;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
-window.setSize=s=>{$("#fSize").value=s;const l=$("#fLeft");l.max=s;l.value=s;$("#fLeftV").textContent=s;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
+window.sizeTyped=v=>{const s=Math.round(+v);if(!(s>0))return;const l=$("#fLeft"),full=+l.value>=+l.max;l.max=s;if(full||+l.value>s)l.value=s;$("#fLeftV").textContent=l.value;updateFillHint();document.querySelectorAll("#sheet .exactStock .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
+window.setSize=s=>{$("#fSize").value=s;const l=$("#fLeft");l.max=s;l.value=s;$("#fLeftV").textContent=s;updateFillHint();document.querySelectorAll("#sheet .exactStock .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
 window.saveBottle=function(i){
   const before=readyIds();
   const size=Math.max(1,+$("#fSize").value||700);
   const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:Math.min(size,+$("#fLeft").value),photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,barcode:i>=0?S.bottles[i].barcode:window._code,added:i>=0?S.bottles[i].added:Date.now()};
-  if(i>=0)S.bottles[i]=b;else{S.bottles.push(b);barType=null;shelfIndex=Math.max(0,S.bottles.length-3);track("add_bottle",null,{type:b.type,scan:b.barcode?1:0})}if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}const ok=save();closeSheet();renderAll();if(ok)barFeedback(before,i>=0);
+  if(i>=0){if(focusBottle===S.bottles[i])focusBottle=b;S.bottles[i]=b}else{S.bottles.push(b);barType=null;shelfIndex=Math.max(0,S.bottles.length-3);track("add_bottle",null,{type:b.type,scan:b.barcode?1:0})}if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}const ok=save();closeSheet();renderAll();if(ok)barFeedback(before,i>=0,i<0);
 };
 window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
 
