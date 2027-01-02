@@ -452,6 +452,8 @@ nav [data-t=cab]{order:3}
 @media(prefers-reduced-motion:reduce){#plate:has(#shaker.go):not(.wide) .wash{animation:none}}
 #t-shake.choosing>:not(#classicOpening){display:none}
 /* 首页底图按原图比例 852:1846 显示，不再被拉伸：屏幕更宽或更矮时底图按高度缩放居中，文字和按钮跟着底图走 */
+/* 横版底图会超出屏幕左右，在 main 这一层裁掉，不让页面能横向滑动 */
+body:has(#t-shake.on.choosing) main{overflow-x:clip}
 /* 超宽屏时横版底图之外的空位：铺一层同一张底图的放大模糊版，压暗，不留空边 */
 body:has(#t-shake.on.choosing)::before{content:"";position:fixed;inset:-60px;z-index:-1;background:#210604 url("themes/classic/art/home-roast-wide.webp") center/cover no-repeat;filter:blur(32px) brightness(.5);pointer-events:none}
 #classicOpening{--ow:min(100% + 36px,max(590px,100svh - env(safe-area-inset-bottom)) * 852 / 1846);position:relative;container-type:inline-size;width:var(--ow);aspect-ratio:852/1846;margin:0 calc((100% - var(--ow)) / 2);background:#210604;isolation:isolate;color:var(--ink);font-family:var(--serif)}
