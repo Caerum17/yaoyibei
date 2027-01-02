@@ -185,7 +185,7 @@ body:has(#t-cab.on) :is(#langSel,#themeBtn){border:0;padding:0 3px!important;min
 #t-cab:not(:lang(zh)) .tonightCount{font-size:6.6cqw;line-height:1.5}
 #t-cab:not(:lang(zh)) .glassTitle{font-size:3.85cqw}
 #t-cab:lang(th) #barPanel .cellarRoll{font-size:5.8cqw}
-#shelf.barGallery[data-paged=true]{touch-action:pan-y pinch-zoom;cursor:grab}
+#shelf.barGallery[data-paged=true]{touch-action:pan-x pan-y pinch-zoom;cursor:grab}
 #t-cab #shelf[data-paged=true] button{cursor:inherit}
 #t-cab #pager button:not(:focus-visible){opacity:.45;font-size:4.3cqw}
 #t-cab #pager button:disabled{opacity:.16}

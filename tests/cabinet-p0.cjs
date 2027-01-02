@@ -105,10 +105,10 @@ for(const lang of ['zh','en','th']){
  ctx.setLang(lang)
  const detail=q('#barPanel').innerHTML
  assert(detail.includes('selectedRoll'))
- if(!vintage){
+ {
   assert(!detail.includes('bottleDetails')&&detail.includes('barList()'))
   assert(q('#shelf').innerHTML.includes('editBottle(0)'))
- }else assert(detail.includes('editBottle(0)')&&detail.includes('gin_tonic')&&detail.includes('selectedRoll'))
+ }
  assert(!detail.includes('undefined'))
 }
 ctx.setLang('zh')
@@ -206,6 +206,14 @@ for(const r of ctx.recipes){
  }
  ctx.locateBottle(5);assert.equal(shelf.scrollLeft,520)
  ctx.selectBarType(5);ctx.selectBarType(5);assert.equal(shelf.scrollLeft,520)
+ const oldSession=ctx.sessionStorage
+ let memo=null
+ ctx.sessionStorage={getItem:()=>memo,setItem:(key,value)=>memo=value,removeItem:()=>memo=null}
+ ctx.rememberCabinet();run('shelfIndex=0');ctx.resumeCabinet()
+ assert.equal(shelf.scrollLeft,520);assert.equal(memo,null)
+ ctx.selectBarType(5);ctx.rememberCabinet();run('barType=null');ctx.resumeCabinet()
+ assert.equal(run('barType'),stock.bottles[5].type);ctx.selectBarType(5)
+ ctx.sessionStorage=oldSession
  ctx.locateBottle(11);assert.equal(shelf.scrollLeft,1170);assert.equal(run("barType"),null)
  assert.equal(q('#layerNo').textContent.trim(),'10–12 / 12')
  stock.bottles.splice(9);ctx.renderShelf();assert.equal(shelf.scrollLeft,780)
