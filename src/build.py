@@ -27,10 +27,12 @@ for i in ART:
     CORE+=["art/posters/%s/config.json"%i,"art/posters/%s/copy.json"%i]
 for i in SHARE: CORE+=["art/posters/%s/share/config.json"%i,"art/posters/%s/share/copy.json"%i]
 CORE+=["bottles/index.json","products/index.json","themes/vintage_press/theme.css","themes/vintage_press/theme.js"]
-for u in CORE: assert u=="./" or (root/u).exists(), "离线清单里的文件不存在："+u
+# 《今晚不在家》整套预存：聚会时常没信号，看过首页就能断网打开游戏（tests/tonight_test.js 会检查）
+CORE+=["tonight/","tonight/style.css","tonight/cards.js","tonight/deck.js","tonight/game.js"]+sorted("tonight/%s/%s"%(d,f.name) for d in ("art","fonts") for f in (root/"tonight"/d).iterdir() if f.suffix in (".webp",".woff2"))
+for u in CORE: assert u in ("./","tonight/") or (root/u).exists(), "离线清单里的文件不存在："+u
 swt=(here/"sw.template.js").read_text()
 h=hashlib.sha256(swt.encode())
-for u in CORE: h.update(u.encode()); h.update((root/("index.html" if u=="./" else u)).read_bytes())
+for u in CORE: h.update(u.encode()); h.update((root/{"./":"index.html","tonight/":"tonight/index.html"}.get(u,u)).read_bytes())
 (root/"sw.js").write_text(swt.replace("__VERSION__","yaoyibei-"+h.hexdigest()[:12]).replace("__CORE__",json.dumps(CORE,ensure_ascii=False,separators=(",",":"))))
 # 酒柜皮肤测试页：lab/cabinet/index.html（同一份代码，资源路径指回根目录；皮肤选择单独存，不影响正式页）
 lab = t.replace("<head>", '<head>\n<base href="../../">', 1).replace('"yaoyibei_skin"', '"yaoyibei_skin_lab"').replace('"yaoyibei_theme"', '"yaoyibei_theme_lab"').replace('DEFAULT_THEME="vintage_press"', 'DEFAULT_THEME="classic"').replace("<title>摇一杯 · 打工人宅家调酒</title>", "<title>摇一杯 · 酒柜皮肤测试</title>")
