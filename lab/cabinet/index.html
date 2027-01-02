@@ -1897,7 +1897,7 @@ function startClassic(){
  const icons=["M3 4h18L12 14 3 4M12 14v7m-5 0h10M7 8h10","M5 3h4v5l2 3v10H3V11l2-3V3zm11 1h3v6l2 3v8h-7v-8l2-3V4M3 14h8m3 1h7","M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5Q16 3 12 6v14"];
  document.querySelectorAll("nav button b").forEach((el,i)=>el.innerHTML=svg(icons[i]));
  const plate=document.createElement("div");plate.id="plate";zone.prepend(plate);const featured={"negroni":{"line_breaks":{"zh":["不必讨好","所有人的口味。"],"th":["ไม่จำเป็นต้อง","ถูกปากทุกคน"],"en":["Not everything has to suit","everyone's taste."]},"sub":{"zh":"生活也是。","th":"ชีวิตก็เช่นกัน","en":"Neither does life."}},"mojito":{"line_breaks":{"zh":["风没有形状，"],"en":["The wind has no shape."],"th":["สายลมไม่มีรูปร่าง"]},"sub":{"zh":"自由也没有。","en":"Neither does freedom.","th":"อิสรภาพก็เช่นกัน"}},"whisky_sour":{"recommended_lines":{"zh":["划过铜面的，","是柠檬的锋利。"],"th":["สิ่งที่กรีดผ่านผิวทองแดง","คือความคมของเลมอน"],"en":["Across the copper,","lemon leaves a sharp edge."]}}};
- plate.innerHTML='<div class="wash"></div><div id="scene-negroni" class="frame"><img alt="" draggable="false" src="themes/classic/art/negroni.webp"></div><div id="scene-mojito" class="frame"><img alt="" draggable="false" src="themes/classic/art/mojito.webp"></div><div id="scene-whisky_sour" class="frame"><img alt="" draggable="false" src="themes/classic/art/whisky_sour.webp"></div><div id="issue"></div><div id="inscription"></div>';
+ plate.innerHTML='<div class="wash"></div><div id="scene-negroni" class="frame"><img alt="" draggable="false" data-src="themes/classic/art/negroni.webp"></div><div id="scene-mojito" class="frame"><img alt="" draggable="false" data-src="themes/classic/art/mojito.webp"></div><div id="scene-whisky_sour" class="frame"><img alt="" draggable="false" data-src="themes/classic/art/whisky_sour.webp"></div><div id="issue"></div><div id="inscription"></div>';
  plate.append(stage,$("#artBox"));
  $("#shaker").textContent="Shake One";
  const bar=document.createElement("div");bar.id="albumBar";result.after(bar);bar.append(zone.querySelector(".stat"),$("#nearChk").parentElement,$("#motionHint"));
@@ -1922,11 +1922,13 @@ let down;
 plate.onpointerdown=e=>{if(e.pointerType==='mouse'){down=e.clientX;plate.setPointerCapture(e.pointerId)}};
 plate.onpointerup=e=>{if(down!=null&&Math.abs(e.clientX-down)>40)step(e.clientX<down?1:-1);down=null};
 
+ // 三张主图不在首屏：用到哪张才下载哪张，页面加载完后再空闲时补下其余两张
+ const sceneImg=key=>{const img=$('#scene-'+key+' img');if(img&&!img.src&&img.dataset.src)img.src=img.dataset.src};
  for(const key of Object.keys(featured)){
    const img=$('#scene-'+key+' img');
    img.onerror=()=>{delete featured[key];if(last===key){plate.classList.remove("wide");$('#scene-'+key).classList.remove("active")}};
-   if(img.complete&&!img.naturalWidth)img.onerror();
  }
+ {const warm=()=>setTimeout(()=>Object.keys(featured).forEach(sceneImg),1500);document.readyState==="complete"?warm():addEventListener("load",warm,{once:true})}
  share.onclick=()=>{if(!busy&&last)openShare(last)};
  const labels={zh:["摇一杯","分享海报","上一杯","下一杯"],en:["Shake","Share poster","Previous drink","Next drink"],th:["เขย่าเลย","แชร์โปสเตอร์","แก้วก่อนหน้า","แก้วถัดไป"]};
  classicPage=(r,translate=false)=>{
@@ -1940,7 +1942,7 @@ plate.onpointerup=e=>{if(down!=null&&Math.abs(e.clientX-down)>40)step(e.clientX<
    $("#albumPrev").setAttribute("aria-label",prev);$("#albumNext").setAttribute("aria-label",next);
    $("#albumName").textContent=rname(r);
    $("#albumNumber").textContent="Nº "+String(all.indexOf(r)+1).padStart(3,"0")+"  /  "+all.length;
-   const id=r.id,k=['negroni','mojito','whisky_sour'].indexOf(id),cp=featured[id];
+   const id=r.id,k=['negroni','mojito','whisky_sour'].indexOf(id),cp=featured[id];if(cp)sceneImg(id);
 for(const item of ["negroni","mojito","whisky_sour"])$('#scene-'+item).classList.toggle('active',!!cp&&item===id);
 
  plate.classList.toggle('wide',!!cp);
