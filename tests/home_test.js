@@ -1,5 +1,5 @@
 // 经典版首页与离线缓存测试：node tests/home_test.js [baseURL]   （先在仓库根目录 python3 -m http.server 8765）
-// 检查：1) 首页底图在各种屏幕上都保持原图比例 852:1846（不再被拉伸），文字按钮跟着底图；
+// 检查：1) 手机竖屏全宽、底图保持 852:1846、导航固定及安全滚动、三语入口；宽屏内容居中；
 //       2) 三张主图（尼格罗尼/莫吉托/威士忌酸）不在首屏下载，进到那一款才下载；
 //       3) 离线缓存等页面加载完才安装，安装后断网还能打开首页。截图放 /tmp/home/
 const {chromium}=require('playwright');const fs=require('fs');
@@ -14,13 +14,26 @@ const SIZES=[[390,844],[390,664],[320,568],[430,932],[768,1024],[1280,800]];
   await p.goto(BASE,{waitUntil:'domcontentloaded'});
   await p.waitForSelector('#classicOpening');
   const early=scenes.length;
-  const box=await p.evaluate(()=>{const e=document.querySelector('#classicOpening'),r=e.getBoundingClientRect(),m=document.querySelector('.tasteGrid').getBoundingClientRect();
-   return {w:r.width,h:r.height,left:r.left,right:innerWidth-r.right,grid:(m.top-r.top)/r.height,over:document.documentElement.scrollWidth-innerWidth}});
+  const box=await p.evaluate(()=>{const e=document.querySelector('#classicOpening'),r=e.getBoundingClientRect(),m=e.querySelector('.tasteGrid').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect();
+   return {w:r.width,h:r.height,left:r.left,right:innerWidth-r.right,grid:(m.top-r.top)/r.height,over:document.documentElement.scrollWidth-innerWidth,nav:{left:n.left,right:n.right,bottom:n.bottom},party:e.querySelector('.homeParty').getAttribute('href'),door:!!e.querySelector('.homeParty svg'),arrow:!!e.querySelector('.roll svg'),targets:e.querySelectorAll('button[data-taste]').length};});
   const ratio=box.w/box.h;
-  ok(Math.abs(ratio-852/1846)<0.01,`${w}×${h} 首页比例 ${ratio.toFixed(3)}，应为 0.462`);
-  ok(Math.abs(box.left-box.right)<2,`${w}×${h} 首页没有居中（左 ${box.left} 右 ${box.right}）`);
-  ok(Math.abs(box.grid-.615)<.01,`${w}×${h} 口味按钮位置 ${box.grid.toFixed(3)}，应在底图 61.5%`);
+  ok(Math.abs(ratio-852/1846)<0.01,`${w}×${h} 首页原图比例 ${ratio.toFixed(3)}`);
+  if(w<=500)ok(Math.abs(box.w-w)<1&&Math.abs(box.left)<1&&Math.abs(box.right)<1,`${w}×${h} 手机首页没有全宽：${JSON.stringify(box)}`);
+  else ok(Math.abs(box.left-box.right)<2,`${w}×${h} 宽屏内容未居中`);
+  ok(Math.abs(box.grid-.615)<.01,`${w}×${h} 口味按钮与底图没有对齐`);
   ok(box.over<=0,`${w}×${h} 页面横向溢出 ${box.over}px`);
+  ok(Math.abs(box.nav.left)<1&&Math.abs(box.nav.right-w)<1&&Math.abs(box.nav.bottom-h)<2,`${w}×${h} 导航没有贴合屏幕底部`);
+  ok(box.party==='tonight/'&&box.door&&!box.arrow&&box.targets===5,`${w}×${h} 首页互动入口结构错误`);
+  for(const lang of ['en','th','zh']){
+    await p.selectOption('#langSel',lang);
+    const layout=await p.evaluate(()=>{const e=document.querySelector('#classicOpening'),header=document.querySelector('header'),row=header.querySelector('.row'),btns=header.querySelector('.hdBtns'),r=header.getBoundingClientRect(),d=btns.getBoundingClientRect(),logo=header.querySelector('h1');
+      return {header:r.left>=-1&&r.right<=innerWidth+1&&d.right<=r.right+1&&logo.scrollWidth<=logo.clientWidth+1,flavors:[...e.querySelectorAll('.tasteGrid button')].every(el=>el.scrollWidth<=el.clientWidth+2),party:e.querySelector('.homeParty').scrollWidth<=e.querySelector('.homeParty').clientWidth+2,overflow:document.documentElement.scrollWidth>innerWidth+1};});
+    ok(layout.header&&layout.flavors&&layout.party&&!layout.overflow,`${w}×${h} ${lang} 文字裁切：${JSON.stringify(layout)}`);
+  }
+  await p.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
+  const reachable=await p.evaluate(()=>{const p=document.querySelector('.homeParty').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect();return p.top>=0&&p.bottom<=n.top+2});
+  ok(reachable,`${w}×${h} 游戏入口被底部导航遮挡`);
+  await p.evaluate(()=>scrollTo(0,0));
   ok(early===0,`${w}×${h} 首屏就下载了主图：${scenes.join(', ')}`);
   await p.screenshot({path:`${OUT}home-${w}x${h}.png`});
   ok(!errs.length,`${w}×${h} 脚本报错：${errs.join(' | ')}`);
