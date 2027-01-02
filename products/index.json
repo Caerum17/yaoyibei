@@ -778,6 +778,694 @@
       },
       "volumeMl": 630,
       "rank": 3
+    },
+    {
+      "id": "th-singha-soda-water-325",
+      "material": "soda",
+      "name": {
+        "zh": "辛哈苏打水",
+        "en": "Singha Soda Water",
+        "th": "สิงห์ โซดา 325 มล."
+      },
+      "volumeMl": 325,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 8
+      },
+      "source": "https://www.bigc.co.th/product/singha-soda-325-ml.116",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-schweppes-tonic-water-330",
+      "material": "tonic",
+      "name": {
+        "zh": "怡泉汤力水",
+        "en": "Schweppes Tonic Water",
+        "th": "ชเวปส์ โทนิค วอเตอร์ 330 มล."
+      },
+      "volumeMl": 330,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 17
+      },
+      "source": "https://www.bigc.co.th/product/schweppes-tonic-water-330-ml-8851959132654.867",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-coca-cola-original-500",
+      "material": "cola",
+      "name": {
+        "zh": "可口可乐原味",
+        "en": "Coca-Cola Original",
+        "th": "โค้ก น้ำอัดลม รสออริจินัล 500 มล."
+      },
+      "volumeMl": 500,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 17
+      },
+      "source": "https://www.bigc.co.th/product/coca-cola-coke-original-soft-drink-500-ml-8855199141018.13220",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-sprite-500",
+      "material": "sprite",
+      "name": {
+        "zh": "雪碧",
+        "en": "Sprite",
+        "th": "สไปรท์ น้ำอัดลม แบบขวด 500 มล."
+      },
+      "volumeMl": 500,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 17
+      },
+      "source": "https://www.bigc.co.th/product/sprite-carbonate-water-500-ml-8851959141366.1926",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-meiji-up-lactose-free-plain-milk-200",
+      "material": "milk",
+      "name": {
+        "zh": "明治原味无乳糖牛奶",
+        "en": "Meiji UP Lactose Free Plain Milk",
+        "th": "เมจิ อัพ นมพาสเจอร์ไรส์ปราศจากน้ำตาลแลคโตส รสจืด 200 มล."
+      },
+      "volumeMl": 200,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 20
+      },
+      "source": "https://www.bigc.co.th/product/meiji-up-pasteurized-lactose-free-plain-flavoured-milk-product-200-ml.14256695",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-ufc-refresh-coconut-water-1000",
+      "material": "coconut_water",
+      "name": {
+        "zh": "UFC纯椰子水",
+        "en": "UFC Refresh Coconut Water",
+        "th": "ยูเอฟซี รีเฟรช น้ำมะพร้าว 100% 1 ล."
+      },
+      "volumeMl": 1000,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 68
+      },
+      "source": "https://www.bigc.co.th/product/ufc-refresh-100-coconut-water-1-l.32778",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-doi-kham-tomato-juice-99-200",
+      "material": "tomato_juice",
+      "name": {
+        "zh": "Doi Kham 番茄汁 99%",
+        "en": "Doi Kham Tomato Juice 99%",
+        "th": "ดอยคำ น้ำมะเขือเทศ 99% เจ 200 มล."
+      },
+      "volumeMl": 200,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 12
+      },
+      "source": "https://www.bigc.co.th/product/doikham-99-tomato-juice-200-ml-8850773110169.2462548",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-schweppes-ginger-ale-6-cans-330",
+      "material": "ginger_ale",
+      "name": {
+        "zh": "怡泉干姜水（6罐装）",
+        "en": "Schweppes Ginger Ale (6 cans)",
+        "th": "ชเวปส์ มิกเซอร์ จิงเจอร์ เอล 330 มล. x 6 ชิ้น"
+      },
+      "volumeMl": 330,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C · 整包价，每罐 330 ml",
+        "en": "Big C · Price per 6-pack",
+        "th": "Big C · ราคาต่อแพ็ค 6 กระป๋อง"
+      },
+      "price": {
+        "TH": 88
+      },
+      "source": "https://www.bigc.co.th/product/schweppes-mixer-dry-ginger-ale-330-ml-pack-6.93659",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-ito-en-jasmine-green-tea-unsweetened-500",
+      "material": "green_tea",
+      "name": {
+        "zh": "伊藤园无糖茉莉绿茶",
+        "en": "Ito En Jasmine Green Tea Unsweetened",
+        "th": "อิโตเอ็น โออิ โอฉะ ชาเขียวพร้อมดื่มกลิ่นมะลิ สูตรไม่มีน้ำตาล 500 มล."
+      },
+      "volumeMl": 500,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 33
+      },
+      "source": "https://www.bigc.co.th/product/itoen-oi-ocha-unsweetened-jasmin-green-tea-500ml.85333",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-green-garden-orange-juice-with-pulp-1000",
+      "material": "orange_juice",
+      "name": {
+        "zh": "Green Garden 含果肉橙汁",
+        "en": "Green Garden Orange Juice with Pulp",
+        "th": "กรีนการ์เด้น น้ำส้มพร้อมเนื้อส้ม 100% 1000 มล."
+      },
+      "volumeMl": 1000,
+      "rank": 2,
+      "channels": [
+        "Lotus’s"
+      ],
+      "reason": {
+        "zh": "Lotus’s",
+        "en": "Lotus’s",
+        "th": "Lotus’s"
+      },
+      "price": {
+        "TH": 93
+      },
+      "source": "https://shopping.lotuss.com/th/product/51460581",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-tipco-homsuwan-pineapple-juice-970",
+      "material": "pineapple_juice",
+      "name": {
+        "zh": "Tipco 菠萝汁",
+        "en": "Tipco Homsuwan Pineapple Juice",
+        "th": "ทิปโก้ น้ำสับปะรดหอมสุวรรณ 100% 970 มล."
+      },
+      "volumeMl": 970,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 99
+      },
+      "source": "https://www.bigc.co.th/product/tipco-pineapple-juice-homsuwan-100-970-ml.55216",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-lipton-lemon-iced-tea-245",
+      "material": "lemon_tea",
+      "name": {
+        "zh": "立顿柠檬冰茶",
+        "en": "Lipton Lemon Iced Tea",
+        "th": "ลิปตัน เลมอนไอซ์ที กระป๋อง 245 มล."
+      },
+      "volumeMl": 245,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 14
+      },
+      "source": "https://www.bigc.co.th/product/lipton-lemon-iced-tea-can-245-ml-8858998585014.2462004",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-tea-plus-unsweetened-oolong-500",
+      "material": "oolong_tea",
+      "name": {
+        "zh": "三得利无糖乌龙茶",
+        "en": "Tea Plus Unsweetened Oolong",
+        "th": "ทีพลัส ชาอู่หลง สูตรไม่มีน้ำตาล 500 มล."
+      },
+      "volumeMl": 500,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 25
+      },
+      "source": "https://www.bigc.co.th/product/tea-plus-oolong-tea-no-sugar-500-ml-8858998589289.12927188",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-rock-mountain-soda-water-325",
+      "material": "soda",
+      "name": {
+        "zh": "Rock Mountain 苏打水",
+        "en": "Rock Mountain Soda Water",
+        "th": "ร็อคเมาเท็น เครื่องดื่มโซดา 325 มล."
+      },
+      "volumeMl": 325,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 8
+      },
+      "source": "https://www.bigc.co.th/product/rock-mountain-soda-water-size-325-ml.18328",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-smile-apple-juice-1000",
+      "material": "apple_juice",
+      "name": {
+        "zh": "Smile 苹果汁",
+        "en": "Smile Apple Juice",
+        "th": "สไมล์ น้ำแอปเปิ้ล 100% แบบขวด 1 ล."
+      },
+      "volumeMl": 1000,
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 124
+      },
+      "source": "https://www.bigc.co.th/product/smile-100-apple-juice-1000-ml.44741",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-chang-620",
+      "material": "beer",
+      "name": {
+        "zh": "象牌啤酒",
+        "en": "Chang",
+        "th": "เบียร์ช้าง"
+      },
+      "channels": [
+        "7-Eleven"
+      ],
+      "rank": 1,
+      "reason": {
+        "zh": "7-Eleven · 部分门店",
+        "en": "7-Eleven · Selected stores",
+        "th": "7-Eleven · บางสาขา"
+      },
+      "source": "https://www.cktravels.com/7-eleven-thailand-beer/",
+      "volumeMl": 620,
+      "price": {
+        "TH": 59
+      },
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-leo-620",
+      "material": "beer",
+      "name": {
+        "zh": "利奥啤酒",
+        "en": "Leo",
+        "th": "เบียร์ลีโอ"
+      },
+      "channels": [
+        "7-Eleven"
+      ],
+      "rank": 1,
+      "reason": {
+        "zh": "7-Eleven · 部分门店",
+        "en": "7-Eleven · Selected stores",
+        "th": "7-Eleven · บางสาขา"
+      },
+      "source": "https://www.cktravels.com/7-eleven-thailand-beer/",
+      "volumeMl": 620,
+      "price": {
+        "TH": 59
+      },
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-singha-330",
+      "material": "beer",
+      "name": {
+        "zh": "辛哈啤酒",
+        "en": "Singha",
+        "th": "เบียร์สิงห์"
+      },
+      "channels": [
+        "7-Eleven"
+      ],
+      "rank": 1,
+      "reason": {
+        "zh": "7-Eleven · 部分门店",
+        "en": "7-Eleven · Selected stores",
+        "th": "7-Eleven · บางสาขา"
+      },
+      "source": "https://www.cktravels.com/7-eleven-thailand-beer/",
+      "volumeMl": 330,
+      "price": {
+        "TH": 41
+      },
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-gordons",
+      "material": "gin",
+      "name": {
+        "zh": "哥顿金酒",
+        "en": "Gordon’s Gin",
+        "th": "จิน กอร์ดอนส์"
+      },
+      "channels": [
+        "7-Eleven"
+      ],
+      "rank": 1,
+      "reason": {
+        "zh": "7-Eleven · 部分门店",
+        "en": "7-Eleven · Selected stores",
+        "th": "7-Eleven · บางสาขา"
+      },
+      "source": "https://www.cktravels.com/7-eleven-thailand-beer/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-smirnoff",
+      "material": "vodka",
+      "name": {
+        "zh": "斯米诺伏特加",
+        "en": "Smirnoff Vodka",
+        "th": "วอดก้า สเมอร์นอฟ"
+      },
+      "channels": [
+        "7-Eleven"
+      ],
+      "rank": 1,
+      "reason": {
+        "zh": "7-Eleven · 部分门店",
+        "en": "7-Eleven · Selected stores",
+        "th": "7-Eleven · บางสาขา"
+      },
+      "source": "https://www.cktravels.com/7-eleven-thailand-beer/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-absolut",
+      "material": "vodka",
+      "name": {
+        "zh": "绝对伏特加",
+        "en": "Absolut Vodka",
+        "th": "วอดก้า แอบโซลูท"
+      },
+      "channels": [
+        "7-Eleven"
+      ],
+      "rank": 1,
+      "reason": {
+        "zh": "7-Eleven · 部分门店",
+        "en": "7-Eleven · Selected stores",
+        "th": "7-Eleven · บางสาขา"
+      },
+      "source": "https://www.cktravels.com/7-eleven-thailand-beer/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-jw-red",
+      "material": "scotch",
+      "name": {
+        "zh": "尊尼获加红牌",
+        "en": "Johnnie Walker Red Label",
+        "th": "จอห์นนี่ วอล์กเกอร์ เรด เลเบิ้ล"
+      },
+      "channels": [
+        "7-Eleven"
+      ],
+      "rank": 1,
+      "reason": {
+        "zh": "7-Eleven · 部分门店",
+        "en": "7-Eleven · Selected stores",
+        "th": "7-Eleven · บางสาขา"
+      },
+      "source": "https://www.cktravels.com/7-eleven-thailand-beer/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-jw-black",
+      "material": "scotch",
+      "name": {
+        "zh": "尊尼获加黑牌",
+        "en": "Johnnie Walker Black Label",
+        "th": "จอห์นนี่ วอล์กเกอร์ แบล็ก เลเบิ้ล"
+      },
+      "channels": [
+        "7-Eleven"
+      ],
+      "rank": 1,
+      "reason": {
+        "zh": "7-Eleven · 部分门店",
+        "en": "7-Eleven · Selected stores",
+        "th": "7-Eleven · บางสาขา"
+      },
+      "source": "https://www.cktravels.com/7-eleven-thailand-beer/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-chivas-12",
+      "material": "scotch",
+      "name": {
+        "zh": "芝华士12年",
+        "en": "Chivas Regal 12",
+        "th": "ชีวาส รีกัล 12 ปี"
+      },
+      "channels": [
+        "7-Eleven"
+      ],
+      "rank": 1,
+      "reason": {
+        "zh": "7-Eleven · 部分门店",
+        "en": "7-Eleven · Selected stores",
+        "th": "7-Eleven · บางสาขา"
+      },
+      "source": "https://www.cktravels.com/7-eleven-thailand-beer/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-st-henri",
+      "material": "brandy",
+      "name": {
+        "zh": "圣亨利 VSOP 白兰地",
+        "en": "St Henri VSOP Brandy",
+        "th": "บรั่นดี เซนต์ อองรี VSOP"
+      },
+      "channels": [
+        "7-Eleven"
+      ],
+      "rank": 1,
+      "reason": {
+        "zh": "7-Eleven · 部分门店",
+        "en": "7-Eleven · Selected stores",
+        "th": "7-Eleven · บางสาขา"
+      },
+      "source": "https://www.cktravels.com/7-eleven-thailand-beer/",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-lime-bigc",
+      "material": "lime",
+      "name": {
+        "zh": "青柠 4颗装（榨汁）",
+        "en": "Fresh limes (4)",
+        "th": "มะนาว แพ็ค 4 ลูก"
+      },
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 59
+      },
+      "source": "https://www.bigc.co.th/product/lime-pack-of-4.24808",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-simple-syrup-bigc",
+      "material": "simple_syrup",
+      "name": {
+        "zh": "Mitr Phol 蔗糖糖浆",
+        "en": "Mitr Phol Cane Syrup",
+        "th": "มิตรผล น้ำเชื่อม 800 มล."
+      },
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 44
+      },
+      "source": "https://www.bigc.co.th/product/mitrphol-natural-cane-syrup-800-ml.976",
+      "volumeMl": 800,
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-honey-bigc",
+      "material": "honey",
+      "name": {
+        "zh": "Doi Kham 蜂蜜 230g × 6（需调成糖浆）",
+        "en": "Doi Kham Honey 230g × 6 (make syrup)",
+        "th": "ดอยคำ น้ำผึ้ง 100% 230 ก. แพ็ค 6 ชิ้น"
+      },
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 375
+      },
+      "source": "https://www.bigc.co.th/product/doikham-honey-100-230-g-pack-6-pcs.4388415",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-sugar-bigc",
+      "material": "sugar",
+      "name": {
+        "zh": "Mitr Phol 白砂糖 1kg",
+        "en": "Mitr Phol White Sugar 1kg",
+        "th": "มิตรผล น้ำตาลทรายขาวบริสุทธิ์ 1 กก."
+      },
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 27
+      },
+      "source": "https://www.bigc.co.th/product/mitrphol-sugar-white-color-1-kg.562",
+      "checkedAt": "2026-12-31"
+    },
+    {
+      "id": "th-salt-bigc",
+      "material": "salt",
+      "name": {
+        "zh": "Prung Thip 食盐 500g",
+        "en": "Prung Thip Salt 500g",
+        "th": "ปรุงทิพย์ เกลือ 500 ก."
+      },
+      "rank": 2,
+      "channels": [
+        "Big C"
+      ],
+      "reason": {
+        "zh": "Big C",
+        "en": "Big C",
+        "th": "Big C"
+      },
+      "price": {
+        "TH": 9
+      },
+      "source": "https://www.bigc.co.th/product/prung-thip-iodized-table-salt-500-g.1757",
+      "checkedAt": "2026-12-31"
     }
   ]
 }

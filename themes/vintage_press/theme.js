@@ -158,6 +158,7 @@ function open(id, fl, how) {
 }
 
 const VP = window.VP = {
+  posterURL: printURL,
   home: () => go("home"),
   back() { const f = cur.from; if (view === "recipe" && (f === "cab" || f === "rec")) { go("home"); document.querySelector(`nav button[data-t="${f}"]`).click(); } else go(view === "recipe" && f === "shake" ? "shake" : "home"); },
   flavor(fid, how) { open(draw(fid), fid, how || fid); },

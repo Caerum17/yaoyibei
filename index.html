@@ -212,6 +212,30 @@ html.theme-boot body>*{visibility:hidden}
 @media(max-width:345px){header h1{font-size:18px}#themeBtn{padding:4px 7px}}
 .filter.many .chip{flex:none}
 .themeRow{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;text-align:left}
+#shelf.barGallery .continuous{display:contents}
+#shelf.barGallery .continuous .poured{flex:0 0 calc(100% / 3);scroll-snap-align:start}
+#t-cab #pager button#browseAll{display:flex;align-items:center;justify-content:center;gap:2cqw;width:auto;height:40px;font:inherit;opacity:1;white-space:nowrap}
+#browseLabel{font-size:3.2cqw;text-decoration:underline;text-underline-offset:3px}
+.bottleIndex button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left}
+.bottleIndex span{overflow-wrap:anywhere}
+.bottleIndex b{white-space:nowrap}
+#t-cab .pickGlass:focus .glassTitle{text-decoration:underline;text-underline-offset:3px}
+#t-cab #barPanel .bottleDetails{font-size:15px;padding:8px 0;border-block:1px solid var(--line);margin:6px 0}
+#t-cab #barPanel .bottleDetails div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#t-cab #barPanel .bottleDetails button{display:inline-block;width:auto;min-height:38px;overflow-wrap:anywhere;text-align:left}
+#t-cab #barPanel .bottleDetails .sampleDrink{font-size:14px;margin-right:14px}
+#t-cab #barPanel button.selectedRoll.cellarRoll{font-size:clamp(16px,4.9cqw,23px);padding:10px 6%;line-height:1.45;white-space:normal}
+.quickStock,.exactStock{margin-top:14px}
+.quickStock div{display:flex;gap:6px;margin-top:8px}
+.quickStock button{flex:1;border:1px solid var(--line);background:none;color:inherit;border-radius:6px;font:inherit;min-height:42px}
+.exactStock summary{cursor:pointer;padding:10px 0;font-weight:600}
+.ingredientDeal{border-top:1px solid var(--line);padding:4px 0 12px}
+.ingredientDeal summary{cursor:pointer;padding:13px 0;font-weight:700;line-height:1.55}
+.drinkStrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}
+.drinkStrip button{flex:0 0 39%;min-width:0;padding:0;color:inherit;background:transparent;border:0;font:inherit;text-align:left;scroll-snap-align:start;overflow-wrap:anywhere}
+.drinkStrip img{width:100%;height:auto;display:block;margin-bottom:6px;border-radius:3px}
+.buyGuide a{color:inherit;text-decoration:underline}
+#t-cab #barPanel .tonightCount.firstChoice{white-space:normal;font-size:5.6cqw;line-height:1.5}
 </style>
 <script>
 /* 界面主题：themes/<id>/theme.json 由 src/build.py 嵌进来。2027-01-01 起 DEFAULT_THEME 是经典版，Vintage Press 留作可选。
@@ -383,23 +407,36 @@ nav [data-t=cab]{order:3}
 #classicOpening .roll svg{width:15%;margin-left:auto}
 #classicOpening a{position:absolute;top:86%;height:5.6%;width:100%;display:grid;place-items:center;text-decoration:none;color:inherit;letter-spacing:.08em;font-size:3.7cqw}
 body:has(#t-shake.on.choosing){padding-bottom:0}
-body:has(#t-cab.on) header{position:absolute;inset:0 0 auto;z-index:3}
+/* A single safe-area origin. Reserve a normal-flow row for the brand and controls. */
+body:has(#t-cab.on){
+ --ch:max(670px,100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ --barTop:max(44px,.062 * var(--ch));
+ --barTitle:max(44px,.058 * var(--ch));
+ --barRail:max(36px,.036 * var(--ch));
+ --barOffset:calc(var(--barTop) + var(--barTitle) + var(--barRail) - .156 * var(--ch));
+ padding-top:env(safe-area-inset-top);
+}
+body:has(#t-cab.on) header{position:relative;z-index:3;padding:0 5.4%;display:grid;align-items:center;min-height:var(--barTop)}
+body:has(#t-cab.on) header .row{min-width:0}
+body:has(#t-cab.on) header h1:after{white-space:nowrap;font-size:min(6.5vw,32px)}
+body:has(#t-cab.on) header h1{overflow:hidden}
+body:has(#t-cab.on) main{display:flow-root}
 body:has(#t-cab.on){padding-bottom:0;background:#130706}
 body:has(#t-cab.on) nav{background:linear-gradient(transparent,#100504 60%)}
-#t-cab{--ch:max(670px,100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));position:relative;container-type:inline-size;margin:env(safe-area-inset-top) -18px 0;min-height:var(--ch);padding:calc(.062 * var(--ch)) 0 calc(var(--foot) + 16px);font-family:var(--serif);background:#130706 url("themes/classic/art/lounge.webp") center top/100% calc(.963 * var(--ch)) no-repeat}
+#t-cab{position:relative;container-type:inline-size;margin:calc(-1 * var(--barTop)) -18px 0;min-height:var(--ch);padding:var(--barTop) 0 calc(var(--foot) + 16px);font-family:var(--serif);background:#130706 url("themes/classic/art/lounge.webp") center var(--barOffset)/100% calc(.963 * var(--ch)) no-repeat}
 #t-cab button{appearance:none;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer}
 #t-cab button:disabled{cursor:default}
 #t-cab button:active:not(:disabled){opacity:.7}
-#t-cab .cabHead{margin:0 4% 0 5.5%;height:calc(.058 * var(--ch));justify-content:start;gap:2cqw}
+#t-cab .cabHead{margin:0 4% 0 5.5%;min-height:var(--barTitle);flex-wrap:wrap;justify-content:start;gap:2cqw}
 #t-cab h2{font:400 8.2cqw/1.2 var(--serif);letter-spacing:.04em}
-#cabCount{font-size:3.3cqw;color:#edd5bb;align-self:center}
+#t-cab #cabCount{font-size:3.3cqw;color:#edd5bb;align-self:center;min-height:36px}
 #t-cab #cabAdd{margin-left:auto;font-size:3.3cqw;min-height:42px}
 #t-cab #barAccount{width:36px;flex:none;display:grid}
-#typeRail{position:relative;margin-inline:5.5%;display:flex;justify-content:space-between;gap:2cqw;z-index:1;overflow:auto;scrollbar-width:none;white-space:nowrap;height:calc(.036 * var(--ch));align-items:center}
+#typeRail{position:relative;margin-inline:5.5%;display:flex;justify-content:space-between;gap:2cqw;z-index:1;overflow:auto;scrollbar-width:none;white-space:nowrap;min-height:var(--barRail);align-items:center}
 #typeRail::-webkit-scrollbar,.barGallery::-webkit-scrollbar{display:none}
 #t-cab #typeRail button{font-size:3.4cqw;min-height:32px;max-width:32%;overflow:hidden;text-overflow:ellipsis;color:#e2c8b5}
 #t-cab #typeRail [aria-pressed=true]{color:#fff5e2;text-decoration:underline;text-underline-offset:5px}
-#shelf.barGallery{position:absolute;top:calc(.156 * var(--ch));width:100%;height:calc(.421 * var(--ch));display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#shelf.barGallery{position:relative;width:100%;height:calc(.43 * var(--ch));display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .barShelf,.emptyBar{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;justify-content:center;padding-inline:6.8% 1.7%;align-items:end}
 #t-cab .emptyBar{align-items:center}
 #t-cab .emptyBar button{background:#1a070590;border:1px solid #fae7cc99;padding:15px 24px;font-size:5cqw}
@@ -417,13 +454,18 @@ body:has(#t-cab.on) nav{background:linear-gradient(transparent,#100504 60%)}
 #t-cab .editGlass{font:italic 3.05cqw Georgia,serif;width:100%;height:calc(.025 * var(--ch));color:#ebd1b8}
 #t-cab .low .editGlass{color:#ff997e}
 .editGlass svg{opacity:.7}
-#pager{position:absolute;top:calc(.575 * var(--ch));width:89%;left:5.5%;height:calc(.044 * var(--ch));align-items:center;justify-content:center;gap:1cqw}
+#pager{position:relative;width:89%;margin-inline:auto;min-height:max(40px,.044 * var(--ch));align-items:center;justify-content:center;gap:1cqw}
 #pager:not([hidden]){display:flex}
+#pager[hidden]+#barPanel{border-top:1px solid #fbe4ca66;padding-top:10px;margin-top:6px}
 #pager:before,#pager:after{content:'';height:1px;background:#fbe4ca66;flex:1}
 #layerNo{font:3.05cqw Georgia;letter-spacing:.17em;white-space:pre}
 #t-cab #pager button{font:5.6cqw Georgia;width:44px;height:40px}
-#pager button:disabled{opacity:.3}
-#t-cab #barPanel{border:0;padding:0;margin:calc(.464 * var(--ch)) 5.5% 0}
+#shelf.barGallery[data-paged=true]{touch-action:pan-y pinch-zoom;cursor:grab}
+#t-cab #shelf[data-paged=true] button{cursor:inherit}
+#t-cab #pager button:not(:focus-visible){opacity:.45;font-size:4.3cqw}
+#t-cab #pager button:disabled{opacity:.16}
+
+#t-cab #barPanel{border:0;padding:0;margin:0 5.5%}
 #t-cab .tonightCount,#t-cab .cellarNear,#t-cab .cellarRoll,#t-cab #cellarMixPreview button{display:flex;align-items:center;width:100%;text-align:left}
 #t-cab .tonightCount{font-size:6.35cqw;min-height:calc(.051 * var(--ch));white-space:pre}
 .tonightCount span,.cellarRoll svg,#cellarMixPreview small{margin-left:auto}
@@ -454,7 +496,7 @@ body:has(#t-cab.on) nav{background:linear-gradient(transparent,#100504 60%)}
 #t-cab .tonightCount{letter-spacing:.045em}
 #t-cab .tonightCount em{margin-inline:.13em}
 #t-cab .cellarRoll em{font-size:13.3cqw}
-#t-cab #barAccount{position:absolute;right:1.7%;top:calc(.026 * var(--ch) - 21px);z-index:5;opacity:.85}
+#t-cab #barAccount{position:absolute;right:1.7%;top:calc(var(--barTop) / 2 - 22px);z-index:5;opacity:.85}
 body:has(#t-cab.on) .hdBtns{margin-right:29px}
 #t-cab:lang(th) h2,#t-cab:lang(en) h2{font-size:6.4cqw}
 #t-cab:lang(th) .tonightCount{font-size:5.1cqw}
@@ -488,13 +530,13 @@ body:has(#t-cab.on) .hdBtns{pointer-events:auto}
   <p class="mute classicAge" style="text-align:center;font-size:12px" data-i18n="stAge"></p>
  </section>
  <section class="tab" id="t-cab">
-  <div class="cabHead"><h2 data-i18n="cab"></h2><span id="cabCount" hidden></span><button id="cabAdd" hidden onclick="editBottle(-1)"></button>
+  <div class="cabHead"><h2 data-i18n="cab"></h2><button id="cabCount" hidden onclick="browseBottles()"></button><button id="cabAdd" hidden onclick="editBottle(-1)"></button>
    <button id="barAccount" aria-haspopup="dialog" onclick="openBarAccount()">
     <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
    </button>
   </div>
   <div id="typeRail" hidden></div>
-  <div id="pager" hidden><button id="layerPrev" onclick="scrollLayer(-1)">‹</button><span id="layerNo" aria-live="polite"></span><button id="layerNext" onclick="scrollLayer(1)">›</button></div>
+  <div id="pager" hidden><button id="layerPrev" onclick="scrollLayer(-1)">‹</button><button id="browseAll" onclick="browseBottles()"><span id="layerNo" aria-live="polite"></span> <span id="browseLabel"></span></button><button id="layerNext" onclick="scrollLayer(1)">›</button></div>
   <div id="barPanel"></div>
   <div id="cellarMixPreview" hidden></div>
 
@@ -751,10 +793,73 @@ function barMatches(type){
  return {ready,near,groups:[...groups].sort((a,b)=>b[1].length-a[1].length)};
 }
 function readyIds(){return new Set(barMatches(null).ready.map(r=>r.id))}
-function barFeedback(before,updated=false){
+const cabinetWords={
+ zh:['用{0}摇一杯','编辑酒瓶','容量、余量和照片','满瓶','快喝完','已喝完','今晚，又多了 {0} 种可能。','暂时没有能调的酒款','剩余'],
+ en:['Shake with {0}','Edit bottle','Size, remaining amount & photo','Full','Almost empty','Empty','{0} more to try tonight','No drinks ready yet','Left'],
+ th:['เขย่าด้วย{0}','แก้ไขขวด','ขนาด ปริมาณคงเหลือ และรูป','เต็มขวด','ใกล้หมด','หมดแล้ว','คืนนี้ทำเพิ่มได้อีก {0} เมนู','ยังไม่มีเมนูที่ทำได้','เหลือ']
+};
+const cw=(i,x)=>cabinetWords[LANG][i].replace('{0}',x);
+let focusBottle=null,returnSlot=0;
+function bottleDetails(list){
+ if(!barType)return '';
+ const i=S.bottles.indexOf(focusBottle);
+ const edit=i>=0&&focusBottle.type===barType?`<button onclick="editBottle(${i})">${cw(1)} ${barArrow}</button>`:'';
+ return `<div class="bottleDetails"><div><button onclick="selectBarType(-1)">${esc(nm(barType))} ×</button>${edit}</div>
+ ${list.length?list.slice(0,3).map(r=>`<button class="sampleDrink" onclick="showRecipe('${r.id}')">${esc(rname(r))} ›</button>`).join(''):cw(7)}</div>`;
+}
+function updateFillHint(){
+ const size=Number($('#fSize').value)||700,left=Number($('#fLeft').value);
+ $('#fillHint').textContent=cw(8)+' '+left+' / '+size+' ml';
+}
+function quickFill(mark){
+ const left=$('#fLeft'),size=Number(left.max);
+ left.value=mark===0?size:mark===1?Math.min(size,Math.max(1,Math.round(size*.1))):0;
+ $('#fLeftV').textContent=left.value;updateFillHint();
+}
+let shelfAudio;
+function landingSound(){
+ try{
+   const Audio=window.AudioContext||window.webkitAudioContext;
+   if(!Audio)return;
+   const audio=shelfAudio||(shelfAudio=new Audio());
+   if(audio.state==='suspended')audio.resume().catch(()=>{});
+   const start=audio.currentTime+.26;
+   // Brief wooden impact with two glass resonances.
+   for(const [hz,volume,decay] of [[138,.055,.08],[1680,.014,.18],[2825,.006,.12]]){
+     const tone=audio.createOscillator(),gain=audio.createGain();
+     tone.frequency.value=hz;
+     gain.gain.setValueAtTime(.00001,start);
+     gain.gain.exponentialRampToValueAtTime(volume,start+.004);
+     gain.gain.exponentialRampToValueAtTime(.00001,start+decay);
+     tone.connect(gain);gain.connect(audio.destination);
+     tone.start(start);tone.stop(start+decay);
+   }
+ }catch{/* Audio is optional. */}
+}
+function celebrate(before,newBottle){
+ if(!galleryTheme()||!$('#t-cab').classList.contains('on')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(newBottle){
+   landingSound();
+   const bottle=$('#shelf').querySelector('[data-slot="'+(S.bottles.length-1)+'"]');
+   bottle?.animate?.([{transform:'translateY(-10px)',opacity:0},{transform:'translateY(1px)',opacity:1,offset:.8},{transform:'translateY(0)'}],{duration:420,easing:'ease-out'});
+ }
+ const count=$('#barPanel').querySelector('.tonightCount em');
+ const total=barMatches(null).ready.length;
+ if(!count||barType||total<=before.size||typeof requestAnimationFrame!=='function')return;
+ const start=performance.now();
+ function tick(now){
+   if(!count.isConnected)return;
+   const progress=Math.max(0,Math.min(1,(now-start)/550));
+   count.textContent=Math.round(before.size+(total-before.size)*progress);
+   if(progress<1)requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+}
+function barFeedback(before,updated=false,newBottle=false){
+ celebrate(before,newBottle);
  barGains=barMatches(null).ready.filter(r=>!before.has(r.id)).map(r=>r.id);
  if(!barGains.length){toast(updated?bw('changed'):t('saved'));return}
- toast(bw('gain',barGains.length),5500);
+ toast(cw(6,barGains.length),5500);
  const link=document.createElement('button');
  link.textContent=bw('see')+' →';
  link.onclick=()=>{ $('#toast').style.display='none';barList(true) };
@@ -766,9 +871,12 @@ function barList(fresh=false){
 }
 function selectBarType(i){
  const type=S.bottles[i]?.type;
- shelfIndex=0;barType=type&&type!==barType?type:null;
+ if(!barType)returnSlot=shelfIndex;
+ barType=type&&type!==barType?type:null;
+ focusBottle=barType?S.bottles[i]:null;
+ shelfIndex=barType?0:returnSlot;
  renderShelf();
- if(THEME!=='classic')$('#barPanel').scrollIntoView({block:'nearest'});
+ if(!galleryTheme())$('#barPanel').scrollIntoView({block:'nearest'});
 }
 function barDraw(){
  if(busy)return;
@@ -794,6 +902,15 @@ const studioNames={dark_rum:'朗姆酒',scotch:'威士忌',brandy:'白兰地',te
 function glassName(k){
  return LANG==='zh'&&studioNames[k]?studioNames[k]:nm(k);
 }
+const pressSheets={"gin":[145,63,330,654,"print0",2172,724],"scotch":[536,74,354,643,"print0",2172,724],"vodka":[942,14,296,702,"print0",2172,724],"aperol":[1312,16,309,701,"print0",2172,724],"white_rum":[1676,116,363,601,"print0",2172,724],"bourbon":[70,64,361,654,"print1",2172,724],"amaretto":[497,59,418,659,"print1",2172,724],"coffee_liqueur":[975,71,315,645,"print1",2172,724],"sweet_vermouth":[1370,5,329,714,"print1",2172,724],"triple_sec":[1772,44,320,673,"print1",2172,724],"dry_vermouth":[215,13,241,701,"print2",2172,724],"campari":[588,21,251,691,"print2",2172,724],"irish_cream":[922,96,333,617,"print2",2172,724],"sparkling_wine":[1335,11,248,704,"print2",2172,724],"beer":[1717,73,220,641,"print2",2172,724],"dark_rum":[74,239,429,712,"print3",1536,1024],"brandy":[529,190,484,761,"print3",1536,1024],"tequila":[1078,29,360,922,"print3",1536,1024]};
+const galleryTheme=()=>THEME==='classic'||THEME==='vintage_press';
+function pressArt(type){
+ const frame=pressSheets[type];
+ if(!frame)return '';
+ const [x,y,w,h,sheet,W,H]=frame;
+ const width=Math.min(32,69*w/h);
+ return `<span class="still" style="--bw:${width}cqw;--ratio:${w}/${h};--aspect:${w/h}"><i style="background-image:var(--${sheet});background-size:${W/w*100}% ${H/h*100}%;background-position:${x/(W-w)*100}% ${y/(H-h)*100}%"></i></span>`;
+}
 function studioArt(type){
  const cut=cuts[type];
  if(!cut&&!studioSheets[type])return '';
@@ -812,31 +929,94 @@ function allBarTypes(){
 }
 const studioSheets={"gin":[68,39,309,710,"flight0",1983,793,0.318],"scotch":[430,80,353,669,"flight0",1983,793,0.263],"vodka":[843,22,294,727,"flight0",1983,793,0.318],"aperol":[1183,56,375,693,"flight0",1983,793,0.257],"white_rum":[1601,93,320,655,"flight0",1983,793,0.285],"bourbon":[55,70,379,665,"flight1",1983,793,0.244],"amaretto":[459,46,374,691,"flight1",1983,793,0.257],"coffee_liqueur":[858,67,306,669,"flight1",1983,793,0.304],"sweet_vermouth":[1201,33,346,704,"flight1",1983,793,0.283],"triple_sec":[1566,38,384,698,"flight1",1983,793,0.252],"dry_vermouth":[48,45,323,731,"flight2",1923,818,0.315],"campari":[417,79,288,695,"flight2",1923,818,0.318],"irish_cream":[735,110,377,666,"flight2",1923,818,0.245],"sparkling_wine":[1145,25,300,751,"flight2",1923,818,0.318],"beer":[1495,97,401,680,"flight2",1923,818,0.235]};
 // Personal bar. Shelf navigation is independent of the recipe filter.
-let shelfIndex=0, shelfCount=1, pressedBottle=null, blockTap=false;
+let shelfIndex=0, shelfCount=1, shelfTotal=0, pressedBottle=null, blockTap=false;
 const cellarText={
- zh:['瓶','添加酒瓶','全部','今晚能调 {0} 款','用酒柜摇一杯','手边的辅料','管理','上一层','下一层','添加第一瓶酒','轻点酒瓶筛选，长按编辑','选择家里的辅料','完成','只差一样 · {0} 款','选择酒种'],
- en:['bottles','Add bottle','All','{0} ready tonight','From my bar','Mixers','Manage','Previous shelf','Next shelf','Add your first bottle','Tap to filter · Hold to edit','Choose your mixers','Done','One away · {0}','Bottle types'],
- th:['ขวด','เพิ่มขวด','ทั้งหมด','คืนนี้ทำได้ {0} เมนู','จากบาร์ของฉัน','มิกเซอร์','จัดการ','ชั้นก่อนหน้า','ชั้นถัดไป','เพิ่มขวดแรก','แตะเพื่อกรอง กดค้างเพื่อแก้ไข','เลือกมิกเซอร์','เสร็จ','ขาดอีกอย่าง · {0} เมนู','ชนิดเหล้า']
+ zh:['瓶','添加酒瓶','全部','今晚能调 {0} 款','用酒柜摇一杯','手边的辅料','管理','上一瓶','下一瓶','添加第一瓶酒','轻点酒瓶筛选，长按编辑','选择家里的辅料','完成','只差一样 · {0} 款','选择酒种'],
+ en:['bottles','Add bottle','All','{0} ready tonight','From my bar','Mixers','Manage','Previous bottle','Next bottle','Add your first bottle','Tap to filter · Hold to edit','Choose your mixers','Done','One away · {0}','Bottle types'],
+ th:['ขวด','เพิ่มขวด','ทั้งหมด','คืนนี้ทำได้ {0} เมนู','จากบาร์ของฉัน','มิกเซอร์','จัดการ','ขวดก่อนหน้า','ขวดถัดไป','เพิ่มขวดแรก','แตะเพื่อกรอง กดค้างเพื่อแก้ไข','เลือกมิกเซอร์','เสร็จ','ขาดอีกอย่าง · {0} เมนู','ชนิดเหล้า']
 };
 const ct=(i,n)=>cellarText[LANG][i].replace('{0}',n);
-function cellarPanel(ready,near,best){
+const barArrow='<svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16L16 4M5 4H16V15"/></svg>';
+function cellarPanel(list,near,best){
+ if(!S.bottles.length&&!list.length){
+   $('#barPanel').innerHTML=`<button class="tonightCount firstChoice" onclick="starterBar()">${inkMark('first',shop(0))}<span>›</span></button><button class="cellarNear" onclick="editMixers()">${shop(1)} ${barArrow}</button>${best?`<button class="cellarNear" onclick="openNear()">${esc(bw("add",nm(best[0]),best[1].length))} ${barArrow}</button>`:""}`;
+   return;
+ }
+ const ready=list.length;
  const row=ct(3,'#').split('#');
  $('#barPanel').innerHTML=`<button class="tonightCount" onclick="barList()" ${ready?'':'disabled'}>${row[0]}<em>${ready}</em>${row[1]}<span>⟶</span></button>
- <button class="cellarNear" onclick="openNear(true)" ${near?'':'disabled'}>${best?esc(bw('add',nm(best[0]),best[1].length))+' ↗':esc(!S.bottles.length?bw('empty'):ready?ct(10):bw('more'))}${near?`<small class="nearTotal">${ct(13,near)}</small>`:''}</button>
- <button class="cellarRoll" onclick="barDraw()" ${ready?'':'disabled'}><em>Shake</em>${ct(4)}<svg viewBox="0 0 80 26" stroke="currentColor" fill="none"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button>`;
+ ${!S.bottles.length?'<button class="cellarNear" onclick="starterBar()">'+shop(0)+' ›</button>':''}${bottleDetails(list)}<button class="cellarNear" onclick="openNear(true)" ${near?'':'disabled'}>${best?esc(bw('add',nm(best[0]),best[1].length))+' '+barArrow:esc(!S.bottles.length?bw('empty'):ready?ct(10):bw('more'))}${near?`<small class="nearTotal">${ct(13,near)}</small>`:''}</button>
+ <button class="cellarRoll ${barType?'selectedRoll':''}" onclick="barDraw()" ${ready?'':'disabled'}>${barType?esc(cw(0,glassName(barType))):inkMark('titleRoll','<em>Shake</em>'+ct(4))}<svg viewBox="0 0 80 26" stroke="currentColor" fill="none"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button>`;
 }
-function shelfGroups(){
- const groups=[];
+function shelfSlots(){
+ return S.bottles.flatMap((b,i)=>!barType||b.type===barType?[i]:[]);
+}
+function browseLabel(){
+ return ({zh:'查看全部',en:'View all',th:'ดูทั้งหมด'})[LANG];
+}
+const inkWidth=1254;
+const inkFrames={cab:[469,39,490,166],glass:[0,342,962,588],add:[0,932,962,185],first:[34,1121,912,200],
+ titleAll:[196,70,890,244],titleMix:[130,384,1012,226],titleMore:[206,676,850,238],titleRoll:[58,981,1148,229]};
+// Fixed artwork is cropped by layout. The underlying label stays accessible and survives a failed load.
+const pressMode=()=>THEME==='vintage_press';
+function inkMark(key,label){
+ if(!pressMode()||(LANG!=='zh'&&key!=='glass'))return label;
+ const [x,y,w,h]=inkFrames[key],sheet=key.startsWith('title');
+ const W=sheet?inkWidth:962;
+ return `<span class="inkMark ink-${key}" style="aspect-ratio:${w}/${h}"><span>${label}</span><img alt="" draggable="false" src="themes/vintage_press/art/${sheet?'cabinet-heads':'cabinet-plate'}.webp" style="width:${100*W/w}%;left:${-100*x/w}%;top:${-100*y/h}%" onload="this.parentElement.classList.add('printed')" onerror="this.parentElement.classList.add('noInk')"></span>`;
+}
+function cabinetLabel(i){
+ return ({zh:['全部酒瓶','基酒','利口酒与味美思','啤酒与起泡酒','搜索酒名或品牌','常用','果汁与水果','气泡饮料','茶、咖啡与奶','糖浆与其他','再买一样','没有匹配的酒瓶'],
+ en:['All bottles','Spirits','Liqueurs & vermouth','Beer & sparkling wine','Search bottles or brands','Essentials','Fruit & juice','Fizzy mixers','Tea, coffee & milk','Syrups & more','One more ingredient','No matching bottles'],
+ th:['ขวดทั้งหมด','เหล้าหลัก','ลิเคียวร์และเวอร์มุท','เบียร์และสปาร์กลิงไวน์','ค้นหาชื่อหรือยี่ห้อ','ใช้บ่อย','ผลไม้และน้ำผลไม้','เครื่องดื่มซ่า','ชา กาแฟ และนม','ไซรัปและอื่น ๆ','เพิ่มอีกอย่าง','ไม่พบขวดที่ค้นหา']})[LANG][i];
+}
+function bottleGroup(k){
+ return ['beer','sparkling_wine'].includes(k)?3:I[k].type==='spirit'?1:2;
+}
+function bottleRows(query=''){
+ const needle=query.trim().toLowerCase();
+ const sections=[[],[],[],[]];
  S.bottles.forEach((b,i)=>{
-   if(barType&&b.type!==barType)return;
-   if(!groups.length||groups[groups.length-1].length===3)groups.push([]);
-   groups[groups.length-1].push(i);
+   const name=nm(b.type);
+   if(![name,b.brand||'',I[b.type].name,b.type].join(' ').toLowerCase().includes(needle))return;
+   const art=safeImg(b.photo)?`<img src="${safeImg(b.photo)}" alt="">`:pressArt(b.type);
+   sections[bottleGroup(b.type)].push(`<div class="stockRow"><button onclick="locateBottle(${i})"><span class="inkBottle">${art}</span><span>${esc(b.brand||name)}<small>${b.brand?esc(name)+' · ':''}${Math.round(b.left)} ml</small></span></button><button onclick="editBottle(${i})">${cw(1)}</button></div>`);
  });
- return groups;
+ return sections.map((rows,i)=>rows.length?`<h4>${cabinetLabel(i)} · ${rows.length}</h4>${rows.join('')}`:'').join('')||`<p>${cabinetLabel(11)}</p>`;
+}
+function mixerSections(mix){
+ const sets=[['soda','tonic','cola','sprite','lime','lemon','orange_juice','simple_syrup'],
+ ['pineapple_juice','apple_juice','cranberry_juice','grapefruit_juice','tomato_juice','lychee_juice','coconut_water','mint'],
+ ['ginger_ale','ginger_beer','energy_drink'],
+ ['milk','cream','espresso','yogurt_drink','green_tea','oolong_tea','lemon_tea','coconut_cream']];
+ const used=new Set(sets.flat());
+ sets.push(mix.filter(k=>!used.has(k)));
+ return sets.map((keys,i)=>`<section><h4>${cabinetLabel(i+5)}</h4><div class="chips">${keys.filter(k=>mix.includes(k)).map(k=>{
+   const on=S.mixers.includes(k);
+   return `<button class="chip ${on?'on':''}" aria-pressed="${on}" onclick="toggleMix('${k}')">${on?'✓ ':''}${ingName(k)}</button>`;
+ }).join('')}</div></section>`).join('');
+}
+function browseBottles(){
+ if(pressMode()){
+   const name=cabinetLabel(0),hint=cabinetLabel(4);
+   openSheet(`<div class="acctHeading"><h3>${inkMark('titleAll',name)} · ${S.bottles.length}</h3><button onclick="closeSheet()" aria-label="${ct(12)}">×</button></div>
+   <input type="search" placeholder="${hint}" aria-label="${hint}" oninput="document.getElementById('stockList').innerHTML=bottleRows(this.value)">
+   <div class="inkCatalog" id="stockList">${bottleRows()}</div>`);
+   return;
+ }
+ const rows=S.bottles.map((b,i)=>`<button onclick="locateBottle(${i})"><span>${i+1}. ${esc(b.brand||nm(b.type))}${b.brand?' · '+esc(nm(b.type)):''}</span><b>${Math.round(b.left)} ml ›</b></button>`).join('');
+ openSheet(`<div class="acctHeading"><h3>${t('cab')} · ${S.bottles.length}</h3><button onclick="closeSheet()" aria-label="${ct(12)}">×</button></div><div class="bottleIndex">${rows}</div>`);
+}
+function locateBottle(i){
+ closeSheet();
+ barType=null;shelfIndex=Math.max(0,i-1);
+ renderShelf();
+ const target=$('#shelf').querySelector('[data-slot="'+i+'"]');
+ target?.focus?.({preventScroll:true});
 }
 function shelfCard(i){
  const b=S.bottles[i],pct=Math.max(0,Math.min(1,b.left/b.size)),label=esc(b.brand||glassName(b.type));
- const art=safeImg(b.photo)?`<img class="userBottle" src="${safeImg(b.photo)}" alt="">`:(SKIN==='collector'&&!liquidView&&studioArt(b.type))||bottleSVG(b.type,pct);
+ const art=safeImg(b.photo)?`<img class="userBottle" src="${safeImg(b.photo)}" alt="">`:(SKIN==='collector'&&(THEME==='vintage_press'?pressArt(b.type):!liquidView&&studioArt(b.type)))||bottleSVG(b.type,pct);
  const wide=['brandy','aperol','coffee_liqueur','irish_cream','tequila'].includes(b.type);
  return `<div class="bottle poured ${wide?'wideGlass':''} ${pct<.15?'low':''}">
  <button class="pickGlass" data-slot="${i}" aria-label="${esc(bw('choose',nm(b.type)))}" aria-pressed="${barType===b.type}" onclick="pickGlass(${i},event)">
@@ -850,35 +1030,105 @@ function pickGlass(i,e){
 function updatePager(n){
  shelfIndex=Math.min(shelfCount-1,Math.max(0,n));
  const fmt=x=>String(x).padStart(2,'0');
- $('#layerNo').textContent=fmt(shelfIndex+1)+'  /  '+fmt(shelfCount);
+ $('#layerNo').textContent=fmt(shelfIndex+1)+'–'+fmt(Math.min(shelfIndex+3,shelfTotal))+' / '+fmt(shelfTotal);
  $('#layerPrev').disabled=shelfIndex===0;
  $('#layerNext').disabled=shelfIndex===shelfCount-1;
 }
 function scrollLayer(delta){
  const el=$('#shelf');
  updatePager(shelfIndex+delta);
- el.scrollTo({left:el.clientWidth*shelfIndex,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ el.scrollTo({left:el.clientWidth*shelfIndex/3,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
 function restoreLayer(){
  const el=$('#shelf');
- if(THEME==='classic'&&el.clientWidth)el.scrollLeft=el.clientWidth*shelfIndex;
+ if(galleryTheme()&&el.clientWidth)el.scrollLeft=el.clientWidth*shelfIndex/3;
 }
 function editMixers(){
- openSheet(`<div class="acctHeading"><h3>${ct(5)}</h3><button onclick="closeSheet()" aria-label="${ct(12)}">×</button></div>
+ openSheet(`<div class="acctHeading"><h3>${inkMark('titleMix',ct(5))}</h3><button onclick="closeSheet()" aria-label="${ct(12)}">×</button></div>
  <div id="cellarMix" class="chips"></div><button class="btn ghost" onclick="closeSheet()">${ct(12)}</button>`);
  renderCellarMix();
 }
 function renderCellarMix(){
  const mix=Object.keys(I).filter(k=>I[k].type==='mixer'&&!ALWAYS.includes(k)),own=mix.filter(k=>S.mixers.includes(k));
- $('#cellarMixPreview').innerHTML=`<button onclick="editMixers()"><span>${ct(5)}</span><small>${ct(6)} ↗</small></button><div>${own.length?own.map(k=>esc(nm(k))).join('　/　'):ct(11)}</div>`;
+ $('#cellarMixPreview').innerHTML=`<button onclick="editMixers()">${inkMark('titleMix',ct(5))}<small>${ct(6)} ${barArrow}</small></button><div>${own.length?own.map(k=>esc(nm(k))).join('　/　'):ct(11)}</div>`;
  const panel=$('#cellarMix');
- if(panel)panel.innerHTML=mix.map(k=>`<button class="chip ${own.includes(k)?'on':''}" aria-pressed="${own.includes(k)}" onclick="toggleMix('${k}')">${ingName(k)}</button>`).join('');
+ if(panel)panel.innerHTML=pressMode()?mixerSections(mix):mix.map(k=>`<button class="chip ${own.includes(k)?'on':''}" aria-pressed="${own.includes(k)}" onclick="toggleMix('${k}')">${ingName(k)}</button>`).join('');
+}
+// Leave vertical scrolling and pinch zoom to the browser. Capture only a horizontal drag.
+function bindShelfDrag(el){
+ const reset=()=>{
+   clearTimeout(pressedBottle?.timer);
+   pressedBottle=null;
+   el.style.removeProperty('scroll-snap-type');
+   el.style.removeProperty('cursor');
+ };
+ reset();
+ el.dataset.paged=String(shelfCount>1);
+ el.ondragstart=()=>false;
+ if(!el.dataset.dragBound){
+   el.dataset.dragBound='1';
+   el.addEventListener('click',e=>{
+     if(blockTap&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+   },true);
+ }
+ el.onpointerdown=e=>{
+   if(e.isPrimary===false||e.button!==0)return;
+   reset();blockTap=false;
+   const btn=e.target.closest('[data-slot]');
+   const p=pressedBottle={id:e.pointerId,x:e.clientX,y:e.clientY,left:el.scrollLeft,
+     lastX:e.clientX,lastTime:e.timeStamp,speed:0};
+   if(btn)p.timer=setTimeout(()=>{
+     if(pressedBottle!==p||p.drag)return;
+     blockTap=true;reset();editBottle(Number(btn.dataset.slot));
+   },550);
+ };
+ el.onpointermove=e=>{
+   const p=pressedBottle;
+   if(!p||p.id!==e.pointerId)return;
+   const dx=e.clientX-p.x,dy=e.clientY-p.y;
+   if(!p.drag){
+     if(Math.hypot(dx,dy)<8)return;
+     clearTimeout(p.timer);blockTap=true;
+     if(Math.abs(dx)<=Math.abs(dy)||shelfCount<2){reset();return}
+     p.drag=true;
+     el.setPointerCapture(e.pointerId);
+     el.style.setProperty('scroll-snap-type','none');
+     el.style.setProperty('cursor','grabbing');
+   }
+   const dt=e.timeStamp-p.lastTime;
+   if(dt>0){
+     p.speed=(p.lastX-e.clientX)/dt;
+     p.lastX=e.clientX;p.lastTime=e.timeStamp;
+   }
+   el.scrollLeft=p.left-dx;
+ };
+ const finish=e=>{
+   const p=pressedBottle;
+   if(!p||p.id!==e.pointerId)return;
+   const w=el.clientWidth/3,left=el.scrollLeft;
+   reset();
+   if(!p.drag||!w)return;
+   const flick=e.type==='pointerup'&&e.timeStamp-p.lastTime<90&&Math.abs(p.speed)>.45&&Math.abs(left-p.left)>18;
+   // Project a short flick, capped at three extra bottles.
+   const coast=flick?Math.sign(p.speed)*Math.min(3,Math.max(.55,Math.abs(p.speed)*150/w)):0;
+   const target=Math.round(left/w+coast);
+   scrollLayer(target-shelfIndex);
+ };
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=finish;
+ el.onpointerleave=e=>{if(!pressedBottle?.drag)finish(e)};
+ el.oncontextmenu=e=>{if(e.target.closest('[data-slot]'))e.preventDefault()};
 }
 function renderCellar(){
- const groups=shelfGroups(),el=$('#shelf'),types=[...new Set(S.bottles.map(b=>b.type))];
- shelfCount=Math.max(1,groups.length);
+ const slots=shelfSlots(),el=$('#shelf'),types=[...new Set(S.bottles.map(b=>b.type))];
+ shelfTotal=slots.length;
+ shelfCount=Math.max(1,shelfTotal-2);
+ $('#browseLabel').textContent=browseLabel();
  $('#cabCount').textContent=S.bottles.length+' '+(LANG==='en'&&S.bottles.length===1?'bottle':ct(0));
  $('#cabAdd').textContent='＋ '+ct(1);
+ $('#cabCount').disabled=!S.bottles.length;
+ $('#cabCount').setAttribute('aria-label',browseLabel()+' · '+$('#cabCount').textContent);
+ const heading=$('#t-cab .cabHead h2');
+ if(heading)heading.innerHTML=inkMark('cab',t('cab'));
  const rail=$('#typeRail');
  rail.setAttribute('aria-label',ct(14));
  const limit=LANG==='zh'?3:2,first=['gin','scotch','dark_rum'].filter(k=>types.includes(k));
@@ -888,20 +1138,14 @@ function renderCellar(){
  const active=rail.querySelector('[aria-pressed="true"]');
  if(active)rail.scrollLeft=Math.max(0,active.offsetLeft-rail.clientWidth/3);
  el.className='barGallery';
- el.innerHTML=groups.map(g=>`<div class="barShelf size${g.length}">${g.map(shelfCard).join('')}</div>`).join('')||`<div class="emptyBar"><button onclick="editBottle(-1)">＋ ${ct(9)}</button></div>`;
- $('#pager').hidden=!groups.length;
+ el.innerHTML=slots.length?`<div class="barShelf ${slots.length>=3?'continuous':'size'+slots.length}">${slots.map(shelfCard).join('')}</div>`:`<div class="emptyBar">${inkMark('glass','')}<button onclick="editBottle(-1)">${inkMark('add','＋ '+ct(9))}</button></div>`;
+ $('#pager').hidden=S.bottles.length<=3;
+ $('#layerPrev').hidden=$('#layerNext').hidden=shelfCount===1;
+ $('#layerNo').hidden=shelfCount===1;
  $('#layerPrev').setAttribute('aria-label',ct(7));$('#layerNext').setAttribute('aria-label',ct(8));
  updatePager(shelfIndex);restoreLayer();
- el.onscroll=()=>{if(el.clientWidth)updatePager(Math.round(el.scrollLeft/el.clientWidth))};
- const cancel=()=>{clearTimeout(pressedBottle?.timer);pressedBottle=null};
- el.onpointerdown=e=>{
-   cancel();blockTap=false;
-   const btn=e.target.closest('[data-slot]');if(!btn||e.button!==0)return;
-   pressedBottle={x:e.clientX,y:e.clientY,timer:setTimeout(()=>{blockTap=true;editBottle(Number(btn.dataset.slot))},550)};
- };
- el.onpointermove=e=>{if(pressedBottle&&Math.hypot(e.clientX-pressedBottle.x,e.clientY-pressedBottle.y)>8)cancel()};
- el.onpointerup=el.onpointercancel=el.onpointerleave=cancel;
- el.oncontextmenu=e=>{if(e.target.closest('[data-slot]'))e.preventDefault()};
+ el.onscroll=()=>{if(el.clientWidth)updatePager(Math.round(3*el.scrollLeft/el.clientWidth))};
+ bindShelfDrag(el);
  renderCellarMix();
 }
 addEventListener('resize',restoreLayer);
@@ -909,7 +1153,7 @@ addEventListener('resize',restoreLayer);
 function renderBar(){
  if(barType&&!S.bottles.some(b=>b.type===barType))barType=null;
  const {ready,near,groups}=barMatches(barType),best=groups[0];
- if(THEME==="classic")return cellarPanel(ready.length,near,best);
+ if(galleryTheme())return cellarPanel(ready,near,best);
  const count=(key,n,action)=>`<button onclick="${action}" ${n?'':'disabled'}><span>${bw(key)}</span><strong>${n}</strong> ${bw('unit')}${n?' ↗':''}</button>`;
  $('#barPanel').innerHTML=`${barType?`<button class="chip on" onclick="selectBarType(-1)" aria-label="${bw('all')}">${esc(nm(barType))} ×</button>`:''}
  <div class="barCounts">${count('ready',ready.length,'barList()')}${count('near',near,'openNear(true)')}</div>
@@ -922,7 +1166,7 @@ function renderShelf(){
   renderBar();
   $("#shelf").className="shelf";
   renderSkins();
-  const gallery=THEME==="classic";
+  const gallery=galleryTheme();
   for(const id of ["typeRail","cabCount","cabAdd","cellarMixPreview"])$("#"+id).hidden=!gallery;
   $("#classicMixersOld").hidden=gallery;
   if(gallery)return renderCellar();
@@ -1016,23 +1260,26 @@ window.editBottle=function(i){
   ${i<0?`<button class="btn ghost" onclick="startScan()">${t("scanBtn")}</button><p class="scanMsg" id="scanMsg"></p>`:""}
   <label>${t("type")}</label><select id="fType">${types.map(k=>`<option value="${k}" ${k===b.type?"selected":""}>${ingName(k)}</option>`).join("")}</select>
   <label>${t("brand")}</label><input id="fBrand" value="${esc(b.brand)}" placeholder="${t("brandPh")}" autocomplete="off" oninput="brandSearch(this.value)"><div class="sugg" id="sugg" style="display:none"></div>
+  <div class="quickStock"><b id="fillHint">${cw(8)} ${b.left} / ${b.size} ml</b>
+  <div>${[0,1,2].map(n=>`<button onclick="quickFill(${n})">${cw(3+n)}</button>`).join('')}</div></div>
+  <details class="exactStock" ${i>=0?'open':''}><summary>${cw(2)}</summary>
   <label>${t("size")}</label><div class="chips">${SIZES.map(s=>`<button class="chip ${s==b.size?"on":""}" onclick="setSize(${s})">${s}ml</button>`).join("")}</div>
   <input id="fSize" type="number" min="1" value="${b.size}" style="margin-top:8px" oninput="sizeTyped(this.value)">
-  <label>${t("left")} <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="5" value="${b.left}" oninput="fLeftV.textContent=this.value">
+  <label>${t("left")} <b id="fLeftV">${Math.round(b.left)}</b> ml</label><input id="fLeft" type="range" min="0" max="${b.size}" step="1" value="${b.left}" oninput="fLeftV.textContent=this.value;updateFillHint()">
   <label>${t("photo")}</label><input id="fPhoto" type="file" accept="image/*">
   ${b.photo?`<label><input type="checkbox" id="fNoPhoto" style="width:auto"> ${t("noPhoto")}</label>`:""}
-  <div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">${t("save")}</button>
+  </details><div style="height:14px"></div><button class="btn" onclick="saveBottle(${i})">${t("save")}</button>
   ${i>=0?`<div style="height:8px"></div><button class="btn ghost" onclick="delBottle(${i})">${t("del")}</button>`:""}`);
   window._photo=b.photo||"";window._code="";
   $("#fPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),k=240/Math.max(img.width,img.height);c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);window._photo=c.toDataURL("image/jpeg",.8)};img.src=URL.createObjectURL(f)};
 };
-window.sizeTyped=v=>{const s=Math.round(+v);if(!(s>0))return;const l=$("#fLeft"),full=+l.value>=+l.max;l.max=s;if(full||+l.value>s)l.value=s;$("#fLeftV").textContent=l.value;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
-window.setSize=s=>{$("#fSize").value=s;const l=$("#fLeft");l.max=s;l.value=s;$("#fLeftV").textContent=s;document.querySelectorAll("#sheet .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
+window.sizeTyped=v=>{const s=Math.round(+v);if(!(s>0))return;const l=$("#fLeft"),full=+l.value>=+l.max;l.max=s;if(full||+l.value>s)l.value=s;$("#fLeftV").textContent=l.value;updateFillHint();document.querySelectorAll("#sheet .exactStock .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
+window.setSize=s=>{$("#fSize").value=s;const l=$("#fLeft");l.max=s;l.value=s;$("#fLeftV").textContent=s;updateFillHint();document.querySelectorAll("#sheet .exactStock .chip").forEach(c=>c.classList.toggle("on",c.textContent==s+"ml"))};
 window.saveBottle=function(i){
   const before=readyIds();
   const size=Math.max(1,+$("#fSize").value||700);
   const b={type:$("#fType").value,brand:$("#fBrand").value.trim(),size,left:Math.min(size,+$("#fLeft").value),photo:($("#fNoPhoto")&&$("#fNoPhoto").checked)?"":window._photo,barcode:i>=0?S.bottles[i].barcode:window._code,added:i>=0?S.bottles[i].added:Date.now()};
-  if(i>=0)S.bottles[i]=b;else{S.bottles.push(b);barType=null;shelfIndex=Math.floor((S.bottles.length-1)/3);track("add_bottle",null,{type:b.type,scan:b.barcode?1:0})}if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}const ok=save();closeSheet();renderAll();if(ok)barFeedback(before,i>=0);
+  if(i>=0){if(focusBottle===S.bottles[i])focusBottle=b;S.bottles[i]=b}else{S.bottles.push(b);barType=null;shelfIndex=Math.max(0,S.bottles.length-3);track("add_bottle",null,{type:b.type,scan:b.barcode?1:0})}if(b.barcode){S.barcodes=S.barcodes||{};S.barcodes[b.barcode]={type:b.type,brand:b.brand,size:b.size}}const ok=save();closeSheet();renderAll();if(ok)barFeedback(before,i>=0,i<0);
 };
 window.delBottle=i=>{S.bottles.splice(i,1);save();closeSheet();renderAll()};
 
@@ -1295,14 +1542,83 @@ function renderHome(){
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
 
 /* ---------- near misses: what to buy ---------- */
-window.openNear=function(scoped=false){
-  const entries=barMatches(scoped?barType:null).groups,groups=Object.fromEntries(entries),keys=entries.map(([k])=>k);
-  if(!keys.length){openSheet(`<h3 style="margin:0 0 8px">${t("nearTitle",0)}</h3><p class="mute">${t("noneYet")}</p>`);return}
-  openSheet(`<h3 style="margin:0">${t("nearTitle",keys.reduce((a,k)=>a+groups[k].length,0))}</h3><p class="mute" style="margin:4px 0 12px">${t("nearIntro")}</p>`+
-   keys.map(k=>`<div class="card" style="background:var(--card2)"><div class="row" style="justify-content:space-between"><b>${t("buyUnlock",nm(k),groups[k].length)}</b>
-    ${isTracked(k)?`<button class="btn small" onclick="closeSheet();addTyped('${k}')">${t("addIt")}</button>`:`<button class="btn small" onclick="toggleMix('${k}');openNear(${!!scoped})">${t("haveIt")}</button>`}</div>
-    <div class="chips" style="margin-top:8px">${groups[k].map(r=>`<button class="chip" onclick="showRecipe('${r.id}')">${rname(r)}</button>`).join("")}</div></div>`).join(""));
+const shopText={
+ zh:['第一瓶，怎么选？','从手边的辅料开始','选一种基酒，看看还缺什么','已购买，加入酒柜','查看其他推荐','参考资料，价格和供应因门店而异','还需','已有','选择第一瓶','需备冰块、糖、盐和热水，按每款单独计算','查看选购参考','来源'],
+ en:['Which bottle first?','Start with your mixers','Choose a base to see what you need','I have it · Add to my bar','Other suggestions','Reference only. Prices and stock vary by store.','Needed','On hand','Choose a bottle','Assumes ice, sugar, salt and hot water. Drinks counted individually.','Buying guide','Source'],
+ th:['เริ่มจากขวดไหนดี','เริ่มจากมิกเซอร์ที่มี','เลือกเหล้าหลักเพื่อดูสิ่งที่ต้องเพิ่ม','ซื้อแล้ว เพิ่มเข้าบาร์','ดูคำแนะนำอื่น','ข้อมูลอ้างอิง ราคาและสินค้าแตกต่างกันตามสาขา','ยังขาด','มีแล้ว','เลือกขวดแรก','ถือว่ามีน้ำแข็ง น้ำตาล เกลือ และน้ำร้อน คำนวณแยกแต่ละเมนู','ดูข้อมูลสินค้า','ที่มา']
 };
+const shop=i=>shopText[LANG][i];
+function recipeStrip(list){
+ return '<div class="drinkStrip">'+list.map(r=>{
+   const url=THEME==='vintage_press'?window.VP?.posterURL?.(r.id)||'themes/vintage_press/press/'+r.id+'-'+LANG+'.webp':'art/posters/'+r.id+'/poster.webp';
+   return `<button onclick="showRecipe('${r.id}')"><img loading="lazy" alt="" src="${esc(url)}" onerror="this.remove()">${esc(rname(r))}</button>`;
+ }).join('')+'</div>';
+}
+// Compare one base and at most two missing mixers. Never mutate inventory while browsing.
+function firstBottles(){
+ const mixes=Object.keys(I).filter(k=>!isTracked(k)&&!S.mixers.includes(k));
+ const basic=['soda','tonic','cola','sprite','orange_juice','lime'];
+ mixes.sort((a,b)=>Number(basic.includes(b))-Number(basic.includes(a)));
+ const plans=[];
+ for(const base of Object.keys(I).filter(k=>I[k].type==='spirit')){
+   const candidates=R.filter(r=>r.ingredients.some(g=>!g.optional&&g.item===base))
+    .map(r=>({r,missing:check(r).filter(k=>k!==base)}))
+    .filter(x=>x.missing.length<=2&&x.missing.every(k=>!isTracked(k)));
+   const options=mixes.filter(k=>candidates.some(x=>x.missing.includes(k)));
+   let best;
+   function consider(extra){
+     const list=candidates.filter(x=>x.missing.every(k=>extra.includes(k))).map(x=>x.r);
+     if(!best||list.length>best.list.length)best={base,extra,list};
+   }
+   consider([]);
+   options.forEach(k=>consider([k]));
+   options.forEach((k,i)=>options.slice(i+1).forEach(j=>consider([k,j])));
+   if(best.list.length)plans.push(best);
+ }
+ return plans.sort((a,b)=>b.list.length-a.list.length||a.extra.length-b.extra.length);
+}
+function starterBar(){
+ const plans=firstBottles();
+ openSheet(`<h3>${inkMark('first',shop(0))}</h3><p>${shop(2)}</p><p class="mute">${shop(9)}</p>`+plans.map(({base,extra,list})=>
+  `<button class="barLine" onclick="starterPlan('${base}')">${pressMode()?`<span class="inkBottle inkCatalog">${pressArt(base)}</span><span class="starterText"><strong>${esc(nm(base))}</strong><small>${esc(extra.map(nm).join(' + '))}</small></span>`:`<span>${esc([base,...extra].map(nm).join(' + '))}</span>`}<b>${list.length} ${bw('unit')} ›</b></button>`).join(''));
+}
+function starterPlan(k){
+ const plan=firstBottles().find(x=>x.base===k);
+ if(!plan)return starterBar();
+ const {base,extra,list}=plan;
+ openSheet(`<button class="guideBack" onclick="starterBar()">← ${shop(8)}</button>
+ <h3>${esc(nm(base))} · ${list.length} ${bw('unit')}</h3>${recipeStrip(list)}
+ <p class="mute">${shop(9)}</p><b>${shop(6)}</b>`+[base,...extra].map(item=>
+ `<details class="ingredientDeal" ${item===base?'open':''}><summary>${esc(nm(item))}</summary>${acquire(item)}${buyGuide(item,true)}</details>`).join(''));
+}
+function acquire(k){
+ return `<button class="btn" onclick="ownMaterial('${k}')">${shop(3)} · ${esc(nm(k))}</button>`;
+}
+function ownMaterial(k){
+ if(isTracked(k)){addTyped(k);return}
+ closeSheet();
+ if(!S.mixers.includes(k))toggleMix(k);
+}
+window.openNear=function(scoped=false){
+ const groups=barMatches(scoped?barType:null).groups;
+ if(!groups.length){
+   if(!S.bottles.length)return starterBar();
+   openSheet(`<h3>${t("nearTitle",0)}</h3><p>${t("noneYet")}</p>`);return;
+ }
+ openSheet(` ${pressMode()?`<div>${inkMark('titleMore',cabinetLabel(10))}</div>`:''}<h3>${t("nearTitle",groups.reduce((a,[,l])=>a+l.length,0))}</h3><p class="mute">${t("nearIntro")}</p>`+
+ groups.map(([k,list],i)=>`<details class="ingredientDeal" ${i?'':'open'} ontoggle="if(this.open)fillDeal(this,'${k}',${!!scoped})">
+ <summary>${esc(t("buyUnlock",nm(k),list.length))}</summary><div class="dealContent">${i?'':dealBody(k,list)}</div></details>`).join(''));
+};
+function dealBody(k,list){
+ const ml=isTracked(k)?Math.ceil(Math.max(...list.map(r=>r.ingredients.find(g=>!g.optional&&g.item===k).ml||0))-stock(k)):0;
+ return recipeStrip(list)+(ml>0?`<p>${shop(6)} ≥ ${ml} ml · ${shop(9)}</p>`:'')+acquire(k)+buyGuide(k,true);
+}
+function fillDeal(el,k,scoped){
+ const body=el.querySelector('.dealContent');
+ if(body.childElementCount)return;
+ const group=barMatches(scoped?barType:null).groups.find(([key])=>key===k);
+ if(group)body.innerHTML=dealBody(...group);
+}
 window.addTyped=function(k){editBottle(-1);$("#fType").value=k};
 
 function backButton(home=false){
@@ -1319,7 +1635,7 @@ function leaveLanding(){
    没填的字段一律不显示；名字按当前语言 → 英文 → 中文 取第一个有的；文字提示和推荐理由只显示当前语言写了的 */
 let PRODUCTS=null;
 fetch("products/index.json").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;PRODUCTS=d;
- document.querySelectorAll(".buyGuide[data-k]").forEach(e=>e.innerHTML=guideBody(e.dataset.k))}).catch(()=>{});
+ document.querySelectorAll(".buyGuide[data-k]").forEach(e=>e.innerHTML=guideBody(e.dataset.k,e.dataset.deal==="1"))}).catch(()=>{});
 const gTxt=o=>o&&typeof o==="object"?String(o[LANG]||"").trim():"";
 const gName=p=>{const n=p.name||{};return String(n[LANG]||n.en||n.zh||p.brand||"").trim()};
 const gImg=v=>typeof v==="string"&&/^[\w\-./]+$/.test(v)&&!/^\/|\.\./.test(v);
@@ -1327,9 +1643,9 @@ const gUrl=v=>typeof v==="string"&&/^https:\/\/[^\s"'<>]+$/.test(v);
 const gNum=v=>typeof v==="number"&&v>0;
 function guideProducts(k){
  return ((PRODUCTS&&PRODUCTS.products)||[]).filter(p=>p&&p.material===k&&gName(p))
-  .map((p,i)=>[p,i]).sort((x,y)=>(gNum(x[0].rank)?x[0].rank:1e9)-(gNum(y[0].rank)?y[0].rank:1e9)||x[1]-y[1]).map(x=>x[0]);
+  .map((p,i)=>[p,i]).sort((x,y)=>Number(!!y[0].channels)-Number(!!x[0].channels)||(gNum(x[0].rank)?x[0].rank:1e9)-(gNum(y[0].rank)?y[0].rank:1e9)||x[1]-y[1]).map(x=>x[0]);
 }
-function guideBody(k){
+function guideBody(k,deal=false){
  const ps=guideProducts(k),tip=gTxt(PRODUCTS&&PRODUCTS.materials&&PRODUCTS.materials[k]&&PRODUCTS.materials[k].tip);
  const more=R.filter(r=>r.ingredients.some(g=>g.item===k)).slice(0,4).map(rname);
  const pr=p=>{const c=p.price||{};return [gNum(c.CN)?t("gCN")+" ¥"+c.CN:"",gNum(c.TH)?t("gTH")+" ฿"+c.TH:""]};
@@ -1339,12 +1655,13 @@ function guideBody(k){
   return `<div class="gp">${gImg(p.image)?`<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div>
    <b>${esc(n)}</b>${p.sponsored===true?` <span class="gpAd">${t("gAd")}</span>`:""}${br?`<small>${esc(br)}</small>`:""}
    ${meta.length?`<small>${esc(meta.join(" · "))}</small>`:""}${why?`<small class="why">${esc(why)}</small>`:""}
+   ${p.checkedAt?`<small>${esc(p.checkedAt)} · ${shop(5)} ${gUrl(p.source)?`<a target="_blank" rel="noopener" href="${esc(p.source)}">${shop(11)} ↗︎</a>`:''}</small>`:''}
    ${fill(p)||gUrl(p.url)?`<div class="gpAct">${fill(p)?`<button onclick="addExample('${esc(p.id)}')">${t("gFill")}</button>`:""}${gUrl(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener${p.sponsored===true?" sponsored":""}">${t("gBuy")} ↗</a>`:""}</div>`:""}
   </div></div>`};
  return `<b>${t("gTitle")}</b>${tip?`<p>${ps.length?t("gFirst"):""}${esc(tip)}</p>`:""}${ps.map(row).join("")}
- ${more.length?`<small>${t("gUsed")} · ${esc(more.join(" / "))}</small>`:""}`;
+ ${!deal&&more.length?`<small>${t("gUsed")} · ${esc(more.join(" / "))}</small>`:""}`;
 }
-function buyGuide(k){return `<section class="buyGuide" data-k="${esc(k)}">${guideBody(k)}</section>`}
+function buyGuide(k,deal=false){return `<section class="buyGuide" data-k="${esc(k)}" data-deal="${deal?1:0}">${guideBody(k,deal)}</section>`}
 // 酒库预填：按商品资料打开「添加一瓶酒」，品牌写成品牌库的格式（中文名 英文名），有容量就填容量
 function addExample(id){
  const p=((PRODUCTS&&PRODUCTS.products)||[]).find(x=>x&&x.id===id&&gName(x));if(!p)return;

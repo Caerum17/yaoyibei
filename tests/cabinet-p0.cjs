@@ -36,12 +36,64 @@ for(const lang of ['zh','en','th']){
  run('delete S.home;setSync("");closeSheet()')
 }
 ctx.setLang('zh')
+const catalog=JSON.parse(fs.readFileSync('products/index.json','utf8'))
+run('PRODUCTS='+JSON.stringify(catalog))
+const untouched=JSON.stringify(stock)
+for(const lang of ['zh','en','th']){
+ ctx.setLang(lang);ctx.renderShelf()
+ assert(q('#barPanel').innerHTML.includes('starterBar()'))
+ const plans=ctx.firstBottles()
+ assert(plans.length>0)
+ assert.equal(q('#shelf').innerHTML.includes('ink-glass'),vintage)
+ assert.equal(q('#shelf').innerHTML.includes('ink-add'),vintage&&lang==='zh')
+ assert(q('#cabCount').disabled)
+ ctx.starterBar()
+ assert.equal(q('#sheet').innerHTML.includes('ink-first'),vintage&&lang==='zh')
+ assert.equal(q('#sheet').innerHTML.includes('starterText'),vintage)
+ for(const {base,extra,list} of plans){
+   assert(extra.length<=2)
+   ctx.starterPlan(base)
+   assert(q('#sheet').innerHTML.includes(vintage?'themes/vintage_press/press/':'art/posters/'))
+   assert(!q('#sheet').innerHTML.includes('undefined'))
+   const old=stock.mixers
+   stock.bottles.push({type:base,left:700,size:700})
+   stock.mixers=[...old,...extra]
+   assert.deepStrictEqual(Array.from(ready()),Array.from(list,r=>r.id))
+   stock.mixers=old;stock.bottles.pop()
+ }
+ assert(ctx.guideBody('tonic').includes('Big C'))
+ assert(ctx.guideBody('orange_juice').includes('Lotus'))
+ assert(ctx.guideBody('gin').includes('7-Eleven'))
+ assert(!ctx.guideBody('gin').includes('undefined'))
+}
+assert.equal(JSON.stringify(stock),untouched)
+ctx.setLang('zh')
+ctx.addExample('th-gordons')
+assert(q('#fBrand').value.includes('Gordon'))
+assert.equal(stock.bottles.length,0)
+ctx.ownMaterial('gin')
+assert.equal(q('#fType').value,'gin')
+assert.equal(stock.bottles.length,0)
+ctx.closeSheet()
 function bottle(type,ml,i=-1){
  q('#fType').value=type;q('#fBrand').value='test';q('#fSize').value='700';q('#fLeft').value=String(ml);ctx.saveBottle(i)
+}
+ctx.editBottle(-1)
+assert(q('#sheet').innerHTML.includes('quickFill(1)'))
+ctx.setSize(700)
+for(const [mode,left] of [[1,70],[2,0],[0,700]]){
+ ctx.quickFill(mode)
+ assert.equal(+q('#fLeft').value,left)
+ assert(q('#fillHint').textContent.includes(left+' / 700 ml'))
 }
 assert.equal(ready().length,0);ctx.barDraw();assert.equal(ctx.shown(),null)
 if(vintage)ctx.VP.mixer('tonic');else ctx.toggleMix('tonic');bottle('gin',20)
 assert(!ready().includes('gin_tonic'))
+ctx.openNear();assert(q('#sheet').innerHTML.includes('ingredientDeal'))
+ctx.ownMaterial('tonic');assert.equal(stock.mixers.filter(k=>k==='tonic').length,1)
+ctx.ownMaterial('cola');ctx.ownMaterial('cola')
+assert.equal(stock.mixers.filter(k=>k==='cola').length,1)
+ctx.toggleMix('cola')
 assert(run("barMatches('gin').groups.some(([k,l])=>k==='gin'&&l.some(r=>r.id==='gin_tonic'))"))
 bottle('gin',25);assert(gains().includes('gin_tonic'));assert(q('#toast').textContent.includes(String(gains().length)))
 ctx.barList(true);assert(q('#sheet').innerHTML.includes('gin_tonic'))
@@ -49,6 +101,13 @@ bottle('gin',700);bottle('gin',700);assert(!gains().length)
 bottle('scotch',700);if(vintage)ctx.VP.mixer('soda');else ctx.toggleMix('soda');assert(gains().includes('highball'));assert(q('#toast').textContent.includes(String(gains().length)))
 ctx.toggleMix('soda');assert(!ready().includes('highball'))
 ctx.toggleMix('soda');ctx.selectBarType(0);assert.equal(run("barType"),'gin')
+for(const lang of ['zh','en','th']){
+ ctx.setLang(lang)
+ const detail=q('#barPanel').innerHTML
+ assert(detail.includes('editBottle(0)')&&detail.includes('gin_tonic')&&detail.includes('selectedRoll'))
+ assert(!detail.includes('undefined'))
+}
+ctx.setLang('zh')
 stock.shakeNear=true
 for(let i=0;i<10;i++){ctx.barDraw();assert(ready().includes(ctx.shown()));assert(run("barMatches('gin').ready.some(r=>r.id===shown())"))}
 ctx.selectBarType(0);assert.equal(run("barType"),null)
@@ -67,24 +126,96 @@ for(const r of ctx.recipes){
  assert(!result.ready.includes(r));assert(result.groups.some(([key,list])=>key===k&&list.includes(r)))
  if(mixer)stock.mixers.push(k);else b.left=750
  }}
-if(!vintage){
+{
  const shelf=q('#shelf');shelf.clientWidth=390;shelf.scrollTo=({left})=>shelf.scrollLeft=left
  const all=stock.bottles.slice()
+ if(vintage){
+  assert.equal(run("Object.keys(pressSheets).length"),18)
+  for(const [type,frame] of Object.entries(run('pressSheets'))){
+   const [x,y,w,h,sheet,W,H]=frame
+   assert(x>=0&&y>=0&&x+w<=W&&y+h<=H)
+   assert(fs.existsSync('themes/vintage_press/art/'+sheet+'.webp'))
+   assert(ctx.pressArt(type).includes('var(--'+sheet+')'))
+  }
+  for(const lang of ['zh','en','th']){
+   ctx.setLang(lang);ctx.renderShelf()
+   assert(shelf.innerHTML.includes('var(--print3)'))
+   assert(!shelf.innerHTML.includes('--decanters'))
+   assert(!q('#typeRail').innerHTML.includes('undefined'))
+   ctx.allBarTypes();assert(q('#sheet').innerHTML.includes('selectBarType'))
+  }
+  stock.bottles=[{...all[0],photo:"data:image/png;base64,AAAA"}]
+  ctx.renderShelf();assert(shelf.innerHTML.includes('userBottle'))
+  stock.bottles=all
+ }
  for(const n of [0,1,2,3,4,12,13,18]){
   stock.bottles=all.slice(0,n);ctx.renderShelf()
-  assert.equal(ctx.shelfGroups().length,Math.ceil(n/3))
+  assert.equal(ctx.shelfSlots().length,n)
+  assert.equal(q("#pager").hidden,n<=3)
   assert.equal((shelf.innerHTML.match(/class="pickGlass"/g)||[]).length,n)
   if(!n)assert(shelf.innerHTML.includes("editBottle(-1)"))
  }
  stock.bottles=all.slice(0,12);ctx.renderShelf()
- ctx.scrollLayer(3);assert.equal(shelf.scrollLeft,1170);assert.equal(run("barType"),null)
- assert.equal(q('#layerNo').textContent.trim(),'04  /  04')
+ // Same gestures on touch and desktop. Simulate the scroll event before release.
+ shelf.setPointerCapture=id=>assert.equal(id,7)
+ let clickGuard
+ delete shelf.dataset.dragBound
+ shelf.addEventListener=(event,fn)=>{if(event==='click')clickGuard=fn}
+ ctx.renderShelf()
+ const point=(x,y,t)=>({type:'pointerup',button:0,pointerId:7,clientX:x,clientY:y,timeStamp:t,target:{closest:()=>({dataset:{slot:'0'}})}})
+ function drag(dx,dy,dt,end){
+   shelf.onpointerdown(point(315,100,0))
+   shelf.onpointermove(point(315+dx,100+dy,dt))
+   shelf.onscroll()
+   const moved=shelf.scrollLeft
+   shelf.onpointerup(point(315+dx,100+dy,end))
+   return moved
+ }
+ assert.equal(drag(-95,3,700,750),95)
+ assert.equal(shelf.scrollLeft,130)
+ let prevented=false
+ clickGuard({detail:1,preventDefault:()=>prevented=true,stopImmediatePropagation:noop})
+ assert(prevented)
+ drag(-60,0,30,55);assert.equal(shelf.scrollLeft,520)
+ drag(40,1,300,450);assert.equal(shelf.scrollLeft,520)
+ drag(40,105,80,110);assert.equal(shelf.scrollLeft,520)
+ drag(65,0,50,56);assert.equal(shelf.scrollLeft,260)
+ drag(2,1,60,70);assert(!run('blockTap'))
+ let hold
+ ctx.setTimeout=(fn,ms)=>{if(ms===550)hold=fn}
+ const edit=ctx.editBottle
+ let edited=-1
+ ctx.editBottle=i=>edited=i
+ shelf.onpointerdown(point(80,80,0));hold()
+ assert.equal(edited,0);assert(run('blockTap'))
+ ctx.editBottle=edit;ctx.setTimeout=noop
+ ctx.scrollLayer(-1)
+ ctx.browseBottles();assert(q('#sheet').innerHTML.includes('locateBottle(11)'))
+ if(vintage){
+   assert(!q('#cabCount').disabled)
+   assert.equal((ctx.bottleRows().match(/class="stockRow"/g)||[]).length,12)
+   stock.bottles[5].brand='<brandXYZ>'
+   const filtered=ctx.bottleRows('xyz')
+   assert(filtered.includes('locateBottle(5)')&&filtered.includes('&lt;brandXYZ&gt;')&&!filtered.includes('<brandXYZ>'))
+   assert(!ctx.bottleRows('no-match-4321').includes('locateBottle('))
+   stock.bottles[5].brand=''
+ }
+ ctx.locateBottle(5);assert.equal(shelf.scrollLeft,520)
+ ctx.selectBarType(5);ctx.selectBarType(5);assert.equal(shelf.scrollLeft,520)
+ ctx.locateBottle(11);assert.equal(shelf.scrollLeft,1170);assert.equal(run("barType"),null)
+ assert.equal(q('#layerNo').textContent.trim(),'10–12 / 12')
  stock.bottles.splice(9);ctx.renderShelf();assert.equal(shelf.scrollLeft,780)
  stock.bottles.push({...stock.bottles[0]})
- ctx.selectBarType(9);assert.equal(ctx.shelfGroups()[0].join(','),'0,9')
+ ctx.selectBarType(9);assert.equal(ctx.shelfSlots().join(','),'0,9')
  assert.equal(shelf.scrollLeft,0)
- ctx.selectBarType(-1);assert.equal(ctx.shelfGroups().length,4)
+ assert(q("#layerNext").hidden && q("#layerNo").hidden && !q("#pager").hidden)
+ ctx.selectBarType(-1);assert.equal(ctx.shelfSlots().length,10)
  ctx.editMixers();assert(q('#cellarMix').innerHTML.includes('toggleMix'))
+ if(vintage){
+   const ids=Array.from(q('#cellarMix').innerHTML.matchAll(/toggleMix\('([a-z_]+)'\)/g),m=>m[1])
+   assert.equal(new Set(ids).size,ids.length)
+   assert.equal(ids.sort().join(','),run("Object.keys(I).filter(k=>!isTracked(k)&&!ALWAYS.includes(k)).sort().join(',')"))
+ }
 }
 console.log('Cabinet tests passed',vintage?'Vintage Press':'Classic')
 }
