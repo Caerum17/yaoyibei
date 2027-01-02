@@ -36,6 +36,40 @@ for(const lang of ['zh','en','th']){
  run('delete S.home;setSync("");closeSheet()')
 }
 ctx.setLang('zh')
+const catalog=JSON.parse(fs.readFileSync('products/index.json','utf8'))
+run('PRODUCTS='+JSON.stringify(catalog))
+const untouched=JSON.stringify(stock)
+for(const lang of ['zh','en','th']){
+ ctx.setLang(lang);ctx.renderShelf()
+ assert(q('#barPanel').innerHTML.includes('starterBar()'))
+ const plans=ctx.firstBottles()
+ assert(plans.length>0)
+ ctx.starterBar()
+ for(const {base,extra,list} of plans){
+   assert(extra.length<=2)
+   ctx.starterPlan(base)
+   assert(q('#sheet').innerHTML.includes(vintage?'themes/vintage_press/press/':'art/posters/'))
+   assert(!q('#sheet').innerHTML.includes('undefined'))
+   const old=stock.mixers
+   stock.bottles.push({type:base,left:700,size:700})
+   stock.mixers=[...old,...extra]
+   assert.deepStrictEqual(Array.from(ready()),Array.from(list,r=>r.id))
+   stock.mixers=old;stock.bottles.pop()
+ }
+ assert(ctx.guideBody('tonic').includes('Big C'))
+ assert(ctx.guideBody('orange_juice').includes('Lotus'))
+ assert(ctx.guideBody('gin').includes('7-Eleven'))
+ assert(!ctx.guideBody('gin').includes('undefined'))
+}
+assert.equal(JSON.stringify(stock),untouched)
+ctx.setLang('zh')
+ctx.addExample('th-gordons')
+assert(q('#fBrand').value.includes('Gordon'))
+assert.equal(stock.bottles.length,0)
+ctx.ownMaterial('gin')
+assert.equal(q('#fType').value,'gin')
+assert.equal(stock.bottles.length,0)
+ctx.closeSheet()
 function bottle(type,ml,i=-1){
  q('#fType').value=type;q('#fBrand').value='test';q('#fSize').value='700';q('#fLeft').value=String(ml);ctx.saveBottle(i)
 }
@@ -50,6 +84,11 @@ for(const [mode,left] of [[1,70],[2,0],[0,700]]){
 assert.equal(ready().length,0);ctx.barDraw();assert.equal(ctx.shown(),null)
 if(vintage)ctx.VP.mixer('tonic');else ctx.toggleMix('tonic');bottle('gin',20)
 assert(!ready().includes('gin_tonic'))
+ctx.openNear();assert(q('#sheet').innerHTML.includes('ingredientDeal'))
+ctx.ownMaterial('tonic');assert.equal(stock.mixers.filter(k=>k==='tonic').length,1)
+ctx.ownMaterial('cola');ctx.ownMaterial('cola')
+assert.equal(stock.mixers.filter(k=>k==='cola').length,1)
+ctx.toggleMix('cola')
 assert(run("barMatches('gin').groups.some(([k,l])=>k==='gin'&&l.some(r=>r.id==='gin_tonic'))"))
 bottle('gin',25);assert(gains().includes('gin_tonic'));assert(q('#toast').textContent.includes(String(gains().length)))
 ctx.barList(true);assert(q('#sheet').innerHTML.includes('gin_tonic'))

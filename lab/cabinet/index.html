@@ -230,6 +230,13 @@ html.theme-boot body>*{visibility:hidden}
 .quickStock div{display:flex;gap:6px;margin-top:8px}
 .quickStock button{flex:1;border:1px solid var(--line);background:none;color:inherit;border-radius:6px;font:inherit;min-height:42px}
 .exactStock summary{cursor:pointer;padding:10px 0;font-weight:600}
+.ingredientDeal{border-top:1px solid var(--line);padding:4px 0 12px}
+.ingredientDeal summary{cursor:pointer;padding:13px 0;font-weight:700;line-height:1.55}
+.drinkStrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}
+.drinkStrip button{flex:0 0 39%;min-width:0;padding:0;color:inherit;background:transparent;border:0;font:inherit;text-align:left;scroll-snap-align:start;overflow-wrap:anywhere}
+.drinkStrip img{width:100%;height:auto;display:block;margin-bottom:6px;border-radius:3px}
+.buyGuide a{color:inherit;text-decoration:underline}
+#t-cab #barPanel .tonightCount.firstChoice{white-space:normal;font-size:5.6cqw;line-height:1.5}
 </style>
 <script>
 /* 界面主题：themes/<id>/theme.json 由 src/build.py 嵌进来。2027-01-01 起 DEFAULT_THEME 是经典版，Vintage Press 留作可选。
@@ -932,10 +939,14 @@ const cellarText={
 const ct=(i,n)=>cellarText[LANG][i].replace('{0}',n);
 const barArrow='<svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16L16 4M5 4H16V15"/></svg>';
 function cellarPanel(list,near,best){
+ if(!S.bottles.length&&!list.length){
+   $('#barPanel').innerHTML=`<button class="tonightCount firstChoice" onclick="starterBar()">${shop(0)}<span>›</span></button><button class="cellarNear" onclick="editMixers()">${shop(1)} ${barArrow}</button>${best?`<button class="cellarNear" onclick="openNear()">${esc(bw("add",nm(best[0]),best[1].length))} ${barArrow}</button>`:""}`;
+   return;
+ }
  const ready=list.length;
  const row=ct(3,'#').split('#');
  $('#barPanel').innerHTML=`<button class="tonightCount" onclick="barList()" ${ready?'':'disabled'}>${row[0]}<em>${ready}</em>${row[1]}<span>⟶</span></button>
- ${bottleDetails(list)}<button class="cellarNear" onclick="openNear(true)" ${near?'':'disabled'}>${best?esc(bw('add',nm(best[0]),best[1].length))+' '+barArrow:esc(!S.bottles.length?bw('empty'):ready?ct(10):bw('more'))}${near?`<small class="nearTotal">${ct(13,near)}</small>`:''}</button>
+ ${!S.bottles.length?'<button class="cellarNear" onclick="starterBar()">'+shop(0)+' ›</button>':''}${bottleDetails(list)}<button class="cellarNear" onclick="openNear(true)" ${near?'':'disabled'}>${best?esc(bw('add',nm(best[0]),best[1].length))+' '+barArrow:esc(!S.bottles.length?bw('empty'):ready?ct(10):bw('more'))}${near?`<small class="nearTotal">${ct(13,near)}</small>`:''}</button>
  <button class="cellarRoll ${barType?'selectedRoll':''}" onclick="barDraw()" ${ready?'':'disabled'}>${barType?esc(cw(0,glassName(barType))):'<em>Shake</em>'+ct(4)}<svg viewBox="0 0 80 26" stroke="currentColor" fill="none"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button>`;
 }
 function shelfSlots(){
@@ -1479,14 +1490,83 @@ function renderHome(){
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
 
 /* ---------- near misses: what to buy ---------- */
-window.openNear=function(scoped=false){
-  const entries=barMatches(scoped?barType:null).groups,groups=Object.fromEntries(entries),keys=entries.map(([k])=>k);
-  if(!keys.length){openSheet(`<h3 style="margin:0 0 8px">${t("nearTitle",0)}</h3><p class="mute">${t("noneYet")}</p>`);return}
-  openSheet(`<h3 style="margin:0">${t("nearTitle",keys.reduce((a,k)=>a+groups[k].length,0))}</h3><p class="mute" style="margin:4px 0 12px">${t("nearIntro")}</p>`+
-   keys.map(k=>`<div class="card" style="background:var(--card2)"><div class="row" style="justify-content:space-between"><b>${t("buyUnlock",nm(k),groups[k].length)}</b>
-    ${isTracked(k)?`<button class="btn small" onclick="closeSheet();addTyped('${k}')">${t("addIt")}</button>`:`<button class="btn small" onclick="toggleMix('${k}');openNear(${!!scoped})">${t("haveIt")}</button>`}</div>
-    <div class="chips" style="margin-top:8px">${groups[k].map(r=>`<button class="chip" onclick="showRecipe('${r.id}')">${rname(r)}</button>`).join("")}</div></div>`).join(""));
+const shopText={
+ zh:['第一瓶，怎么选？','从手边的辅料开始','选一种基酒，看看还缺什么','已购买，加入酒柜','查看其他推荐','参考资料，价格和供应因门店而异','还需','已有','选择第一瓶','需备冰块、糖、盐和热水，按每款单独计算','查看选购参考','来源'],
+ en:['Which bottle first?','Start with your mixers','Choose a base to see what you need','I have it · Add to my bar','Other suggestions','Reference only. Prices and stock vary by store.','Needed','On hand','Choose a bottle','Assumes ice, sugar, salt and hot water. Drinks counted individually.','Buying guide','Source'],
+ th:['เริ่มจากขวดไหนดี','เริ่มจากมิกเซอร์ที่มี','เลือกเหล้าหลักเพื่อดูสิ่งที่ต้องเพิ่ม','ซื้อแล้ว เพิ่มเข้าบาร์','ดูคำแนะนำอื่น','ข้อมูลอ้างอิง ราคาและสินค้าแตกต่างกันตามสาขา','ยังขาด','มีแล้ว','เลือกขวดแรก','ถือว่ามีน้ำแข็ง น้ำตาล เกลือ และน้ำร้อน คำนวณแยกแต่ละเมนู','ดูข้อมูลสินค้า','ที่มา']
 };
+const shop=i=>shopText[LANG][i];
+function recipeStrip(list){
+ return '<div class="drinkStrip">'+list.map(r=>{
+   const url=THEME==='vintage_press'?window.VP?.posterURL?.(r.id)||'themes/vintage_press/press/'+r.id+'-'+LANG+'.webp':'art/posters/'+r.id+'/poster.webp';
+   return `<button onclick="showRecipe('${r.id}')"><img loading="lazy" alt="" src="${esc(url)}" onerror="this.remove()">${esc(rname(r))}</button>`;
+ }).join('')+'</div>';
+}
+// Compare one base and at most two missing mixers. Never mutate inventory while browsing.
+function firstBottles(){
+ const mixes=Object.keys(I).filter(k=>!isTracked(k)&&!S.mixers.includes(k));
+ const basic=['soda','tonic','cola','sprite','orange_juice','lime'];
+ mixes.sort((a,b)=>Number(basic.includes(b))-Number(basic.includes(a)));
+ const plans=[];
+ for(const base of Object.keys(I).filter(k=>I[k].type==='spirit')){
+   const candidates=R.filter(r=>r.ingredients.some(g=>!g.optional&&g.item===base))
+    .map(r=>({r,missing:check(r).filter(k=>k!==base)}))
+    .filter(x=>x.missing.length<=2&&x.missing.every(k=>!isTracked(k)));
+   const options=mixes.filter(k=>candidates.some(x=>x.missing.includes(k)));
+   let best;
+   function consider(extra){
+     const list=candidates.filter(x=>x.missing.every(k=>extra.includes(k))).map(x=>x.r);
+     if(!best||list.length>best.list.length)best={base,extra,list};
+   }
+   consider([]);
+   options.forEach(k=>consider([k]));
+   options.forEach((k,i)=>options.slice(i+1).forEach(j=>consider([k,j])));
+   if(best.list.length)plans.push(best);
+ }
+ return plans.sort((a,b)=>b.list.length-a.list.length||a.extra.length-b.extra.length);
+}
+function starterBar(){
+ const plans=firstBottles();
+ openSheet(`<h3>${shop(0)}</h3><p>${shop(2)}</p><p class="mute">${shop(9)}</p>`+plans.map(({base,extra,list})=>
+  `<button class="barLine" onclick="starterPlan('${base}')"><span>${esc([base,...extra].map(nm).join(' + '))}</span><b>${list.length} ${bw('unit')} ›</b></button>`).join(''));
+}
+function starterPlan(k){
+ const plan=firstBottles().find(x=>x.base===k);
+ if(!plan)return starterBar();
+ const {base,extra,list}=plan;
+ openSheet(`<button class="guideBack" onclick="starterBar()">← ${shop(8)}</button>
+ <h3>${esc(nm(base))} · ${list.length} ${bw('unit')}</h3>${recipeStrip(list)}
+ <p class="mute">${shop(9)}</p><b>${shop(6)}</b>`+[base,...extra].map(item=>
+ `<details class="ingredientDeal" ${item===base?'open':''}><summary>${esc(nm(item))}</summary>${acquire(item)}${buyGuide(item,true)}</details>`).join(''));
+}
+function acquire(k){
+ return `<button class="btn" onclick="ownMaterial('${k}')">${shop(3)} · ${esc(nm(k))}</button>`;
+}
+function ownMaterial(k){
+ if(isTracked(k)){addTyped(k);return}
+ closeSheet();
+ if(!S.mixers.includes(k))toggleMix(k);
+}
+window.openNear=function(scoped=false){
+ const groups=barMatches(scoped?barType:null).groups;
+ if(!groups.length){
+   if(!S.bottles.length)return starterBar();
+   openSheet(`<h3>${t("nearTitle",0)}</h3><p>${t("noneYet")}</p>`);return;
+ }
+ openSheet(`<h3>${t("nearTitle",groups.reduce((a,[,l])=>a+l.length,0))}</h3><p class="mute">${t("nearIntro")}</p>`+
+ groups.map(([k,list],i)=>`<details class="ingredientDeal" ${i?'':'open'} ontoggle="if(this.open)fillDeal(this,'${k}',${!!scoped})">
+ <summary>${esc(t("buyUnlock",nm(k),list.length))}</summary><div class="dealContent">${i?'':dealBody(k,list)}</div></details>`).join(''));
+};
+function dealBody(k,list){
+ const ml=isTracked(k)?Math.ceil(Math.max(...list.map(r=>r.ingredients.find(g=>!g.optional&&g.item===k).ml||0))-stock(k)):0;
+ return recipeStrip(list)+(ml>0?`<p>${shop(6)} ≥ ${ml} ml · ${shop(9)}</p>`:'')+acquire(k)+buyGuide(k,true);
+}
+function fillDeal(el,k,scoped){
+ const body=el.querySelector('.dealContent');
+ if(body.childElementCount)return;
+ const group=barMatches(scoped?barType:null).groups.find(([key])=>key===k);
+ if(group)body.innerHTML=dealBody(...group);
+}
 window.addTyped=function(k){editBottle(-1);$("#fType").value=k};
 
 function backButton(home=false){
@@ -1503,7 +1583,7 @@ function leaveLanding(){
    没填的字段一律不显示；名字按当前语言 → 英文 → 中文 取第一个有的；文字提示和推荐理由只显示当前语言写了的 */
 let PRODUCTS=null;
 fetch("products/index.json").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;PRODUCTS=d;
- document.querySelectorAll(".buyGuide[data-k]").forEach(e=>e.innerHTML=guideBody(e.dataset.k))}).catch(()=>{});
+ document.querySelectorAll(".buyGuide[data-k]").forEach(e=>e.innerHTML=guideBody(e.dataset.k,e.dataset.deal==="1"))}).catch(()=>{});
 const gTxt=o=>o&&typeof o==="object"?String(o[LANG]||"").trim():"";
 const gName=p=>{const n=p.name||{};return String(n[LANG]||n.en||n.zh||p.brand||"").trim()};
 const gImg=v=>typeof v==="string"&&/^[\w\-./]+$/.test(v)&&!/^\/|\.\./.test(v);
@@ -1511,9 +1591,9 @@ const gUrl=v=>typeof v==="string"&&/^https:\/\/[^\s"'<>]+$/.test(v);
 const gNum=v=>typeof v==="number"&&v>0;
 function guideProducts(k){
  return ((PRODUCTS&&PRODUCTS.products)||[]).filter(p=>p&&p.material===k&&gName(p))
-  .map((p,i)=>[p,i]).sort((x,y)=>(gNum(x[0].rank)?x[0].rank:1e9)-(gNum(y[0].rank)?y[0].rank:1e9)||x[1]-y[1]).map(x=>x[0]);
+  .map((p,i)=>[p,i]).sort((x,y)=>Number(!!y[0].channels)-Number(!!x[0].channels)||(gNum(x[0].rank)?x[0].rank:1e9)-(gNum(y[0].rank)?y[0].rank:1e9)||x[1]-y[1]).map(x=>x[0]);
 }
-function guideBody(k){
+function guideBody(k,deal=false){
  const ps=guideProducts(k),tip=gTxt(PRODUCTS&&PRODUCTS.materials&&PRODUCTS.materials[k]&&PRODUCTS.materials[k].tip);
  const more=R.filter(r=>r.ingredients.some(g=>g.item===k)).slice(0,4).map(rname);
  const pr=p=>{const c=p.price||{};return [gNum(c.CN)?t("gCN")+" ¥"+c.CN:"",gNum(c.TH)?t("gTH")+" ฿"+c.TH:""]};
@@ -1523,12 +1603,13 @@ function guideBody(k){
   return `<div class="gp">${gImg(p.image)?`<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div>
    <b>${esc(n)}</b>${p.sponsored===true?` <span class="gpAd">${t("gAd")}</span>`:""}${br?`<small>${esc(br)}</small>`:""}
    ${meta.length?`<small>${esc(meta.join(" · "))}</small>`:""}${why?`<small class="why">${esc(why)}</small>`:""}
+   ${p.checkedAt?`<small>${esc(p.checkedAt)} · ${shop(5)} ${gUrl(p.source)?`<a target="_blank" rel="noopener" href="${esc(p.source)}">${shop(11)} ↗︎</a>`:''}</small>`:''}
    ${fill(p)||gUrl(p.url)?`<div class="gpAct">${fill(p)?`<button onclick="addExample('${esc(p.id)}')">${t("gFill")}</button>`:""}${gUrl(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener${p.sponsored===true?" sponsored":""}">${t("gBuy")} ↗</a>`:""}</div>`:""}
   </div></div>`};
  return `<b>${t("gTitle")}</b>${tip?`<p>${ps.length?t("gFirst"):""}${esc(tip)}</p>`:""}${ps.map(row).join("")}
- ${more.length?`<small>${t("gUsed")} · ${esc(more.join(" / "))}</small>`:""}`;
+ ${!deal&&more.length?`<small>${t("gUsed")} · ${esc(more.join(" / "))}</small>`:""}`;
 }
-function buyGuide(k){return `<section class="buyGuide" data-k="${esc(k)}">${guideBody(k)}</section>`}
+function buyGuide(k,deal=false){return `<section class="buyGuide" data-k="${esc(k)}" data-deal="${deal?1:0}">${guideBody(k,deal)}</section>`}
 // 酒库预填：按商品资料打开「添加一瓶酒」，品牌写成品牌库的格式（中文名 英文名），有容量就填容量
 function addExample(id){
  const p=((PRODUCTS&&PRODUCTS.products)||[]).find(x=>x&&x.id===id&&gName(x));if(!p)return;
