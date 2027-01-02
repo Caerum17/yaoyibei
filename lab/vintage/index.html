@@ -641,7 +641,19 @@ window.setLang=l=>{LANG=l;localStorage.setItem("yaoyibei_lang",l);applyStatic();
 
 // 存档读不出来（损坏）时：原文另存一份，用空酒柜启动，不让整个页面白屏
 const S0=()=>({bottles:[],mixers:ALWAYS.slice(),made:0,log:[]});
-let S=(()=>{let raw=null;try{raw=localStorage.getItem("yaoyibei");const v=JSON.parse(raw||"null");if(v&&typeof v==="object")return Object.assign(S0(),v,{bottles:Array.isArray(v.bottles)?v.bottles:[],mixers:Array.isArray(v.mixers)?v.mixers:ALWAYS.slice(),log:Array.isArray(v.log)?v.log:[]})}
+// 存档格式检查：本地读出来的和云端取回的都过一遍，缺的、类型不对的字段换成安全的默认值，避免一条坏数据让页面白屏。
+// 认不出的酒种照样保留（可能是新版本加的），不在这里删数据
+const num=(v,d)=>Number.isFinite(+v)&&v!==null&&v!==""?+v:d;
+function normState(v){
+ const o=v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+ o.bottles=(Array.isArray(o.bottles)?o.bottles:[]).filter(b=>b&&typeof b==="object"&&typeof b.type==="string");
+ o.bottles.forEach(b=>{b.size=num(b.size,700);b.left=Math.max(0,num(b.left,0));if(typeof b.brand!=="string")b.brand="";if(typeof b.photo!=="string")b.photo=""});
+ o.mixers=Array.isArray(o.mixers)?o.mixers.filter(m=>typeof m==="string"):ALWAYS.slice();
+ o.log=Array.isArray(o.log)?o.log:[];
+ o.made=Math.max(0,num(o.made,0));
+ if(o.barcodes!=null&&(typeof o.barcodes!=="object"||Array.isArray(o.barcodes)))delete o.barcodes;
+ return o}
+let S=(()=>{let raw=null;try{raw=localStorage.getItem("yaoyibei");const v=JSON.parse(raw||"null");if(v&&typeof v==="object"&&!Array.isArray(v))return normState(Object.assign(S0(),v))}
  catch(e){try{if(raw)localStorage.setItem("yaoyibei_corrupt",raw)}catch(_){}}return S0()})();
 // 2. 用户或外部数据（品牌名、扫码结果、家庭名）写进网页前一律转义
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -1493,7 +1505,8 @@ async function oldSiteMove(){
 const cabData=()=>({bottles:S.bottles,mixers:S.mixers,barcodes:S.barcodes||{},made:S.made,log:S.log});
 function applyRemote(row){
  if(!row||row.updated_at===S.cloudAt)return;
- window._applying=true;Object.assign(S,row.data||{});S.cloudAt=row.updated_at;save();window._applying=false;if(fixKnownCodes())save();renderAll();
+ window._applying=true;const d=row.data&&typeof row.data==="object"&&!Array.isArray(row.data)?row.data:{};
+ for(const k of ["bottles","mixers","barcodes","made","log"])if(k in d)S[k]=d[k];normState(S);S.cloudAt=row.updated_at;save();window._applying=false;if(fixKnownCodes())save();renderAll();
 }
 function setSync(s){syncState=s;$("#barAccount").dataset.status=S.home?s:"";const e=$("#syncState");if(e)e.textContent=s?t(s):""}
 function schedulePush(){clearTimeout(pushTimer);setSync("syncing");pushTimer=setTimeout(push,800)}
