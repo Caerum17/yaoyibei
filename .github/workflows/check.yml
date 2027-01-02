@@ -1,0 +1,115 @@
+# 上线前自动检查：每次推送分支、开合并请求都会跑。推 main 就是上线，合并前先看这里全绿。
+# 快速检查：构建结果和提交的文件一致（防止直接改 index.html / sw.js）、JSON 都能读、离线清单里的文件都在、页面标题、无浏览器的测试。
+# 浏览器测试：用 Playwright 在真的 Chromium 里跑 tests/ 里的测试（假 Supabase，不连真实云端）。
+name: 上线前检查
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quick:
+    name: 快速检查
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 安装图片库（对比度检查用）
+        run: python -m pip install --quiet pillow
+      - name: 构建结果和提交的一致
+        run: |
+          python3 src/build.py
+          if ! git diff --quiet; then
+            echo "::error::index.html、sw.js 或 lab 预览页和 src/ 生成的不一致。请改 src/ 里的源文件，再运行 python3 src/build.py 一起提交。"
+            git diff --stat; exit 1
+          fi
+      - name: JSON 文件都能读
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          bad = []
+          for p in pathlib.Path('.').rglob('*.json'):
+              if '.git' in p.parts or 'node_modules' in p.parts: continue
+              try: json.loads(p.read_text(encoding='utf8'))
+              except Exception as e: bad.append(f'{p}: {e}')
+          print('\n'.join(bad) or 'JSON 全部正常'); sys.exit(1 if bad else 0)
+          PY
+      - name: 页面标题
+        run: |
+          grep -q '<title>摇一杯' index.html || { echo "::error::index.html 的标题要以「摇一杯」开头"; exit 1; }
+      - name: 酒柜逻辑测试
+        run: node tests/cabinet-p0.cjs
+      - name: 今晚不在家牌堆模拟
+        run: node tests/tonight_deck_test.js 20
+      - name: 选购商品数据
+        run: python3 tools/products_check.py
+      - name: 海报文字对比度
+        run: python3 tools/contrast_check.py
+
+  browser:
+    name: 浏览器测试
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 安装 Playwright 和 Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: 启动本地网页
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          python3 -m http.server 8766 >/dev/null 2>&1 &
+          sleep 2
+      - name: 经典版首页与离线缓存
+        if: always()
+        run: node tests/home_test.js
+      - name: 家庭酒柜同步冲突
+        if: always()
+        run: node tests/sync_test.js
+      - name: Google 登录与旧网址搬家
+        if: always()
+        run: node tests/account_test.js
+      - name: 使用统计与自己写的一句
+        if: always()
+        run: node tests/stats_test.js
+      - name: 酒柜皮肤
+        if: always()
+        run: node tests/cabinet_test.js
+      - name: Vintage Press 主题
+        if: always()
+        run: node tests/vintage_test.js
+      - name: 今晚不在家
+        if: always()
+        run: node tests/tonight_test.js
+      - name: 今晚不在家首次打开的语言
+        if: always()
+        run: node tests/tonight_lang_test.js
+      - name: 艺术海报
+        if: always()
+        run: node tools/test_posters.cjs /tmp/posters
+      - name: 保存截图
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: |
+            /tmp/home/
+            /tmp/vintage/
+            /tmp/posters/
+          if-no-files-found: ignore
+          retention-days: 7

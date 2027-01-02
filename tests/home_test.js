@@ -1,0 +1,56 @@
+// 经典版首页与离线缓存测试：node tests/home_test.js [baseURL]   （先在仓库根目录 python3 -m http.server 8765）
+// 检查：1) 首页底图在各种屏幕上都保持原图比例 852:1846（不再被拉伸），文字按钮跟着底图；
+//       2) 三张主图（尼格罗尼/莫吉托/威士忌酸）不在首屏下载，进到那一款才下载；
+//       3) 离线缓存等页面加载完才安装，安装后断网还能打开首页。截图放 /tmp/home/
+const {chromium}=require('playwright');const fs=require('fs');
+const BASE=process.argv[2]||'http://localhost:8765/',OUT='/tmp/home/';fs.mkdirSync(OUT,{recursive:true});
+const fails=[];const ok=(c,m)=>{if(!c)fails.push(m)};
+const SIZES=[[390,844],[390,664],[320,568],[430,932],[768,1024],[1280,800]];
+(async()=>{const b=await chromium.launch();
+ for(const [w,h] of SIZES){
+  const c=await b.newContext({viewport:{width:w,height:h},locale:'zh-CN',serviceWorkers:'block'});const p=await c.newPage();
+  const scenes=[];p.on('request',r=>{if(/themes\/classic\/art\/(negroni|mojito|whisky_sour)\.webp/.test(r.url()))scenes.push(r.url())});
+  const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto(BASE,{waitUntil:'domcontentloaded'});
+  await p.waitForSelector('#classicOpening');
+  const early=scenes.length;
+  const box=await p.evaluate(()=>{const e=document.querySelector('#classicOpening'),r=e.getBoundingClientRect(),m=document.querySelector('.tasteGrid').getBoundingClientRect();
+   return {w:r.width,h:r.height,left:r.left,right:innerWidth-r.right,grid:(m.top-r.top)/r.height,over:document.documentElement.scrollWidth-innerWidth}});
+  const ratio=box.w/box.h;
+  ok(Math.abs(ratio-852/1846)<0.01,`${w}×${h} 首页比例 ${ratio.toFixed(3)}，应为 0.462`);
+  ok(Math.abs(box.left-box.right)<2,`${w}×${h} 首页没有居中（左 ${box.left} 右 ${box.right}）`);
+  ok(Math.abs(box.grid-.615)<.01,`${w}×${h} 口味按钮位置 ${box.grid.toFixed(3)}，应在底图 61.5%`);
+  ok(box.over<=0,`${w}×${h} 页面横向溢出 ${box.over}px`);
+  ok(early===0,`${w}×${h} 首屏就下载了主图：${scenes.join(', ')}`);
+  await p.screenshot({path:`${OUT}home-${w}x${h}.png`});
+  ok(!errs.length,`${w}×${h} 脚本报错：${errs.join(' | ')}`);
+  await c.close();
+ }
+ // 进到尼格罗尼时才下载那张主图
+ {const c=await b.newContext({viewport:{width:390,height:844},locale:'zh-CN',serviceWorkers:'block'});const p=await c.newPage();
+  await p.goto(BASE,{waitUntil:'domcontentloaded'});await p.waitForSelector('#classicOpening');
+  await p.evaluate(()=>showRecipe('negroni'));
+  await p.waitForFunction(()=>{const i=document.querySelector('#scene-negroni img');return i&&i.complete&&i.naturalWidth>0},null,{timeout:10000}).catch(()=>{});
+  const s=await p.evaluate(()=>({src:document.querySelector('#scene-negroni img').src,active:document.querySelector('#scene-negroni').classList.contains('active'),wide:document.querySelector('#plate').classList.contains('wide')}));
+  ok(/negroni\.webp$/.test(s.src)&&s.active&&s.wide,'进到尼格罗尼后主图没显示：'+JSON.stringify(s));
+  await p.screenshot({path:`${OUT}negroni-390x844.png`});await c.close()}
+ // 离线缓存：load 之后才注册；装好后断网重开首页
+ {const c=await b.newContext({viewport:{width:390,height:844},locale:'zh-CN'});const p=await c.newPage();
+  await p.addInitScript(()=>{const r=navigator.serviceWorker&&navigator.serviceWorker.register.bind(navigator.serviceWorker);if(r)navigator.serviceWorker.register=(...a)=>{window.__regAt=document.readyState;return r(...a)}});
+  await p.goto(BASE,{waitUntil:'load'});
+  await p.waitForFunction(()=>navigator.serviceWorker.controller||window.__regAt,null,{timeout:10000}).catch(()=>{});
+  ok(await p.evaluate(()=>window.__regAt)==='complete','离线缓存在页面加载完之前就注册了：'+await p.evaluate(()=>window.__regAt));
+  await p.evaluate(()=>navigator.serviceWorker.ready);
+  await p.waitForFunction(async()=>(await caches.keys()).some(k=>/^yaoyibei-[0-9a-f]{12}$/.test(k)),null,{timeout:30000}).catch(()=>{});
+  const keys=await p.evaluate(()=>caches.keys());
+  ok(keys.some(k=>/^yaoyibei-[0-9a-f]{12}$/.test(k)),'没找到按内容指纹命名的核心缓存：'+keys.join(','));
+  const wasm=await p.evaluate(async()=>!!(await caches.match('vendor/zxing_reader.wasm')));
+  ok(!wasm,'扫码组件不该在安装时就下载');
+  await c.setOffline(true);
+  const r=await p.reload({waitUntil:'domcontentloaded'}).catch(e=>null);
+  ok(r&&await p.$('#classicOpening'),'断网后首页打不开');
+  await c.close()}
+ await b.close();
+ if(fails.length){console.log('❌ '+fails.length+' 项失败\n'+fails.join('\n'));process.exit(1)}
+ console.log('✅ 经典版首页与离线缓存测试通过，截图在 '+OUT);
+})().catch(e=>{console.error(e);process.exit(1)});
