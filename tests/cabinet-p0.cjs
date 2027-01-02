@@ -135,11 +135,11 @@ for(const r of ctx.recipes){
    const [x,y,w,h,sheet,W,H]=frame
    assert(x>=0&&y>=0&&x+w<=W&&y+h<=H)
    assert(fs.existsSync('themes/vintage_press/art/'+sheet+'.webp'))
-   assert(ctx.pressArt(type).includes('var(--'+sheet+')'))
+   assert(ctx.pressArt(type).includes('url(themes/vintage_press/art/'+sheet+'.webp)'))
   }
   for(const lang of ['zh','en','th']){
    ctx.setLang(lang);ctx.renderShelf()
-   assert(shelf.innerHTML.includes('var(--print3)'))
+   assert(shelf.innerHTML.includes('url(themes/vintage_press/art/print3.webp)'))
    assert(!shelf.innerHTML.includes('--decanters'))
    assert(!q('#typeRail').innerHTML.includes('undefined'))
    ctx.allBarTypes();assert(q('#sheet').innerHTML.includes('selectBarType'))

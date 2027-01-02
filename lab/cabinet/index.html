@@ -910,7 +910,7 @@ function pressArt(type){
  if(!frame)return '';
  const [x,y,w,h,sheet,W,H]=frame;
  const width=Math.min(32,69*w/h);
- return `<span class="still" style="--bw:${width}cqw;--ratio:${w}/${h};--aspect:${w/h}"><i style="background-image:var(--${sheet});background-size:${W/w*100}% ${H/h*100}%;background-position:${x/(W-w)*100}% ${y/(H-h)*100}%"></i></span>`;
+ return `<span class="still" style="--bw:${width}cqw;--ratio:${w}/${h};--aspect:${w/h}"><i style="background-image:url(themes/vintage_press/art/${sheet}.webp);background-size:${W/w*100}% ${H/h*100}%;background-position:${x/(W-w)*100}% ${y/(H-h)*100}%"></i></span>`;
 }
 function studioArt(type){
  const cut=cuts[type];
