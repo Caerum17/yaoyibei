@@ -258,6 +258,63 @@ function themeVars(on){const h=document.documentElement,c=THEMES[THEME];for(cons
  document.querySelector("meta[name=theme-color]").content=on?c.background:"#1b1426"}
 if(THEME!=="classic"){themeVars(true);[["style","theme.css"],["script","theme.js"]].forEach(([as,f])=>{const l=document.createElement("link");l.rel="preload";l.as=as;l.href="themes/"+THEME+"/"+f;document.head.appendChild(l)})}
 </script>
+<style id="cabinetGrid">
+/* Both cabinet skins share geometry. */
+html body:has(#t-cab.on){--barTop:54px;--barTitle:clamp(56px,15vw,74px);--barRail:42px;--foot:calc(58px + env(safe-area-inset-bottom));--rack:clamp(200px,min(34svh,70vw),340px);max-width:500px;margin:auto;padding:env(safe-area-inset-top) 0 0}
+html body:has(#t-cab.on) main{padding:0;display:flow-root}
+html body:has(#t-cab.on) header{margin:0;padding:0 5%;height:54px;display:grid;align-items:center;border:0;position:relative;pointer-events:none}
+html body:has(#t-cab.on) header .row{min-width:0;gap:4px}
+html body:has(#t-cab.on) header h1{display:flex;align-items:center;flex:1;min-width:0;margin:0;height:48px;overflow:hidden}
+html[data-theme=vintage_press] body:has(#t-cab.on) header h1{background:url(themes/vintage_press/art/my-bar.webp) left center/contain no-repeat}
+html body:has(#t-cab.on) :is(#brandLogo,#sub){display:none}
+html body:has(#t-cab.on) .hdBtns{margin:0 38px 0 0;gap:5px;pointer-events:auto;display:grid;grid-template-columns:clamp(50px,15vw,72px) clamp(68px,19vw,92px)}
+html body:has(#t-cab.on) header :is(#themeBtn,#langSel){width:100%!important;height:44px;padding:0!important;min-width:0;font:500 14px system-ui!important;border:0}
+html body:has(#t-cab.on) #themeBtn:after{content:none}
+html body:has(#t-cab.on) nav{height:var(--foot);max-width:500px;margin:auto;padding-bottom:env(safe-area-inset-bottom)}
+html body #t-cab.on{display:block;position:relative;margin:0;padding:0 0 calc(var(--foot) + 18px);min-height:0;container-type:inline-size;isolation:isolate}
+html:not([data-theme]) body #t-cab.on{background:#130706}
+html:not([data-theme]) body #t-cab.on:before{content:'';position:absolute;inset:0 0 auto;height:calc(var(--barTitle) + var(--barRail) + var(--rack) + 80px);background:linear-gradient(#130706ed,transparent 44%,transparent calc(100% - 80px),#130706bc calc(100% - 58px),#130706 100%),url(themes/classic/art/lounge.webp) center top/100% calc((100% - 80px) * 1.93) no-repeat;z-index:-1}
+/* The polished counter occupies 47–54% of lounge.webp. Place the shared baseline at 51.81%. */
+html:not([data-theme]) #t-cab.on .pickGlass:before{content:"";position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:min(90%,32cqw);height:12px;background:radial-gradient(ellipse,#210600db,transparent 72%);pointer-events:none}
+html body #t-cab.on .cabHead{margin:0;padding:0 5%;border:0;display:grid;grid-template-columns:48% 17% 35%;grid-template-rows:100%;align-items:center;gap:0;height:var(--barTitle)}
+html body #t-cab.on .cabHead:before{content:none}
+html body #t-cab.on h2{grid-area:auto;margin:0;line-height:1.2;text-align:left;font-size:8.2cqw;white-space:normal;letter-spacing:0}
+html body #t-cab.on:not(:lang(zh)) h2{font-size:5.5cqw}
+html body #t-cab.on #cabAdd{justify-self:end;margin:0;transform:none;font-size:3.6cqw;white-space:normal}
+html body #t-cab.on #cabCount{transform:none;font-size:3.6cqw;white-space:normal}
+html body #t-cab.on #barAccount{position:absolute;top:-49px;right:3%;width:40px;height:44px;display:grid;place-items:center;z-index:5}
+html body #t-cab.on #typeRail{display:flex;align-items:center;justify-content:flex-start;padding:0 5%;margin:0;gap:5cqw;height:42px;overflow:auto;scrollbar-width:none;white-space:nowrap}
+html body #t-cab.on #typeRail button{flex:none;font-size:14px;min-height:40px}
+html body #t-cab.on #shelf.barGallery{height:calc(var(--rack) + 58px);position:relative;margin:0}
+html[data-theme=vintage_press] #t-cab.on #shelf.barGallery:not(:has(.emptyBar)){background:linear-gradient(#16120f,#16120f) 0 var(--rack)/100% 3px no-repeat,radial-gradient(circle closest-side,#e43619 99%,transparent) right 8cqw top 0/var(--rack) var(--rack) no-repeat}
+html body #t-cab.on .barShelf{padding:0;align-items:start}
+html body #t-cab.on .poured{height:100%;padding:0;margin:0}
+html body #t-cab.on .size1 .poured{width:64%}
+html body #t-cab.on .size2 .poured{width:42%}
+html body #t-cab.on .pickGlass{height:calc(var(--rack) + 28px);position:relative;display:block}
+html body #t-cab.on .glassTitle{display:block;position:absolute;inset:auto 1% 0;width:98%;height:28px;line-height:28px;font-size:4cqw;margin:0}
+html body #t-cab.on .editGlass{display:block;height:30px;line-height:30px;font-size:14px}
+html body #t-cab.on :is(.glassArt,.still){position:absolute;left:50%;bottom:28px;transform:translateX(-50%);height:auto;width:min(31cqw,calc((var(--rack) - 6px) * var(--aspect,.65)));aspect-ratio:var(--aspect,.65);max-height:none}
+html body #t-cab.on :is(.size1,.size2) :is(.glassArt,.still){width:min(40cqw,calc((var(--rack) - 6px) * var(--aspect,.65)))}
+html body #t-cab.on .still i{display:block;height:100%;width:100%}
+html body #t-cab.on .glassArt>*{width:100%!important;height:100%!important;max-height:none;object-fit:contain;object-position:center bottom}
+html body #t-cab.on .emptyBar{min-height:0;height:100%;padding:0 5%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+html body #t-cab.on .ink-glass{width:min(100%,calc((var(--rack) - 12px)*1.63))}
+html body #t-cab.on .emptyBar button{height:64px;display:grid;place-items:center;transform:none;line-height:1.2;padding:0 10px}
+html body #t-cab.on .ink-add{width:min(80cqw,320px)}
+html body #t-cab.on #pager{margin:0 auto;width:90%;height:44px}
+html body #t-cab.on #barPanel{margin:6px 5% 0;padding:0;border:0}
+html body #t-cab.on #barPanel button{justify-content:space-between;text-align:left;gap:4px;line-height:1.3}
+html body #t-cab.on #barPanel .tonightCount{margin:0;justify-content:flex-start;min-height:56px;font-size:6cqw;letter-spacing:0;white-space:normal}
+html body #t-cab.on .tonightCount span:not(.inkMark){margin-left:auto}
+html body #t-cab.on .tonightCount em{font-size:9cqw;line-height:1}
+html body #t-cab.on #barPanel .firstChoice .ink-first{width:min(100%,240px)}
+html body #t-cab.on #barPanel .cellarNear{min-height:42px;font-size:14px}
+html body #t-cab.on #barPanel .cellarRoll{margin:6px 0 12px;min-height:clamp(60px,16cqw,82px);padding:0 2%;transform:none;font-size:5cqw}
+html body #t-cab.on .cellarRoll em{font-size:11cqw}
+html body #t-cab.on #cellarMixPreview{margin:0 5%;padding:0;border:0}
+html body #t-cab.on #cellarMixPreview button{min-height:44px;font-size:16px}
+</style>
 </head>
 <body>
 <header><div class="row" style="justify-content:space-between"><h1><img id="brandLogo" alt=""></h1><div class="hdBtns"><button id="themeBtn" onclick="openThemes()" data-i18n="themeBtn"></button><select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:4px 8px;font-size:14px"><option value="zh">中文</option><option value="en">English</option><option value="th">ไทย</option></select></div></div><p id="sub"></p></header>
@@ -512,7 +569,24 @@ body:has(#t-cab.on) .hdBtns{pointer-events:auto}
 #t-cab .still i{font-style:normal}
 #t-cab .cabHead{white-space:nowrap}
 #t-cab .cellarRoll svg{stroke-width:.85}
-#t-cab .glassTitle{pointer-events:none}
+#t-cab .glassTitle{pointer-events:none;text-shadow:0 1px 2px #100403}
+body:has(#t-cab.on) header{background:transparent;min-height:var(--barTop)}
+body:has(#t-cab.on) header :is(.hdBtns,h1,#themeBtn,#langSel),#t-cab #barAccount{opacity:1;filter:none;text-shadow:none;color:#fff4e3}
+body:has(#t-cab.on) header :is(#themeBtn,#langSel),#t-cab :is(#cabAdd,#cabCount,#typeRail button,.editGlass,.cellarNear),#cellarMixPreview div{
+ font:500 clamp(14px,3.7vw,17px)/1.45 system-ui,sans-serif!important;letter-spacing:normal
+}
+body:has(#t-cab.on) header :is(#themeBtn,#langSel){min-height:44px}
+body:has(#t-cab.on) header h1:after{font-size:min(6vw,30px)}
+#t-cab #barAccount{top:calc(var(--barTop) / 2 - 18px);height:36px}
+#t-cab #typeRail{justify-content:flex-start;gap:6cqw}
+#t-cab #typeRail button{flex:none}
+#t-cab .editGlass{min-height:26px}
+#shelf.barGallery{height:calc(.398 * var(--ch) + 30px)}
+#t-cab .cellarNear{min-height:42px}
+#t-cab #barPanel .cellarRoll.selectedRoll{font-size:clamp(18px,5vw,23px);padding-inline:0}
+body:has(#t-cab.on) nav{background:#100504}
+#t-cab{background-image:linear-gradient(#110504 0 var(--barTop),transparent var(--barTop)),linear-gradient(#13070699 0%,#13070677 17%,transparent 29%,transparent 53%,#130706dc 64%,#130706 100%),url("themes/classic/art/lounge.webp");background-position:center top,center var(--barOffset),center var(--barOffset)}
+
 
 </script>
 <main>
@@ -538,11 +612,11 @@ body:has(#t-cab.on) .hdBtns{pointer-events:auto}
    </button>
   </div>
   <div id="typeRail" hidden></div>
+  <div class="shelf" id="shelf"></div>
   <div id="pager" hidden><button id="layerPrev" onclick="scrollLayer(-1)">‹</button><button id="browseAll" onclick="browseBottles()"><span id="layerNo" aria-live="polite"></span> <span id="browseLabel"></span></button><button id="layerNext" onclick="scrollLayer(1)">›</button></div>
   <div id="barPanel"></div>
   <div id="cellarMixPreview" hidden></div>
 
-  <div class="shelf" id="shelf"></div>
   <div id="classicMixersOld"><h2 data-i18n="mixers"></h2>
   <p class="mute" style="margin-top:-6px" data-i18n="mixersHint"></p>
   <div class="chips" id="mixers"></div></div>
@@ -759,7 +833,26 @@ let SKIN=localStorage.getItem("yaoyibei_skin_lab")||"collector";if(!SKINS.includ
 function bottleSVG(type,pct){if(PACK_OF[SKIN]){loadPack();return S_pack(SKIN,type,pct)}return S_now(type,pct)}
 window.setSkin=k=>{SKIN=k;localStorage.setItem("yaoyibei_skin_lab",k);renderShelf()};
 // 界面主题只存在这台手机上，不写进酒柜数据，也不跟家庭酒柜同步；和酒瓶皮肤互不影响
-window.setTheme=k=>{if(k===THEME)return;try{localStorage.setItem(THEME_KEY,k);localStorage.setItem(THEME_MIG,"1");localStorage.setItem(THEME_MIG2,"1");sessionStorage.removeItem(THEME_OFF)}catch(e){toast(t("saveFail"));return}location.reload()};
+function rememberCabinet(){
+ if(!$('#t-cab').classList.contains('on'))return;
+ sessionStorage.setItem('shake.cabinet.tab',JSON.stringify({barType,shelfIndex,returnSlot,y:window.scrollY||0}));
+}
+function resumeCabinet(){
+ let data;
+ try{
+  const key='shake.cabinet.tab';
+  data=JSON.parse(sessionStorage.getItem(key)||'null');
+  sessionStorage.removeItem(key);
+ }catch{return}
+ if(!data||!galleryTheme())return;
+ barType=S.bottles.some(b=>b.type===data.barType)?data.barType:null;
+ shelfIndex=Math.max(0,Math.min(data.shelfIndex|0,shelfSlots().length-3));
+ returnSlot=Math.max(0,Math.min(data.returnSlot|0,S.bottles.length-3));
+ renderShelf();
+ document.querySelector('nav button[data-t="cab"]').click();
+ restoreLayer();scrollTo(0,Math.max(0,data.y|0));
+}
+window.setTheme=k=>{if(k===THEME)return;try{localStorage.setItem(THEME_KEY,k);localStorage.setItem(THEME_MIG,"1");localStorage.setItem(THEME_MIG2,"1");sessionStorage.removeItem(THEME_OFF);rememberCabinet()}catch(e){toast(t("saveFail"));return}location.reload()};
 window.openThemes=()=>openSheet(`<h3 style="margin:0">${t("theme")}</h3><p class="mute" style="margin:4px 0 6px">${t("themeHint")}</p>`+
  ["classic",...Object.keys(THEMES)].map(k=>`<button class="btn themeRow ${k===THEME?"":"ghost"}" data-theme-id="${k}" onclick="${k===THEME?"closeSheet()":`setTheme('${k}')`}"><span>${k==="classic"?t("theme_classic"):THEMES[k].name}</span><span>${k===THEME?"✓":""}</span></button>`).join(""));
 /* ---------- 收藏：只存在这台手机上（yaoyibei_fav），不进酒柜数据、不同步。目前只有 Vintage Press 能点收藏；有收藏时酒谱页多一个筛选 ---------- */
@@ -768,13 +861,13 @@ window.toggleFav=id=>{const old=FAV;FAV=FAV.includes(id)?FAV.filter(x=>x!==id):[
  if($("#bookmark"))$("#bookmark").setAttribute("aria-pressed",String(FAV.includes(last)));if(!FAV.length&&filt==="fav")filt="all";renderRecipes()};
 // 主题的样式和脚本只在选用时才下载。themes/<id>/theme.js 要定义 window.THEME_START
 function loadTheme(){
- if(THEME==="classic")return startClassic();
+ if(THEME==="classic"){startClassic();resumeCabinet();return}
  const dir="themes/"+THEME+"/",css=document.createElement("link"),js=document.createElement("script");let done=false;
  const load=(e,k,v)=>new Promise((ok,no)=>{e.onload=ok;e.onerror=()=>no(new Error(v));e[k]=dir+v;document.head.appendChild(e)});css.rel="stylesheet";
  Promise.race([Promise.all([load(css,"href","theme.css"),load(js,"src","theme.js")]),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),5000))])
-  .then(()=>{done=true;window.THEME_START(dir);document.documentElement.classList.remove("theme-boot")})
+  .then(()=>{done=true;window.THEME_START(dir);resumeCabinet();document.documentElement.classList.remove("theme-boot")})
   .catch(e=>{console.warn("theme",e.message);if(done){try{sessionStorage.setItem(THEME_OFF,THEME)}catch(_){}location.reload();return}
-   css.remove();js.remove();themeVars(false);THEME="classic";setLogo();renderAll();startClassic()});
+   css.remove();js.remove();themeVars(false);THEME="classic";setLogo();renderAll();startClassic();resumeCabinet()});
 }
 /* ---------- render ---------- */
 function renderStats(){
@@ -814,13 +907,6 @@ const cabinetWords={
 };
 const cw=(i,x)=>cabinetWords[LANG][i].replace('{0}',x);
 let focusBottle=null,returnSlot=0;
-function bottleDetails(list){
- if(!barType)return '';
- const i=S.bottles.indexOf(focusBottle);
- const edit=i>=0&&focusBottle.type===barType?`<button onclick="editBottle(${i})">${cw(1)} ${barArrow}</button>`:'';
- return `<div class="bottleDetails"><div><button onclick="selectBarType(-1)">${esc(nm(barType))} ×</button>${edit}</div>
- ${list.length?list.slice(0,3).map(r=>`<button class="sampleDrink" onclick="showRecipe('${r.id}')">${esc(rname(r))} ›</button>`).join(''):cw(7)}</div>`;
-}
 function updateFillHint(){
  const size=Number($('#fSize').value)||700,left=Number($('#fLeft').value);
  $('#fillHint').textContent=cw(8)+' '+left+' / '+size+' ml';
@@ -932,7 +1018,7 @@ function studioArt(type){
  const [sheet,W,H,height]=cut?['decanters',852,1846,h/1846]:[points,...studioSheets[type].slice(5)];
  const clip=cut?'clip-path:polygon('+points.split(',').map(p=>p.replace(' ','% ')+'%').join(',')+');':'';
  const width=Math.min(.303,height*1846/852*w/h);
- return '<span class="still" style="--bh:'+height+';--bw:'+width*100+'cqw"><i style="'+clip+'background-image:var(--'+sheet+');background-size:'+W/w*100+'% '+H/h*100+'%;background-position:'+x/(W-w)*100+'% '+y/(H-h)*100+'%"></i></span>';
+ return '<span class="still" style="--aspect:'+(w/h)+';--bh:'+height+';--bw:'+width*100+'cqw"><i style="'+clip+'background-image:var(--'+sheet+');background-size:'+W/w*100+'% '+H/h*100+'%;background-position:'+x/(W-w)*100+'% '+y/(H-h)*100+'%"></i></span>';
 }
 function typeChoice(k,full){
  const idx=S.bottles.findIndex(b=>b.type===k);
@@ -959,7 +1045,7 @@ function cellarPanel(list,near,best){
  const ready=list.length;
  const row=ct(3,'#').split('#');
  $('#barPanel').innerHTML=`<button class="tonightCount" onclick="barList()" ${ready?'':'disabled'}>${row[0]}<em>${ready}</em>${row[1]}<span>⟶</span></button>
- ${!S.bottles.length?'<button class="cellarNear" onclick="starterBar()">'+shop(0)+' ›</button>':''}${bottleDetails(list)}<button class="cellarNear" onclick="openNear(true)" ${near?'':'disabled'}>${best?esc(bw('add',nm(best[0]),best[1].length))+' '+barArrow:esc(!S.bottles.length?bw('empty'):ready?ct(10):bw('more'))}${near?`<small class="nearTotal">${ct(13,near)}</small>`:''}</button>
+ ${!S.bottles.length?'<button class="cellarNear" onclick="starterBar()">'+shop(0)+' ›</button>':''}<button class="cellarNear" onclick="openNear(true)" ${near?'':'disabled'}>${best?esc(bw('add',nm(best[0]),best[1].length))+' '+barArrow:esc(!S.bottles.length?bw('empty'):ready?ct(10):bw('more'))}${near?`<small class="nearTotal">${ct(13,near)}</small>`:''}</button>
  <button class="cellarRoll ${barType?'selectedRoll':''}" onclick="barDraw()" ${ready?'':'disabled'}>${barType?esc(cw(0,glassName(barType))):inkMark('titleRoll','<em>Shake</em>'+ct(4))}<svg viewBox="0 0 80 26" stroke="currentColor" fill="none"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button>`;
 }
 function shelfSlots(){
@@ -1035,7 +1121,7 @@ function shelfCard(i){
  return `<div class="bottle poured ${wide?'wideGlass':''} ${pct<.15?'low':''}">
  <button class="pickGlass" data-slot="${i}" aria-label="${esc(bw('choose',nm(b.type)))}" aria-pressed="${barType===b.type}" onclick="pickGlass(${i},event)">
  ${art.startsWith('<span class="still')?art:'<span class="glassArt">'+art+'</span>'}<span class="glassTitle">${label}</span></button>
- <button class="editGlass" aria-label="${bw('edit')} ${label}" onclick="editBottle(${i})">${Math.round(b.left)} ml</button></div>`
+ <button class="editGlass" aria-label="${bw('edit')} ${label}" onclick="editBottle(${i})">${Math.round(b.left)} ml${barType?' · '+bw('edit'):''}</button></div>`
 }
 function pickGlass(i,e){
  if(e.detail&&blockTap)return;
