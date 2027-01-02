@@ -19,7 +19,7 @@ jobs:
           cat > shot.cjs <<'JS'
           const {chromium}=require('playwright');
           (async()=>{const b=await chromium.launch();
-          for(const [w,h] of [[1280,800],[1920,1080],[390,664],[390,844]]){const c=await b.newContext({viewport:{width:w,height:h},locale:'zh-CN',serviceWorkers:'block'});const p=await c.newPage();
+          for(const [w,h] of [[1920,1080]]){const c=await b.newContext({viewport:{width:w,height:h},locale:'zh-CN',serviceWorkers:'block'});const p=await c.newPage();
           await p.goto('http://localhost:8765/',{waitUntil:'load'});await p.waitForTimeout(1500);
           await p.screenshot({path:`/tmp/s-${w}x${h}.jpg`,type:'jpeg',quality:60});await c.close()}
           await b.close()})();

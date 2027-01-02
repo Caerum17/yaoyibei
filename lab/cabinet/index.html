@@ -456,7 +456,7 @@ nav [data-t=cab]{order:3}
 /* 超宽屏时横版底图之外的空位：铺一层同一张底图的放大模糊版，压暗，不留空边 */
 body:has(#t-shake.on.choosing)::before{content:"";position:fixed;inset:-60px;z-index:-1;background:#210604 url("themes/classic/art/home-roast-wide.webp") center/cover no-repeat;filter:blur(32px) brightness(.5);pointer-events:none}
 #classicOpening{--ow:min(100% + 36px,max(590px,100svh - env(safe-area-inset-bottom)) * 852 / 1846);position:relative;container-type:inline-size;width:var(--ow);aspect-ratio:852/1846;margin:0 calc((100% - var(--ow)) / 2);background:#210604;isolation:isolate;color:var(--ink);font-family:var(--serif)}
-/* 底图用左右扩画过的横版（中间是原图，接缝已融开），两侧接着真实画面；高度和首页一致、水平居中，所以按钮和画上的图标照样对齐 */
+/* 底图用左右扩画过的横版（中间是原图，接缝已融开；最外侧渐隐到下面的模糊底），两侧接着真实画面；高度和首页一致、水平居中，所以按钮和画上的图标照样对齐 */
 #classicOpening:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:calc(100% * 2769 / 852);transform:translateX(-50%);background:url("themes/classic/art/home-roast-wide.webp") center/100% 100% no-repeat;z-index:-1;pointer-events:none}
 #classicOpening h2{position:absolute;left:5.4%;top:18%;margin:0;font:400 9.45cqw/1.32 var(--serif);letter-spacing:-.025em;text-shadow:0 1px 8px #160501}
 #classicOpening:lang(en) h2{font:italic 7.5cqw/1.13 var(--face)}
