@@ -96,6 +96,40 @@ for(const r of ctx.recipes){
   if(!n)assert(shelf.innerHTML.includes("editBottle(-1)"))
  }
  stock.bottles=all.slice(0,12);ctx.renderShelf()
+ // Same gestures on touch and desktop. Simulate the scroll event before release.
+ shelf.setPointerCapture=id=>assert.equal(id,7)
+ let clickGuard
+ delete shelf.dataset.dragBound
+ shelf.addEventListener=(event,fn)=>{if(event==='click')clickGuard=fn}
+ ctx.renderShelf()
+ const point=(x,y,t)=>({type:'pointerup',button:0,pointerId:7,clientX:x,clientY:y,timeStamp:t,target:{closest:()=>({dataset:{slot:'0'}})}})
+ function drag(dx,dy,dt,end){
+   shelf.onpointerdown(point(315,100,0))
+   shelf.onpointermove(point(315+dx,100+dy,dt))
+   shelf.onscroll()
+   const moved=shelf.scrollLeft
+   shelf.onpointerup(point(315+dx,100+dy,end))
+   return moved
+ }
+ assert.equal(drag(-240,3,700,750),240)
+ assert.equal(shelf.scrollLeft,390)
+ let prevented=false
+ clickGuard({detail:1,preventDefault:()=>prevented=true,stopImmediatePropagation:noop})
+ assert(prevented)
+ drag(-60,0,55,70);assert.equal(shelf.scrollLeft,780)
+ drag(70,1,300,450);assert.equal(shelf.scrollLeft,780)
+ drag(40,105,80,110);assert.equal(shelf.scrollLeft,780)
+ drag(65,0,50,56);assert.equal(shelf.scrollLeft,390)
+ drag(2,1,60,70);assert(!run('blockTap'))
+ let hold
+ ctx.setTimeout=(fn,ms)=>{if(ms===550)hold=fn}
+ const edit=ctx.editBottle
+ let edited=-1
+ ctx.editBottle=i=>edited=i
+ shelf.onpointerdown(point(80,80,0));hold()
+ assert.equal(edited,0);assert(run('blockTap'))
+ ctx.editBottle=edit;ctx.setTimeout=noop
+ ctx.scrollLayer(-1)
  ctx.scrollLayer(3);assert.equal(shelf.scrollLeft,1170);assert.equal(run("barType"),null)
  assert.equal(q('#layerNo').textContent.trim(),'04  /  04')
  stock.bottles.splice(9);ctx.renderShelf();assert.equal(shelf.scrollLeft,780)

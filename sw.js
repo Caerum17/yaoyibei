@@ -1,4 +1,4 @@
-const C="yaoyibei-v71",A="yaoyibei-art",K="yaoyibei-static",T="yaoyibei-theme";
+const C="yaoyibei-v72",A="yaoyibei-art",K="yaoyibei-static",T="yaoyibei-theme";
 // C：随版本更新（页面、脚本、文案库）。A：海报大图，看过一次就存。K：几乎不变的大文件（扫码组件、字体、海报配置），
 // 不随版本清空，安装新版本时只补下载缺的，老用户每次更新不用再下载约 1.5MB；联网时照样先取最新再更新缓存
 // T：界面主题的图片，用过才存，不在安装清单里（缺一张图不会拖垮整次更新）；三张首页主图例外，放在 K 里，断网也能切换语言

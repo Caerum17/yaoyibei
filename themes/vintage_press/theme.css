@@ -142,8 +142,13 @@ body:has(#t-cab.on) :is(#langSel,#themeBtn){border:0;padding:0 3px!important;min
 #shelf.barGallery{order:1;display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #shelf.barGallery::-webkit-scrollbar{display:none}
 .barShelf,.emptyBar{display:flex;flex:none;width:100%;justify-content:center;position:relative;isolation:isolate;scroll-snap-align:start;scroll-snap-stop:always}
-.barShelf:before,.emptyBar:before{content:'';position:absolute;z-index:-2;top:2cqw;right:8%;width:63%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#33100042 .55px,transparent .9px) 0 0/3px 3px,#e43619}
-.barShelf:after{content:'';position:absolute;top:70cqw;left:0;right:0;z-index:-1;height:1.4cqw;background:repeating-linear-gradient(177deg,#15110e 0 1px,transparent 1px 2px);border-block:2px solid}
+/* Paint on the viewport so the sun and shelf stay still as bottles slide. */
+#shelf.barGallery{
+ background:linear-gradient(#16120f,#16120f) 0 70cqw/100% 2px no-repeat,
+ repeating-linear-gradient(177deg,#15110e 0 1px,transparent 1px 2px) 0 70cqw/100% 1.8cqw no-repeat,
+ linear-gradient(#16120f,#16120f) 0 71.8cqw/100% 2px no-repeat,
+ radial-gradient(circle closest-side,#e43619 99%,transparent 100%) right 8cqw top 2cqw/63cqw 63cqw no-repeat;
+}
 #t-cab .emptyBar{min-height:70cqw;align-items:center}
 #t-cab .emptyBar button{font-size:5cqw;padding:3cqw;background:var(--paper);border:2px solid;transform:rotate(-4deg);box-shadow:3px 4px}
 #t-cab .poured{display:block;width:33.333%;padding:0;overflow:visible;background:none;border:0}
@@ -180,3 +185,7 @@ body:has(#t-cab.on) :is(#langSel,#themeBtn){border:0;padding:0 3px!important;min
 #t-cab:not(:lang(zh)) .tonightCount{font-size:6.6cqw;line-height:1.5}
 #t-cab:not(:lang(zh)) .glassTitle{font-size:3.85cqw}
 #t-cab:lang(th) #barPanel .cellarRoll{font-size:5.8cqw}
+#shelf.barGallery[data-paged=true]{touch-action:pan-y pinch-zoom;cursor:grab}
+#t-cab #shelf[data-paged=true] button{cursor:inherit}
+#t-cab #pager button:not(:focus-visible){opacity:.45;font-size:4.3cqw}
+#t-cab #pager button:disabled{opacity:.16}

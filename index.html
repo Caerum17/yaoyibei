@@ -422,7 +422,11 @@ body:has(#t-cab.on) nav{background:linear-gradient(transparent,#100504 60%)}
 #pager:before,#pager:after{content:'';height:1px;background:#fbe4ca66;flex:1}
 #layerNo{font:3.05cqw Georgia;letter-spacing:.17em;white-space:pre}
 #t-cab #pager button{font:5.6cqw Georgia;width:44px;height:40px}
-#pager button:disabled{opacity:.3}
+#shelf.barGallery[data-paged=true]{touch-action:pan-y pinch-zoom;cursor:grab}
+#t-cab #shelf[data-paged=true] button{cursor:inherit}
+#t-cab #pager button:not(:focus-visible){opacity:.45;font-size:4.3cqw}
+#t-cab #pager button:disabled{opacity:.16}
+
 #t-cab #barPanel{border:0;padding:0;margin:calc(.464 * var(--ch)) 5.5% 0}
 #t-cab .tonightCount,#t-cab .cellarNear,#t-cab .cellarRoll,#t-cab #cellarMixPreview button{display:flex;align-items:center;width:100%;text-align:left}
 #t-cab .tonightCount{font-size:6.35cqw;min-height:calc(.051 * var(--ch));white-space:pre}
@@ -883,6 +887,68 @@ function renderCellarMix(){
  const panel=$('#cellarMix');
  if(panel)panel.innerHTML=mix.map(k=>`<button class="chip ${own.includes(k)?'on':''}" aria-pressed="${own.includes(k)}" onclick="toggleMix('${k}')">${ingName(k)}</button>`).join('');
 }
+// Leave vertical scrolling and pinch zoom to the browser. Capture only a horizontal drag.
+function bindShelfDrag(el){
+ const reset=()=>{
+   clearTimeout(pressedBottle?.timer);
+   pressedBottle=null;
+   el.style.removeProperty('scroll-snap-type');
+   el.style.removeProperty('cursor');
+ };
+ reset();
+ el.dataset.paged=String(shelfCount>1);
+ el.ondragstart=()=>false;
+ if(!el.dataset.dragBound){
+   el.dataset.dragBound='1';
+   el.addEventListener('click',e=>{
+     if(blockTap&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+   },true);
+ }
+ el.onpointerdown=e=>{
+   if(e.isPrimary===false||e.button!==0)return;
+   reset();blockTap=false;
+   const btn=e.target.closest('[data-slot]');
+   const p=pressedBottle={id:e.pointerId,x:e.clientX,y:e.clientY,left:el.scrollLeft,
+     lastX:e.clientX,lastTime:e.timeStamp,speed:0};
+   if(btn)p.timer=setTimeout(()=>{
+     if(pressedBottle!==p||p.drag)return;
+     blockTap=true;reset();editBottle(Number(btn.dataset.slot));
+   },550);
+ };
+ el.onpointermove=e=>{
+   const p=pressedBottle;
+   if(!p||p.id!==e.pointerId)return;
+   const dx=e.clientX-p.x,dy=e.clientY-p.y;
+   if(!p.drag){
+     if(Math.hypot(dx,dy)<8)return;
+     clearTimeout(p.timer);blockTap=true;
+     if(Math.abs(dx)<=Math.abs(dy)||shelfCount<2){reset();return}
+     p.drag=true;
+     el.setPointerCapture(e.pointerId);
+     el.style.setProperty('scroll-snap-type','none');
+     el.style.setProperty('cursor','grabbing');
+   }
+   const dt=e.timeStamp-p.lastTime;
+   if(dt>0){
+     p.speed=(p.lastX-e.clientX)/dt;
+     p.lastX=e.clientX;p.lastTime=e.timeStamp;
+   }
+   el.scrollLeft=p.left-dx;
+ };
+ const finish=e=>{
+   const p=pressedBottle;
+   if(!p||p.id!==e.pointerId)return;
+   const w=el.clientWidth,left=el.scrollLeft;
+   reset();
+   if(!p.drag||!w)return;
+   const flick=e.type==='pointerup'&&e.timeStamp-p.lastTime<90&&Math.abs(p.speed)>.45&&Math.abs(left-p.left)>18;
+   const target=flick?(p.speed>0?Math.floor(left/w)+1:Math.ceil(left/w)-1):Math.round(left/w);
+   scrollLayer(target-shelfIndex);
+ };
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=finish;
+ el.onpointerleave=e=>{if(!pressedBottle?.drag)finish(e)};
+ el.oncontextmenu=e=>{if(e.target.closest('[data-slot]'))e.preventDefault()};
+}
 function renderCellar(){
  const groups=shelfGroups(),el=$('#shelf'),types=[...new Set(S.bottles.map(b=>b.type))];
  shelfCount=Math.max(1,groups.length);
@@ -902,15 +968,7 @@ function renderCellar(){
  $('#layerPrev').setAttribute('aria-label',ct(7));$('#layerNext').setAttribute('aria-label',ct(8));
  updatePager(shelfIndex);restoreLayer();
  el.onscroll=()=>{if(el.clientWidth)updatePager(Math.round(el.scrollLeft/el.clientWidth))};
- const cancel=()=>{clearTimeout(pressedBottle?.timer);pressedBottle=null};
- el.onpointerdown=e=>{
-   cancel();blockTap=false;
-   const btn=e.target.closest('[data-slot]');if(!btn||e.button!==0)return;
-   pressedBottle={x:e.clientX,y:e.clientY,timer:setTimeout(()=>{blockTap=true;editBottle(Number(btn.dataset.slot))},550)};
- };
- el.onpointermove=e=>{if(pressedBottle&&Math.hypot(e.clientX-pressedBottle.x,e.clientY-pressedBottle.y)>8)cancel()};
- el.onpointerup=el.onpointercancel=el.onpointerleave=cancel;
- el.oncontextmenu=e=>{if(e.target.closest('[data-slot]'))e.preventDefault()};
+ bindShelfDrag(el);
  renderCellarMix();
 }
 addEventListener('resize',restoreLayer);
