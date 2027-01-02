@@ -189,3 +189,27 @@ body:has(#t-cab.on) :is(#langSel,#themeBtn){border:0;padding:0 3px!important;min
 #t-cab #shelf[data-paged=true] button{cursor:inherit}
 #t-cab #pager button:not(:focus-visible){opacity:.45;font-size:4.3cqw}
 #t-cab #pager button:disabled{opacity:.16}
+
+/* Letterpress hierarchy for the cabinet and its sheets. Keep store notes light. */
+:is(#t-cab, #sheet):lang(zh){font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+#t-cab h2,#t-cab #barPanel .firstChoice,#t-cab .emptyBar button,
+#sheet:has(.barLine,.ingredientDeal,.drinkStrip) h3{
+ font-weight:900;font-style:italic;line-height:1.3;
+ -webkit-text-stroke:.05em currentColor;paint-order:stroke fill
+}
+#t-cab:lang(zh) h2{letter-spacing:0;font-size:9.4cqw}
+#t-cab:lang(zh) #barPanel .firstChoice{font-size:6.8cqw}
+#t-cab:lang(zh) .emptyBar button{font-size:5.8cqw}
+#sheet:has(.barLine,.ingredientDeal,.drinkStrip) h3{font-size:clamp(22px,6.6vw,28px)}
+#t-cab :is(.glassTitle,#cabAdd,#typeRail button,#cellarMixPreview button),
+#sheet :is(.barLine,.ingredientDeal summary,.ingredientDeal .btn,.drinkStrip button,.buyGuide b),
+body:has(#t-cab.on) nav button{
+ font-weight:900;-webkit-text-stroke:.032em currentColor;paint-order:stroke fill
+}
+#sheet .barLine{font-size:16px;line-height:1.5;min-height:54px;gap:12px}
+#sheet .barLine b{white-space:nowrap}
+#sheet .ingredientDeal summary{font-size:18px}
+#sheet .ingredientDeal .btn{font-style:italic;font-size:17px}
+#sheet .buyGuide small{font-weight:500;line-height:1.55}
+#sheet:lang(th) :is(.barLine,.ingredientDeal summary,.ingredientDeal .btn,h3),
+#t-cab:lang(th) :is(h2,.firstChoice,.emptyBar button){line-height:1.55;-webkit-text-stroke:.012em}
