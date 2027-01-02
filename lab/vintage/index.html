@@ -326,6 +326,41 @@ html body #t-cab.on .cellarRoll em{font-size:11cqw}
 html body #t-cab.on #cellarMixPreview{margin:0 5%;padding:0;border:0}
 html body #t-cab.on #cellarMixPreview button{min-height:44px;font-size:16px}
 </style>
+<style>
+/* Shared navigation and recipe layout; themes only supply ink and type. */
+html body nav [data-t=cab]{order:3}
+html body:has(#t-rec.on){max-width:500px;padding:env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom));margin:auto}
+html body:has(#t-rec.on) main{padding:0 5%}
+html body:has(#t-rec.on) header{margin:0;padding:0 5%;height:56px;display:grid;align-items:center;border:0}
+html body:has(#t-rec.on) header h1{margin:0;overflow:hidden}
+html body:has(#t-rec.on) #sub{display:none}
+html body:has(#t-rec.on) .hdBtns{display:grid;grid-template-columns:58px 84px;gap:6px}
+html body:has(#t-rec.on) header :is(#themeBtn,#langSel){padding:0!important;width:100%!important;height:44px;font:500 14px system-ui!important;border:0}
+html body:has(#t-rec.on) #themeBtn:after{content:none}
+html body:has(#t-rec.on) nav{max-width:500px;margin:auto;height:calc(58px + env(safe-area-inset-bottom))}
+#t-rec{--book-face:var(--serif,Georgia,serif);--accent:var(--gold);font:15px/1.5 system-ui,sans-serif}
+html[data-theme=vintage_press] #t-rec{--book-face:system-ui,sans-serif}
+#t-rec button{cursor:pointer;border:0;color:inherit;background:none;min-height:44px;padding:0;font:inherit;border-radius:0;overflow-wrap:anywhere}
+#t-rec #bookTabs{display:grid;grid-template-columns:56% 44%;margin:10px 0 0;border-bottom:1px solid var(--line)}
+#bookTabs button{font:600 clamp(19px,5.6vw,26px)/1.45 var(--book-face);padding:8px 0;text-align:left;color:var(--mute);border-bottom:3px solid transparent}
+#bookTabs button:last-child{text-align:right}
+#bookTabs button[aria-pressed=true]{border-color:var(--accent);color:var(--ink)}
+#bookTabs small{font:500 14px system-ui}
+#t-rec #filter{display:flex;gap:16px;margin:3px 0 6px;overflow:auto;scrollbar-width:none}
+#filter button{flex:none;white-space:nowrap;color:var(--mute);font-size:14px}
+#filter button[aria-pressed=true]{color:var(--accent);text-decoration:underline;text-underline-offset:6px;font-weight:700}
+.bookRow{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-top:1px solid var(--line)}
+#t-rec .openDrink{display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:6px;align-items:center;text-align:left;padding:14px 0;min-height:100px}
+.bookRow strong,.bookEmpty strong{display:block;font:600 19px/1.45 var(--book-face)}
+.bookRow small,.availability{display:block;color:var(--mute);font:400 13px/1.55 system-ui}
+.availability{text-align:right}
+.availability.ready{color:var(--green);font-weight:600}
+#t-rec .saveDrink{display:grid;place-items:center;color:var(--mute)}
+#t-rec .saveDrink[aria-pressed=true],#t-rec .bookEmpty button{color:var(--accent)}
+.bookEmpty{text-align:center;padding:12vh 0 24px}
+.bookEmpty p{color:var(--mute)}
+.bookEmpty button{text-decoration:underline;text-underline-offset:5px}
+</style>
 </head>
 <body>
 <header><div class="row" style="justify-content:space-between"><h1><img id="brandLogo" alt=""></h1><div class="hdBtns"><button id="themeBtn" onclick="openThemes()" data-i18n="themeBtn"></button><select id="langSel" onchange="setLang(this.value)" style="width:auto;padding:4px 8px;font-size:14px"><option value="zh">中文</option><option value="en">English</option><option value="th">ไทย</option></select></div></div><p id="sub"></p></header>
@@ -474,7 +509,10 @@ nav [data-t=cab]{order:3}
 #classicOpening .roll{position:absolute;top:79%;left:5.5%;width:89%;height:7%;padding:0;border-block:1px solid #ffefdb99;display:flex;align-items:center;font:400 5.15cqw var(--serif);gap:3cqw}
 #classicOpening .roll em{font:italic 12cqw/1 var(--face);letter-spacing:-.06em}
 #classicOpening .roll svg{width:15%;margin-left:auto}
-#classicOpening a{position:absolute;top:86%;height:5.6%;width:100%;display:grid;place-items:center;text-decoration:none;color:inherit;letter-spacing:.08em;font-size:3.7cqw}
+#classicOpening a{position:absolute;top:86%;height:5.6%;width:100%;display:grid;place-items:center;text-decoration:none;color:#ffebca;letter-spacing:.1em;font:500 clamp(18px,5.15cqw,24px)/1.35 var(--serif);text-shadow:0 1px 3px #180806}
+#classicOpening:lang(en) a{font-family:var(--face);font-style:italic;letter-spacing:.035em}
+#classicOpening:lang(th) a{line-height:1.55;letter-spacing:0}
+#classicOpening a:active{opacity:.75}
 body:has(#t-shake.on.choosing){padding-bottom:0}
 /* A single safe-area origin. Reserve a normal-flow row for the brand and controls. */
 body:has(#t-cab.on){
@@ -632,7 +670,7 @@ body:has(#t-cab.on) nav{background:#100504}
   <div class="chips" id="mixers"></div></div>
  </section>
  <section class="tab" id="t-rec">
-  <h2 data-i18n="allRecipes"></h2>
+  <h2 id="bookTabs"></h2>
   <div class="filter" id="filter"></div>
   <div id="recList"></div>
  </section>
@@ -832,7 +870,10 @@ function bottleSVG(type,pct){if(PACK_OF[SKIN]){loadPack();return S_pack(SKIN,typ
 window.setSkin=k=>{SKIN=k;localStorage.setItem("yaoyibei_skin",k);renderShelf()};
 // 界面主题只存在这台手机上，不写进酒柜数据，也不跟家庭酒柜同步；和酒瓶皮肤互不影响
 function rememberCabinet(){
- if(!$('#t-cab').classList.contains('on'))return;
+ if(!$('#t-cab').classList.contains('on')){
+  if($('#t-rec').classList.contains('on'))sessionStorage.setItem('shake.cabinet.tab',JSON.stringify({tab:'rec',savedOnly,filt,y:window.scrollY||0}));
+  return;
+ }
  sessionStorage.setItem('shake.cabinet.tab',JSON.stringify({barType,shelfIndex,returnSlot,y:window.scrollY||0}));
 }
 function resumeCabinet(){
@@ -843,6 +884,10 @@ function resumeCabinet(){
   sessionStorage.removeItem(key);
  }catch{return}
  if(!data||!galleryTheme())return;
+ if(data.tab==='rec'){
+  savedOnly=data.savedOnly===true;filt=['all','one','ok','quick'].includes(data.filt)?data.filt:'all';
+  renderRecipes();document.querySelector('nav button[data-t="rec"]').click();scrollTo(0,Math.max(0,data.y|0));return;
+ }
  barType=S.bottles.some(b=>b.type===data.barType)?data.barType:null;
  shelfIndex=Math.max(0,Math.min(data.shelfIndex|0,shelfSlots().length-3));
  returnSlot=Math.max(0,Math.min(data.returnSlot|0,S.bottles.length-3));
@@ -853,10 +898,10 @@ function resumeCabinet(){
 window.setTheme=k=>{if(k===THEME)return;try{localStorage.setItem(THEME_KEY,k);localStorage.setItem(THEME_MIG,"1");localStorage.setItem(THEME_MIG2,"1");sessionStorage.removeItem(THEME_OFF);rememberCabinet()}catch(e){toast(t("saveFail"));return}location.reload()};
 window.openThemes=()=>openSheet(`<h3 style="margin:0">${t("theme")}</h3><p class="mute" style="margin:4px 0 6px">${t("themeHint")}</p>`+
  ["classic",...Object.keys(THEMES)].map(k=>`<button class="btn themeRow ${k===THEME?"":"ghost"}" data-theme-id="${k}" onclick="${k===THEME?"closeSheet()":`setTheme('${k}')`}"><span>${k==="classic"?t("theme_classic"):THEMES[k].name}</span><span>${k===THEME?"✓":""}</span></button>`).join(""));
-/* ---------- 收藏：只存在这台手机上（yaoyibei_fav），不进酒柜数据、不同步。目前只有 Vintage Press 能点收藏；有收藏时酒谱页多一个筛选 ---------- */
+/* ---------- 收藏：只存在这台手机上（yaoyibei_fav），不进酒柜数据、不同步。两个主题共享本地收藏，入口常驻 ---------- */
 let FAV=(()=>{try{const v=JSON.parse(localStorage.getItem("yaoyibei_fav")||"[]");return Array.isArray(v)?v.filter(id=>R.some(r=>r.id===id)):[]}catch(e){return []}})();
 window.toggleFav=id=>{const old=FAV;FAV=FAV.includes(id)?FAV.filter(x=>x!==id):[id,...FAV];try{localStorage.setItem("yaoyibei_fav",JSON.stringify(FAV))}catch(e){FAV=old;toast(t("saveFail"))}
- if($("#bookmark"))$("#bookmark").setAttribute("aria-pressed",String(FAV.includes(last)));if(!FAV.length&&filt==="fav")filt="all";renderRecipes()};
+ if($("#bookmark"))$("#bookmark").setAttribute("aria-pressed",String(FAV.includes(last)));renderRecipes()};
 // 主题的样式和脚本只在选用时才下载。themes/<id>/theme.js 要定义 window.THEME_START
 function loadTheme(){
  if(THEME==="classic"){startClassic();resumeCabinet();return}
@@ -1282,13 +1327,27 @@ function renderShelf(){
   const mix=Object.keys(I).filter(k=>I[k].type==="mixer"&&!ALWAYS.includes(k));
   $("#mixers").innerHTML=mix.map(k=>`<button class="chip ${S.mixers.includes(k)?"on":""}" onclick="toggleMix('${k}')">${ingName(k)}</button>`).join("");
 }
-let filt="all";
+let filt="all",savedOnly=false;
+function bookScope(saved){
+ savedOnly=saved;filt="all";renderRecipes();
+}
+function bookFilter(key){
+ filt=key;renderRecipes();
+}
 function renderRecipes(){
-  const fs=[["all",t("all")],["ok",t("can")],["quick",tp("随手搭")],["one",t("one")]];if(FAV.length)fs.push(["fav","♥ "+t("fav")]);$("#filter").classList.toggle("many",!!FAV.length);
-  $("#filter").innerHTML=fs.map(([k,t])=>`<button class="chip ${filt===k?"on":""}" onclick="filt='${k}';renderRecipes()">${t}</button>`).join("");
-  const list=R.map(r=>({r,m:check(r)})).filter(x=>filt==="all"||(filt==="fav"?FAV.includes(x.r.id):filt==="ok"?!x.m.length:filt==="quick"?x.r.tags.includes("随手搭"):x.m.length===1)).sort((a,b)=>a.m.length-b.m.length);
-  $("#recList").innerHTML=list.map(({r,m})=>`<div class="card rc" onclick="showRecipe('${r.id}')"><div><b>${rname(r)}</b> <span class="mute">${rsub(r)}</span><div class="mute">${"⭐".repeat(r.difficulty)} · ${r.tags.map(tp).join(" · ")}</div></div>
-   <span class="st ${!m.length?"ok":m.length===1?"one":"no"}">${!m.length?t("stOk"):m.length===1?t("miss1",nm(m[0])):t("missN",m.length)}</span></div>`).join("")||`<p class="mute">${t("noneYet")}</p>`;
+ const saved=new Set(FAV);
+ const tabs=[[false,t('allRecipes'),R.length],[true,t('fav'),saved.size]];
+ $('#bookTabs').innerHTML=tabs.map(([flag,name,count])=>`<button aria-pressed="${flag===savedOnly}" onclick="bookScope(${flag})">${name} <small>${count}</small></button>`).join('');
+ const filters=[["all",t("all")],["ok",t("can")],["quick",tp("随手搭")],["one",t("one")]];
+ $('#filter').innerHTML=filters.map(([k,name])=>`<button aria-pressed="${filt===k}" onclick="bookFilter('${k}')">${name}</button>`).join('');
+ const rows=R.filter(r=>!savedOnly||saved.has(r.id)).map(r=>({r,m:check(r)}))
+ .filter(({r,m})=>filt==='all'||(filt==='ok'?!m.length:filt==='quick'?r.tags.includes('随手搭'):m.length===1))
+ .sort((a,b)=>a.m.length-b.m.length);
+ const words={zh:['还没有收藏的酒谱','点酒名旁的爱心，就能把它放在这里。','去看全部酒谱','清除筛选'],en:['No favorites yet','Tap the heart beside a drink to save it here.','Browse all recipes','Clear filter'],th:['ยังไม่มีเมนูโปรด','แตะหัวใจข้างชื่อเครื่องดื่มเพื่อเก็บไว้ที่นี่','ดูสูตรทั้งหมด','ล้างตัวกรอง']}[LANG];
+ $('#recList').innerHTML=rows.map(({r,m})=>{
+ const on=saved.has(r.id),state=!m.length?t('stOk'):m.length===1?t('miss1',nm(m[0])):t('missN',m.length);
+ return `<div class="bookRow"><button class="openDrink" onclick="showRecipe('${r.id}')"><span><strong>${esc(rname(r))}</strong>${LANG==='en'?'':'<small>'+esc(rsub(r))+'</small>'}<small>${'★'.repeat(r.difficulty)} · ${r.tags.map(tp).join(' · ')}</small></span><span class="availability ${m.length?'':'ready'}">${esc(state)}</span></button><button class="saveDrink" aria-label="${esc(t('fav')+' '+rname(r))}" aria-pressed="${on}" onclick="toggleFav('${r.id}')"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.6" fill="${on?'currentColor':'none'}"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z"/></svg></button></div>`;
+ }).join('')||(savedOnly&&!saved.size?`<div class="bookEmpty"><strong>${words[0]}</strong><p>${words[1]}</p><button onclick="bookScope(false)">${words[2]}</button></div>`:`<div class="bookEmpty"><p>${t('noneYet')}</p><button onclick="bookFilter('all')">${words[3]}</button></div>`);
 }
 function renderAll(){
  renderStats();renderShelf();renderRecipes();renderHome();
@@ -2092,7 +2151,7 @@ shake.innerHTML='<em>Shake</em>'+(LANG==='en'?'':a)+'<svg viewBox="0 0 80 26" fi
  function paintOpening(){
    const w=homeWords[LANG];
    $('nav [data-t="shake"] span').textContent=w[7];
-   opening.innerHTML='<h2>'+w[0]+'</h2><div class="tasteGrid">'+choices.map((key,i)=>'<button data-taste="'+key+'">'+w[i+1]+'</button>').join('')+'</div><button class="roll" data-taste="any"><em>Shake</em>'+w[5]+'<svg viewBox="0 0 80 26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button><a href="tonight/">'+w[6]+' ↗</a>';
+   opening.innerHTML='<h2>'+w[0]+'</h2><div class="tasteGrid">'+choices.map((key,i)=>'<button data-taste="'+key+'">'+w[i+1]+'</button>').join('')+'</div><button class="roll" data-taste="any"><em>Shake</em>'+w[5]+'<svg viewBox="0 0 80 26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button><a href="tonight/">'+w[6]+'</a>';
  }
  opening.onclick=e=>{const btn=e.target.closest('[data-taste]');if(btn)chooseTaste(btn.dataset.taste)};
  function classicHome(){

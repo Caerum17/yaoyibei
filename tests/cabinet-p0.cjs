@@ -20,6 +20,26 @@ if(vintage){
 const run=x=>vm.runInContext(x,ctx),stock=run("S"),ready=()=>run("barMatches(null).ready.map(r=>r.id)"),gains=()=>run('barGains')
 for(const lang of ['zh','en','th']){
  ctx.setLang(lang)
+ ctx.bookScope(false)
+ assert(q('#bookTabs').innerHTML.includes('bookScope(true)'))
+ assert.equal((q('#recList').innerHTML.match(/class="saveDrink"/g)||[]).length,ctx.recipes.length)
+ ctx.bookScope(true)
+ assert(q('#recList').innerHTML.includes('bookEmpty'))
+ ctx.toggleFav('gin_tonic')
+ assert(q('#recList').innerHTML.includes("showRecipe('gin_tonic')"))
+ assert(!q('#recList').innerHTML.includes('undefined'))
+ ctx.bookFilter('one')
+ const oldStore=ctx.sessionStorage,oldContains=q('#t-cab').classList.contains
+ let state=null
+ ctx.sessionStorage={setItem:(k,v)=>state=v,getItem:()=>state,removeItem:()=>state=null}
+ q('#t-cab').classList.contains=()=>false
+ ctx.rememberCabinet();ctx.bookScope(false);ctx.resumeCabinet()
+ assert(run("savedOnly&&filt==='one'"))
+ ctx.sessionStorage=oldStore;q('#t-cab').classList.contains=oldContains
+ ctx.bookFilter('all');ctx.toggleFav('gin_tonic')
+ assert(run('savedOnly')&&q('#recList').innerHTML.includes('bookEmpty'))
+ ctx.bookScope(false)
+
  run("openBarAccount()")
  const guest=run('accountBody()')
  assert(guest.includes('googleLogin()')&&guest.includes('id="skins"'))
@@ -238,3 +258,6 @@ for(const path of ['index.html','lab/cabinet/index.html','lab/vintage/index.html
  const order=['typeRail','shelf','pager','barPanel','cellarMixPreview'].map(id=>source.indexOf('id="'+id+'"'))
  if(!order.every((x,i)=>x>=0&&(!i||x>order[i-1])))throw Error('Cabinet order: '+path)
 }
+
+const landing=require('fs').readFileSync('index.html','utf8')
+if(!landing.includes(`<a href="tonight/">'+w[6]+'</a>`)||!landing.includes('clamp(18px,5.15cqw,24px)'))throw Error('Classic game entry')
