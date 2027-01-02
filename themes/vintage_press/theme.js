@@ -35,7 +35,7 @@ const homeHTML = () => `<div class="vpCover">
  <button class="vpGo" id="vpAny" onclick="VP.any()">${x("any")}</button>
  <a class="vpDoor" id="vpDoor" href="tonight/">${x("door")}</a>
  </div>
- <button class="vpCab" id="vpCab" onclick="askMotion();doShake()"><span>${x("cab")}</span><span aria-hidden="true">›</span></button>
+ <button class="vpCab" id="vpCab" onclick="barDraw()"><span>${x("cab")}</span><span aria-hidden="true">›</span></button>
  <p class="vpSmall">${t("stAge")}</p>`;
 
 const top = extra => `<div class="vpTop"><button class="vpBack" onclick="VP.back()">← ${x("back")}</button>${extra || ""}</div>`;
@@ -178,7 +178,7 @@ const VP = window.VP = {
      ${tr || s === "no" ? `<button class="vpGo" id="vpAdd" onclick="${tr ? `addTyped('${k}')` : `VP.mixer('${k}')`}">${tr && own.length ? x("more") : x("add")}</button><p class="mute">${x(tr ? "addHint" : "mixHint")}</p>` : ""}
      <button class="btn ghost" onclick="closeSheet()">${x("close")}</button></div>`);
   },
-  mixer(k) { if (!S.mixers.includes(k)) toggleMix(k); closeSheet(); toast(t("saved")); }
+  mixer(k) { if (!S.mixers.includes(k)) toggleMix(k); closeSheet(); }
 };
 
 window.THEME_START = d => {

@@ -1,0 +1,91 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),noop=()=>{}
+function test(file,vintage){
+const nodes={},el=()=>({style:{setProperty:noop,removeProperty:noop},classList:{add:noop,remove:noop,toggle:noop,contains:()=>true},dataset:{},addEventListener:noop,after:noop,prepend:noop,append:noop,appendChild:noop,setAttribute:noop,removeAttribute:noop,querySelector:el,querySelectorAll:()=>[],parentElement:{},click:noop,innerHTML:'',textContent:'',scrollIntoView:noop,replaceWith:noop,replaceChildren:noop})
+let q=k=>nodes[k]??=el(),store={getItem:k=>k==='yaoyibei_theme'?'classic':k.endsWith('_mig')?'1':null,setItem:noop,removeItem:noop}
+const ctx={Image:function(){},console,document:{querySelector:q,querySelectorAll:()=>[],head:el(),body:el(),documentElement:el(),createElement:()=>{let e=el();Object.defineProperty(e,"id",{set(id){nodes["#"+id]=e}});return e},addEventListener:noop,getElementById:k=>q('#'+k)},window:null,localStorage:store,sessionStorage:store,location:new URL('file:///test'),URL,URLSearchParams,setTimeout:noop,clearTimeout,addEventListener:noop,navigator:{},scrollTo:noop,matchMedia:()=>({matches:false}),fetch:async()=>{throw Error('offline')}}
+ctx.window=ctx;vm.createContext(ctx)
+for(let m of fs.readFileSync(file,'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)){
+let s=m[1];if(s.includes('const THEMES='))vm.runInContext(s,ctx)
+if(!s.includes('const DATA ='))continue
+s=s.split('applyStatic();renderAll();loadTheme();')[0]
+vm.runInContext(s+'\nwindow.recipes=R;window.shown=()=>last;window.route=[];showArt=(r)=>{route.push(r.id);return true};applyStatic();renderAll();'+(vintage?'THEME="vintage_press";':'loadTheme();'),ctx)
+}
+if(vintage){
+ vm.runInContext(fs.readFileSync('themes/vintage_press/theme.js','utf8'),ctx)
+ ctx.THEME_START("themes/vintage_press/")
+ const open=ctx.showRecipe
+ ctx.showRecipe=id=>{ctx.route.push(id);open(id)}
+ ctx.shown=()=>ctx.route.at(-1)??null
+}
+const run=x=>vm.runInContext(x,ctx),stock=run("S"),ready=()=>run("barMatches(null).ready.map(r=>r.id)"),gains=()=>run('barGains')
+for(const lang of ['zh','en','th']){
+ ctx.setLang(lang)
+ run("openBarAccount()")
+ const guest=run('accountBody()')
+ assert(guest.includes('googleLogin()')&&guest.includes('id="skins"'))
+ assert(!/createHome|joinHome|homeJoinCode|copyCode|leaveHome/.test(guest))
+ run('sbUser={email:"preview@example.org"}; S.home={id:"test",code:"SECRET"};memberCount=1;setSync("syncFail")')
+ assert.equal(q('#barAccount').dataset.status,'syncFail')
+ const personal=run('accountBody()')
+ assert(personal.includes('logout()')&&!personal.includes('leaveHome()')&&!personal.includes('SECRET'))
+ run('memberCount=2;setSync("synced")')
+ assert(run('accountBody()').includes('leaveHome()'))
+ assert(!run('accountBody()').includes('SECRET'))
+ run('memberCount=0;sbUser=null')
+ assert(run('accountBody()').includes('leaveHome()'))
+ run('delete S.home;setSync("");closeSheet()')
+}
+ctx.setLang('zh')
+function bottle(type,ml,i=-1){
+ q('#fType').value=type;q('#fBrand').value='test';q('#fSize').value='700';q('#fLeft').value=String(ml);ctx.saveBottle(i)
+}
+assert.equal(ready().length,0);ctx.barDraw();assert.equal(ctx.shown(),null)
+if(vintage)ctx.VP.mixer('tonic');else ctx.toggleMix('tonic');bottle('gin',20)
+assert(!ready().includes('gin_tonic'))
+assert(run("barMatches('gin').groups.some(([k,l])=>k==='gin'&&l.some(r=>r.id==='gin_tonic'))"))
+bottle('gin',25);assert(gains().includes('gin_tonic'));assert(q('#toast').textContent.includes(String(gains().length)))
+ctx.barList(true);assert(q('#sheet').innerHTML.includes('gin_tonic'))
+bottle('gin',700);bottle('gin',700);assert(!gains().length)
+bottle('scotch',700);if(vintage)ctx.VP.mixer('soda');else ctx.toggleMix('soda');assert(gains().includes('highball'));assert(q('#toast').textContent.includes(String(gains().length)))
+ctx.toggleMix('soda');assert(!ready().includes('highball'))
+ctx.toggleMix('soda');ctx.selectBarType(0);assert.equal(run("barType"),'gin')
+stock.shakeNear=true
+for(let i=0;i<10;i++){ctx.barDraw();assert(ready().includes(ctx.shown()));assert(run("barMatches('gin').ready.some(r=>r.id===shown())"))}
+ctx.selectBarType(0);assert.equal(run("barType"),null)
+for(let lang of ['zh','en','th']){ctx.setLang(lang);ctx.openNear(true);assert(!q('#barPanel').innerHTML.includes('undefined'));assert(!q('#sheet').innerHTML.includes('undefined'))}
+ctx.selectBarType(4);ctx.delBottle(4);assert.equal(run("barType"),null)
+for(let i=0;i<4;i++)bottle('gin',0,i)
+assert(!ready().includes('gin_tonic'));bottle('gin',45,0);assert(gains().includes('gin_tonic'))
+ctx.makeIt('gin_tonic');assert(!ready().includes('gin_tonic'))
+run('S.bottles=Object.keys(I).filter(isTracked).map(type=>({type,left:750,size:750}));S.mixers=Object.keys(I).filter(k=>!isTracked(k));renderAll()')
+assert.equal(ready().length,100)
+for(const r of ctx.recipes){
+ for(const ing of r.ingredients.filter(g=>!g.optional)){
+ const k=ing.item;let mixer=stock.mixers.includes(k),b=stock.bottles.find(x=>x.type===k)
+ if(mixer)stock.mixers=stock.mixers.filter(x=>x!==k);else b.left=ing.ml-1
+ const result=run("barMatches(null)")
+ assert(!result.ready.includes(r));assert(result.groups.some(([key,list])=>key===k&&list.includes(r)))
+ if(mixer)stock.mixers.push(k);else b.left=750
+ }}
+if(!vintage){
+ const shelf=q('#shelf');shelf.clientWidth=390;shelf.scrollTo=({left})=>shelf.scrollLeft=left
+ const all=stock.bottles.slice()
+ for(const n of [0,1,2,3,4,12,13,18]){
+  stock.bottles=all.slice(0,n);ctx.renderShelf()
+  assert.equal(ctx.shelfGroups().length,Math.ceil(n/3))
+  assert.equal((shelf.innerHTML.match(/class="pickGlass"/g)||[]).length,n)
+  if(!n)assert(shelf.innerHTML.includes("editBottle(-1)"))
+ }
+ stock.bottles=all.slice(0,12);ctx.renderShelf()
+ ctx.scrollLayer(3);assert.equal(shelf.scrollLeft,1170);assert.equal(run("barType"),null)
+ assert.equal(q('#layerNo').textContent.trim(),'04  /  04')
+ stock.bottles.splice(9);ctx.renderShelf();assert.equal(shelf.scrollLeft,780)
+ stock.bottles.push({...stock.bottles[0]})
+ ctx.selectBarType(9);assert.equal(ctx.shelfGroups()[0].join(','),'0,9')
+ assert.equal(shelf.scrollLeft,0)
+ ctx.selectBarType(-1);assert.equal(ctx.shelfGroups().length,4)
+ ctx.editMixers();assert(q('#cellarMix').innerHTML.includes('toggleMix'))
+}
+console.log('Cabinet tests passed',vintage?'Vintage Press':'Classic')
+}
+for(const vintage of [false,true]) test('index.html',vintage)
