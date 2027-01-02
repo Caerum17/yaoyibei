@@ -451,20 +451,75 @@ nav [data-t=cab]{order:3}
 #plate:has(#shaker.go):not(.wide) .wash{animation:breathe 1s ease-in-out}
 @media(prefers-reduced-motion:reduce){#plate:has(#shaker.go):not(.wide) .wash{animation:none}}
 #t-shake.choosing>:not(#classicOpening){display:none}
-/* 首页底图按原图比例 852:1846 显示，不再被拉伸：屏幕更宽或更矮时底图按高度缩放居中，文字和按钮跟着底图走 */
-#classicOpening{--ow:min(100% + 36px,max(590px,100svh - env(safe-area-inset-bottom)) * 852 / 1846);position:relative;container-type:inline-size;width:var(--ow);aspect-ratio:852/1846;margin:0 calc((100% - var(--ow)) / 2);background:#210604 url("themes/classic/art/home-roast.webp") center/100% 100% no-repeat;color:var(--ink);font-family:var(--serif)}
-#classicOpening h2{position:absolute;left:5.4%;top:18%;margin:0;font:400 9.45cqw/1.32 var(--serif);letter-spacing:-.025em;text-shadow:0 1px 8px #160501}
-#classicOpening:lang(en) h2{font:italic 7.5cqw/1.13 var(--face)}
-#classicOpening:lang(th) h2{font-size:8cqw;line-height:1.5}
-.tasteGrid{position:absolute;top:61.5%;height:17%;inset-inline:0;display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr 1fr}
+/* Classic 首页：保留竖图原始比例与四个内嵌口味图标坐标；画布、导航及安全区域独立适配。
+   宽屏可加载同一画面扩画后的 3:2 底图 home-roast-wide.webp；资源未到位时仍使用原竖图。 */
+body:has(#t-shake.on.choosing){
+ --home-w:min(100vw,500px);--home-h:calc(var(--home-w) * 1846 / 852);
+ --home-safe-top:env(safe-area-inset-top,0px);--home-safe-bottom:env(safe-area-inset-bottom,0px);
+ --foot:calc(52px + var(--home-safe-bottom));
+ max-width:none;width:100%;min-height:100vh;min-height:100dvh;margin:0;
+ padding:0 0 max(0px,calc(var(--foot) - .075 * var(--home-h)));
+ background:radial-gradient(ellipse at 50% 51%,#400c09 0%,#210604 37%,#130504 71%,#0f0403 100%);
+}
+body:has(#t-shake.on.choosing) main{padding:0;position:relative;min-width:0}
+body:has(#t-shake.on.choosing) header{
+ left:50%;transform:translateX(-50%);width:var(--home-w);
+ padding:calc(var(--home-safe-top) + 8px) calc(var(--home-w) * .055) 0;
+ color:var(--ink);z-index:3;text-shadow:0 1px 8px #140502;
+}
+body:has(#t-shake.on.choosing) header .row{min-width:0;gap:8px}
+body:has(#t-shake.on.choosing) header h1{min-width:0;flex:1;overflow:visible}
+body:has(#t-shake.on.choosing) header h1:after{font-size:clamp(24px,7vw,36px);white-space:nowrap}
+body:has(#t-shake.on.choosing) .hdBtns{gap:6px;min-width:0}
+body:has(#t-shake.on.choosing) :is(#themeBtn,#langSel){min-height:44px;font-size:clamp(12px,3.7vw,15px)!important}
+body:has(#t-shake.on.choosing) #themeBtn:after{content:none}
+body:has(#t-shake.on.choosing) nav{
+ max-width:none;width:100%;height:var(--foot);
+ padding:0 max(0px,calc((100vw - var(--home-w)) / 2)) var(--home-safe-bottom);
+ background:linear-gradient(transparent,#160504d9 60%,#160504);
+}
+body:has(#t-shake.on.choosing) nav button{font-size:clamp(13px,4vw,16px);min-width:0;letter-spacing:.06em;white-space:nowrap}
+#classicOpening{
+ position:relative;container-type:inline-size;width:var(--home-w);height:var(--home-h);
+ aspect-ratio:852/1846;margin:0 auto;background:#210604 url("themes/classic/art/home-roast.webp") center/100% 100% no-repeat;
+ color:var(--ink);font-family:var(--serif);
+}
+#classicOpening h2{position:absolute;left:5.5%;top:17%;margin:0;font:400 9.15cqw/1.32 var(--serif);letter-spacing:-.025em;text-shadow:0 1px 8px #160501}
+#classicOpening:lang(en) h2{font:italic 7.3cqw/1.15 var(--face)}
+#classicOpening:lang(th) h2{font-size:7.7cqw;line-height:1.5}
+#classicOpening .tasteGrid{position:absolute;top:61.5%;height:17%;inset-inline:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
 #classicOpening button{color:inherit;background:none;border:0;cursor:pointer;white-space:nowrap;transition:background .2s}
-#classicOpening button:active{background:#ffffff16}
-#classicOpening .tasteGrid button{padding:0 0 0 25cqw;text-align:left;font:400 4.85cqw/1.45 var(--serif)}
-#classicOpening .roll{position:absolute;top:79%;left:5.5%;width:89%;height:7%;padding:0;border-block:1px solid #ffefdb99;display:flex;align-items:center;font:400 5.15cqw var(--serif);gap:3cqw}
-#classicOpening .roll em{font:italic 12cqw/1 var(--face);letter-spacing:-.06em}
-#classicOpening .roll svg{width:15%;margin-left:auto}
-#classicOpening a{position:absolute;top:86%;height:5.6%;width:100%;display:grid;place-items:center;text-decoration:none;color:inherit;letter-spacing:.08em;font-size:3.7cqw}
-body:has(#t-shake.on.choosing){padding-bottom:0}
+#classicOpening button:active,#classicOpening a:active{background:#ffffff16}
+#classicOpening :is(button,a):focus-visible{outline:2px solid #ffefdb;outline-offset:-3px}
+#classicOpening .tasteGrid button{min-width:0;padding:0 0 0 25cqw;text-align:left;font:400 4.85cqw/1.45 var(--serif);text-shadow:0 1px 7px #160501}
+#classicOpening:lang(th) .tasteGrid button{font-size:4.5cqw}
+#classicOpening .roll{
+ position:absolute;top:79%;left:5.5%;width:89%;height:6.5%;padding:0;
+ border-block:1px solid #ffefdb99;display:flex;align-items:center;justify-content:flex-start;
+ font:400 4.85cqw var(--serif);gap:4cqw;
+}
+#classicOpening .roll em{font:italic 11.4cqw/1 var(--face);letter-spacing:-.06em;flex:none}
+#classicOpening .roll span{min-width:0;text-wrap:balance;white-space:normal;text-align:left}
+#classicOpening .homeParty{
+ position:absolute;top:85.5%;left:5.5%;width:89%;height:5.7%;min-height:44px;
+ display:flex;align-items:center;justify-content:center;gap:2.5cqw;
+ text-decoration:none;color:inherit;letter-spacing:.025em;font:400 4.8cqw/1.45 var(--serif);
+ text-shadow:0 1px 8px #160501;
+}
+#classicOpening .homeParty svg{width:5.1cqw;height:5.1cqw;flex:none;opacity:.86}
+#classicOpening:lang(th) .homeParty{font-size:4.5cqw;line-height:1.5}
+@media(min-width:600px) and (min-aspect-ratio:3/4){
+ body:has(#t-shake.on.choosing){--home-h:max(590px,100dvh);--home-w:calc(var(--home-h) * 852 / 1846)}
+ body:has(#t-shake.on.choosing) header{padding-inline:calc(var(--home-w) * .055)}
+ body:has(#t-shake.on.choosing) header h1:after{font-size:clamp(24px,calc(var(--home-w) * .073),36px)}
+ body:has(#t-shake.on.choosing #classicOpening.wideArt)::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:min(100%,calc(var(--home-h) * 1.5));height:var(--home-h);pointer-events:none;
+  background:url("themes/classic/art/home-roast-wide.webp") center/auto 100% no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+ }
+ #classicOpening.wideArt{background:none}
+}
 /* A single safe-area origin. Reserve a normal-flow row for the brand and controls. */
 body:has(#t-cab.on){
  --ch:max(670px,100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
@@ -2072,6 +2127,19 @@ shake.innerHTML='<em>Shake</em>'+(LANG==='en'?'':a)+'<svg viewBox="0 0 80 26" fi
  };
  const opening=document.createElement('div');opening.id='classicOpening';
  $('#t-shake').prepend(opening);
+ // The landscape image is optional during handoff; do not replace the original
+ // portrait until the expanded asset has actually loaded.
+ const wideHomeMQ=matchMedia('(min-width:600px) and (min-aspect-ratio:3/4)');
+ let wideHomeTried=false;
+ function warmWideHome(){
+   if(!wideHomeMQ.matches||wideHomeTried)return;
+   wideHomeTried=true;
+   const img=new Image();
+   img.onload=()=>opening.classList.add('wideArt');
+   img.src='themes/classic/art/home-roast-wide.webp';
+ }
+ warmWideHome();
+ wideHomeMQ.addEventListener('change',warmWideHome);
  const homeWords={
    zh:['今晚，<br>想喝点什么？','清爽一点','甜一点','浓郁一点','酸一点','随便，听你的','今晚不在家？','首页'],
    en:['What are you<br>in the mood for?','Fresh','Sweet','Rich','Sour','Surprise me','Not home tonight?','Home'],
@@ -2092,7 +2160,7 @@ shake.innerHTML='<em>Shake</em>'+(LANG==='en'?'':a)+'<svg viewBox="0 0 80 26" fi
  function paintOpening(){
    const w=homeWords[LANG];
    $('nav [data-t="shake"] span').textContent=w[7];
-   opening.innerHTML='<h2>'+w[0]+'</h2><div class="tasteGrid">'+choices.map((key,i)=>'<button data-taste="'+key+'">'+w[i+1]+'</button>').join('')+'</div><button class="roll" data-taste="any"><em>Shake</em>'+w[5]+'<svg viewBox="0 0 80 26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 13H78M66 1L78 13 66 25"/></svg></button><a href="tonight/">'+w[6]+' ↗</a>';
+   opening.innerHTML='<h2>'+w[0]+'</h2><div class="tasteGrid">'+choices.map((key,i)=>'<button type="button" data-taste="'+key+'">'+w[i+1]+'</button>').join('')+'</div><button type="button" class="roll" data-taste="any"><em>Shake</em><span>'+w[5]+'</span></button><a class="homeParty" href="tonight/"><span>'+w[6]+'</span>'+svg('M4 21h16M7 21V4l10-2v19M7 4h10M13.5 12h.2')+'</a>';
  }
  opening.onclick=e=>{const btn=e.target.closest('[data-taste]');if(btn)chooseTaste(btn.dataset.taste)};
  function classicHome(){
