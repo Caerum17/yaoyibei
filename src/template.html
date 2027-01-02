@@ -272,7 +272,9 @@ html body:has(#t-cab.on) #themeBtn:after{content:none}
 html body:has(#t-cab.on) nav{height:var(--foot);max-width:500px;margin:auto;padding-bottom:env(safe-area-inset-bottom)}
 html body #t-cab.on{display:block;position:relative;margin:0;padding:0 0 calc(var(--foot) + 18px);min-height:0;container-type:inline-size;isolation:isolate}
 html:not([data-theme]) body #t-cab.on{background:#130706}
-html:not([data-theme]) body #t-cab.on:before{content:'';position:absolute;inset:0 0 auto;height:calc(var(--barTitle) + var(--barRail) + var(--rack) + 80px);background:linear-gradient(#130706ed,transparent 44%,transparent calc(100% - 70px),#130706 100%),url(themes/classic/art/lounge.webp) center top/100% calc((100% - 80px) * 1.74) no-repeat;z-index:-1}
+html:not([data-theme]) body #t-cab.on:before{content:'';position:absolute;inset:0 0 auto;height:calc(var(--barTitle) + var(--barRail) + var(--rack) + 80px);background:linear-gradient(#130706ed,transparent 44%,transparent calc(100% - 80px),#130706bc calc(100% - 58px),#130706 100%),url(themes/classic/art/lounge.webp) center top/100% calc((100% - 80px) * 1.93) no-repeat;z-index:-1}
+/* The polished counter occupies 47–54% of lounge.webp. Place the shared baseline at 51.81%. */
+html:not([data-theme]) #t-cab.on .pickGlass:before{content:"";position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:min(90%,32cqw);height:12px;background:radial-gradient(ellipse,#210600db,transparent 72%);pointer-events:none}
 html body #t-cab.on .cabHead{margin:0;padding:0 5%;border:0;display:grid;grid-template-columns:48% 17% 35%;grid-template-rows:100%;align-items:center;gap:0;height:var(--barTitle)}
 html body #t-cab.on .cabHead:before{content:none}
 html body #t-cab.on h2{grid-area:auto;margin:0;line-height:1.2;text-align:left;font-size:8.2cqw;white-space:normal;letter-spacing:0}
