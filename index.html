@@ -1883,7 +1883,8 @@ document.addEventListener("click",e=>{const a=e.target.closest?.('a[href="tonigh
  e.preventDefault();if(document.querySelector(".rip"))return;const r=document.createElement("div");r.className="rip";r.innerHTML="<i></i><i></i>";document.body.append(r);r.offsetWidth;r.classList.add("on");
  try{sessionStorage.setItem("nht-rip","1")}catch{}setTimeout(()=>{location.href=a.href},320);setTimeout(()=>r.remove(),4000)});
 addEventListener("pageshow",()=>{document.querySelector(".rip")?.remove();try{sessionStorage.removeItem("nht-rip")}catch{}});
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+// 离线缓存等页面（含首屏图片）加载完再装，不跟首屏抢网速
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){const regSW=()=>navigator.serviceWorker.register("sw.js").catch(()=>{});document.readyState==="complete"?regSW():addEventListener("load",regSW,{once:true})}
 /* Classic uses the original art renderer and share composer, independently of Vintage Press. */
 let classicPage=null;
 function startClassic(){
