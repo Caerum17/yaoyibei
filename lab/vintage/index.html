@@ -522,7 +522,24 @@ body:has(#t-cab.on) .hdBtns{pointer-events:auto}
 #t-cab .still i{font-style:normal}
 #t-cab .cabHead{white-space:nowrap}
 #t-cab .cellarRoll svg{stroke-width:.85}
-#t-cab .glassTitle{pointer-events:none}
+#t-cab .glassTitle{pointer-events:none;text-shadow:0 1px 2px #100403}
+body:has(#t-cab.on) header{background:transparent;min-height:var(--barTop)}
+body:has(#t-cab.on) header :is(.hdBtns,h1,#themeBtn,#langSel),#t-cab #barAccount{opacity:1;filter:none;text-shadow:none;color:#fff4e3}
+body:has(#t-cab.on) header :is(#themeBtn,#langSel),#t-cab :is(#cabAdd,#cabCount,#typeRail button,.editGlass,.cellarNear),#cellarMixPreview div{
+ font:500 clamp(14px,3.7vw,17px)/1.45 system-ui,sans-serif!important;letter-spacing:normal
+}
+body:has(#t-cab.on) header :is(#themeBtn,#langSel){min-height:44px}
+body:has(#t-cab.on) header h1:after{font-size:min(6vw,30px)}
+#t-cab #barAccount{top:calc(var(--barTop) / 2 - 18px);height:36px}
+#t-cab #typeRail{justify-content:flex-start;gap:6cqw}
+#t-cab #typeRail button{flex:none}
+#t-cab .editGlass{min-height:26px}
+#shelf.barGallery{height:calc(.398 * var(--ch) + 30px)}
+#t-cab .cellarNear{min-height:42px}
+#t-cab #barPanel .cellarRoll.selectedRoll{font-size:clamp(18px,5vw,23px);padding-inline:0}
+body:has(#t-cab.on) nav{background:#100504}
+#t-cab{background-image:linear-gradient(#110504 0 var(--barTop),transparent var(--barTop)),linear-gradient(#13070699 0%,#13070677 17%,transparent 29%,transparent 53%,#130706dc 64%,#130706 100%),url("themes/classic/art/lounge.webp");background-position:center top,center var(--barOffset),center var(--barOffset)}
+
 
 </script>
 <main>
@@ -548,11 +565,11 @@ body:has(#t-cab.on) .hdBtns{pointer-events:auto}
    </button>
   </div>
   <div id="typeRail" hidden></div>
+  <div class="shelf" id="shelf"></div>
   <div id="pager" hidden><button id="layerPrev" onclick="scrollLayer(-1)">‹</button><button id="browseAll" onclick="browseBottles()"><span id="layerNo" aria-live="polite"></span> <span id="browseLabel"></span></button><button id="layerNext" onclick="scrollLayer(1)">›</button></div>
   <div id="barPanel"></div>
   <div id="cellarMixPreview" hidden></div>
 
-  <div class="shelf" id="shelf"></div>
   <div id="classicMixersOld"><h2 data-i18n="mixers"></h2>
   <p class="mute" style="margin-top:-6px" data-i18n="mixersHint"></p>
   <div class="chips" id="mixers"></div></div>
@@ -818,6 +835,7 @@ const cabinetWords={
 const cw=(i,x)=>cabinetWords[LANG][i].replace('{0}',x);
 let focusBottle=null,returnSlot=0;
 function bottleDetails(list){
+ if(THEME==='classic')return '';
  if(!barType)return '';
  const i=S.bottles.indexOf(focusBottle);
  const edit=i>=0&&focusBottle.type===barType?`<button onclick="editBottle(${i})">${cw(1)} ${barArrow}</button>`:'';
@@ -1038,7 +1056,7 @@ function shelfCard(i){
  return `<div class="bottle poured ${wide?'wideGlass':''} ${pct<.15?'low':''}">
  <button class="pickGlass" data-slot="${i}" aria-label="${esc(bw('choose',nm(b.type)))}" aria-pressed="${barType===b.type}" onclick="pickGlass(${i},event)">
  ${art.startsWith('<span class="still')?art:'<span class="glassArt">'+art+'</span>'}<span class="glassTitle">${label}</span></button>
- <button class="editGlass" aria-label="${bw('edit')} ${label}" onclick="editBottle(${i})">${Math.round(b.left)} ml</button></div>`
+ <button class="editGlass" aria-label="${bw('edit')} ${label}" onclick="editBottle(${i})">${Math.round(b.left)} ml${THEME==='classic'&&barType?' · '+bw('edit'):''}</button></div>`
 }
 function pickGlass(i,e){
  if(e.detail&&blockTap)return;

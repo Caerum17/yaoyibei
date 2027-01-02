@@ -104,7 +104,11 @@ ctx.toggleMix('soda');ctx.selectBarType(0);assert.equal(run("barType"),'gin')
 for(const lang of ['zh','en','th']){
  ctx.setLang(lang)
  const detail=q('#barPanel').innerHTML
- assert(detail.includes('editBottle(0)')&&detail.includes('gin_tonic')&&detail.includes('selectedRoll'))
+ assert(detail.includes('selectedRoll'))
+ if(!vintage){
+  assert(!detail.includes('bottleDetails')&&detail.includes('barList()'))
+  assert(q('#shelf').innerHTML.includes('editBottle(0)'))
+ }else assert(detail.includes('editBottle(0)')&&detail.includes('gin_tonic')&&detail.includes('selectedRoll'))
  assert(!detail.includes('undefined'))
 }
 ctx.setLang('zh')
@@ -220,3 +224,9 @@ for(const r of ctx.recipes){
 console.log('Cabinet tests passed',vintage?'Vintage Press':'Classic')
 }
 for(const vintage of [false,true]) test('index.html',vintage)
+
+for(const path of ['index.html','lab/cabinet/index.html','lab/vintage/index.html']){
+ const source=require('fs').readFileSync(path,'utf8').split('<section class="tab" id="t-cab">')[1].split('</section>')[0]
+ const order=['typeRail','shelf','pager','barPanel','cellarMixPreview'].map(id=>source.indexOf('id="'+id+'"'))
+ if(!order.every((x,i)=>x>=0&&(!i||x>order[i-1])))throw Error('Cabinet order: '+path)
+}
