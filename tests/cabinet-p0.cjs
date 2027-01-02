@@ -67,9 +67,28 @@ for(const r of ctx.recipes){
  assert(!result.ready.includes(r));assert(result.groups.some(([key,list])=>key===k&&list.includes(r)))
  if(mixer)stock.mixers.push(k);else b.left=750
  }}
-if(!vintage){
+{
  const shelf=q('#shelf');shelf.clientWidth=390;shelf.scrollTo=({left})=>shelf.scrollLeft=left
  const all=stock.bottles.slice()
+ if(vintage){
+  assert.equal(run("Object.keys(pressSheets).length"),18)
+  for(const [type,frame] of Object.entries(run('pressSheets'))){
+   const [x,y,w,h,sheet,W,H]=frame
+   assert(x>=0&&y>=0&&x+w<=W&&y+h<=H)
+   assert(fs.existsSync('themes/vintage_press/art/'+sheet+'.webp'))
+   assert(ctx.pressArt(type).includes('var(--'+sheet+')'))
+  }
+  for(const lang of ['zh','en','th']){
+   ctx.setLang(lang);ctx.renderShelf()
+   assert(shelf.innerHTML.includes('var(--print3)'))
+   assert(!shelf.innerHTML.includes('--decanters'))
+   assert(!q('#typeRail').innerHTML.includes('undefined'))
+   ctx.allBarTypes();assert(q('#sheet').innerHTML.includes('selectBarType'))
+  }
+  stock.bottles=[{...all[0],photo:"data:image/png;base64,AAAA"}]
+  ctx.renderShelf();assert(shelf.innerHTML.includes('userBottle'))
+  stock.bottles=all
+ }
  for(const n of [0,1,2,3,4,12,13,18]){
   stock.bottles=all.slice(0,n);ctx.renderShelf()
   assert.equal(ctx.shelfGroups().length,Math.ceil(n/3))

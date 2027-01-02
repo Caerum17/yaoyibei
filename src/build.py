@@ -20,14 +20,26 @@ lab = t.replace("<head>", '<head>\n<base href="../../">', 1).replace('"yaoyibei_
 iso = """<head>
 <base href="../../"><meta name="robots" content="noindex">
 <script>
-(()=>{const P="vp_preview:",s=sessionStorage,ls={getItem:k=>s.getItem(P+k),setItem:(k,v)=>s.setItem(P+k,v),removeItem:k=>s.removeItem(P+k)};
+(()=>{const P=new URLSearchParams(location.search).get("bar")==="1"?"press_bar:":"vp_preview:",s=sessionStorage,ls={getItem:k=>s.getItem(P+k),setItem:(k,v)=>s.setItem(P+k,v),removeItem:k=>s.removeItem(P+k)};
 Object.defineProperty(window,"localStorage",{value:ls,configurable:true});
+if(P==="press_bar:" && ls.getItem("yaoyibei")===null){
+ const bottles=["gin","scotch","vodka","dark_rum","brandy","tequila","aperol","white_rum","bourbon","amaretto","coffee_liqueur","sweet_vermouth"]
+  .map((type,i)=>({type,brand:"",size:700,left:[500,450,560,420,350,560,455,180,290,680,340,270][i],photo:"",added:i+1}));
+ ls.setItem("yaoyibei",JSON.stringify({bottles,mixers:["ice","hot_water","salt","sugar","soda","lime","cola","orange_juice","lemon"],made:0,log:[]}));
+ ls.setItem("yaoyibei_theme","vintage_press");ls.setItem("yaoyibei_theme_mig","1");ls.setItem("yaoyibei_theme_mig2","1")
+}
 if(ls.getItem("yaoyibei")===null){ls.setItem("yaoyibei",JSON.stringify({bottles:[{type:"gin",brand:"",size:700,left:420,photo:"",added:1},{type:"vodka",brand:"",size:700,left:560,photo:"",added:2}],mixers:["ice","hot_water","salt","sugar","orange_juice"],made:0,log:[]}));ls.setItem("yaoyibei_theme","vintage_press");ls.setItem("yaoyibei_theme_mig","1");ls.setItem("yaoyibei_theme_mig2","1")}})();
 </script>"""
 def sub(s, a, b_):
     assert s.count(a) == 1, a
     return s.replace(a, b_)
 vp = sub(t, "<head>", iso)
+vp = sub(vp, "window.THEME_START(dir);", """window.THEME_START(dir);
+if(QS.get("bar")==="1"){
+ document.querySelector('nav button[data-t="cab"]').click();
+ updatePager(1);restoreLayer();requestAnimationFrame(restoreLayer)
+}
+""")
 vp = sub(vp, "https://ctbzixfcdxqmldoalztd.supabase.co", "https://preview.invalid")
 vp = sub(vp, "const TRACK=/^(drink", "const TRACK=false&&/^(drink")
 vp = sub(vp, 'if("serviceWorker" in navigator&&', 'if(false&&"serviceWorker" in navigator&&')

@@ -768,7 +768,7 @@ function selectBarType(i){
  const type=S.bottles[i]?.type;
  shelfIndex=0;barType=type&&type!==barType?type:null;
  renderShelf();
- if(THEME!=='classic')$('#barPanel').scrollIntoView({block:'nearest'});
+ if(!galleryTheme())$('#barPanel').scrollIntoView({block:'nearest'});
 }
 function barDraw(){
  if(busy)return;
@@ -793,6 +793,15 @@ const cuts={
 const studioNames={dark_rum:'朗姆酒',scotch:'威士忌',brandy:'白兰地',tequila:'龙舌兰'};
 function glassName(k){
  return LANG==='zh'&&studioNames[k]?studioNames[k]:nm(k);
+}
+const pressSheets={"gin":[145,63,330,654,"print0",2172,724],"scotch":[536,74,354,643,"print0",2172,724],"vodka":[942,14,296,702,"print0",2172,724],"aperol":[1312,16,309,701,"print0",2172,724],"white_rum":[1676,116,363,601,"print0",2172,724],"bourbon":[70,64,361,654,"print1",2172,724],"amaretto":[497,59,418,659,"print1",2172,724],"coffee_liqueur":[975,71,315,645,"print1",2172,724],"sweet_vermouth":[1370,5,329,714,"print1",2172,724],"triple_sec":[1772,44,320,673,"print1",2172,724],"dry_vermouth":[215,13,241,701,"print2",2172,724],"campari":[588,21,251,691,"print2",2172,724],"irish_cream":[922,96,333,617,"print2",2172,724],"sparkling_wine":[1335,11,248,704,"print2",2172,724],"beer":[1717,73,220,641,"print2",2172,724],"dark_rum":[74,239,429,712,"print3",1536,1024],"brandy":[529,190,484,761,"print3",1536,1024],"tequila":[1078,29,360,922,"print3",1536,1024]};
+const galleryTheme=()=>THEME==='classic'||THEME==='vintage_press';
+function pressArt(type){
+ const frame=pressSheets[type];
+ if(!frame)return '';
+ const [x,y,w,h,sheet,W,H]=frame;
+ const width=Math.min(32,69*w/h);
+ return `<span class="still" style="--bw:${width}cqw;--ratio:${w}/${h}"><i style="background-image:var(--${sheet});background-size:${W/w*100}% ${H/h*100}%;background-position:${x/(W-w)*100}% ${y/(H-h)*100}%"></i></span>`;
 }
 function studioArt(type){
  const cut=cuts[type];
@@ -836,7 +845,7 @@ function shelfGroups(){
 }
 function shelfCard(i){
  const b=S.bottles[i],pct=Math.max(0,Math.min(1,b.left/b.size)),label=esc(b.brand||glassName(b.type));
- const art=safeImg(b.photo)?`<img class="userBottle" src="${safeImg(b.photo)}" alt="">`:(SKIN==='collector'&&!liquidView&&studioArt(b.type))||bottleSVG(b.type,pct);
+ const art=safeImg(b.photo)?`<img class="userBottle" src="${safeImg(b.photo)}" alt="">`:(SKIN==='collector'&&(THEME==='vintage_press'?pressArt(b.type):!liquidView&&studioArt(b.type)))||bottleSVG(b.type,pct);
  const wide=['brandy','aperol','coffee_liqueur','irish_cream','tequila'].includes(b.type);
  return `<div class="bottle poured ${wide?'wideGlass':''} ${pct<.15?'low':''}">
  <button class="pickGlass" data-slot="${i}" aria-label="${esc(bw('choose',nm(b.type)))}" aria-pressed="${barType===b.type}" onclick="pickGlass(${i},event)">
@@ -861,7 +870,7 @@ function scrollLayer(delta){
 }
 function restoreLayer(){
  const el=$('#shelf');
- if(THEME==='classic'&&el.clientWidth)el.scrollLeft=el.clientWidth*shelfIndex;
+ if(galleryTheme()&&el.clientWidth)el.scrollLeft=el.clientWidth*shelfIndex;
 }
 function editMixers(){
  openSheet(`<div class="acctHeading"><h3>${ct(5)}</h3><button onclick="closeSheet()" aria-label="${ct(12)}">×</button></div>
@@ -909,7 +918,7 @@ addEventListener('resize',restoreLayer);
 function renderBar(){
  if(barType&&!S.bottles.some(b=>b.type===barType))barType=null;
  const {ready,near,groups}=barMatches(barType),best=groups[0];
- if(THEME==="classic")return cellarPanel(ready.length,near,best);
+ if(galleryTheme())return cellarPanel(ready.length,near,best);
  const count=(key,n,action)=>`<button onclick="${action}" ${n?'':'disabled'}><span>${bw(key)}</span><strong>${n}</strong> ${bw('unit')}${n?' ↗':''}</button>`;
  $('#barPanel').innerHTML=`${barType?`<button class="chip on" onclick="selectBarType(-1)" aria-label="${bw('all')}">${esc(nm(barType))} ×</button>`:''}
  <div class="barCounts">${count('ready',ready.length,'barList()')}${count('near',near,'openNear(true)')}</div>
@@ -922,7 +931,7 @@ function renderShelf(){
   renderBar();
   $("#shelf").className="shelf";
   renderSkins();
-  const gallery=THEME==="classic";
+  const gallery=galleryTheme();
   for(const id of ["typeRail","cabCount","cabAdd","cellarMixPreview"])$("#"+id).hidden=!gallery;
   $("#classicMixersOld").hidden=gallery;
   if(gallery)return renderCellar();

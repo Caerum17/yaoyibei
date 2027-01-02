@@ -112,3 +112,71 @@ input,select{border-radius:4px}input[type=checkbox]{accent-color:var(--gold)}
 #vp .vpCover:not(.noPlate) :is(button,a):active{background:#93231520}
 #vp .vpCover :focus-visible{outline:3px solid #104999;outline-offset:-3px}
 #vp .vpCab{margin-top:6px}
+
+/* Vintage Press personal cabinet. Keep all quantities and controls live. */
+body:has(#t-cab.on) header{padding:env(safe-area-inset-top) 0 0;border:0;margin:0 14px}
+body:has(#t-cab.on) header h1,body:has(#t-cab.on) #sub{display:none}
+body:has(#t-cab.on) .hdBtns{margin-left:auto;margin-right:38px;gap:10px}
+body:has(#t-cab.on) :is(#langSel,#themeBtn){border:0;padding:0 3px!important;min-height:38px;font-size:13px!important}
+#t-cab{
+ --print0:url(art/print0.webp);--print1:url(art/print1.webp);
+ --print2:url(art/print2.webp);--print3:url(art/print3.webp);
+ --red:#c02610;--black:#16120f;
+ color:var(--black);position:relative;container-type:inline-size;
+ display:none;margin:-8px -8px 0;font-weight:850
+}
+#t-cab.on{display:flex;flex-direction:column}
+#t-cab button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;appearance:none}
+#t-cab button:disabled{opacity:.54;cursor:default}
+#t-cab button:active:not(:disabled){opacity:.72}
+#t-cab button:focus-visible{outline:2px dashed var(--red);outline-offset:-2px}
+#t-cab .cabHead{position:static;margin:0;display:grid;grid-template-columns:49% auto 1fr;grid-template-rows:auto auto;gap:0 1cqw;border-bottom:2px solid;align-items:center;padding:0 1% 2%}
+#t-cab .cabHead:before{content:'';grid-row:1/3;width:100%;aspect-ratio:1.44;background:url(art/my-bar.webp) center/contain no-repeat}
+#t-cab h2{grid-column:2/4;font:italic 1000 9.9cqw/1.12 system-ui,sans-serif;text-align:center;letter-spacing:-.055em}
+#t-cab #barAccount{position:absolute;right:0;top:-38px;height:38px;width:38px}
+#cabCount{font:italic 900 4.4cqw/1.35 system-ui;text-align:center;border-bottom:3px solid var(--red);transform:rotate(-4deg)}
+#t-cab #cabAdd{justify-self:center;border:1.5px solid var(--black);box-shadow:2px 2px var(--black);padding:1.25cqw 1.6cqw;transform:rotate(-6deg);color:var(--red);font-size:3.85cqw;min-height:34px}
+#typeRail{display:flex;align-items:center;justify-content:space-between;padding:0 2%;gap:1.5cqw}
+#t-cab #typeRail button{font-size:4.1cqw;min-height:42px;max-width:32%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-style:italic}
+#typeRail [aria-pressed=true]{text-decoration:underline var(--red) 3px;text-underline-offset:5px}
+#shelf.barGallery{order:1;display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#shelf.barGallery::-webkit-scrollbar{display:none}
+.barShelf,.emptyBar{display:flex;flex:none;width:100%;justify-content:center;position:relative;isolation:isolate;scroll-snap-align:start;scroll-snap-stop:always}
+.barShelf:before,.emptyBar:before{content:'';position:absolute;z-index:-2;top:2cqw;right:8%;width:63%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#33100042 .55px,transparent .9px) 0 0/3px 3px,#e43619}
+.barShelf:after{content:'';position:absolute;top:70cqw;left:0;right:0;z-index:-1;height:1.4cqw;background:repeating-linear-gradient(177deg,#15110e 0 1px,transparent 1px 2px);border-block:2px solid}
+#t-cab .emptyBar{min-height:70cqw;align-items:center}
+#t-cab .emptyBar button{font-size:5cqw;padding:3cqw;background:var(--paper);border:2px solid;transform:rotate(-4deg);box-shadow:3px 4px}
+#t-cab .poured{display:block;width:33.333%;padding:0;overflow:visible;background:none;border:0}
+#t-cab .pickGlass{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:81cqw}
+#t-cab .still{display:block;width:var(--bw);aspect-ratio:var(--ratio);pointer-events:none;filter:drop-shadow(0 2px 1px #210c0344)}
+#t-cab .still i{display:block;height:100%;background-repeat:no-repeat}
+#t-cab .glassArt{display:grid;place-items:end center;height:65cqw;width:100%;pointer-events:none}
+#t-cab .glassArt>img,#t-cab .glassArt>svg{max-width:100%;max-height:65cqw;object-fit:contain}
+#t-cab .glassTitle{width:98%;line-height:7cqw;margin-top:3cqw;font-size:5cqw;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#t-cab .editGlass{font:italic 800 3.7cqw/1 system-ui;min-height:29px;width:100%}
+#t-cab .low .editGlass{color:var(--red)}
+#pager{order:2;display:flex;align-items:center;gap:1cqw;justify-content:center;font:italic 850 3.7cqw system-ui}
+#pager[hidden]{display:none}
+#pager:before,#pager:after{content:'';flex:1;border-top:2px solid}
+#t-cab #pager button{font-size:6cqw;width:40px;height:36px}
+#layerNo{white-space:pre}
+#t-cab #barPanel{order:3;margin:0;border:0;padding:0 2%;font-style:italic}
+#t-cab #barPanel button{display:flex;width:100%;align-items:center;justify-content:center}
+#t-cab .tonightCount{font-size:9.5cqw;line-height:1.15;gap:2cqw;letter-spacing:-.06em;font-weight:1000}
+.tonightCount em{color:var(--red);font:italic 1000 14cqw/1 system-ui;letter-spacing:-.08em;margin-right:1cqw}
+#t-cab .cellarNear{font-size:4.3cqw;min-height:36px}
+#t-cab .nearTotal{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#t-cab #barPanel .cellarRoll{margin:1.7cqw 0 3cqw;min-height:17cqw;gap:4cqw;background:var(--red) url(art/ink.svg) center/cover;color:#fff5db;font-size:7.1cqw;font-weight:950;transform:rotate(-1deg);clip-path:polygon(0 28%,5% 10%,2% 9%,20% 3%,16% 0,99% 2%,96% 8%,100% 6%,98% 20%,100% 18%,98% 77%,100% 73%,94% 95%,97% 94%,76% 99%,2% 97%,6% 92%,0 94%,3% 81%,0 85%)}
+.cellarRoll em{display:none}
+.cellarRoll:before{content:'';width:8cqw;height:12cqw;background:url(art/shaker.svg) center/contain no-repeat}
+.cellarRoll svg{width:10%;stroke-width:4}
+#cellarMixPreview{order:4;margin:0 3%;font-style:italic}
+#t-cab #cellarMixPreview button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:38px;font-size:4.9cqw}
+#cellarMixPreview small{color:var(--red)}
+#cellarMixPreview div{font-size:3.8cqw;line-height:1.7;max-height:3.4em;overflow:hidden}
+#cellarMix{margin:16px 0 24px}
+#t-cab:not(:lang(zh)) h2{font-size:7cqw;line-height:1.5}
+#t-cab:not(:lang(zh)) :is(#cabCount,#cabAdd){font-size:3.2cqw}
+#t-cab:not(:lang(zh)) .tonightCount{font-size:6.6cqw;line-height:1.5}
+#t-cab:not(:lang(zh)) .glassTitle{font-size:3.85cqw}
+#t-cab:lang(th) #barPanel .cellarRoll{font-size:5.8cqw}
